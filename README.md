@@ -1,4 +1,4 @@
-# Beat - Women's Cycle & Health Tracking App
+# Nabda - Women's Cycle & Health Tracking App
 
 AI-powered cycle tracking and health insights application built with Next.js, TypeScript, Tailwind CSS, shadcn/ui, and Supabase.
 
@@ -139,9 +139,10 @@ The current AI implementation uses pattern-based logic. To integrate real AI:
 
 ## Support & Disclaimer
 
-Beat provides supportive health tracking and insights, not medical diagnoses. Users should always consult healthcare professionals for medical advice.
+Nabda provides supportive health tracking and insights, not medical diagnoses. Users should always consult healthcare professionals for medical advice.
 
 ## License
 
 MIT License - Feel free to use and modify for your projects!
+
 # beat
