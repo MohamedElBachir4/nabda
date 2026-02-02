@@ -128,7 +128,7 @@ export default async function DashboardPage() {
       {/* Quick Actions */}
       <div>
         <h2 className="text-2xl font-bold mb-4 text-gray-900">Quick Actions</h2>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-6">
           <Link href="/dashboard/track">
             <Card className="border-2 border-pink-100 hover:border-pink-600 hover:shadow-xl transition-all cursor-pointer group h-full">
               <CardHeader>
@@ -208,6 +208,54 @@ export default async function DashboardPage() {
                 </CardTitle>
                 <CardDescription className="text-gray-600">
                   Track any symptoms you&apos;re experiencing
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          </Link>
+
+          <Link href="/dashboard/pregnancy">
+            <Card className="border-2 border-purple-100 hover:border-purple-600 hover:shadow-xl transition-all cursor-pointer group h-full">
+              <CardHeader>
+                <div className="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-3 group-hover:bg-purple-200 transition-colors">
+                  <span className="text-3xl">🤰</span>
+                </div>
+                <CardTitle className="text-xl text-gray-900">
+                  Pregnancy
+                </CardTitle>
+                <CardDescription className="text-gray-600">
+                  Track your pregnancy journey
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          </Link>
+
+          <Link href="/dashboard/calendar">
+            <Card className="border-2 border-blue-100 hover:border-blue-600 hover:shadow-xl transition-all cursor-pointer group h-full">
+              <CardHeader>
+                <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-3 group-hover:bg-blue-200 transition-colors">
+                  <span className="text-3xl">📅</span>
+                </div>
+                <CardTitle className="text-xl text-gray-900">
+                  Calendar
+                </CardTitle>
+                <CardDescription className="text-gray-600">
+                  View all your health data
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          </Link>
+
+          <Link href="/dashboard/analytics">
+            <Card className="border-2 border-green-100 hover:border-green-600 hover:shadow-xl transition-all cursor-pointer group h-full">
+              <CardHeader>
+                <div className="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mb-3 group-hover:bg-green-200 transition-colors">
+                  <span className="text-3xl">📊</span>
+                </div>
+                <CardTitle className="text-xl text-gray-900">
+                  Analytics
+                </CardTitle>
+                <CardDescription className="text-gray-600">
+                  Insights and patterns
                 </CardDescription>
               </CardHeader>
             </Card>

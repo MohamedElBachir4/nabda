@@ -74,18 +74,18 @@ export default function HomePage() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-8 text-center lg:text-left">
               <div className="inline-block px-4 py-2 bg-pink-100 text-pink-700 rounded-full text-sm font-medium">
-                ✨ Your Wellness Journey Starts Here
+                🤰 AI-Powered Pregnancy Companion
               </div>
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-gray-900">
-                Track Your Cycle with
+                Your Pregnancy Journey with
                 <span className="block text-pink-600 mt-2">
-                  Confidence & Care
+                  AI-Powered Care
                 </span>
               </h1>
               <p className="text-lg sm:text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                A gentle, intelligent companion for understanding your body. Get
-                personalized insights, predictions, and support—all in a safe,
-                private space.
+                Track your pregnancy week-by-week with intelligent insights,
+                fetal development updates, and personalized AI support. From
+                conception to delivery, we&apos;re with you every step.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
                 <Button
@@ -93,7 +93,7 @@ export default function HomePage() {
                   asChild
                   className="text-base sm:text-lg px-8 sm:px-10 py-6 bg-pink-600 hover:bg-pink-700 text-white shadow-lg shadow-pink-200/50"
                 >
-                  <Link href="/auth/signup">Start Free Today</Link>
+                  <Link href="/auth/signup">Start Tracking Free</Link>
                 </Button>
                 <Button
                   size="lg"
@@ -117,7 +117,7 @@ export default function HomePage() {
                       clipRule="evenodd"
                     />
                   </svg>
-                  <span>100% Free Forever</span>
+                  <span>Week-by-Week Tracking</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <svg
@@ -131,7 +131,7 @@ export default function HomePage() {
                       clipRule="evenodd"
                     />
                   </svg>
-                  <span>Private & Secure</span>
+                  <span>AI Health Insights</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <svg
@@ -145,7 +145,7 @@ export default function HomePage() {
                       clipRule="evenodd"
                     />
                   </svg>
-                  <span>AI-Powered Insights</span>
+                  <span>100% Free & Private</span>
                 </div>
               </div>
             </div>
@@ -166,15 +166,16 @@ export default function HomePage() {
       </section>
 
       {/* Features Grid */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+      <section id="features" className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="container mx-auto max-w-7xl">
           <div className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-gray-900">
-              Everything You Need to{" "}
-              <span className="text-pink-600">Thrive</span>
+              Everything for Your{" "}
+              <span className="text-pink-600">Pregnancy Journey</span>
             </h2>
             <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto">
-              Thoughtfully designed features to support your wellness journey
+              Comprehensive tools powered by AI to support you from conception
+              to delivery
             </p>
           </div>
 
@@ -197,12 +198,11 @@ export default function HomePage() {
                   </svg>
                 </div>
                 <CardTitle className="text-xl text-gray-900">
-                  Cycle Tracking
+                  Pregnancy Tracking
                 </CardTitle>
                 <CardDescription className="text-base text-gray-600 leading-relaxed">
-                  Effortlessly log your periods and flow. Get accurate
-                  predictions for your next cycle with intelligent pattern
-                  recognition.
+                  Track your pregnancy week-by-week with detailed insights about
+                  your baby&apos;s development and your body&apos;s changes.
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -220,16 +220,16 @@ export default function HomePage() {
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       strokeWidth={2}
-                      d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                      d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
                     />
                   </svg>
                 </div>
                 <CardTitle className="text-xl text-gray-900">
-                  Mood & Wellness
+                  Fetal Development
                 </CardTitle>
                 <CardDescription className="text-base text-gray-600 leading-relaxed">
-                  Track your emotional well-being and discover how your cycle
-                  influences your mood and energy levels.
+                  See how your baby grows each week with detailed milestones,
+                  size comparisons, and development updates.
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -247,16 +247,43 @@ export default function HomePage() {
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       strokeWidth={2}
-                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
                     />
                   </svg>
                 </div>
                 <CardTitle className="text-xl text-gray-900">
-                  Symptom Logging
+                  Contraction Timer
                 </CardTitle>
                 <CardDescription className="text-base text-gray-600 leading-relaxed">
-                  Record physical symptoms and identify patterns to better
-                  understand your body&apos;s unique rhythm.
+                  Time contractions with ease and track patterns to know when
+                  it&apos;s time to head to the hospital.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="border-2 border-pink-100 hover:border-pink-300 hover:shadow-xl transition-all duration-300 group">
+              <CardHeader className="space-y-4">
+                <div className="w-16 h-16 bg-pink-100 rounded-2xl flex items-center justify-center group-hover:bg-pink-200 transition-colors">
+                  <svg
+                    className="w-8 h-8 text-pink-600"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11"
+                    />
+                  </svg>
+                </div>
+                <CardTitle className="text-xl text-gray-900">
+                  Kick Counter
+                </CardTitle>
+                <CardDescription className="text-base text-gray-600 leading-relaxed">
+                  Monitor your baby&apos;s movements and track kick patterns to
+                  ensure healthy fetal activity.
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -279,11 +306,11 @@ export default function HomePage() {
                   </svg>
                 </div>
                 <CardTitle className="text-xl text-gray-900">
-                  Smart Insights
+                  AI Pregnancy Insights
                 </CardTitle>
                 <CardDescription className="text-base text-gray-600 leading-relaxed">
-                  Receive personalized health insights and predictions powered
-                  by intelligent AI analysis of your data.
+                  Get personalized pregnancy insights, nutrition tips, and
+                  health recommendations powered by AI.
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -301,43 +328,16 @@ export default function HomePage() {
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       strokeWidth={2}
-                      d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
+                      d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
                     />
                   </svg>
                 </div>
                 <CardTitle className="text-xl text-gray-900">
-                  AI Assistant
+                  Period Tracking
                 </CardTitle>
                 <CardDescription className="text-base text-gray-600 leading-relaxed">
-                  Chat anytime with our supportive AI companion for answers
-                  about your cycle, symptoms, and wellness.
-                </CardDescription>
-              </CardHeader>
-            </Card>
-
-            <Card className="border-2 border-pink-100 hover:border-pink-300 hover:shadow-xl transition-all duration-300 group">
-              <CardHeader className="space-y-4">
-                <div className="w-16 h-16 bg-pink-100 rounded-2xl flex items-center justify-center group-hover:bg-pink-200 transition-colors">
-                  <svg
-                    className="w-8 h-8 text-pink-600"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
-                    />
-                  </svg>
-                </div>
-                <CardTitle className="text-xl text-gray-900">
-                  Privacy First
-                </CardTitle>
-                <CardDescription className="text-base text-gray-600 leading-relaxed">
-                  Your intimate health data is encrypted and completely private.
-                  Only you have access to your information.
+                  Track your menstrual cycle for fertility planning and
+                  pre-pregnancy health monitoring.
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -736,11 +736,11 @@ export default function HomePage() {
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-pink-600">
         <div className="container mx-auto max-w-4xl text-center text-white">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
-            Ready to Start Your Wellness Journey?
+            Ready to Start Your Pregnancy Journey?
           </h2>
           <p className="text-lg sm:text-xl mb-8 opacity-95 max-w-2xl mx-auto">
-            Join thousands of women who trust Nabda for gentle, intelligent
-            cycle tracking and personalized health insights.
+            Join thousands of expecting mothers who trust Nabda for AI-powered
+            pregnancy tracking and personalized health insights.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
