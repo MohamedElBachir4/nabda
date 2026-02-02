@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import {
   Card,
+  CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
@@ -20,6 +21,35 @@ export default function HomePage() {
             </div>
             <h1 className="text-2xl font-bold text-pink-600">Nabda</h1>
           </div>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center gap-6">
+            <a
+              href="#features"
+              className="text-gray-700 hover:text-pink-600 transition-colors"
+            >
+              Features
+            </a>
+            <a
+              href="#pricing"
+              className="text-gray-700 hover:text-pink-600 transition-colors"
+            >
+              Pricing
+            </a>
+            <a
+              href="#how-it-works"
+              className="text-gray-700 hover:text-pink-600 transition-colors"
+            >
+              How It Works
+            </a>
+            <a
+              href="#faq"
+              className="text-gray-700 hover:text-pink-600 transition-colors"
+            >
+              FAQ
+            </a>
+          </div>
+
           <div className="flex gap-2 sm:gap-3">
             <Button
               variant="ghost"
@@ -310,6 +340,185 @@ export default function HomePage() {
                   Only you have access to your information.
                 </CardDescription>
               </CardHeader>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing Section */}
+      <section
+        id="pricing"
+        className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white to-pink-50/30"
+      >
+        <div className="container mx-auto max-w-7xl">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-gray-900">
+              Simple, <span className="text-pink-600">Transparent Pricing</span>
+            </h2>
+            <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto">
+              Everything you need to track your wellness journey, completely
+              free
+            </p>
+          </div>
+
+          <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+            <Card className="border-2 border-pink-200">
+              <CardHeader className="text-center pb-8">
+                <div className="mb-4">
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                    Free Forever
+                  </h3>
+                  <div className="flex items-baseline justify-center gap-2">
+                    <span className="text-5xl font-bold text-pink-600">$0</span>
+                    <span className="text-gray-600">/month</span>
+                  </div>
+                </div>
+                <CardDescription className="text-base">
+                  All features, no limits
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Button
+                  asChild
+                  className="w-full bg-pink-600 hover:bg-pink-700 text-white"
+                >
+                  <Link href="/auth/signup">Get Started Free</Link>
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2 border-gray-200 opacity-75">
+              <div className="absolute top-4 right-4 bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">
+                Coming Soon
+              </div>
+              <CardHeader className="text-center pb-8">
+                <div className="mb-4">
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                    Premium
+                  </h3>
+                  <div className="flex items-baseline justify-center gap-2">
+                    <span className="text-5xl font-bold text-gray-400">
+                      $4.99
+                    </span>
+                    <span className="text-gray-600">/month</span>
+                  </div>
+                </div>
+                <CardDescription className="text-base">
+                  Advanced features
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Button disabled className="w-full">
+                  Coming Soon
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section
+        id="how-it-works"
+        className="py-20 px-4 sm:px-6 lg:px-8 bg-white"
+      >
+        <div className="container mx-auto max-w-7xl">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-gray-900">
+              How <span className="text-pink-600">Nabda Works</span>
+            </h2>
+            <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto">
+              Get started in minutes
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="text-center">
+              <div className="w-20 h-20 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <span className="text-3xl font-bold text-pink-600">1</span>
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">
+                Create Account
+              </h3>
+              <p className="text-gray-600">
+                Sign up in seconds with email or Google
+              </p>
+            </div>
+
+            <div className="text-center">
+              <div className="w-20 h-20 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <span className="text-3xl font-bold text-pink-600">2</span>
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">
+                Track Your Cycle
+              </h3>
+              <p className="text-gray-600">
+                Log period, mood, and symptoms easily
+              </p>
+            </div>
+
+            <div className="text-center">
+              <div className="w-20 h-20 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <span className="text-3xl font-bold text-pink-600">3</span>
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">
+                Get Insights
+              </h3>
+              <p className="text-gray-600">
+                Receive personalized AI-powered insights
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="py-20 px-4 sm:px-6 lg:px-8 bg-pink-50/50">
+        <div className="container mx-auto max-w-4xl">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-gray-900">
+              Frequently Asked <span className="text-pink-600">Questions</span>
+            </h2>
+          </div>
+
+          <div className="space-y-6">
+            <Card className="border-2 border-pink-100">
+              <CardHeader>
+                <CardTitle className="text-xl">Is Nabda really free?</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600">
+                  Yes! Nabda is completely free with all core features included.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2 border-pink-100">
+              <CardHeader>
+                <CardTitle className="text-xl">
+                  How is my data protected?
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600">
+                  All data is encrypted end-to-end with AES-256. We never share
+                  your data.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2 border-pink-100">
+              <CardHeader>
+                <CardTitle className="text-xl">
+                  How accurate are predictions?
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600">
+                  Predictions improve with more data. After 2-3 cycles, accuracy
+                  is very high.
+                </p>
+              </CardContent>
             </Card>
           </div>
         </div>
