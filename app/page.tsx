@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -11,10 +12,10 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-white border-b border-gray-200 z-50 shadow-sm">
+      <nav className="fixed top-0 w-full bg-white/95 backdrop-blur-sm border-b border-pink-100 z-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
           <div className="flex items-center gap-2">
-            <div className="w-9 h-9 bg-pink-600 rounded-lg flex items-center justify-center">
+            <div className="w-9 h-9 bg-pink-600 rounded-xl flex items-center justify-center shadow-sm">
               <span className="text-white font-bold text-lg">N</span>
             </div>
             <h1 className="text-2xl font-bold text-pink-600">Nabda</h1>
@@ -29,7 +30,7 @@ export default function HomePage() {
             </Button>
             <Button
               asChild
-              className="bg-pink-600 hover:bg-pink-700 text-white"
+              className="bg-pink-600 hover:bg-pink-700 text-white shadow-sm"
             >
               <Link href="/auth/signup">Get Started</Link>
             </Button>
@@ -38,146 +39,275 @@ export default function HomePage() {
       </nav>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-20 px-4 bg-gradient-to-br from-pink-50 via-rose-50 to-white">
-        <div className="container mx-auto max-w-6xl">
-          <div className="text-center space-y-8">
-            <div className="inline-block px-4 py-2 bg-pink-100 text-pink-700 rounded-full text-sm font-medium mb-4">
-              ✨ Your personal health companion
+      <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-pink-50/50 to-white">
+        <div className="container mx-auto max-w-7xl">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-8 text-center lg:text-left">
+              <div className="inline-block px-4 py-2 bg-pink-100 text-pink-700 rounded-full text-sm font-medium">
+                ✨ Your Wellness Journey Starts Here
+              </div>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-gray-900">
+                Track Your Cycle with
+                <span className="block text-pink-600 mt-2">
+                  Confidence & Care
+                </span>
+              </h1>
+              <p className="text-lg sm:text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                A gentle, intelligent companion for understanding your body. Get
+                personalized insights, predictions, and support—all in a safe,
+                private space.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+                <Button
+                  size="lg"
+                  asChild
+                  className="text-base sm:text-lg px-8 sm:px-10 py-6 bg-pink-600 hover:bg-pink-700 text-white shadow-lg shadow-pink-200/50"
+                >
+                  <Link href="/auth/signup">Start Free Today</Link>
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  asChild
+                  className="text-base sm:text-lg px-8 sm:px-10 py-6 border-2 border-pink-200 text-pink-700 hover:bg-pink-50 hover:border-pink-300"
+                >
+                  <Link href="/auth/login">Learn More</Link>
+                </Button>
+              </div>
+              <div className="flex flex-wrap gap-6 justify-center lg:justify-start text-sm text-gray-600 pt-4">
+                <div className="flex items-center gap-2">
+                  <svg
+                    className="w-5 h-5 text-pink-600"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                  <span>100% Free Forever</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <svg
+                    className="w-5 h-5 text-pink-600"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                  <span>Private & Secure</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <svg
+                    className="w-5 h-5 text-pink-600"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                  <span>AI-Powered Insights</span>
+                </div>
+              </div>
             </div>
-            <h1 className="text-5xl md:text-7xl font-bold leading-tight tracking-tight">
-              Track Your Cycle,
-              <br />
-              <span className="bg-gradient-to-r from-pink-600 via-rose-500 to-pink-600 bg-clip-text text-transparent">
-                Understand Your Body
-              </span>
-            </h1>
-            <p className="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              AI-powered cycle tracking that helps you understand patterns,
-              predict changes, and take control of your health with personalized
-              insights.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-              <Button
-                size="lg"
-                asChild
-                className="text-lg px-10 py-6 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 shadow-lg shadow-pink-200"
-              >
-                <Link href="/auth/signup">Start Tracking Free</Link>
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                asChild
-                className="text-lg px-10 py-6 border-2 border-pink-300 text-pink-700 hover:bg-pink-50"
-              >
-                <Link href="/auth/login">Watch Demo</Link>
-              </Button>
+            <div className="relative">
+              <div className="relative w-full max-w-lg mx-auto">
+                <Image
+                  src="/hero-illustration.png"
+                  alt="Woman in meditation with health tracking symbols"
+                  width={600}
+                  height={600}
+                  className="w-full h-auto"
+                  priority
+                />
+              </div>
             </div>
-            <p className="text-sm text-gray-500 pt-4">
-              ✓ Free forever &nbsp;&nbsp; ✓ No credit card required &nbsp;&nbsp;
-              ✓ Privacy-first
-            </p>
           </div>
         </div>
       </section>
 
       {/* Features Grid */}
-      <section className="py-20 px-4 bg-white">
-        <div className="container mx-auto max-w-6xl">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="container mx-auto max-w-7xl">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              Everything You Need to
-              <span className="bg-gradient-to-r from-pink-600 to-rose-600 bg-clip-text text-transparent">
-                {" "}
-                Track & Thrive
-              </span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-gray-900">
+              Everything You Need to{" "}
+              <span className="text-pink-600">Thrive</span>
             </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Powerful features designed to help you understand your body better
+            <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto">
+              Thoughtfully designed features to support your wellness journey
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <Card className="border-2 border-pink-100 hover:border-pink-300 hover:shadow-xl transition-all duration-300">
-              <CardHeader>
-                <div className="w-12 h-12 bg-gradient-to-br from-pink-100 to-rose-100 rounded-xl flex items-center justify-center mb-4">
-                  <span className="text-3xl">📅</span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            <Card className="border-2 border-pink-100 hover:border-pink-300 hover:shadow-xl transition-all duration-300 group">
+              <CardHeader className="space-y-4">
+                <div className="w-16 h-16 bg-pink-100 rounded-2xl flex items-center justify-center group-hover:bg-pink-200 transition-colors">
+                  <svg
+                    className="w-8 h-8 text-pink-600"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                    />
+                  </svg>
                 </div>
-                <CardTitle className="text-pink-900">Period Tracking</CardTitle>
-                <CardDescription>
-                  Log your cycle with ease. Track flow, predict your next
-                  period, and identify patterns over time.
-                </CardDescription>
-              </CardHeader>
-            </Card>
-
-            <Card className="border-2 border-pink-100 hover:border-pink-300 hover:shadow-xl transition-all duration-300">
-              <CardHeader>
-                <div className="w-12 h-12 bg-gradient-to-br from-pink-100 to-rose-100 rounded-xl flex items-center justify-center mb-4">
-                  <span className="text-3xl">😊</span>
-                </div>
-                <CardTitle className="text-pink-900">Mood & Symptoms</CardTitle>
-                <CardDescription>
-                  Track your emotions and physical symptoms to understand how
-                  your cycle affects your daily life.
-                </CardDescription>
-              </CardHeader>
-            </Card>
-
-            <Card className="border-2 border-pink-100 hover:border-pink-300 hover:shadow-xl transition-all duration-300">
-              <CardHeader>
-                <div className="w-12 h-12 bg-gradient-to-br from-pink-100 to-rose-100 rounded-xl flex items-center justify-center mb-4">
-                  <span className="text-3xl">🤖</span>
-                </div>
-                <CardTitle className="text-pink-900">AI Insights</CardTitle>
-                <CardDescription>
-                  Get personalized predictions and health insights powered by
-                  intelligent pattern recognition.
-                </CardDescription>
-              </CardHeader>
-            </Card>
-
-            <Card className="border-2 border-pink-100 hover:border-pink-300 hover:shadow-xl transition-all duration-300">
-              <CardHeader>
-                <div className="w-12 h-12 bg-gradient-to-br from-pink-100 to-rose-100 rounded-xl flex items-center justify-center mb-4">
-                  <span className="text-3xl">💬</span>
-                </div>
-                <CardTitle className="text-pink-900">
-                  Health Assistant
+                <CardTitle className="text-xl text-gray-900">
+                  Cycle Tracking
                 </CardTitle>
-                <CardDescription>
-                  Chat with our AI assistant anytime. Get answers about your
-                  cycle, symptoms, and wellness tips.
+                <CardDescription className="text-base text-gray-600 leading-relaxed">
+                  Effortlessly log your periods and flow. Get accurate
+                  predictions for your next cycle with intelligent pattern
+                  recognition.
                 </CardDescription>
               </CardHeader>
             </Card>
 
-            <Card className="border-2 border-pink-100 hover:border-pink-300 hover:shadow-xl transition-all duration-300">
-              <CardHeader>
-                <div className="w-12 h-12 bg-gradient-to-br from-pink-100 to-rose-100 rounded-xl flex items-center justify-center mb-4">
-                  <span className="text-3xl">🔒</span>
+            <Card className="border-2 border-pink-100 hover:border-pink-300 hover:shadow-xl transition-all duration-300 group">
+              <CardHeader className="space-y-4">
+                <div className="w-16 h-16 bg-pink-100 rounded-2xl flex items-center justify-center group-hover:bg-pink-200 transition-colors">
+                  <svg
+                    className="w-8 h-8 text-pink-600"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
                 </div>
-                <CardTitle className="text-pink-900">
-                  Private & Secure
+                <CardTitle className="text-xl text-gray-900">
+                  Mood & Wellness
                 </CardTitle>
-                <CardDescription>
-                  Your data is encrypted and protected with enterprise-grade
-                  security. Only you can access it.
+                <CardDescription className="text-base text-gray-600 leading-relaxed">
+                  Track your emotional well-being and discover how your cycle
+                  influences your mood and energy levels.
                 </CardDescription>
               </CardHeader>
             </Card>
 
-            <Card className="border-2 border-pink-100 hover:border-pink-300 hover:shadow-xl transition-all duration-300">
-              <CardHeader>
-                <div className="w-12 h-12 bg-gradient-to-br from-pink-100 to-rose-100 rounded-xl flex items-center justify-center mb-4">
-                  <span className="text-3xl">📊</span>
+            <Card className="border-2 border-pink-100 hover:border-pink-300 hover:shadow-xl transition-all duration-300 group">
+              <CardHeader className="space-y-4">
+                <div className="w-16 h-16 bg-pink-100 rounded-2xl flex items-center justify-center group-hover:bg-pink-200 transition-colors">
+                  <svg
+                    className="w-8 h-8 text-pink-600"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                    />
+                  </svg>
                 </div>
-                <CardTitle className="text-pink-900">
-                  Pattern Analytics
+                <CardTitle className="text-xl text-gray-900">
+                  Symptom Logging
                 </CardTitle>
-                <CardDescription>
-                  Beautiful visualizations help you spot trends and make
-                  informed decisions about your health.
+                <CardDescription className="text-base text-gray-600 leading-relaxed">
+                  Record physical symptoms and identify patterns to better
+                  understand your body&apos;s unique rhythm.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="border-2 border-pink-100 hover:border-pink-300 hover:shadow-xl transition-all duration-300 group">
+              <CardHeader className="space-y-4">
+                <div className="w-16 h-16 bg-pink-100 rounded-2xl flex items-center justify-center group-hover:bg-pink-200 transition-colors">
+                  <svg
+                    className="w-8 h-8 text-pink-600"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                    />
+                  </svg>
+                </div>
+                <CardTitle className="text-xl text-gray-900">
+                  Smart Insights
+                </CardTitle>
+                <CardDescription className="text-base text-gray-600 leading-relaxed">
+                  Receive personalized health insights and predictions powered
+                  by intelligent AI analysis of your data.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="border-2 border-pink-100 hover:border-pink-300 hover:shadow-xl transition-all duration-300 group">
+              <CardHeader className="space-y-4">
+                <div className="w-16 h-16 bg-pink-100 rounded-2xl flex items-center justify-center group-hover:bg-pink-200 transition-colors">
+                  <svg
+                    className="w-8 h-8 text-pink-600"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
+                    />
+                  </svg>
+                </div>
+                <CardTitle className="text-xl text-gray-900">
+                  AI Assistant
+                </CardTitle>
+                <CardDescription className="text-base text-gray-600 leading-relaxed">
+                  Chat anytime with our supportive AI companion for answers
+                  about your cycle, symptoms, and wellness.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="border-2 border-pink-100 hover:border-pink-300 hover:shadow-xl transition-all duration-300 group">
+              <CardHeader className="space-y-4">
+                <div className="w-16 h-16 bg-pink-100 rounded-2xl flex items-center justify-center group-hover:bg-pink-200 transition-colors">
+                  <svg
+                    className="w-8 h-8 text-pink-600"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                    />
+                  </svg>
+                </div>
+                <CardTitle className="text-xl text-gray-900">
+                  Privacy First
+                </CardTitle>
+                <CardDescription className="text-base text-gray-600 leading-relaxed">
+                  Your intimate health data is encrypted and completely private.
+                  Only you have access to your information.
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -185,95 +315,208 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Benefits Section */}
-      <section className="py-20 px-4 bg-gradient-to-br from-pink-50 to-rose-50">
-        <div className="container mx-auto max-w-6xl">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
-              <h2 className="text-4xl md:text-5xl font-bold leading-tight">
-                Why Choose
-                <span className="bg-gradient-to-r from-pink-600 to-rose-600 bg-clip-text text-transparent">
-                  {" "}
-                  Beat?
+      {/* App Preview Section */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white to-pink-50/30">
+        <div className="container mx-auto max-w-7xl">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="relative order-2 lg:order-1">
+              <div className="relative w-full max-w-lg mx-auto">
+                <Image
+                  src="/features-illustration.png"
+                  alt="Nabda app interface showing cycle tracking"
+                  width={600}
+                  height={600}
+                  className="w-full h-auto"
+                />
+              </div>
+            </div>
+            <div className="space-y-6 order-1 lg:order-2">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-gray-900">
+                Beautiful Design,
+                <span className="block text-pink-600 mt-2">
+                  Powerful Features
                 </span>
               </h2>
-              <div className="space-y-4">
-                <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-pink-500 to-rose-500 rounded-full flex items-center justify-center text-white font-bold">
-                    ✓
+              <p className="text-lg text-gray-600 leading-relaxed">
+                Experience a thoughtfully crafted interface that makes tracking
+                effortless and enjoyable. Every detail is designed with your
+                comfort and privacy in mind.
+              </p>
+              <div className="space-y-4 pt-4">
+                <div className="flex gap-4 items-start">
+                  <div className="flex-shrink-0 w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center">
+                    <svg
+                      className="w-6 h-6 text-pink-600"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M13 10V3L4 14h7v7l9-11h-7z"
+                      />
+                    </svg>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-lg mb-1 text-pink-900">
-                      Intelligent Predictions
+                    <h3 className="font-semibold text-lg text-gray-900 mb-1">
+                      Lightning Fast
                     </h3>
                     <p className="text-gray-600">
-                      Our AI learns your unique patterns to provide accurate
-                      cycle forecasts and personalized insights.
+                      Log your data in seconds with our intuitive, streamlined
+                      interface.
                     </p>
                   </div>
                 </div>
-                <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-pink-500 to-rose-500 rounded-full flex items-center justify-center text-white font-bold">
-                    ✓
+                <div className="flex gap-4 items-start">
+                  <div className="flex-shrink-0 w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center">
+                    <svg
+                      className="w-6 h-6 text-pink-600"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"
+                      />
+                    </svg>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-lg mb-1 text-pink-900">
-                      Simple & Intuitive
+                    <h3 className="font-semibold text-lg text-gray-900 mb-1">
+                      Visual Insights
                     </h3>
                     <p className="text-gray-600">
-                      Beautifully designed interface makes tracking effortless.
-                      Log your data in seconds.
+                      Beautiful charts and calendars help you spot patterns at a
+                      glance.
                     </p>
                   </div>
                 </div>
-                <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-pink-500 to-rose-500 rounded-full flex items-center justify-center text-white font-bold">
-                    ✓
+                <div className="flex gap-4 items-start">
+                  <div className="flex-shrink-0 w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center">
+                    <svg
+                      className="w-6 h-6 text-pink-600"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"
+                      />
+                    </svg>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-lg mb-1 text-pink-900">
-                      Your Privacy Matters
+                    <h3 className="font-semibold text-lg text-gray-900 mb-1">
+                      Works Everywhere
                     </h3>
                     <p className="text-gray-600">
-                      End-to-end encryption ensures your intimate health data
-                      stays completely private and secure.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-pink-500 to-rose-500 rounded-full flex items-center justify-center text-white font-bold">
-                    ✓
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-lg mb-1 text-pink-900">
-                      Free Forever
-                    </h3>
-                    <p className="text-gray-600">
-                      All essential features are completely free. No hidden
-                      costs, no subscriptions required.
+                      Access your data seamlessly across all your devices,
+                      anytime.
                     </p>
                   </div>
                 </div>
               </div>
             </div>
-            <div className="relative">
-              <div className="bg-gradient-to-br from-pink-200 to-rose-200 rounded-3xl p-8 shadow-2xl">
-                <div className="bg-white rounded-2xl p-6 space-y-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 bg-gradient-to-br from-pink-500 to-rose-500 rounded-full"></div>
-                    <div className="flex-1">
-                      <div className="h-3 bg-pink-200 rounded w-3/4 mb-2"></div>
-                      <div className="h-2 bg-gray-200 rounded w-1/2"></div>
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <div className="h-20 bg-gradient-to-br from-pink-100 to-rose-100 rounded-xl"></div>
-                    <div className="grid grid-cols-2 gap-2">
-                      <div className="h-16 bg-pink-50 rounded-lg"></div>
-                      <div className="h-16 bg-rose-50 rounded-lg"></div>
-                    </div>
-                  </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust Section */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-pink-50/50">
+        <div className="container mx-auto max-w-7xl">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-gray-900">
+                Your Privacy is
+                <span className="block text-pink-600 mt-2">Our Priority</span>
+              </h2>
+              <p className="text-lg text-gray-600 leading-relaxed">
+                We understand how personal your health data is. That&apos;s why
+                we&apos;ve built Nabda with enterprise-grade security and
+                complete transparency.
+              </p>
+              <div className="space-y-4 pt-4">
+                <div className="flex gap-3 items-center">
+                  <svg
+                    className="w-6 h-6 text-pink-600 flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                  <span className="text-gray-700 text-lg">
+                    End-to-end encryption for all your data
+                  </span>
                 </div>
+                <div className="flex gap-3 items-center">
+                  <svg
+                    className="w-6 h-6 text-pink-600 flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                  <span className="text-gray-700 text-lg">
+                    No third-party data sharing, ever
+                  </span>
+                </div>
+                <div className="flex gap-3 items-center">
+                  <svg
+                    className="w-6 h-6 text-pink-600 flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                  <span className="text-gray-700 text-lg">
+                    You own your data—export or delete anytime
+                  </span>
+                </div>
+                <div className="flex gap-3 items-center">
+                  <svg
+                    className="w-6 h-6 text-pink-600 flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                  <span className="text-gray-700 text-lg">
+                    HIPAA-compliant security standards
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div className="relative">
+              <div className="relative w-full max-w-md mx-auto">
+                <Image
+                  src="/trust-illustration.png"
+                  alt="Security and privacy shield"
+                  width={500}
+                  height={500}
+                  className="w-full h-auto"
+                />
               </div>
             </div>
           </div>
@@ -281,41 +524,41 @@ export default function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 px-4 bg-gradient-to-r from-pink-600 to-rose-600">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-pink-600">
         <div className="container mx-auto max-w-4xl text-center text-white">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Ready to Take Control of Your Health?
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
+            Ready to Start Your Wellness Journey?
           </h2>
-          <p className="text-lg sm:text-xl mb-6 sm:mb-8 opacity-95">
-            Join thousands of women who trust Nabda for their cycle tracking and
-            health insights.
+          <p className="text-lg sm:text-xl mb-8 opacity-95 max-w-2xl mx-auto">
+            Join thousands of women who trust Nabda for gentle, intelligent
+            cycle tracking and personalized health insights.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
               size="lg"
               asChild
-              className="text-lg px-10 py-6 bg-white text-pink-600 hover:bg-gray-100"
+              className="text-base sm:text-lg px-10 py-6 bg-white text-pink-600 hover:bg-gray-50 shadow-lg"
             >
-              <Link href="/auth/signup">Start Tracking Today</Link>
+              <Link href="/auth/signup">Create Free Account</Link>
             </Button>
             <Button
               size="lg"
               variant="outline"
               asChild
-              className="text-lg px-10 py-6 border-2 border-white text-white hover:bg-white/10"
+              className="text-base sm:text-lg px-10 py-6 border-2 border-white text-white hover:bg-pink-700"
             >
               <Link href="/auth/login">Sign In</Link>
             </Button>
           </div>
-          <p className="text-sm mt-8 opacity-75">
-            No credit card required • Free forever • Cancel anytime
+          <p className="text-sm mt-8 opacity-90">
+            Free forever • No credit card required • Cancel anytime
           </p>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="py-12 px-4 bg-gray-50 border-t border-gray-200">
-        <div className="container mx-auto max-w-6xl">
+      <footer className="py-12 px-4 sm:px-6 lg:px-8 bg-gray-50 border-t border-gray-200">
+        <div className="container mx-auto max-w-7xl">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
             <div className="flex items-center gap-2">
               <div className="w-8 h-8 bg-pink-600 rounded-lg flex items-center justify-center">
