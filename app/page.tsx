@@ -556,19 +556,19 @@ export default function HomePage() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-gray-300">
+      <footer className="bg-gradient-to-b from-pink-50 to-white border-t border-pink-100">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           {/* Main Footer */}
           <div className="py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
             {/* Brand Column */}
             <div className="space-y-4">
               <div className="flex items-center gap-2">
-                <div className="w-9 h-9 bg-pink-600 rounded-lg flex items-center justify-center">
+                <div className="w-9 h-9 bg-pink-600 rounded-lg flex items-center justify-center shadow-sm">
                   <span className="text-white font-bold text-lg">N</span>
                 </div>
-                <span className="text-xl font-bold text-white">Nabda</span>
+                <span className="text-xl font-bold text-gray-900">Nabda</span>
               </div>
-              <p className="text-sm text-gray-400 leading-relaxed">
+              <p className="text-sm text-gray-600 leading-relaxed">
                 Your gentle companion for cycle tracking and wellness insights.
               </p>
               {/* Social Media */}
@@ -577,7 +577,7 @@ export default function HomePage() {
                   href="https://twitter.com/nabda"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 bg-gray-800 hover:bg-pink-600 rounded-lg flex items-center justify-center transition-colors"
+                  className="w-10 h-10 bg-pink-100 hover:bg-pink-600 text-pink-600 hover:text-white rounded-lg flex items-center justify-center transition-colors"
                 >
                   <svg
                     className="w-5 h-5"
@@ -591,7 +591,7 @@ export default function HomePage() {
                   href="https://instagram.com/nabda"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 bg-gray-800 hover:bg-pink-600 rounded-lg flex items-center justify-center transition-colors"
+                  className="w-10 h-10 bg-pink-100 hover:bg-pink-600 text-pink-600 hover:text-white rounded-lg flex items-center justify-center transition-colors"
                 >
                   <svg
                     className="w-5 h-5"
@@ -605,7 +605,7 @@ export default function HomePage() {
                   href="https://facebook.com/nabda"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 bg-gray-800 hover:bg-pink-600 rounded-lg flex items-center justify-center transition-colors"
+                  className="w-10 h-10 bg-pink-100 hover:bg-pink-600 text-pink-600 hover:text-white rounded-lg flex items-center justify-center transition-colors"
                 >
                   <svg
                     className="w-5 h-5"
@@ -620,12 +620,12 @@ export default function HomePage() {
 
             {/* Product Column */}
             <div>
-              <h3 className="text-white font-semibold mb-4">Product</h3>
+              <h3 className="text-gray-900 font-semibold mb-4">Product</h3>
               <ul className="space-y-3 text-sm">
                 <li>
                   <Link
                     href="/auth/signup"
-                    className="hover:text-pink-400 transition-colors"
+                    className="text-gray-600 hover:text-pink-600 transition-colors"
                   >
                     Features
                   </Link>
@@ -633,7 +633,7 @@ export default function HomePage() {
                 <li>
                   <Link
                     href="/auth/signup"
-                    className="hover:text-pink-400 transition-colors"
+                    className="text-gray-600 hover:text-pink-600 transition-colors"
                   >
                     Pricing
                   </Link>
@@ -641,7 +641,7 @@ export default function HomePage() {
                 <li>
                   <Link
                     href="/auth/signup"
-                    className="hover:text-pink-400 transition-colors"
+                    className="text-gray-600 hover:text-pink-600 transition-colors"
                   >
                     How It Works
                   </Link>
@@ -649,7 +649,7 @@ export default function HomePage() {
                 <li>
                   <Link
                     href="/auth/signup"
-                    className="hover:text-pink-400 transition-colors"
+                    className="text-gray-600 hover:text-pink-600 transition-colors"
                   >
                     FAQ
                   </Link>
@@ -659,12 +659,12 @@ export default function HomePage() {
 
             {/* Company Column */}
             <div>
-              <h3 className="text-white font-semibold mb-4">Company</h3>
+              <h3 className="text-gray-900 font-semibold mb-4">Company</h3>
               <ul className="space-y-3 text-sm">
                 <li>
                   <Link
                     href="/about"
-                    className="hover:text-pink-400 transition-colors"
+                    className="text-gray-600 hover:text-pink-600 transition-colors"
                   >
                     About Us
                   </Link>
@@ -672,7 +672,7 @@ export default function HomePage() {
                 <li>
                   <Link
                     href="/blog"
-                    className="hover:text-pink-400 transition-colors"
+                    className="text-gray-600 hover:text-pink-600 transition-colors"
                   >
                     Blog
                   </Link>
@@ -680,7 +680,7 @@ export default function HomePage() {
                 <li>
                   <Link
                     href="/contact"
-                    className="hover:text-pink-400 transition-colors"
+                    className="text-gray-600 hover:text-pink-600 transition-colors"
                   >
                     Contact
                   </Link>
@@ -688,7 +688,7 @@ export default function HomePage() {
                 <li>
                   <Link
                     href="/careers"
-                    className="hover:text-pink-400 transition-colors"
+                    className="text-gray-600 hover:text-pink-600 transition-colors"
                   >
                     Careers
                   </Link>
@@ -698,12 +698,12 @@ export default function HomePage() {
 
             {/* Legal Column */}
             <div>
-              <h3 className="text-white font-semibold mb-4">Legal</h3>
+              <h3 className="text-gray-900 font-semibold mb-4">Legal</h3>
               <ul className="space-y-3 text-sm">
                 <li>
                   <Link
                     href="/privacy"
-                    className="hover:text-pink-400 transition-colors"
+                    className="text-gray-600 hover:text-pink-600 transition-colors"
                   >
                     Privacy Policy
                   </Link>
@@ -711,7 +711,7 @@ export default function HomePage() {
                 <li>
                   <Link
                     href="/terms"
-                    className="hover:text-pink-400 transition-colors"
+                    className="text-gray-600 hover:text-pink-600 transition-colors"
                   >
                     Terms of Service
                   </Link>
@@ -719,7 +719,7 @@ export default function HomePage() {
                 <li>
                   <Link
                     href="/cookies"
-                    className="hover:text-pink-400 transition-colors"
+                    className="text-gray-600 hover:text-pink-600 transition-colors"
                   >
                     Cookie Policy
                   </Link>
@@ -727,7 +727,7 @@ export default function HomePage() {
                 <li>
                   <Link
                     href="/security"
-                    className="hover:text-pink-400 transition-colors"
+                    className="text-gray-600 hover:text-pink-600 transition-colors"
                   >
                     Security
                   </Link>
@@ -737,8 +737,8 @@ export default function HomePage() {
           </div>
 
           {/* Bottom Footer */}
-          <div className="border-t border-gray-800 py-6">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
+          <div className="border-t border-pink-200 py-6">
+            <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-600">
               <p>© 2026 Nabda. All rights reserved.</p>
               <p className="text-center">
                 Nabda is a supportive health companion, not a medical service.
