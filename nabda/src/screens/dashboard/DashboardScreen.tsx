@@ -6,6 +6,8 @@ import {
   ScrollView,
   TouchableOpacity,
 } from "react-native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
 import { useAppSelector } from "../../hooks/useRedux";
 import {
@@ -13,23 +15,75 @@ import {
   getPregnancyProgress,
 } from "../../utils/dateCalculations";
 
+type DashboardScreenNavigationProp = StackNavigationProp<
+  RootStackParamList,
+  "Dashboard"
+>;
+
+interface Props {
+  navigation: DashboardScreenNavigationProp;
+}
+
 const MODULES = [
   {
     id: "tracking",
     title: "متابعة الحمل",
     icon: "🤰",
     color: theme.colors.primary,
+    screen: "PregnancyTracking" as const,
   },
-  { id: "library", title: "المكتبة", icon: "📚", color: "#81C784" },
-  { id: "appointments", title: "مواعيد الحمل", icon: "📅", color: "#FFB74D" },
-  { id: "birth-prep", title: "استعدي للولادة", icon: "👶", color: "#E57373" },
-  { id: "medical", title: "سجلك الطبي", icon: "🏥", color: "#64B5F6" },
-  { id: "wellness", title: "رفاهية", icon: "🌸", color: "#F06292" },
-  { id: "postpartum", title: "رعاية الرضيع", icon: "🍼", color: "#9575CD" },
-  { id: "journal", title: "تجربتك", icon: "📝", color: "#4DB6AC" },
+  {
+    id: "library",
+    title: "المكتبة",
+    icon: "📚",
+    color: "#81C784",
+    screen: "Library" as const,
+  },
+  {
+    id: "appointments",
+    title: "مواعيد الحمل",
+    icon: "📅",
+    color: "#FFB74D",
+    screen: "Appointments" as const,
+  },
+  {
+    id: "birth-prep",
+    title: "استعدي للولادة",
+    icon: "👶",
+    color: "#E57373",
+    screen: "BirthPrep" as const,
+  },
+  {
+    id: "medical",
+    title: "سجلك الطبي",
+    icon: "🏥",
+    color: "#64B5F6",
+    screen: "MedicalRecords" as const,
+  },
+  {
+    id: "wellness",
+    title: "رفاهية",
+    icon: "🌸",
+    color: "#F06292",
+    screen: null,
+  },
+  {
+    id: "postpartum",
+    title: "رعاية الرضيع",
+    icon: "🍼",
+    color: "#9575CD",
+    screen: null,
+  },
+  {
+    id: "journal",
+    title: "تجربتك",
+    icon: "📝",
+    color: "#4DB6AC",
+    screen: null,
+  },
 ];
 
-export default function DashboardScreen() {
+export default function DashboardScreen({ navigation }: Props) {
   const user = useAppSelector((state) => state.user.user);
 
   if (!user) {
@@ -92,6 +146,11 @@ export default function DashboardScreen() {
               key={module.id}
               style={styles.moduleCard}
               activeOpacity={0.7}
+              onPress={() => {
+                if (module.screen) {
+                  navigation.navigate(module.screen);
+                }
+              }}
             >
               <View
                 style={[
