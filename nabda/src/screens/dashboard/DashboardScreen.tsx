@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -14,6 +14,11 @@ import {
   formatWeekArabic,
   getPregnancyProgress,
 } from "../../utils/dateCalculations";
+import { generateAllInsights, AIInsight } from "../../utils/aiInsights";
+import {
+  sampleBloodPressure,
+  sampleWeight,
+} from "../../data/medicalRecordsData";
 
 type DashboardScreenNavigationProp = StackNavigationProp<
   RootStackParamList,
@@ -85,12 +90,63 @@ const MODULES = [
 
 export default function DashboardScreen({ navigation }: Props) {
   const user = useAppSelector((state) => state.user.user);
+  const [insights, setInsights] = useState<AIInsight[]>([]);
+
+  useEffect(() => {
+    if (user) {
+      // Generate AI insights
+      const aiInsights = generateAllInsights(
+        user,
+        sampleBloodPressure,
+        sampleWeight,
+      );
+      setInsights(aiInsights);
+    }
+  }, [user]);
 
   if (!user) {
     return null;
   }
 
   const progress = getPregnancyProgress(user.currentWeek);
+
+  const renderInsightCard = (insight: AIInsight) => {
+    const priorityColors = {
+      urgent: "#EF5350",
+      high: "#FF9800",
+      medium: "#FFC107",
+      low: "#4CAF50",
+    };
+
+    return (
+      <View
+        key={insight.id}
+        style={[
+          styles.insightCard,
+          { borderLeftColor: priorityColors[insight.priority] },
+        ]}
+      >
+        <View style={styles.insightHeader}>
+          <Text style={styles.insightIcon}>{insight.icon}</Text>
+          <View style={styles.insightContent}>
+            <Text style={styles.insightTitle}>{insight.title}</Text>
+            <Text style={styles.insightDescription}>{insight.description}</Text>
+          </View>
+        </View>
+        {insight.actionable && insight.action && (
+          <TouchableOpacity
+            style={[
+              styles.insightAction,
+              { backgroundColor: priorityColors[insight.priority] },
+            ]}
+            activeOpacity={0.7}
+          >
+            <Text style={styles.insightActionText}>{insight.action.label}</Text>
+          </TouchableOpacity>
+        )}
+      </View>
+    );
+  };
 
   return (
     <ScrollView style={styles.container}>
@@ -100,7 +156,13 @@ export default function DashboardScreen({ navigation }: Props) {
           <TouchableOpacity style={styles.notificationButton}>
             <Text style={styles.notificationIcon}>🔔</Text>
             <View style={styles.badge}>
-              <Text style={styles.badgeText}>2</Text>
+              <Text style={styles.badgeText}>
+                {
+                  insights.filter(
+                    (i) => i.priority === "urgent" || i.priority === "high",
+                  ).length
+                }
+              </Text>
             </View>
           </TouchableOpacity>
           <TouchableOpacity style={styles.searchButton}>
@@ -125,6 +187,26 @@ export default function DashboardScreen({ navigation }: Props) {
         </View>
       </View>
 
+      {/* AI Insights Section */}
+      {insights.length > 0 && (
+        <View style={styles.insightsSection}>
+          <View style={styles.insightsSectionHeader}>
+            <Text style={styles.sectionTitle}>رؤى ذكية لك</Text>
+            <View style={styles.aibadge}>
+              <Text style={styles.aiBadgeText}>AI ✨</Text>
+            </View>
+          </View>
+          {insights.slice(0, 3).map(renderInsightCard)}
+          {insights.length > 3 && (
+            <TouchableOpacity style={styles.viewAllButton}>
+              <Text style={styles.viewAllText}>
+                عرض جميع الرؤى ({insights.length})
+              </Text>
+            </TouchableOpacity>
+          )}
+        </View>
+      )}
+
       {/* Fetus Card */}
       <View style={styles.fetusCard}>
         <View style={styles.fetusImageContainer}>
@@ -133,7 +215,7 @@ export default function DashboardScreen({ navigation }: Props) {
         <Text style={styles.fetusTitle}>حجم الجنين</Text>
         <Text style={styles.fetusDescription}>
           طول 30 سم{"\n"}
-          تتحرك بسرعة رسومة
+          يتحرك بنشاط
         </Text>
       </View>
 
@@ -163,36 +245,6 @@ export default function DashboardScreen({ navigation }: Props) {
               <Text style={styles.moduleTitle}>{module.title}</Text>
             </TouchableOpacity>
           ))}
-        </View>
-      </View>
-
-      {/* Daily Tip */}
-      <View style={styles.tipCard}>
-        <View style={styles.tipHeader}>
-          <Text style={styles.tipIcon}>💡</Text>
-          <Text style={styles.tipTitle}>نصيحة اليوم</Text>
-        </View>
-        <Text style={styles.tipText}>
-          اشربي 8-10 أكواب من الماء يوميًا للحفاظ على ترطيب جسمك وصحة جنينك
-        </Text>
-      </View>
-
-      {/* Upcoming Notifications */}
-      <View style={styles.notificationsSection}>
-        <Text style={styles.sectionTitle}>الإشعارات القادمة</Text>
-        <View style={styles.notificationCard}>
-          <Text style={styles.notificationEmoji}>💊</Text>
-          <View style={styles.notificationContent}>
-            <Text style={styles.notificationTitle}>تذكير فيتامين</Text>
-            <Text style={styles.notificationTime}>اليوم، 8:00 مساءً</Text>
-          </View>
-        </View>
-        <View style={styles.notificationCard}>
-          <Text style={styles.notificationEmoji}>🩺</Text>
-          <View style={styles.notificationContent}>
-            <Text style={styles.notificationTitle}>موعد طبيب</Text>
-            <Text style={styles.notificationTime}>غدًا، 10:00 صباحًا</Text>
-          </View>
         </View>
       </View>
     </ScrollView>
@@ -230,10 +282,11 @@ const styles = StyleSheet.create({
     left: -4,
     backgroundColor: theme.colors.danger,
     borderRadius: 10,
-    width: 20,
+    minWidth: 20,
     height: 20,
     justifyContent: "center",
     alignItems: "center",
+    paddingHorizontal: 4,
   },
   badgeText: {
     color: theme.colors.white,
@@ -277,9 +330,87 @@ const styles = StyleSheet.create({
     fontWeight: theme.fontWeight.bold,
     color: theme.colors.primary,
   },
+  insightsSection: {
+    padding: theme.spacing.xl,
+  },
+  insightsSectionHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: theme.spacing.md,
+    gap: theme.spacing.sm,
+  },
+  aibadge: {
+    backgroundColor: "#E1BEE7",
+    paddingVertical: 4,
+    paddingHorizontal: theme.spacing.sm,
+    borderRadius: theme.borderRadius.md,
+  },
+  aiBadgeText: {
+    fontSize: theme.fontSize.xs,
+    fontWeight: theme.fontWeight.semiBold,
+    color: "#6A1B9A",
+  },
+  insightCard: {
+    backgroundColor: theme.colors.white,
+    padding: theme.spacing.md,
+    borderRadius: theme.borderRadius.lg,
+    marginBottom: theme.spacing.sm,
+    borderLeftWidth: 4,
+    ...theme.shadows.sm,
+  },
+  insightHeader: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+  },
+  insightIcon: {
+    fontSize: 28,
+    marginLeft: theme.spacing.sm,
+  },
+  insightContent: {
+    flex: 1,
+  },
+  insightTitle: {
+    fontSize: theme.fontSize.base,
+    fontWeight: theme.fontWeight.semiBold,
+    color: theme.colors.textPrimary,
+    marginBottom: theme.spacing.xs,
+    textAlign: "right",
+  },
+  insightDescription: {
+    fontSize: theme.fontSize.sm,
+    color: theme.colors.textSecondary,
+    textAlign: "right",
+    lineHeight: 20,
+  },
+  insightAction: {
+    marginTop: theme.spacing.sm,
+    paddingVertical: theme.spacing.sm,
+    paddingHorizontal: theme.spacing.md,
+    borderRadius: theme.borderRadius.md,
+    alignSelf: "flex-end",
+  },
+  insightActionText: {
+    color: theme.colors.white,
+    fontSize: theme.fontSize.sm,
+    fontWeight: theme.fontWeight.semiBold,
+  },
+  viewAllButton: {
+    backgroundColor: theme.colors.primaryLight,
+    paddingVertical: theme.spacing.sm,
+    paddingHorizontal: theme.spacing.md,
+    borderRadius: theme.borderRadius.lg,
+    alignItems: "center",
+    marginTop: theme.spacing.sm,
+  },
+  viewAllText: {
+    color: theme.colors.primary,
+    fontSize: theme.fontSize.sm,
+    fontWeight: theme.fontWeight.semiBold,
+  },
   fetusCard: {
     backgroundColor: theme.colors.white,
     margin: theme.spacing.xl,
+    marginTop: 0,
     padding: theme.spacing.xl,
     borderRadius: theme.borderRadius.xl,
     alignItems: "center",
@@ -343,64 +474,5 @@ const styles = StyleSheet.create({
     fontWeight: theme.fontWeight.medium,
     color: theme.colors.textPrimary,
     textAlign: "center",
-  },
-  tipCard: {
-    backgroundColor: theme.colors.primaryLight,
-    marginHorizontal: theme.spacing.xl,
-    padding: theme.spacing.lg,
-    borderRadius: theme.borderRadius.xl,
-    marginBottom: theme.spacing.xl,
-  },
-  tipHeader: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: theme.spacing.sm,
-    gap: theme.spacing.sm,
-  },
-  tipIcon: {
-    fontSize: 24,
-  },
-  tipTitle: {
-    fontSize: theme.fontSize.lg,
-    fontWeight: theme.fontWeight.semiBold,
-    color: theme.colors.textPrimary,
-  },
-  tipText: {
-    fontSize: theme.fontSize.base,
-    color: theme.colors.textPrimary,
-    lineHeight: 22,
-    textAlign: "right",
-  },
-  notificationsSection: {
-    paddingHorizontal: theme.spacing.xl,
-    marginBottom: theme.spacing.xl,
-  },
-  notificationCard: {
-    backgroundColor: theme.colors.white,
-    flexDirection: "row",
-    alignItems: "center",
-    padding: theme.spacing.md,
-    borderRadius: theme.borderRadius.lg,
-    marginBottom: theme.spacing.sm,
-    ...theme.shadows.sm,
-  },
-  notificationEmoji: {
-    fontSize: 30,
-    marginLeft: theme.spacing.md,
-  },
-  notificationContent: {
-    flex: 1,
-  },
-  notificationTitle: {
-    fontSize: theme.fontSize.base,
-    fontWeight: theme.fontWeight.medium,
-    color: theme.colors.textPrimary,
-    marginBottom: theme.spacing.xs,
-    textAlign: "right",
-  },
-  notificationTime: {
-    fontSize: theme.fontSize.sm,
-    color: theme.colors.textSecondary,
-    textAlign: "right",
   },
 });

@@ -1,0 +1,534 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%  Chapter 3 — Analysis & Specification
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Analysis and Specification}
+\label{ch:analysis}
+
+\section{Introduction}
+
+This chapter presents the detailed requirements analysis and system specification for the Nabda platform. We employ established software engineering methodologies including stakeholder analysis, functional and non-functional requirements elicitation, use case modeling with UML diagrams, and user interface specification. The analysis serves as the foundation for the architectural design presented in \cref{ch:design}.
+
+\section{Stakeholder Analysis}
+
+The Nabda platform serves multiple stakeholder groups, each with distinct needs and expectations:
+
+\begin{table}[H]
+\centering
+\caption{Stakeholder analysis}
+\label{tab:stakeholders}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3cm}X}
+\toprule
+\textbf{Stakeholder} & \textbf{Needs and Expectations} \\
+\midrule
+Primary Users (Women) & Accurate cycle tracking, pregnancy monitoring, personalized insights, intuitive interface, data privacy, multi-platform access \\
+\addlinespace
+Healthcare Providers & Reliable patient-reported data, standardized health records, appointment management integration \\
+\addlinespace
+System Administrators & System monitoring, user management, security compliance, performance metrics \\
+\addlinespace
+AI Service Providers & Clear API contracts, responsible usage, rate limiting compliance \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Requirements Analysis}
+
+\subsection{Functional Requirements}
+
+The functional requirements are organized by module and prioritized using the MoSCoW method (Must have, Should have, Could have, Won't have).
+
+\subsubsection{FR1: User Authentication and Profile Management}
+
+\begin{table}[H]
+\centering
+\caption{Authentication and profile management requirements}
+\label{tab:fr-auth}
+\small
+\begin{tabularx}{\textwidth}{>{\ttfamily}lXc}
+\toprule
+\textbf{ID} & \textbf{Description} & \textbf{Priority} \\
+\midrule
+FR1.1 & Users shall register using email and password & Must \\
+FR1.2 & Users shall authenticate via Google OAuth 2.0 & Must \\
+FR1.3 & Users shall manage profile (name, cycle length, period length) & Must \\
+FR1.4 & The system shall maintain authenticated sessions with JWT & Must \\
+FR1.5 & Users shall sign out from any device & Must \\
+FR1.6 & Mobile users shall complete onboarding (name, LMP, health info) & Should \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{FR2: Menstrual Cycle Tracking}
+
+\begin{table}[H]
+\centering
+\caption{Menstrual cycle tracking requirements}
+\label{tab:fr-cycle}
+\small
+\begin{tabularx}{\textwidth}{>{\ttfamily}lXc}
+\toprule
+\textbf{ID} & \textbf{Description} & \textbf{Priority} \\
+\midrule
+FR2.1 & Users shall log period start and end dates & Must \\
+FR2.2 & Users shall record daily flow intensity (spotting, light, medium, heavy) & Must \\
+FR2.3 & The system shall calculate cycle length automatically & Must \\
+FR2.4 & Users shall view cycle history and statistics & Must \\
+FR2.5 & The system shall predict the next period based on historical data & Should \\
+FR2.6 & Users shall add notes to period logs & Could \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{FR3: Mood and Symptom Logging}
+
+\begin{table}[H]
+\centering
+\caption{Mood and symptom logging requirements}
+\label{tab:fr-mood}
+\small
+\begin{tabularx}{\textwidth}{>{\ttfamily}lXc}
+\toprule
+\textbf{ID} & \textbf{Description} & \textbf{Priority} \\
+\midrule
+FR3.1 & Users shall log mood (8 types: happy, sad, anxious, irritable, energetic, tired, calm, stressed) & Must \\
+FR3.2 & Users shall rate mood intensity on a 1--5 scale & Must \\
+FR3.3 & Users shall log symptoms (12+ types with severity 1--5) & Must \\
+FR3.4 & Users shall view mood and symptom trends over time & Should \\
+FR3.5 & The system shall correlate mood/symptoms with cycle phases & Could \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{FR4: Pregnancy Tracking}
+
+\begin{table}[H]
+\centering
+\caption{Pregnancy tracking requirements}
+\label{tab:fr-pregnancy}
+\small
+\begin{tabularx}{\textwidth}{>{\ttfamily}lXc}
+\toprule
+\textbf{ID} & \textbf{Description} & \textbf{Priority} \\
+\midrule
+FR4.1 & Users shall initiate pregnancy mode with due date & Must \\
+FR4.2 & The system shall display week-by-week fetal development & Must \\
+FR4.3 & The system shall show size comparisons and milestones & Must \\
+FR4.4 & Users shall track contractions (start, end, intensity 1--10) & Must \\
+FR4.5 & Users shall count fetal kicks with time-to-10 measurement & Must \\
+FR4.6 & Users shall record weight progression by week & Should \\
+FR4.7 & Users shall manage appointments (date, type, doctor, location) & Should \\
+FR4.8 & The system shall display trimester-specific insights & Should \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{FR5: AI-Powered Features}
+
+\begin{table}[H]
+\centering
+\caption{AI feature requirements}
+\label{tab:fr-ai}
+\small
+\begin{tabularx}{\textwidth}{>{\ttfamily}lXc}
+\toprule
+\textbf{ID} & \textbf{Description} & \textbf{Priority} \\
+\midrule
+FR5.1 & Users shall converse with an AI health assistant via natural language & Must \\
+FR5.2 & The AI shall receive user health context for personalization & Must \\
+FR5.3 & Chat responses shall stream in real-time & Must \\
+FR5.4 & The system shall generate pattern-based insights & Should \\
+FR5.5 & The system shall provide predictive cycle forecasting & Should \\
+FR5.6 & The system shall offer pregnancy-specific AI guidance & Should \\
+FR5.7 & The system shall provide fallback insights when AI is unavailable & Must \\
+FR5.8 & Conversation history shall persist across sessions & Should \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{FR6: Analytics and Visualization}
+
+\begin{table}[H]
+\centering
+\caption{Analytics and visualization requirements}
+\label{tab:fr-analytics}
+\small
+\begin{tabularx}{\textwidth}{>{\ttfamily}lXc}
+\toprule
+\textbf{ID} & \textbf{Description} & \textbf{Priority} \\
+\midrule
+FR6.1 & Users shall view cycle length trends in chart form & Must \\
+FR6.2 & Users shall view mood distribution charts & Should \\
+FR6.3 & Users shall view symptom frequency analysis & Should \\
+FR6.4 & Users shall view a health calendar combining all data & Must \\
+FR6.5 & Analytics shall support 30-day and 90-day views & Could \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Non-Functional Requirements}
+
+\begin{table}[H]
+\centering
+\caption{Non-functional requirements}
+\label{tab:nfr}
+\small
+\begin{tabularx}{\textwidth}{>{\ttfamily}lXc}
+\toprule
+\textbf{ID} & \textbf{Description} & \textbf{Priority} \\
+\midrule
+NFR1 & Page load time shall not exceed 3 seconds on broadband & Must \\
+NFR2 & AI chat responses shall begin streaming within 2 seconds & Must \\
+NFR3 & All data shall be encrypted in transit using TLS 1.3 & Must \\
+NFR4 & Row-Level Security shall enforce strict data isolation & Must \\
+NFR5 & The UI shall be responsive (320px to 2560px) & Must \\
+NFR6 & The system shall support concurrent users without degradation & Should \\
+NFR7 & The application shall be accessible (WCAG 2.1 Level AA) & Should \\
+NFR8 & The system shall maintain 99.9\% uptime & Should \\
+NFR9 & The codebase shall use TypeScript for type safety & Must \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Use Case Modeling}
+
+\subsection{Actor Identification}
+
+The system interacts with the following actors:
+
+\begin{itemize}
+  \item \textbf{User (Primary Actor):} A woman using the platform for health tracking.
+  \item \textbf{AI Service (Secondary Actor):} The OpenAI API providing intelligent responses.
+  \item \textbf{Authentication Service (Secondary Actor):} Supabase Auth handling identity management.
+  \item \textbf{Database (Secondary Actor):} Supabase PostgreSQL storing all application data.
+\end{itemize}
+
+\subsection{Use Case Diagram}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  actor/.style={},
+  usecase/.style={draw,ellipse,minimum width=3.2cm,minimum height=1cm,
+                  align=center,font=\small,text width=2.8cm},
+  system/.style={draw,dashed,rounded corners,inner sep=15pt},
+  >=Stealth
+]
+% System boundary
+\node[system,minimum width=9cm,minimum height=14cm,label={[font=\bfseries]above:Nabda Platform}] (sys) at (5,0) {};
+
+% Actor (stick figure)
+\node[left=2.5cm of sys.west,yshift=0cm] (user) {};
+\draw[thick] (user) ++(0,0.35) circle (0.12);
+\draw[thick] (user) ++(0,0.23) -- ++(0,-0.3);
+\draw[thick] (user) ++(-0.18,0.1) -- ++(0.36,0);
+\draw[thick] (user) ++(0,-0.07) -- ++(-0.12,-0.2);
+\draw[thick] (user) ++(0,-0.07) -- ++(0.12,-0.2);
+\node[below=0.4cm of user,font=\small\bfseries] {User};
+
+% AI Actor (stick figure)
+\node[right=2cm of sys.east,yshift=2cm] (ai) {};
+\draw[thick] (ai) ++(0,0.35) circle (0.12);
+\draw[thick] (ai) ++(0,0.23) -- ++(0,-0.3);
+\draw[thick] (ai) ++(-0.18,0.1) -- ++(0.36,0);
+\draw[thick] (ai) ++(0,-0.07) -- ++(-0.12,-0.2);
+\draw[thick] (ai) ++(0,-0.07) -- ++(0.12,-0.2);
+\node[below=0.4cm of ai,font=\small\bfseries] {AI Service};
+
+% Use cases
+\node[usecase] (uc1) at (5,5.5)   {Register / Login};
+\node[usecase] (uc2) at (5,4)     {Manage Profile};
+\node[usecase] (uc3) at (5,2.5)   {Track Period};
+\node[usecase] (uc4) at (5,1)     {Log Mood \& Symptoms};
+\node[usecase] (uc5) at (5,-0.5)  {Track Pregnancy};
+\node[usecase] (uc6) at (5,-2)    {Chat with AI};
+\node[usecase] (uc7) at (5,-3.5)  {View Insights};
+\node[usecase] (uc8) at (5,-5)    {View Analytics};
+\node[usecase] (uc9) at (5,-6.5)  {View Calendar};
+
+% User connections
+\foreach \uc in {uc1,uc2,uc3,uc4,uc5,uc6,uc7,uc8,uc9}
+  \draw (user) -- (\uc);
+
+% AI connections
+\draw (ai) -- (uc6);
+\draw (ai) -- (uc7);
+
+\end{tikzpicture}
+\caption{General use case diagram of the Nabda platform}
+\label{fig:usecase-general}
+\end{figure}
+
+\subsection{Detailed Use Cases}
+
+\subsubsection{Use Case: Track Period}
+
+\begin{table}[H]
+\centering
+\caption{Detailed use case: Track Period}
+\label{tab:uc-period}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.5cm}X}
+\toprule
+Use Case ID & UC-03 \\
+\midrule
+Name & Track Period \\
+Actor & User \\
+Precondition & User is authenticated \\
+\midrule
+Main Flow &
+\begin{enumerate}
+  \item User navigates to the tracking page
+  \item User selects the ``Period'' tab
+  \item User selects a date for logging
+  \item User chooses flow intensity (spotting/light/medium/heavy)
+  \item User optionally adds notes
+  \item User submits the log entry
+  \item System validates and stores the entry
+  \item System updates the cycle calculations
+  \item System displays a success confirmation
+\end{enumerate} \\
+\midrule
+Alternative Flow &
+\begin{itemize}
+  \item[3a.] If a log exists for the selected date, the system pre-fills the form for editing
+  \item[7a.] If validation fails, display error message
+\end{itemize} \\
+\midrule
+Postcondition & Period log is stored; cycle statistics are updated \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Use Case: Chat with AI}
+
+\begin{table}[H]
+\centering
+\caption{Detailed use case: Chat with AI}
+\label{tab:uc-chat}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.5cm}X}
+\toprule
+Use Case ID & UC-06 \\
+\midrule
+Name & Chat with AI \\
+Actor & User, AI Service \\
+Precondition & User is authenticated \\
+\midrule
+Main Flow &
+\begin{enumerate}
+  \item User navigates to the chat page
+  \item System loads conversation history (last 20 messages)
+  \item User types a health question and sends it
+  \item System stores the user message in the database
+  \item System constructs a context payload with user health data (recent cycles, moods, symptoms, pregnancy status)
+  \item System sends the context and message to OpenAI API
+  \item AI generates a streaming response
+  \item System streams the response to the user in real-time
+  \item System stores the complete AI response in the database
+\end{enumerate} \\
+\midrule
+Alternative Flow &
+\begin{itemize}
+  \item[6a.] If the AI service is unavailable, the system generates a fallback response using pattern-based logic
+  \item[7a.] If streaming fails mid-response, display partial response with error notice
+\end{itemize} \\
+\midrule
+Postcondition & Conversation is persisted; user receives personalized health response \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Use Case: Track Pregnancy}
+
+\begin{table}[H]
+\centering
+\caption{Detailed use case: Track Pregnancy}
+\label{tab:uc-pregnancy}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.5cm}X}
+\toprule
+Use Case ID & UC-05 \\
+\midrule
+Name & Track Pregnancy \\
+Actor & User \\
+Precondition & User is authenticated; pregnancy mode is active \\
+\midrule
+Main Flow &
+\begin{enumerate}
+  \item User navigates to the pregnancy dashboard
+  \item System calculates current week and trimester from due date
+  \item System displays fetal development info (size, weight, milestones)
+  \item User accesses sub-features:
+  \begin{itemize}
+    \item \textbf{Contractions:} Start/stop timer, record intensity (1--10)
+    \item \textbf{Kick Counter:} Count kicks, measure time-to-10
+    \item \textbf{Weight:} Log current weight by week
+    \item \textbf{Appointments:} Schedule with doctor, type, location
+  \end{itemize}
+  \item System stores all entries with pregnancy reference
+\end{enumerate} \\
+\midrule
+Postcondition & Pregnancy data is recorded and associated with the active pregnancy \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Activity Diagrams}
+
+\subsection{AI Chat Interaction Flow}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=0.8cm,
+  startstop/.style={draw,circle,fill=black,minimum size=8pt,inner sep=0pt},
+  process/.style={draw,rounded corners,minimum width=4cm,minimum height=0.7cm,align=center,font=\small},
+  decision/.style={draw,diamond,aspect=2,minimum width=2.5cm,align=center,font=\small},
+  io/.style={draw,trapezium,trapezium left angle=70,trapezium right angle=110,minimum width=3cm,align=center,font=\small},
+  >=Stealth
+]
+
+\node[startstop] (start) {};
+\node[process,below=of start] (input) {User enters message};
+\node[process,below=of input] (store) {Store user message};
+\node[process,below=of store] (context) {Build health context};
+\node[decision,below=1cm of context] (aicheck) {AI service\\available?};
+\node[process,below left=1.2cm and 0.5cm of aicheck] (fallback) {Generate fallback\\response};
+\node[process,below right=1.2cm and 0.5cm of aicheck] (stream) {Stream AI\\response};
+\node[process,below=2.5cm of aicheck] (storeai) {Store AI response};
+\node[process,below=of storeai] (display) {Display to user};
+\node[startstop,below=of display] (end) {};
+
+\draw[->] (start) -- (input);
+\draw[->] (input) -- (store);
+\draw[->] (store) -- (context);
+\draw[->] (context) -- (aicheck);
+\draw[->] (aicheck) -| node[above,font=\scriptsize]{No} (fallback);
+\draw[->] (aicheck) -| node[above,font=\scriptsize]{Yes} (stream);
+\draw[->] (fallback) |- (storeai);
+\draw[->] (stream) |- (storeai);
+\draw[->] (storeai) -- (display);
+\draw[->] (display) -- (end);
+
+\end{tikzpicture}
+\caption{Activity diagram: AI chat interaction flow}
+\label{fig:activity-chat}
+\end{figure}
+
+\section{Sequence Diagrams}
+
+\subsection{AI Chat Sequence}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  participant/.style={draw,rectangle,minimum width=2cm,minimum height=0.7cm,
+                      fill=blue!5,font=\small\bfseries},
+  >=Stealth
+]
+
+% Participants
+\node[participant] (user) at (0,0) {User};
+\node[participant] (client) at (3.5,0) {Client};
+\node[participant] (server) at (7,0) {Server};
+\node[participant] (db) at (10.5,0) {Database};
+\node[participant] (openai) at (14,0) {OpenAI};
+
+% Lifelines
+\foreach \p in {user,client,server,db,openai}
+  \draw[dashed,gray] (\p.south) -- ++(0,-10);
+
+% Messages
+\draw[->] (0,-1) -- node[above,font=\scriptsize]{1: Send message} (3.5,-1);
+\draw[->] (3.5,-1.8) -- node[above,font=\scriptsize]{2: POST /api/chat} (7,-1.8);
+\draw[->] (7,-2.6) -- node[above,font=\scriptsize]{3: Store user msg} (10.5,-2.6);
+\draw[<-] (7,-3.2) -- node[above,font=\scriptsize]{4: Confirm} (10.5,-3.2);
+\draw[->] (7,-4) -- node[above,font=\scriptsize]{5: Fetch context} (10.5,-4);
+\draw[<-] (7,-4.6) -- node[above,font=\scriptsize]{6: User data} (10.5,-4.6);
+\draw[->] (7,-5.4) -- node[above,font=\scriptsize]{7: Chat completion} (14,-5.4);
+\draw[<-,dashed] (7,-6.2) -- node[above,font=\scriptsize]{8: Stream tokens} (14,-6.2);
+\draw[<-,dashed] (3.5,-7) -- node[above,font=\scriptsize]{9: Stream response} (7,-7);
+\draw[<-,dashed] (0,-7.8) -- node[above,font=\scriptsize]{10: Display tokens} (3.5,-7.8);
+\draw[->] (7,-8.6) -- node[above,font=\scriptsize]{11: Store AI response} (10.5,-8.6);
+
+\end{tikzpicture}
+\caption{Sequence diagram: AI chat interaction}
+\label{fig:seq-chat}
+\end{figure}
+
+\section{Class Diagram (Conceptual Data Model)}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  class/.style={draw,rectangle,minimum width=3.8cm,font=\small},
+  >=Stealth,
+  node distance=1.5cm
+]
+
+% Classes
+\node[class,fill=blue!8] (profile) {
+\begin{tabular}{c}
+\textbf{Profile} \\ \hline
+\footnotesize id: UUID \\
+\footnotesize email: string \\
+\footnotesize full\_name: string \\
+\footnotesize avg\_cycle\_length: int \\
+\footnotesize avg\_period\_length: int \\
+\end{tabular}};
+
+\node[class,fill=green!8,right=2.5cm of profile] (cycle) {
+\begin{tabular}{c}
+\textbf{Cycle} \\ \hline
+\footnotesize id: UUID \\
+\footnotesize start\_date: date \\
+\footnotesize end\_date: date \\
+\footnotesize cycle\_length: int \\
+\end{tabular}};
+
+\node[class,fill=yellow!10,below=2cm of profile] (mood) {
+\begin{tabular}{c}
+\textbf{Mood} \\ \hline
+\footnotesize mood: MoodEnum \\
+\footnotesize intensity: 1--5 \\
+\footnotesize log\_date: date \\
+\end{tabular}};
+
+\node[class,fill=orange!10,below=2cm of cycle] (symptom) {
+\begin{tabular}{c}
+\textbf{Symptom} \\ \hline
+\footnotesize symptom: SymptomEnum \\
+\footnotesize severity: 1--5 \\
+\footnotesize log\_date: date \\
+\end{tabular}};
+
+\node[class,fill=red!8,below=2cm of mood] (pregnancy) {
+\begin{tabular}{c}
+\textbf{Pregnancy} \\ \hline
+\footnotesize due\_date: date \\
+\footnotesize current\_week: int \\
+\footnotesize trimester: 1--3 \\
+\footnotesize status: StatusEnum \\
+\end{tabular}};
+
+\node[class,fill=purple!8,below=2cm of symptom] (chat) {
+\begin{tabular}{c}
+\textbf{ChatMessage} \\ \hline
+\footnotesize role: user|assistant \\
+\footnotesize content: text \\
+\footnotesize metadata: JSONB \\
+\end{tabular}};
+
+% Relationships
+\draw[->] (profile) -- node[above,font=\scriptsize]{1..*} (cycle);
+\draw[->] (profile) -- node[left,font=\scriptsize]{0..*} (mood);
+\draw[->] (profile) -- node[right,font=\scriptsize]{0..*} (symptom);
+\draw[->] (profile) -- node[left,font=\scriptsize]{0..1} (pregnancy);
+\draw[->] (profile) -- node[right,font=\scriptsize]{0..*} (chat);
+
+\end{tikzpicture}
+\caption{Simplified class diagram of the Nabda data model}
+\label{fig:class-diagram}
+\end{figure}
+
+\section{Conclusion}
+
+This chapter has established the comprehensive requirements specification for the Nabda platform through stakeholder analysis, functional and non-functional requirements with MoSCoW prioritization, UML use case modeling, activity and sequence diagrams, and a conceptual data model. A total of 30 functional requirements across 6 modules and 9 non-functional requirements have been identified. The next chapter translates these specifications into a detailed system design and architecture.

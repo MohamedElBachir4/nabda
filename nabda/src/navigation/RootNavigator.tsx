@@ -32,6 +32,7 @@ export type RootStackParamList = {
   Appointments: undefined;
   BirthPrep: undefined;
   MedicalRecords: undefined;
+  SymptomChecker: undefined;
 };
 
 const Stack = createStackNavigator<RootStackParamList>();

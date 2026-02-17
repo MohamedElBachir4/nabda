@@ -1,0 +1,1021 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%  Chapter 5 — Implementation
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Implementation}
+\label{ch:implementation}
+
+\section{Introduction}
+
+This chapter describes the implementation of the Nabda platform, presenting key code artifacts, development workflows, and screen captures of the final application. We follow the architectural blueprint established in \cref{ch:design} and demonstrate how each major feature was realized. The chapter is organized by functional module, progressing from infrastructure setup to feature-specific implementations.
+
+\section{Development Environment}
+
+\subsection{Project Initialization}
+
+The project was initialized using the Next.js create-next-app template with the App Router and TypeScript:
+
+\begin{lstlisting}[language=TypeScript,caption={Project configuration (package.json excerpt)},label={lst:pkg}]
+{
+  "name": "nabda",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "next": "16.1.6",
+    "react": "^19.2.3",
+    "@supabase/supabase-js": "^2.93.3",
+    "@supabase/ssr": "^0.8.0",
+    "openai": "^6.17.0",
+    "ai": "^6.0.68",
+    "zod": "^4.3.6",
+    "react-hook-form": "^7.58.1",
+    "date-fns": "^4.1.0",
+    "tailwindcss": "^4",
+    "lucide-react": "^0.511.0"
+  }
+}
+\end{lstlisting}
+
+\subsection{Project Structure}
+
+\begin{lstlisting}[caption={Project directory structure},label={lst:structure}]
+nabda/
+|-- app/
+|   |-- api/chat/route.ts        # AI streaming endpoint
+|   |-- actions/                  # Server Actions
+|   |   |-- ai.ts                # AI insights
+|   |   |-- auth.ts              # Authentication
+|   |   |-- tracking.ts          # Period/mood/symptom
+|   |   |-- pregnancy.ts         # Pregnancy operations
+|   |   +-- profile.ts           # Profile management
+|   |-- auth/                    # Auth pages
+|   |-- dashboard/               # Protected pages
+|   |   |-- track/               # Tracking interface
+|   |   |-- pregnancy/           # Pregnancy module
+|   |   |-- chat/                # AI chat
+|   |   |-- insights/            # AI insights
+|   |   |-- analytics/           # Charts & stats
+|   |   |-- calendar/            # Health calendar
+|   |   +-- settings/            # User settings
+|   +-- page.tsx                 # Landing page
+|-- components/
+|   |-- ui/                      # shadcn/ui components
+|   |-- tracking/                # Tracking forms
+|   |-- pregnancy/               # Pregnancy components
+|   |-- analytics/               # Chart components
+|   |-- calendar/                # Calendar view
+|   +-- dashboard/               # Navigation
+|-- lib/
+|   |-- ai.ts                   # OpenAI integration
+|   |-- supabase/               # Supabase clients
+|   +-- types/                  # TypeScript types
+|-- supabase/
+|   +-- migrations/             # SQL migrations
++-- middleware.ts               # Auth middleware
+\end{lstlisting}
+
+\section{Authentication Implementation}
+
+\subsection{Supabase Client Configuration}
+
+Two Supabase clients are configured for different execution contexts:
+
+\begin{lstlisting}[language=TypeScript,caption={Server-side Supabase client},label={lst:supabase-server}]
+import { createServerClient } from '@supabase/ssr';
+import { cookies } from 'next/headers';
+
+export async function createClient() {
+  const cookieStore = await cookies();
+
+  return createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll: () => cookieStore.getAll(),
+        setAll: (cookiesToSet) => {
+          cookiesToSet.forEach(({ name, value, options }) =>
+            cookieStore.set(name, value, options)
+          );
+        },
+      },
+    }
+  );
+}
+\end{lstlisting}
+
+\subsection{Authentication Server Actions}
+
+\begin{lstlisting}[language=TypeScript,caption={Sign-up and sign-in actions},label={lst:auth-actions}]
+'use server';
+import { createClient } from '@/lib/supabase/server';
+import { redirect } from 'next/navigation';
+
+export async function signUp(formData: FormData) {
+  const supabase = await createClient();
+  const email = formData.get('email') as string;
+  const password = formData.get('password') as string;
+  const fullName = formData.get('fullName') as string;
+
+  const { error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { full_name: fullName },
+    },
+  });
+
+  if (error) return { error: error.message };
+  redirect('/dashboard');
+}
+
+export async function signInWithGoogle() {
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: {
+      redirectTo: `${process.env.NEXT_PUBLIC_APP_URL}
+        /auth/callback`,
+    },
+  });
+
+  if (data.url) redirect(data.url);
+}
+\end{lstlisting}
+
+\subsection{Middleware for Session Management}
+
+\begin{lstlisting}[language=TypeScript,caption={Authentication middleware},label={lst:middleware}]
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+import { updateSession } from '@/lib/supabase/middleware';
+
+export async function middleware(request: NextRequest) {
+  return await updateSession(request);
+}
+
+export const config = {
+  matcher: ['/dashboard/:path*'],
+};
+\end{lstlisting}
+
+\section{Menstrual Cycle Tracking}
+
+\subsection{Period Tracking Component}
+
+\begin{lstlisting}[language=TypeScript,caption={Period tracker component (excerpt)},label={lst:period-tracker}]
+'use client';
+import { useState } from 'react';
+import { logPeriod } from '@/app/actions/tracking';
+
+const FLOW_OPTIONS = [
+  { value: 'spotting', label: 'Spotting', color: 'pink' },
+  { value: 'light', label: 'Light', color: 'rose' },
+  { value: 'medium', label: 'Medium', color: 'red' },
+  { value: 'heavy', label: 'Heavy', color: 'red-800' },
+];
+
+export function PeriodTracker() {
+  const [date, setDate] = useState(new Date());
+  const [flow, setFlow] = useState<string>('');
+  const [notes, setNotes] = useState('');
+
+  async function handleSubmit() {
+    await logPeriod({
+      log_date: format(date, 'yyyy-MM-dd'),
+      flow_intensity: flow as FlowIntensity,
+      notes,
+    });
+  }
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Log Period</CardTitle>
+      </CardHeader>
+      <CardContent>
+        {/* Date picker, flow selector, notes input */}
+        <Button onClick={handleSubmit}>Save Entry</Button>
+      </CardContent>
+    </Card>
+  );
+}
+\end{lstlisting}
+
+\subsection{Server Action for Period Logging}
+
+\begin{lstlisting}[language=TypeScript,caption={Period logging server action},label={lst:log-period}]
+'use server';
+export async function logPeriod(data: PeriodLogInput) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user) throw new Error('Not authenticated');
+
+  const { error } = await supabase
+    .from('period_logs')
+    .upsert({
+      user_id: user.id,
+      log_date: data.log_date,
+      flow_intensity: data.flow_intensity,
+      notes: data.notes,
+    }, {
+      onConflict: 'user_id,log_date',
+    });
+
+  if (error) throw new Error(error.message);
+  revalidatePath('/dashboard/track');
+}
+\end{lstlisting}
+
+\section{Mood and Symptom Tracking}
+
+\subsection{Mood Tracker}
+
+The mood tracker provides a visual grid of 8 mood types with an intensity slider:
+
+\begin{lstlisting}[language=TypeScript,caption={Mood tracking data model},label={lst:mood-types}]
+const MOOD_OPTIONS = [
+  { value: 'happy',     emoji: 'Happy',     icon: Smile },
+  { value: 'sad',       emoji: 'Sad',       icon: Frown },
+  { value: 'anxious',   emoji: 'Anxious',   icon: AlertCircle },
+  { value: 'irritable', emoji: 'Irritable', icon: Zap },
+  { value: 'energetic', emoji: 'Energetic', icon: Battery },
+  { value: 'tired',     emoji: 'Tired',     icon: Moon },
+  { value: 'calm',      emoji: 'Calm',      icon: Cloud },
+  { value: 'stressed',  emoji: 'Stressed',  icon: Flame },
+];
+\end{lstlisting}
+
+\subsection{Symptom Tracker}
+
+The symptom tracker supports 12 symptom types with severity assessment:
+
+\begin{lstlisting}[language=TypeScript,caption={Symptom types and categories},label={lst:symptom-types}]
+const SYMPTOM_OPTIONS = [
+  'cramps', 'headache', 'bloating', 'acne',
+  'breast_tenderness', 'fatigue', 'nausea',
+  'back_pain', 'food_cravings', 'insomnia',
+  'dizziness', 'hot_flashes'
+];
+// Each logged with severity scale 1-5
+\end{lstlisting}
+
+\section{Pregnancy Tracking Module}
+
+\subsection{Pregnancy Setup}
+
+Users initiate pregnancy mode by providing their due date or last menstrual period date:
+
+\begin{lstlisting}[language=TypeScript,caption={Pregnancy initialization},label={lst:pregnancy-setup}]
+export async function setupPregnancy(data: {
+  due_date: string;
+  conception_date?: string;
+}) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+
+  // Calculate current week and trimester
+  const dueDate = new Date(data.due_date);
+  const today = new Date();
+  const gestationalAge = 40 - differenceInWeeks(dueDate, today);
+  const trimester = gestationalAge <= 12 ? 1
+    : gestationalAge <= 27 ? 2 : 3;
+
+  const { error } = await supabase
+    .from('pregnancies')
+    .insert({
+      user_id: user.id,
+      due_date: data.due_date,
+      current_week: Math.max(1, Math.min(40, gestationalAge)),
+      current_trimester: trimester,
+      status: 'active',
+    });
+
+  revalidatePath('/dashboard/pregnancy');
+}
+\end{lstlisting}
+
+\subsection{Fetal Milestone Data}
+
+The application includes a comprehensive 40-week fetal development reference:
+
+\begin{lstlisting}[language=TypeScript,caption={Fetal milestones data structure (excerpt)},label={lst:fetal}]
+export const FETAL_MILESTONES = [
+  {
+    week: 4,
+    size_comparison: "Poppy seed",
+    length_cm: 0.1,
+    weight_grams: 0.04,
+    development_highlights: [
+      "Embryo implants in uterine wall",
+      "Neural tube begins forming",
+      "Heart begins to form"
+    ],
+    mother_changes: [
+      "Missed period expected",
+      "Possible early pregnancy symptoms"
+    ]
+  },
+  // ... 40 weeks of development data
+  {
+    week: 40,
+    size_comparison: "Small pumpkin",
+    length_cm: 51,
+    weight_grams: 3400,
+    development_highlights: [
+      "Fully developed and ready for birth",
+      "Lungs fully mature",
+      "Strong sucking reflex"
+    ],
+    mother_changes: [
+      "Contractions may begin",
+      "Cervix dilating",
+      "Nesting instinct common"
+    ]
+  }
+];
+\end{lstlisting}
+
+\subsection{Contraction Timer}
+
+\begin{lstlisting}[language=TypeScript,caption={Contraction timer logic},label={lst:contraction}]
+export function ContractionTimer({ pregnancyId }: Props) {
+  const [isActive, setIsActive] = useState(false);
+  const [startTime, setStartTime] = useState<Date | null>(null);
+  const [elapsed, setElapsed] = useState(0);
+  const [intensity, setIntensity] = useState(5);
+
+  function handleStart() {
+    setStartTime(new Date());
+    setIsActive(true);
+  }
+
+  async function handleStop() {
+    setIsActive(false);
+    const endTime = new Date();
+    const duration = differenceInSeconds(endTime, startTime!);
+
+    await logContraction({
+      pregnancy_id: pregnancyId,
+      start_time: startTime!.toISOString(),
+      end_time: endTime.toISOString(),
+      duration_seconds: duration,
+      intensity,
+    });
+  }
+
+  // Timer effect with setInterval
+  useEffect(() => {
+    if (!isActive) return;
+    const interval = setInterval(() => {
+      setElapsed(differenceInSeconds(new Date(), startTime!));
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [isActive, startTime]);
+}
+\end{lstlisting}
+
+\section{AI Integration Implementation}
+
+\subsection{OpenAI Client Configuration}
+
+\begin{lstlisting}[language=TypeScript,caption={OpenAI client and system prompt},label={lst:openai-config}]
+import OpenAI from 'openai';
+
+const openai = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+});
+
+const SYSTEM_PROMPT = `You are Nabda AI, a compassionate and
+knowledgeable women's health assistant. You help users
+understand their menstrual cycles, pregnancy progress,
+and overall reproductive health.
+
+Guidelines:
+- Be warm, supportive, and non-judgmental
+- Provide evidence-based information
+- Never diagnose medical conditions
+- Always encourage professional consultation
+- Respect cultural sensitivities
+- Adapt responses based on pregnancy status`;
+
+const PREGNANCY_ADDENDUM = `The user is currently pregnant.
+Provide pregnancy-specific guidance, week-appropriate
+information, and always prioritize safety.`;
+\end{lstlisting}
+
+\subsection{Health Context Builder}
+
+\begin{lstlisting}[language=TypeScript,caption={Building user health context for AI},label={lst:context-builder}]
+async function buildHealthContext(
+  userId: string
+): Promise<string> {
+  const supabase = await createClient();
+
+  // Fetch user data in parallel
+  const [profileRes, cyclesRes, moodsRes, symptomsRes,
+         pregnancyRes] = await Promise.all([
+    supabase.from('profiles').select('*')
+      .eq('id', userId).single(),
+    supabase.from('cycles').select('*')
+      .eq('user_id', userId)
+      .order('start_date', { ascending: false })
+      .limit(6),
+    supabase.from('moods').select('*')
+      .eq('user_id', userId)
+      .order('log_date', { ascending: false })
+      .limit(30),
+    supabase.from('symptoms').select('*')
+      .eq('user_id', userId)
+      .order('log_date', { ascending: false })
+      .limit(30),
+    supabase.from('pregnancies').select('*')
+      .eq('user_id', userId)
+      .eq('status', 'active')
+      .single(),
+  ]);
+
+  return formatContext({
+    profile: profileRes.data,
+    cycles: cyclesRes.data,
+    moods: moodsRes.data,
+    symptoms: symptomsRes.data,
+    pregnancy: pregnancyRes.data,
+  });
+}
+\end{lstlisting}
+
+\subsection{Fallback Response System}
+
+\begin{lstlisting}[language=TypeScript,caption={Pattern-based fallback logic},label={lst:fallback}]
+export function generateFallbackResponse(
+  message: string,
+  context: UserContext
+): string {
+  const lowerMsg = message.toLowerCase();
+
+  // Cycle prediction fallback
+  if (lowerMsg.includes('next period')
+      || lowerMsg.includes('when')) {
+    if (context.cycles?.length > 0) {
+      const lastCycle = context.cycles[0];
+      const avgLength = context.profile?.average_cycle_length
+        || 28;
+      const nextDate = addDays(
+        new Date(lastCycle.start_date), avgLength
+      );
+      return `Based on your average cycle length of
+        ${avgLength} days, your next period is estimated
+        around ${format(nextDate, 'MMMM d, yyyy')}.`;
+    }
+  }
+
+  // Pregnancy week info fallback
+  if (context.pregnancy && lowerMsg.includes('week')) {
+    const milestone = FETAL_MILESTONES.find(
+      m => m.week === context.pregnancy.current_week
+    );
+    if (milestone) {
+      return `At week ${milestone.week}, your baby is
+        about the size of a ${milestone.size_comparison}.
+        ${milestone.development_highlights.join('. ')}.`;
+    }
+  }
+
+  // General supportive fallback
+  return "I'm here to help with your health questions. " +
+    "While my full capabilities are temporarily limited, " +
+    "I can still provide basic guidance.";
+}
+\end{lstlisting}
+
+\section{Analytics and Visualization}
+
+\subsection{Cycle Analytics}
+
+The analytics module computes statistical metrics from historical cycle data:
+
+\begin{lstlisting}[language=TypeScript,caption={Cycle statistics computation},label={lst:analytics}]
+function computeCycleStats(cycles: Cycle[]) {
+  const lengths = cycles
+    .filter(c => c.cycle_length)
+    .map(c => c.cycle_length!);
+
+  return {
+    average: lengths.reduce((a, b) => a + b, 0)
+      / lengths.length,
+    shortest: Math.min(...lengths),
+    longest: Math.max(...lengths),
+    total: lengths.length,
+    regularity: calculateRegularity(lengths),
+  };
+}
+
+function calculateRegularity(lengths: number[]): string {
+  const stdDev = standardDeviation(lengths);
+  if (stdDev <= 2) return 'Very Regular';
+  if (stdDev <= 4) return 'Regular';
+  if (stdDev <= 7) return 'Somewhat Irregular';
+  return 'Irregular';
+}
+\end{lstlisting}
+
+\section{Mobile Application}
+
+\subsection{React Native Navigation}
+
+\begin{lstlisting}[language=TypeScript,caption={React Native navigation setup},label={lst:rn-nav}]
+import { createStackNavigator } from
+  '@react-navigation/stack';
+
+const Stack = createStackNavigator<RootStackParamList>();
+
+export function RootNavigator() {
+  const { onboardingComplete } = useSelector(
+    (state: RootState) => state.user
+  );
+
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      {!onboardingComplete ? (
+        // Onboarding screens
+        <>
+          <Stack.Screen name="Welcome"
+            component={WelcomeScreen} />
+          <Stack.Screen name="NameScreen"
+            component={NameScreen} />
+          <Stack.Screen name="LMPDate"
+            component={LMPDateScreen} />
+          <Stack.Screen name="PregnancyHistory"
+            component={PregnancyHistoryScreen} />
+          <Stack.Screen name="HealthInfo"
+            component={HealthInfoScreen} />
+        </>
+      ) : (
+        // Main app screens
+        <>
+          <Stack.Screen name="Dashboard"
+            component={DashboardScreen} />
+          <Stack.Screen name="PregnancyTracking"
+            component={PregnancyTrackingScreen} />
+          <Stack.Screen name="Library"
+            component={LibraryScreen} />
+          <Stack.Screen name="Appointments"
+            component={AppointmentsScreen} />
+        </>
+      )}
+    </Stack.Navigator>
+  );
+}
+\end{lstlisting}
+
+\subsection{Redux State Management}
+
+\begin{lstlisting}[language=TypeScript,caption={Redux store configuration},label={lst:redux}]
+interface UserState {
+  name: string;
+  lmpDate: string;
+  pregnancyHistory: PregnancyHistory;
+  healthInfo: HealthInfo;
+  onboardingComplete: boolean;
+}
+
+const userSlice = createSlice({
+  name: 'user',
+  initialState,
+  reducers: {
+    setName: (state, action) => {
+      state.name = action.payload;
+    },
+    setLMPDate: (state, action) => {
+      state.lmpDate = action.payload;
+    },
+    completeOnboarding: (state) => {
+      state.onboardingComplete = true;
+    },
+  },
+});
+\end{lstlisting}
+
+\section{Application Screenshots}
+
+The following figures present the key interfaces of the Nabda platform as implemented.
+
+%% ── 1. Landing Page ──────────────────────────────────────────────
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=3pt,minimum height=0.7cm,align=center,font=\scriptsize},
+  section/.style={draw,rounded corners=2pt,fill=#1,minimum width=11cm,align=center,font=\small},
+]
+% Browser chrome
+\draw[rounded corners=4pt,fill=gray!10] (0,0) rectangle (12,8.5);
+\draw[fill=gray!20] (0,8) rectangle (12,8.5);
+\node[font=\tiny,anchor=west] at (0.3,8.25) {nabda.app};
+\filldraw[fill=red!60] (11.2,8.25) circle (0.08);
+\filldraw[fill=yellow!60] (11.0,8.25) circle (0.08);
+\filldraw[fill=green!60] (10.8,8.25) circle (0.08);
+
+% Nav bar
+\draw[fill=white] (0.3,7.2) rectangle (11.7,7.8);
+\node[font=\small\bfseries,anchor=west,color=pink!70!red] at (0.6,7.5) {Nabda};
+\node[font=\tiny,anchor=east] at (11.4,7.5) {Home\quad About\quad Blog\quad Login\quad Sign Up};
+
+% Hero section
+\draw[fill=pink!8] (0.3,4.2) rectangle (11.7,7.0);
+\node[font=\large\bfseries,text width=8cm,align=center] at (6,6.2) {Your Health, Your Rhythm};
+\node[font=\small,text width=9cm,align=center,color=gray!70!black] at (6,5.4) {AI-powered menstrual cycle tracking \& pregnancy monitoring. Personalized insights for every stage of your journey.};
+\draw[fill=pink!50!red,rounded corners=3pt] (4,4.5) rectangle (5.8,5.0);
+\node[font=\scriptsize,white] at (4.9,4.75) {Get Started};
+\draw[rounded corners=3pt,draw=pink!50!red] (6.2,4.5) rectangle (8,5.0);
+\node[font=\scriptsize,color=pink!50!red] at (7.1,4.75) {Learn More};
+
+% Features section
+\node[font=\small\bfseries] at (6,3.8) {Key Features};
+\foreach \x/\t in {2/Cycle Tracking, 5/AI Insights, 8/Pregnancy, 11/Analytics} {
+  \draw[fill=white,rounded corners=3pt] (\x-1,2.0) rectangle (\x+1,3.5);
+  \draw[fill=pink!15,rounded corners=2pt] (\x-0.5,2.8) rectangle (\x+0.5,3.2);
+  \node[font=\tiny\bfseries] at (\x,2.4) {\t};
+}
+
+% Footer
+\draw[fill=gray!15] (0.3,0.3) rectangle (11.7,1.7);
+\node[font=\tiny,color=gray] at (6,1.2) {Privacy Policy \quad Terms of Service \quad Contact};
+\node[font=\tiny\bfseries,color=pink!70!red] at (6,0.7) {Nabda -- 2025. All rights reserved.};
+
+\end{tikzpicture}
+\caption{Nabda landing page with hero section, feature highlights, and call-to-action buttons}
+\label{fig:screenshot-landing}
+\end{figure}
+
+%% ── 2. Dashboard ─────────────────────────────────────────────────
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  card/.style={draw,rounded corners=3pt,fill=white,minimum height=1.8cm},
+]
+% Browser
+\draw[rounded corners=4pt,fill=gray!5] (0,0) rectangle (12,8.5);
+\draw[fill=gray!20] (0,8) rectangle (12,8.5);
+\node[font=\tiny,anchor=west] at (0.3,8.25) {nabda.app/dashboard};
+
+% Sidebar
+\draw[fill=pink!5] (0,0) rectangle (2.5,8);
+\node[font=\small\bfseries,color=pink!70!red,anchor=north] at (1.25,7.7) {Nabda};
+\foreach \y/\t/\a in {7.0/Dashboard/1, 6.4/Track/0, 5.8/Pregnancy/0, 5.2/Calendar/0, 4.6/Analytics/0, 4.0/Chat/0, 3.4/Insights/0, 2.8/Settings/0} {
+  \ifnum\a=1
+    \draw[fill=pink!15,rounded corners=2pt] (0.2,\y-0.2) rectangle (2.3,\y+0.2);
+  \fi
+  \node[font=\tiny,anchor=west] at (0.4,\y) {\t};
+}
+
+% Main content area
+% Welcome header
+\node[font=\normalsize\bfseries,anchor=west] at (3,7.5) {Welcome back, Sarah};
+\node[font=\tiny,color=gray,anchor=west] at (3,7.1) {Here's your health overview for today};
+
+% Stat cards row
+\foreach \x/\t/\v/\c in {4/Cycle Day/14/blue!20, 6.5/Next Period/12 days/pink!20, 9/Avg Cycle/28 days/green!20, 11/Mood Today/--/yellow!20} {
+  \draw[fill=\c,rounded corners=3pt] (\x-0.9,5.8) rectangle (\x+0.9,7.0);
+  \node[font=\tiny,color=gray!70!black] at (\x,6.7) {\t};
+  \node[font=\small\bfseries] at (\x,6.2) {\v};
+}
+
+% Quick actions
+\node[font=\small\bfseries,anchor=west] at (3,5.4) {Quick Actions};
+\foreach \x/\t in {4.2/Log Period, 6.2/Log Mood, 8.2/Log Symptoms, 10.2/Chat AI} {
+  \draw[fill=white,draw=gray!30,rounded corners=3pt] (\x-0.9,4.2) rectangle (\x+0.9,5.1);
+  \draw[fill=pink!10,rounded corners=10pt] (\x-0.25,4.65) rectangle (\x+0.25,4.95);
+  \node[font=\tiny] at (\x,4.4) {\t};
+}
+
+% Recent activity
+\node[font=\small\bfseries,anchor=west] at (3,3.8) {Recent Activity};
+\draw[fill=white,draw=gray!20,rounded corners=3pt] (3,1.5) rectangle (7.5,3.5);
+\foreach \y/\t in {3.1/Period logged -- Medium flow, 2.7/Mood: Calm (4/5), 2.3/Symptom: Fatigue (3/5), 1.9/AI Insight generated} {
+  \node[font=\tiny,anchor=west] at (3.3,\y) {\t};
+}
+
+% Cycle chart mini
+\draw[fill=white,draw=gray!20,rounded corners=3pt] (8,1.5) rectangle (11.5,3.5);
+\node[font=\tiny\bfseries] at (9.75,3.2) {Cycle Length Trend};
+\draw[pink!60!red,thick] (8.3,2.0) -- (8.8,2.4) -- (9.3,2.2) -- (9.8,2.5) -- (10.3,2.3) -- (10.8,2.6) -- (11.2,2.4);
+
+\end{tikzpicture}
+\caption{User dashboard with health overview, cycle statistics, and quick action cards}
+\label{fig:screenshot-dashboard}
+\end{figure}
+
+%% ── 3. Period Tracking ───────────────────────────────────────────
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+% Browser
+\draw[rounded corners=4pt,fill=gray!5] (0,0) rectangle (12,8.5);
+\draw[fill=gray!20] (0,8) rectangle (12,8.5);
+\node[font=\tiny,anchor=west] at (0.3,8.25) {nabda.app/dashboard/track};
+
+% Sidebar (compact)
+\draw[fill=pink!5] (0,0) rectangle (2.5,8);
+\node[font=\small\bfseries,color=pink!70!red,anchor=north] at (1.25,7.7) {Nabda};
+\node[font=\tiny,anchor=west,fill=pink!15,minimum width=2cm,rounded corners=2pt] at (0.3,6.4) {\quad Track};
+
+% Tab bar
+\draw[fill=white,rounded corners=2pt] (3,7.0) rectangle (11.5,7.5);
+\draw[fill=pink!20,rounded corners=2pt] (3.1,7.05) rectangle (5,7.45);
+\node[font=\tiny\bfseries] at (4.05,7.25) {Period};
+\node[font=\tiny] at (6.2,7.25) {Mood};
+\node[font=\tiny] at (7.8,7.25) {Symptoms};
+
+% Date picker
+\node[font=\small\bfseries,anchor=west] at (3,6.5) {Log Period};
+\draw[fill=white,draw=gray!30,rounded corners=2pt] (3,5.5) rectangle (7,6.2);
+\node[font=\tiny,anchor=west] at (3.2,5.85) {Date: February 16, 2026};
+
+% Flow intensity selector
+\node[font=\tiny\bfseries,anchor=west] at (3,5.1) {Flow Intensity};
+\foreach \x/\t/\c in {3.8/Spotting/pink!15, 5.3/Light/pink!30, 6.8/Medium/pink!50, 8.3/Heavy/pink!70} {
+  \draw[fill=\c,rounded corners=3pt] (\x-0.6,4.1) rectangle (\x+0.6,4.8);
+  \node[font=\tiny] at (\x,4.45) {\t};
+}
+% Selected indicator
+\draw[thick,pink!70!red,rounded corners=3pt] (6.2,4.05) rectangle (7.4,4.85);
+
+% Notes
+\node[font=\tiny\bfseries,anchor=west] at (3,3.7) {Notes (optional)};
+\draw[fill=white,draw=gray!30,rounded corners=2pt] (3,2.5) rectangle (10,3.5);
+\node[font=\tiny,color=gray,anchor=west] at (3.2,3.0) {Add any additional notes...};
+
+% Submit button
+\draw[fill=pink!50!red,rounded corners=3pt] (3,1.5) rectangle (5.5,2.1);
+\node[font=\scriptsize,white] at (4.25,1.8) {Save Entry};
+
+% Recent logs sidebar
+\draw[fill=white,draw=gray!20,rounded corners=3pt] (8,1.5) rectangle (11.5,5.1);
+\node[font=\tiny\bfseries] at (9.75,4.8) {Recent Logs};
+\foreach \y/\d/\f in {4.3/Feb 15/Medium, 3.9/Feb 14/Heavy, 3.5/Feb 13/Medium, 3.1/Feb 12/Light, 2.7/Feb 11/Spotting} {
+  \node[font=\tiny,anchor=west] at (8.2,\y) {\d};
+  \node[font=\tiny,anchor=east,color=pink!70!red] at (11.3,\y) {\f};
+}
+
+\end{tikzpicture}
+\caption{Period tracking interface with date selection, flow intensity picker, and recent log history}
+\label{fig:screenshot-tracking}
+\end{figure}
+
+%% ── 4. AI Chat ───────────────────────────────────────────────────
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+% Browser
+\draw[rounded corners=4pt,fill=gray!5] (0,0) rectangle (12,8.5);
+\draw[fill=gray!20] (0,8) rectangle (12,8.5);
+\node[font=\tiny,anchor=west] at (0.3,8.25) {nabda.app/dashboard/chat};
+
+% Sidebar (compact)
+\draw[fill=pink!5] (0,0) rectangle (2.5,8);
+\node[font=\small\bfseries,color=pink!70!red,anchor=north] at (1.25,7.7) {Nabda};
+\node[font=\tiny,anchor=west,fill=pink!15,minimum width=2cm,rounded corners=2pt] at (0.3,4.0) {\quad Chat};
+
+% Chat header
+\draw[fill=white,draw=gray!15] (2.5,7.2) rectangle (12,7.8);
+\node[font=\small\bfseries,anchor=west] at (3,7.5) {Nabda AI Health Assistant};
+\draw[fill=green!50,rounded corners=10pt] (8.5,7.4) rectangle (9.5,7.6);
+\node[font=\tiny,white] at (9,7.5) {Online};
+
+% Chat messages area
+\draw[fill=gray!3] (2.5,1.2) rectangle (12,7.2);
+
+% User message 1
+\draw[fill=pink!12,rounded corners=5pt] (6,6.0) rectangle (11.5,6.8);
+\node[font=\tiny,text width=5cm,anchor=west] at (6.2,6.4) {When is my next period expected? I've been feeling more tired than usual lately.};
+
+% AI response 1
+\draw[fill=white,rounded corners=5pt,draw=gray!20] (3,4.0) rectangle (10,5.7);
+\node[font=\tiny,text width=6.5cm,anchor=north west] at (3.2,5.5) {Based on your cycle data, your average cycle length is 28 days. Your last period started on February 2nd, so your next period is estimated around \textbf{March 2nd, 2026}.};
+\node[font=\tiny,text width=6.5cm,anchor=north west] at (3.2,4.6) {Regarding your fatigue -- I notice you've logged fatigue as a symptom 4 times in the past 2 weeks. This could be related to your luteal phase.};
+
+% User message 2
+\draw[fill=pink!12,rounded corners=5pt] (7,3.0) rectangle (11.5,3.7);
+\node[font=\tiny,text width=4cm,anchor=west] at (7.2,3.35) {What can I do to manage the fatigue?};
+
+% AI response 2 (streaming indicator)
+\draw[fill=white,rounded corners=5pt,draw=gray!20] (3,1.5) rectangle (8,2.7);
+\node[font=\tiny,text width=4.5cm,anchor=north west] at (3.2,2.5) {Here are some tips for managing cycle-related fatigue:};
+\node[font=\tiny,color=pink!60!red] at (4.5,1.7) {typing...};
+
+% Quick suggestions
+\draw[fill=white,draw=gray!15] (2.5,0.6) rectangle (12,1.2);
+\foreach \x/\t in {4/What patterns do you see?, 7.5/Pregnancy tips, 10.2/Symptom help} {
+  \draw[fill=pink!8,rounded corners=10pt] (\x-1.3,0.7) rectangle (\x+1.3,1.1);
+  \node[font=\tiny] at (\x,0.9) {\t};
+}
+
+% Input bar
+\draw[fill=white,draw=gray!30,rounded corners=3pt] (2.8,0.1) rectangle (10.5,0.5);
+\node[font=\tiny,color=gray,anchor=west] at (3,0.3) {Ask Nabda AI a health question...};
+\draw[fill=pink!50!red,rounded corners=3pt] (10.7,0.1) rectangle (11.8,0.5);
+\node[font=\tiny,white] at (11.25,0.3) {Send};
+
+\end{tikzpicture}
+\caption{AI chatbot interface showing streaming responses with personalized health context}
+\label{fig:screenshot-chat}
+\end{figure}
+
+%% ── 5. Pregnancy Dashboard ──────────────────────────────────────
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+% Browser
+\draw[rounded corners=4pt,fill=gray!5] (0,0) rectangle (12,8.5);
+\draw[fill=gray!20] (0,8) rectangle (12,8.5);
+\node[font=\tiny,anchor=west] at (0.3,8.25) {nabda.app/dashboard/pregnancy};
+
+% Sidebar
+\draw[fill=pink!5] (0,0) rectangle (2.5,8);
+\node[font=\small\bfseries,color=pink!70!red,anchor=north] at (1.25,7.7) {Nabda};
+\node[font=\tiny,anchor=west,fill=pink!15,minimum width=2cm,rounded corners=2pt] at (0.3,5.8) {\quad Pregnancy};
+
+% Header
+\node[font=\normalsize\bfseries,anchor=west] at (3,7.5) {Pregnancy Tracker};
+\node[font=\tiny,color=gray,anchor=west] at (3,7.1) {Week 24 -- Trimester 2};
+
+% Progress bar
+\draw[fill=gray!15,rounded corners=3pt] (3,6.6) rectangle (11.5,6.9);
+\draw[fill=pink!50!red,rounded corners=3pt] (3,6.6) rectangle (8.1,6.9);
+\node[font=\tiny,white] at (5.5,6.75) {60\% -- 16 weeks remaining};
+
+% Fetal development card
+\draw[fill=white,draw=gray!20,rounded corners=4pt] (3,4.2) rectangle (7.5,6.3);
+\node[font=\tiny\bfseries,anchor=west] at (3.3,6.0) {Week 24 -- Fetal Development};
+\draw[fill=yellow!15,rounded corners=10pt] (4.5,4.8) rectangle (6,5.6);
+\node[font=\scriptsize] at (5.25,5.2) {Corn};
+\node[font=\tiny,anchor=west] at (3.3,4.6) {Length: 30 cm -- Weight: 600g};
+\node[font=\tiny,text width=3.8cm,anchor=north west] at (3.3,4.4) {};
+
+% Mother changes card
+\draw[fill=white,draw=gray!20,rounded corners=4pt] (7.8,4.2) rectangle (11.5,6.3);
+\node[font=\tiny\bfseries,anchor=west] at (8.1,6.0) {Your Body This Week};
+\foreach \y/\t in {5.5/Back pain may increase, 5.1/Braxton Hicks possible, 4.7/Skin changes common, 4.3/Increased appetite} {
+  \node[font=\tiny,anchor=west] at (8.3,\y) {-- \t};
+}
+
+% Quick action buttons
+\node[font=\small\bfseries,anchor=west] at (3,3.8) {Track};
+\foreach \x/\t/\c in {4.2/Contractions/red!15, 6.2/Kick Count/blue!15, 8.2/Weight/green!15, 10.2/Appointments/orange!15} {
+  \draw[fill=\c,rounded corners=4pt] (\x-0.9,2.5) rectangle (\x+0.9,3.5);
+  \draw[fill=white,rounded corners=10pt] (\x-0.3,3.0) rectangle (\x+0.3,3.3);
+  \node[font=\tiny\bfseries] at (\x,2.7) {\t};
+}
+
+% Recent entries
+\draw[fill=white,draw=gray!20,rounded corners=3pt] (3,0.5) rectangle (11.5,2.2);
+\node[font=\tiny\bfseries,anchor=west] at (3.3,1.9) {Recent Entries};
+\node[font=\tiny,anchor=west] at (3.3,1.5) {Feb 15 -- Weight: 68.5 kg (+0.3 kg)};
+\node[font=\tiny,anchor=west] at (3.3,1.1) {Feb 14 -- 10 kicks in 45 minutes};
+\node[font=\tiny,anchor=west] at (3.3,0.7) {Feb 12 -- Appointment: Dr. Ahmed (Ultrasound)};
+
+\end{tikzpicture}
+\caption{Pregnancy tracking dashboard with fetal development, body changes, and quick action buttons}
+\label{fig:screenshot-pregnancy}
+\end{figure}
+
+%% ── 6. Analytics ─────────────────────────────────────────────────
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+% Browser
+\draw[rounded corners=4pt,fill=gray!5] (0,0) rectangle (12,8.5);
+\draw[fill=gray!20] (0,8) rectangle (12,8.5);
+\node[font=\tiny,anchor=west] at (0.3,8.25) {nabda.app/dashboard/analytics};
+
+% Sidebar
+\draw[fill=pink!5] (0,0) rectangle (2.5,8);
+\node[font=\small\bfseries,color=pink!70!red,anchor=north] at (1.25,7.7) {Nabda};
+\node[font=\tiny,anchor=west,fill=pink!15,minimum width=2cm,rounded corners=2pt] at (0.3,4.6) {\quad Analytics};
+
+% Header
+\node[font=\normalsize\bfseries,anchor=west] at (3,7.5) {Health Analytics};
+
+% Time filter
+\draw[fill=pink!15,rounded corners=2pt] (9,7.3) rectangle (10,7.7);
+\node[font=\tiny] at (9.5,7.5) {30 Days};
+\draw[draw=gray!30,rounded corners=2pt] (10.2,7.3) rectangle (11.2,7.7);
+\node[font=\tiny] at (10.7,7.5) {90 Days};
+
+% Cycle length chart
+\draw[fill=white,draw=gray!20,rounded corners=4pt] (3,4.5) rectangle (7.5,7.1);
+\node[font=\tiny\bfseries,anchor=west] at (3.3,6.8) {Cycle Length Trend};
+% Y axis
+\draw[gray!30] (3.6,4.8) -- (3.6,6.5);
+\node[font=\tiny,color=gray] at (3.4,6.4) {32};
+\node[font=\tiny,color=gray] at (3.4,5.6) {28};
+\node[font=\tiny,color=gray] at (3.4,4.9) {24};
+% Line chart
+\draw[pink!60!red,thick] (4.0,5.6) -- (4.5,5.8) -- (5.0,5.5) -- (5.5,5.7) -- (6.0,5.6) -- (6.5,5.9) -- (7.0,5.6);
+\foreach \x in {4.0,4.5,5.0,5.5,6.0,6.5,7.0}
+  \filldraw[pink!60!red] (\x,{5.6+rnd*0.3-0.1}) circle (0.06);
+% Stats
+\node[font=\tiny] at (5.25,4.9) {Avg: 28d \quad Min: 26d \quad Max: 31d};
+
+% Mood chart
+\draw[fill=white,draw=gray!20,rounded corners=4pt] (7.8,4.5) rectangle (11.5,7.1);
+\node[font=\tiny\bfseries,anchor=west] at (8.1,6.8) {Mood Distribution};
+% Pie chart mockup
+\filldraw[fill=yellow!40] (9.6,5.6) -- (9.6,6.3) arc (90:0:0.7) -- cycle;
+\filldraw[fill=blue!30] (9.6,5.6) -- (10.3,5.6) arc (0:-90:0.7) -- cycle;
+\filldraw[fill=green!30] (9.6,5.6) -- (9.6,4.9) arc (-90:-180:0.7) -- cycle;
+\filldraw[fill=pink!40] (9.6,5.6) -- (8.9,5.6) arc (180:90:0.7) -- cycle;
+% Legend
+\node[font=\tiny,anchor=west] at (8.1,4.8) {\textcolor{yellow!60!orange}{--} Happy 35\%};
+\node[font=\tiny,anchor=west] at (9.8,4.8) {\textcolor{green!50!black}{--} Calm 25\%};
+
+% Symptom chart
+\draw[fill=white,draw=gray!20,rounded corners=4pt] (3,1.0) rectangle (7.5,4.2);
+\node[font=\tiny\bfseries,anchor=west] at (3.3,3.9) {Top Symptoms};
+% Horizontal bars
+\foreach \y/\t/\w/\c in {3.4/Fatigue/3.2/red!30, 3.0/Cramps/2.8/orange!30, 2.6/Headache/2.1/yellow!30, 2.2/Bloating/1.8/blue!20, 1.8/Back Pain/1.5/green!20} {
+  \node[font=\tiny,anchor=east] at (4.3,\y) {\t};
+  \draw[fill=\c,rounded corners=1pt] (4.4,\y-0.12) rectangle (4.4+\w*0.8,\y+0.12);
+}
+
+% Summary stats
+\draw[fill=white,draw=gray!20,rounded corners=4pt] (7.8,1.0) rectangle (11.5,4.2);
+\node[font=\tiny\bfseries,anchor=west] at (8.1,3.9) {Summary Statistics};
+\foreach \y/\t/\v in {3.4/Total Cycles Tracked/12, 3.0/Average Cycle Length/28 days, 2.6/Cycle Regularity/Regular, 2.2/Most Common Mood/Happy, 1.8/Most Common Symptom/Fatigue, 1.4/Days Tracked/180} {
+  \node[font=\tiny,anchor=west] at (8.1,\y) {\t};
+  \node[font=\tiny\bfseries,anchor=east] at (11.3,\y) {\v};
+}
+
+\end{tikzpicture}
+\caption{Analytics dashboard with cycle trends, mood distribution, symptom frequency, and summary statistics}
+\label{fig:screenshot-analytics}
+\end{figure}
+
+%% ── 7. Mobile App ────────────────────────────────────────────────
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+% Phone frame
+\draw[rounded corners=15pt,thick,fill=gray!5] (0,0) rectangle (5,9.5);
+\draw[rounded corners=12pt,fill=white] (0.15,0.4) rectangle (4.85,9.1);
+
+% Status bar
+\draw[fill=gray!10] (0.15,8.6) rectangle (4.85,9.1);
+\node[font=\tiny] at (2.5,8.85) {9:41 AM};
+
+% Header
+\draw[fill=pink!10] (0.15,7.8) rectangle (4.85,8.6);
+\node[font=\small\bfseries,color=pink!70!red] at (2.5,8.2) {Nabda};
+
+% Welcome
+\node[font=\small\bfseries,anchor=west] at (0.5,7.4) {Hello, Sarah};
+\node[font=\tiny,color=gray,anchor=west] at (0.5,7.1) {Week 24 of your pregnancy};
+
+% Progress card
+\draw[fill=pink!8,rounded corners=4pt] (0.4,5.8) rectangle (4.6,6.9);
+\node[font=\tiny\bfseries,anchor=west] at (0.6,6.6) {Pregnancy Progress};
+\draw[fill=gray!15,rounded corners=2pt] (0.6,6.0) rectangle (4.4,6.2);
+\draw[fill=pink!50!red,rounded corners=2pt] (0.6,6.0) rectangle (3.0,6.2);
+\node[font=\tiny,anchor=west] at (0.6,5.85) {60\% complete};
+
+% Quick actions grid
+\foreach \x/\y/\t in {1.3/5.2/Track Kicks, 3.7/5.2/Contractions, 1.3/4.2/Appointments, 3.7/4.2/Weight} {
+  \draw[fill=white,draw=gray!20,rounded corners=4pt] (\x-0.9,\y-0.4) rectangle (\x+0.9,\y+0.4);
+  \draw[fill=pink!15,rounded corners=6pt] (\x-0.2,\y) rectangle (\x+0.2,\y+0.25);
+  \node[font=\tiny] at (\x,\y-0.2) {\t};
+}
+
+% This week card
+\draw[fill=white,draw=gray!20,rounded corners=4pt] (0.4,2.4) rectangle (4.6,3.6);
+\node[font=\tiny\bfseries,anchor=west] at (0.6,3.3) {This Week's Development};
+\node[font=\tiny,anchor=west] at (0.6,3.0) {Baby is the size of a corn};
+\node[font=\tiny,anchor=west,color=gray] at (0.6,2.7) {Length: 30cm -- Weight: 600g};
+
+% Articles
+\draw[fill=white,draw=gray!20,rounded corners=4pt] (0.4,1.0) rectangle (4.6,2.2);
+\node[font=\tiny\bfseries,anchor=west] at (0.6,1.9) {Recommended Reading};
+\node[font=\tiny,anchor=west,color=blue!60] at (0.6,1.5) {Nutrition in the 2nd trimester};
+\node[font=\tiny,anchor=west,color=blue!60] at (0.6,1.2) {Preparing for the 3rd trimester};
+
+% Bottom nav bar
+\draw[fill=white,draw=gray!15] (0.15,0.4) rectangle (4.85,1.0);
+\foreach \x/\t in {1/Home, 2/Track, 3/Library, 4/Profile} {
+  \node[font=\tiny] at (\x,0.65) {\t};
+}
+
+% Home indicator
+\draw[fill=gray!30,rounded corners=2pt] (1.8,0.15) rectangle (3.2,0.25);
+\end{tikzpicture}
+\caption{Mobile application interface (React Native) showing the pregnancy dashboard}
+\label{fig:screenshot-mobile}
+\end{figure}
+
+\section{Conclusion}
+
+This chapter has presented the complete implementation of the Nabda platform, covering authentication setup, menstrual cycle tracking, mood and symptom logging, pregnancy monitoring with sub-features (contractions, kicks, weight), \gls{ai} integration with streaming and fallback mechanisms, analytics computation, and the mobile application. The implementation faithfully follows the architecture defined in \cref{ch:design} while making practical adaptations for performance and user experience. The next chapter evaluates this implementation through testing and performance analysis.

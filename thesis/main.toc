@@ -1,0 +1,150 @@
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{Acknowledgments}{iii}{chapter*.2}%
+\contentsline {chapter}{Abstract}{iv}{chapter*.3}%
+\contentsline {paragraph}{Keywords:}{iv}{chapter*.3}%
+\contentsline {chapter}{R\'esum\'e}{v}{chapter*.4}%
+\contentsline {paragraph}{Mots-cl\'es~:}{v}{chapter*.4}%
+\contentsline {chapter}{List of Acronyms}{1}{section*.9}%
+\contentsline {chapter}{\numberline {1}General Introduction}{2}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Context and Motivation}{2}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Problem Statement}{2}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Objectives}{3}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Contributions}{4}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Thesis Organization}{4}{section.1.5}%
+\contentsline {chapter}{\numberline {2}Literature Review and State of the Art}{6}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Introduction}{6}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Women's Health Tracking Applications}{6}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Evolution of Digital Health Tracking}{6}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Analysis of Existing Solutions}{7}{subsection.2.2.2}%
+\contentsline {subsubsection}{Flo Health}{7}{subsection.2.2.2}%
+\contentsline {subsubsection}{Clue}{7}{subsection.2.2.2}%
+\contentsline {subsubsection}{Ovia Health}{7}{subsection.2.2.2}%
+\contentsline {subsubsection}{Natural Cycles}{8}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Comparative Analysis}{8}{subsection.2.2.3}%
+\contentsline {section}{\numberline {2.3}Artificial Intelligence in Digital Health}{9}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Machine Learning in Health Applications}{9}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Large Language Models in Healthcare}{9}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Ethical Considerations}{9}{subsection.2.3.3}%
+\contentsline {section}{\numberline {2.4}Technology Review}{10}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Frontend Technologies}{10}{subsection.2.4.1}%
+\contentsline {subsubsection}{Next.js}{10}{subsection.2.4.1}%
+\contentsline {subsubsection}{React Native and Expo}{10}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Backend Technologies}{11}{subsection.2.4.2}%
+\contentsline {subsubsection}{Supabase}{11}{subsection.2.4.2}%
+\contentsline {subsubsection}{OpenAI API and Vercel AI SDK}{11}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}UI Component Libraries}{11}{subsection.2.4.3}%
+\contentsline {subsubsection}{shadcn/ui and Radix UI}{11}{subsection.2.4.3}%
+\contentsline {section}{\numberline {2.5}Conclusion}{12}{section.2.5}%
+\contentsline {chapter}{\numberline {3}Analysis and Specification}{13}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Introduction}{13}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Stakeholder Analysis}{13}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Requirements Analysis}{13}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Functional Requirements}{13}{subsection.3.3.1}%
+\contentsline {subsubsection}{FR1: User Authentication and Profile Management}{14}{subsection.3.3.1}%
+\contentsline {subsubsection}{FR2: Menstrual Cycle Tracking}{14}{table.caption.13}%
+\contentsline {subsubsection}{FR3: Mood and Symptom Logging}{14}{table.caption.14}%
+\contentsline {subsubsection}{FR4: Pregnancy Tracking}{15}{table.caption.15}%
+\contentsline {subsubsection}{FR5: AI-Powered Features}{15}{table.caption.16}%
+\contentsline {subsubsection}{FR6: Analytics and Visualization}{15}{table.caption.17}%
+\contentsline {subsection}{\numberline {3.3.2}Non-Functional Requirements}{16}{subsection.3.3.2}%
+\contentsline {section}{\numberline {3.4}Use Case Modeling}{16}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Actor Identification}{16}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Use Case Diagram}{17}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Detailed Use Cases}{18}{subsection.3.4.3}%
+\contentsline {subsubsection}{Use Case: Track Period}{18}{subsection.3.4.3}%
+\contentsline {subsubsection}{Use Case: Chat with AI}{19}{Item.23}%
+\contentsline {subsubsection}{Use Case: Track Pregnancy}{20}{Item.32}%
+\contentsline {section}{\numberline {3.5}Activity Diagrams}{21}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}AI Chat Interaction Flow}{21}{subsection.3.5.1}%
+\contentsline {section}{\numberline {3.6}Sequence Diagrams}{22}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}AI Chat Sequence}{22}{subsection.3.6.1}%
+\contentsline {section}{\numberline {3.7}Class Diagram (Conceptual Data Model)}{23}{section.3.7}%
+\contentsline {section}{\numberline {3.8}Conclusion}{23}{section.3.8}%
+\contentsline {chapter}{\numberline {4}System Design and Architecture}{24}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Introduction}{24}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Overall System Architecture}{24}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Technology Stack Justification}{25}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Database Design}{26}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Entity-Relationship Model}{26}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Custom Enumeration Types}{26}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.4.3}Core Tables Schema}{27}{subsection.4.4.3}%
+\contentsline {subsection}{\numberline {4.4.4}Row-Level Security Policies}{28}{subsection.4.4.4}%
+\contentsline {subsection}{\numberline {4.4.5}Indexing Strategy}{29}{subsection.4.4.5}%
+\contentsline {subsection}{\numberline {4.4.6}Complete Entity-Relationship Diagram}{30}{subsection.4.4.6}%
+\contentsline {section}{\numberline {4.5}AI Integration Architecture}{30}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Architecture Overview}{30}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Context Building Strategy}{31}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {4.5.3}Streaming Architecture}{31}{subsection.4.5.3}%
+\contentsline {subsection}{\numberline {4.5.4}Fallback Strategy}{33}{subsection.4.5.4}%
+\contentsline {section}{\numberline {4.6}Authentication Architecture}{33}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Dual-Platform Strategy}{34}{section.4.7}%
+\contentsline {section}{\numberline {4.8}Deployment Architecture}{34}{section.4.8}%
+\contentsline {section}{\numberline {4.9}Conclusion}{34}{section.4.9}%
+\contentsline {chapter}{\numberline {5}Implementation}{35}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Introduction}{35}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Development Environment}{35}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Project Initialization}{35}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Project Structure}{36}{subsection.5.2.2}%
+\contentsline {section}{\numberline {5.3}Authentication Implementation}{37}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Supabase Client Configuration}{37}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Authentication Server Actions}{37}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}Middleware for Session Management}{38}{subsection.5.3.3}%
+\contentsline {section}{\numberline {5.4}Menstrual Cycle Tracking}{39}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Period Tracking Component}{39}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Server Action for Period Logging}{40}{subsection.5.4.2}%
+\contentsline {section}{\numberline {5.5}Mood and Symptom Tracking}{40}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Mood Tracker}{40}{subsection.5.5.1}%
+\contentsline {subsection}{\numberline {5.5.2}Symptom Tracker}{41}{subsection.5.5.2}%
+\contentsline {section}{\numberline {5.6}Pregnancy Tracking Module}{41}{section.5.6}%
+\contentsline {subsection}{\numberline {5.6.1}Pregnancy Setup}{41}{subsection.5.6.1}%
+\contentsline {subsection}{\numberline {5.6.2}Fetal Milestone Data}{42}{subsection.5.6.2}%
+\contentsline {subsection}{\numberline {5.6.3}Contraction Timer}{43}{subsection.5.6.3}%
+\contentsline {section}{\numberline {5.7}AI Integration Implementation}{44}{section.5.7}%
+\contentsline {subsection}{\numberline {5.7.1}OpenAI Client Configuration}{44}{subsection.5.7.1}%
+\contentsline {subsection}{\numberline {5.7.2}Health Context Builder}{45}{subsection.5.7.2}%
+\contentsline {subsection}{\numberline {5.7.3}Fallback Response System}{46}{subsection.5.7.3}%
+\contentsline {section}{\numberline {5.8}Analytics and Visualization}{47}{section.5.8}%
+\contentsline {subsection}{\numberline {5.8.1}Cycle Analytics}{47}{subsection.5.8.1}%
+\contentsline {section}{\numberline {5.9}Mobile Application}{47}{section.5.9}%
+\contentsline {subsection}{\numberline {5.9.1}React Native Navigation}{47}{subsection.5.9.1}%
+\contentsline {subsection}{\numberline {5.9.2}Redux State Management}{49}{subsection.5.9.2}%
+\contentsline {section}{\numberline {5.10}Application Screenshots}{49}{section.5.10}%
+\contentsline {section}{\numberline {5.11}Conclusion}{53}{section.5.11}%
+\contentsline {chapter}{\numberline {6}Testing and Evaluation}{54}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Introduction}{54}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Testing Strategy}{54}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Functional Test Cases}{55}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}Authentication Module}{55}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.3.2}Period Tracking Module}{55}{subsection.6.3.2}%
+\contentsline {subsection}{\numberline {6.3.3}Mood and Symptom Module}{56}{subsection.6.3.3}%
+\contentsline {subsection}{\numberline {6.3.4}Pregnancy Module}{56}{subsection.6.3.4}%
+\contentsline {subsection}{\numberline {6.3.5}AI Features Module}{57}{subsection.6.3.5}%
+\contentsline {section}{\numberline {6.4}Security Testing}{57}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}Row-Level Security Validation}{57}{subsection.6.4.1}%
+\contentsline {subsection}{\numberline {6.4.2}RLS Policy Effectiveness}{57}{subsection.6.4.2}%
+\contentsline {section}{\numberline {6.5}Usability Evaluation}{58}{section.6.5}%
+\contentsline {subsection}{\numberline {6.5.1}Heuristic Evaluation}{58}{subsection.6.5.1}%
+\contentsline {subsection}{\numberline {6.5.2}Task Completion Analysis}{58}{subsection.6.5.2}%
+\contentsline {section}{\numberline {6.6}Performance Evaluation}{59}{section.6.6}%
+\contentsline {subsection}{\numberline {6.6.1}Response Time Analysis}{59}{subsection.6.6.1}%
+\contentsline {subsection}{\numberline {6.6.2}Scalability Considerations}{59}{subsection.6.6.2}%
+\contentsline {subsection}{\numberline {6.6.3}Bundle Size Analysis}{60}{subsection.6.6.3}%
+\contentsline {section}{\numberline {6.7}Test Coverage Summary}{60}{section.6.7}%
+\contentsline {section}{\numberline {6.8}Conclusion}{60}{section.6.8}%
+\contentsline {chapter}{\numberline {7}Conclusion and Future Work}{61}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Summary}{61}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Achievements}{61}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Technical Contributions}{62}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Limitations}{63}{section.7.4}%
+\contentsline {section}{\numberline {7.5}Future Work}{63}{section.7.5}%
+\contentsline {subsection}{\numberline {7.5.1}Short-term Improvements}{63}{subsection.7.5.1}%
+\contentsline {subsection}{\numberline {7.5.2}Medium-term Enhancements}{64}{subsection.7.5.2}%
+\contentsline {subsection}{\numberline {7.5.3}Long-term Vision}{64}{subsection.7.5.3}%
+\contentsline {section}{\numberline {7.6}Final Remarks}{64}{section.7.6}%
+\contentsline {chapter}{Bibliography}{66}{chapter*.52}%
+\contentsline {chapter}{Appendices}{68}{section*.53}%
+\contentsline {chapter}{\numberline {A}Database Migration Scripts}{69}{appendix.1.A}%
+\contentsline {section}{\numberline {A.1}Migration 001: Initial Schema}{69}{section.1.A.1}%
+\contentsline {section}{\numberline {A.2}Migration 002: Pregnancy Schema}{72}{section.1.A.2}%
+\contentsline {chapter}{\numberline {B}Environment Configuration}{76}{appendix.1.B}%
+\contentsline {chapter}{\numberline {C}AI System Prompts}{77}{appendix.1.C}%
