@@ -4,7 +4,9 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { GridScreen } from "../../components/GridScreen";
 import { theme } from "../../constants/theme";
-import { useAppSelector } from "../../hooks/useRedux";
+import { useAuth } from "../../hooks/useAuth";
+import { useProfile } from "../../hooks/useProfile";
+import { ActivityIndicator } from "react-native";
 
 type DashboardNavigationProp = StackNavigationProp<RootStackParamList, "Dashboard">;
 interface Props { navigation: DashboardNavigationProp; }
@@ -33,9 +35,20 @@ function getBabySize(week: number) {
 }
 
 export default function DashboardScreen({ navigation }: Props) {
-  const user = useAppSelector((state) => state.user.user);
-  const week = user?.currentWeek ?? 22;
+  const { user } = useAuth();
+  const { profile, loading } = useProfile(user);
+  
+  const week = profile?.current_week ?? 1;
+  const name = profile?.name ?? "بكِ";
   const babySize = getBabySize(week);
+
+  if (loading) {
+    return (
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: theme.colors.background }}>
+        <ActivityIndicator size="large" color={theme.colors.primary} />
+      </View>
+    );
+  }
 
   const heroCard = (
     <View style={styles.heroCard}>
@@ -46,7 +59,7 @@ export default function DashboardScreen({ navigation }: Props) {
         </View>
         <View style={styles.heroRight}>
           <Text style={styles.heroGreeting}>
-            مرحبًا {user?.name ? user.name : "بكِ"} 🌸
+            مرحبًا {name} 🌸
           </Text>
           <Text style={styles.heroWeekLabel}>الأسبوع {week} من الحمل</Text>
           <Text style={styles.heroTrimester}>

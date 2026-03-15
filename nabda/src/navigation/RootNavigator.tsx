@@ -1,7 +1,11 @@
 import React from "react";
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
-import { useAppSelector } from "../hooks/useRedux";
+import { useAuth } from "../hooks/useAuth";
+
+// ── Auth ──────────────────────────────────────────────────────────────────
+import SignInScreen from "../screens/auth/SignInScreen";
 
 // ── Onboarding ──────────────────────────────────────────────────────────────
 import WelcomeScreen from "../screens/onboarding/WelcomeScreen";
@@ -72,7 +76,9 @@ import PostpartumNutritionScreen from "../screens/postpartum/PostpartumNutrition
 import VisitScheduleScreen from "../screens/postpartum/VisitScheduleScreen";
 
 export type RootStackParamList = {
-  // Onboarding
+  // Auth
+  SignIn: undefined;
+  // Onboarding (kept for legacy)
   Welcome: undefined;
   Name: undefined;
   LMPDate: undefined;
@@ -159,9 +165,20 @@ function MeasurementsScreen(props: any) {
 }
 
 export default function RootNavigator() {
-  const onboardingCompleted = useAppSelector(
-    (state) => state.user.onboardingCompleted,
-  );
+  const { session, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: "#FDF6EC" }}>
+        <ActivityIndicator size="large" color="#E8889A" />
+      </View>
+    );
+  }
+
+  const isLoggedIn = !!session;
+  // For now, if logged in, we show Dashboard. 
+  // In a real app, we might check if profile. LMP_date is set to decide Onboarding vs Dashboard.
+  // But SignUp already prompts for LMP, so usually isLoggedIn means Onboarding is done or in progress.
 
   return (
     <NavigationContainer>
@@ -173,13 +190,11 @@ export default function RootNavigator() {
           cardShadowEnabled: false,
         }}
       >
-        {!onboardingCompleted ? (
+        {!isLoggedIn ? (
           <>
+            <Stack.Screen name="SignIn" component={SignInScreen} />
+            {/* Legacy Welcome/Onboarding could be here if user hasn't set LMP via signup */}
             <Stack.Screen name="Welcome" component={WelcomeScreen} />
-            <Stack.Screen name="Name" component={NameScreen} />
-            <Stack.Screen name="LMPDate" component={LMPDateScreen} />
-            <Stack.Screen name="PregnancyHistory" component={PregnancyHistoryScreen} />
-            <Stack.Screen name="HealthInfo" component={HealthInfoScreen} />
           </>
         ) : (
           <>
@@ -294,8 +309,6 @@ export default function RootNavigator() {
 
 // ── Inline helper screens ────────────────────────────────────────────────────
 
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from "react-native";
-import { theme } from "../constants/theme";
 import { GridScreen } from "../components/GridScreen";
 import { colors } from "../constants/theme";
 

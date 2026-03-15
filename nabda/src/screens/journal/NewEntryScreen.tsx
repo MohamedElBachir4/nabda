@@ -11,8 +11,10 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { RouteProp } from "@react-navigation/native";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
-import { useAppDispatch, useAppSelector } from "../../hooks/useRedux";
-import { addEntry, addBabyMessage } from "../../store/slices/journalSlice";
+import { useAuth } from "../../hooks/useAuth";
+import { useProfile } from "../../hooks/useProfile";
+import { useJournal } from "../../hooks/useJournal";
+import { ActivityIndicator, Alert } from "react-native";
 import { moods, reflectionPrompts, MoodType } from "../../data/journalData";
 import type { JournalEntry, BabyMessage } from "../../types";
 
@@ -29,40 +31,43 @@ interface Props {
 
 export default function NewEntryScreen({ navigation, route }: Props) {
   const { isLetter = false } = route.params ?? {};
-  const dispatch = useAppDispatch();
-  const user = useAppSelector((state) => state.user.user);
+  const { user } = useAuth();
+  const { profile } = useProfile(user);
+  const { addEntry, addLetter } = useJournal(user);
+  
   const [text, setText] = useState("");
   const [selectedMood, setSelectedMood] = useState<MoodType | null>(null);
   const [showPrompts, setShowPrompts] = useState(false);
   const [selectedPrompt, setSelectedPrompt] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
 
-  const canSave = text.trim().length > 0;
+  const canSave = text.trim().length > 0 && !saving;
 
-  const handleSave = () => {
-    if (!canSave) return;
-    const now = new Date();
-    const week = user?.currentWeek ?? 0;
+  const handleSave = async () => {
+    if (!canSave || !user) return;
+    setSaving(true);
+    const week = profile?.current_week ?? 1;
 
-    if (isLetter) {
-      const msg: BabyMessage = {
-        id: Date.now().toString(),
-        date: now,
-        week,
-        message: text.trim(),
-      };
-      dispatch(addBabyMessage(msg));
-    } else {
-      const entry: JournalEntry = {
-        id: Date.now().toString(),
-        date: now,
-        week,
-        text: text.trim(),
-        mood: selectedMood ?? "happy",
-        images: [],
-      };
-      dispatch(addEntry(entry));
+    try {
+      if (isLetter) {
+        await addLetter({
+          date: new Date().toISOString(),
+          week,
+          message: text.trim(),
+        });
+      } else {
+        await addEntry({
+          date: new Date().toISOString(),
+          week,
+          text: text.trim(),
+          mood: selectedMood ?? "happy",
+        });
+      }
+      navigation.goBack();
+    } catch (err: any) {
+      Alert.alert("خطأ في الحفظ", "لم نتمكن من حفظ مشاركتك. يرجى المحاولة لاحقًا.");
+      setSaving(false);
     }
-    navigation.goBack();
   };
 
   const usePrompt = (prompt: string) => {
@@ -86,16 +91,16 @@ export default function NewEntryScreen({ navigation, route }: Props) {
           onPress={handleSave}
           disabled={!canSave}
         >
-          <Text style={styles.saveText}>حفظ</Text>
+          {saving ? <ActivityIndicator size="small" color="white" /> : <Text style={styles.saveText}>حفظ</Text>}
         </TouchableOpacity>
       </View>
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         {/* Week badge */}
-        {user?.currentWeek && (
+        {profile?.current_week && (
           <View style={styles.weekBadge}>
             <Text style={styles.weekBadgeText}>
-              الأسبوع {user.currentWeek} من الحمل
+              الأسبوع {profile.current_week} من الحمل
             </Text>
           </View>
         )}

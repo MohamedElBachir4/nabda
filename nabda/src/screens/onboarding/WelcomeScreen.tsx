@@ -47,7 +47,7 @@ export default function WelcomeScreen({ navigation }: Props) {
       <View style={styles.footer}>
         <TouchableOpacity
           style={styles.button}
-          onPress={() => navigation.navigate("Name")}
+          onPress={() => navigation.navigate("SignIn")}
           activeOpacity={0.8}
         >
           <Text style={styles.buttonText}>ابدئي رحلتك ✨</Text>
