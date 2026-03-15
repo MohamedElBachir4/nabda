@@ -1,18 +1,19 @@
 import { configureStore } from "@reduxjs/toolkit";
 import userReducer from "./slices/userSlice";
+import journalReducer from "./slices/journalSlice";
+import wellnessReducer from "./slices/wellnessSlice";
 
 export const store = configureStore({
   reducer: {
     user: userReducer,
+    journal: journalReducer,
+    wellness: wellnessReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
       serializableCheck: {
-        // Ignore these action types
         ignoredActions: ["user/setUser", "user/updateUser"],
-        // Ignore these field paths in all actions
-        ignoredActionPaths: ["payload.lmpDate", "payload.edd"],
-        // Ignore these paths in the state
+        ignoredActionPaths: ["payload.lmpDate", "payload.edd", "payload.date"],
         ignoredPaths: ["user.user.lmpDate", "user.user.edd"],
       },
     }),

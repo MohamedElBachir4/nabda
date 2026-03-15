@@ -1,38 +1,57 @@
-// Color palette for نَبضة app
+// Color palette for نَبضة app — Soft Warm Feminine
 export const colors = {
-  // Primary colors
-  primary: "#C084C8", // Purple for CTAs
-  primaryLight: "#E8C4E8", // Light purple
-  primaryDark: "#9B5B9E", // Dark purple
+  // Primary
+  primary: "#E8889A",      // Blush rose — CTAs, active
+  primaryLight: "#FCDDE3", // Light blush
+  primaryDark: "#C45D70",  // Dark rose
 
-  // Background colors
-  background: "#FFF5F5", // Soft pink background
-  cardBackground: "#FFFFFF", // White cards
+  // Secondary
+  secondary: "#A8C5A0",    // Sage green
+  secondaryLight: "#D6EAD3",
+  secondaryDark: "#6A9B64",
 
-  // Text colors
-  textPrimary: "#4A4A4A", // Dark gray
-  textSecondary: "#8B8B8B", // Medium gray
-  textLight: "#B8B8B8", // Light gray
+  // Background
+  background: "#FDF6EC",   // Warm cream/ivory
+  cardBackground: "#FFFFFF",
 
-  // Accent colors
-  accent: "#F4A4B4", // Pink accent
-  success: "#81C784", // Green for success
-  warning: "#FFB74D", // Orange for warnings
-  danger: "#E57373", // Red for danger signs
+  // Text
+  textPrimary: "#3D2C2C",
+  textSecondary: "#7A6060",
+  textLight: "#B0A0A0",
+  textMuted: "#B0A0A0",
 
-  // Neutral colors
+  // Status
+  success: "#6BBF8E",
+  warning: "#F0A860",
+  danger: "#E05C5C",
+
+  // Section accent colors
+  lavender: "#C9B8E8",
+  peach: "#F5C9A0",
+  skyBlue: "#90CAF9",
+  lilac: "#CE93D8",
+  mint: "#80CBC4",
+  creamGold: "#F0D080",
+  sage: "#A8C5A0",
+  rose: "#E8889A",
+
+  // Card border
+  cardBorder: "#E8D5D5",
+
+  // Neutrals
   white: "#FFFFFF",
-  gray100: "#F5F5F5",
-  gray200: "#EEEEEE",
-  gray300: "#E0E0E0",
-  gray400: "#BDBDBD",
-  gray500: "#9E9E9E",
-  gray600: "#757575",
-  gray700: "#616161",
-  gray800: "#424242",
-  gray900: "#212121",
+  gray100: "#FAF5F0",
+  gray200: "#F0E8E0",
+  gray300: "#DDD0C8",
+  gray400: "#BBA8A8",
+  gray500: "#9E8E8E",
+  gray600: "#7A6060",
+  gray700: "#5C4040",
+  gray800: "#3D2C2C",
+  gray900: "#2A1A1A",
   black: "#000000",
 };
+
 
 export const spacing = {
   xs: 4,
