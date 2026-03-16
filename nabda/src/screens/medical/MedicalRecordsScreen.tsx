@@ -1,29 +1,29 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import {
   View,
   Text,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
+  ActivityIndicator,
+  Image,
+  Dimensions,
 } from "react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
+import { useAuth } from "../../hooks/useAuth";
+import { useMeasurements } from "../../hooks/useMeasurements";
 import {
-  sampleBloodPressure,
-  sampleBloodSugar,
-  sampleWeight,
-  sampleLabResults,
   getBloodPressureStatus,
   getBloodSugarStatus,
   calculateWeightGain,
   getLatestReading,
   formatDate,
-  BloodPressureReading,
-  BloodSugarReading,
-  WeightReading,
-  LabResult,
 } from "../../data/medicalRecordsData";
+import { LineChart } from "react-native-chart-kit";
+
+const screenWidth = Dimensions.get("window").width;
 
 type MedicalRecordsScreenNavigationProp = StackNavigationProp<
   RootStackParamList,
@@ -34,24 +34,57 @@ interface Props {
   navigation: MedicalRecordsScreenNavigationProp;
 }
 
-export default function MedicalRecordsScreen({ navigation }: Props) {
-  const [activeTab, setActiveTab] = useState<"vitals" | "weight" | "labs">(
-    "vitals",
+export default function MedicalRecordsScreen({ navigation, route }: Props & { route: any }) {
+  const { user } = useAuth();
+  const { 
+    bpReadings, 
+    sugarReadings, 
+    weightReadings, 
+    labResults, 
+    ultrasounds, 
+    loading 
+  } = useMeasurements(user);
+
+  const getInitialTab = () => {
+    const name = route?.name;
+    if (name === "LabResults") return "labs";
+    if (name === "Ultrasound") return "ultrasound";
+    if (name === "Measurements") return "vitals";
+    return "vitals";
+  };
+
+  const [activeTab, setActiveTab] = useState<"vitals" | "weight" | "labs" | "ultrasound">(
+    getInitialTab(),
   );
-  const [bpReadings] = useState(sampleBloodPressure);
-  const [sugarReadings] = useState(sampleBloodSugar);
-  const [weightReadings] = useState(sampleWeight);
-  const [labResults] = useState(sampleLabResults);
 
   const latestBP = getLatestReading(bpReadings);
   const latestSugar = getLatestReading(sugarReadings);
   const latestWeight = getLatestReading(weightReadings);
 
-  const initialWeight =
-    weightReadings.length > 0 ? weightReadings[0].weight : 0;
+  const initialWeight = useMemo(() => 
+    weightReadings.length > 0 ? [...weightReadings].sort((a, b) => a.date.getTime() - b.date.getTime())[0].weight : 0,
+  [weightReadings]);
+
   const weightGain = latestWeight
     ? calculateWeightGain(latestWeight.weight, initialWeight)
     : 0;
+
+  const chartConfig = {
+    backgroundColor: theme.colors.white,
+    backgroundGradientFrom: theme.colors.white,
+    backgroundGradientTo: theme.colors.white,
+    decimalPlaces: 1,
+    color: (opacity = 1) => `rgba(232, 136, 154, ${opacity})`,
+    labelColor: (opacity = 1) => `rgba(100, 100, 100, ${opacity})`,
+    style: {
+      borderRadius: 16,
+    },
+    propsForDots: {
+      r: "6",
+      strokeWidth: "2",
+      stroke: theme.colors.primary,
+    },
+  };
 
   const renderVitalsTab = () => (
     <View style={styles.tabContent}>
@@ -60,12 +93,15 @@ export default function MedicalRecordsScreen({ navigation }: Props) {
         <View style={styles.vitalHeader}>
           <Text style={styles.vitalIcon}>🩺</Text>
           <Text style={styles.vitalTitle}>ضغط الدم</Text>
-          <TouchableOpacity style={styles.addButton}>
+          <TouchableOpacity 
+            style={styles.addButton}
+            onPress={() => navigation.navigate("AddReading", { type: "bp" })}
+          >
             <Text style={styles.addButtonText}>+ إضافة</Text>
           </TouchableOpacity>
         </View>
 
-        {latestBP && (
+        {latestBP ? (
           <View style={styles.latestReading}>
             <Text style={styles.latestLabel}>آخر قراءة</Text>
             <View style={styles.bpDisplay}>
@@ -109,37 +145,41 @@ export default function MedicalRecordsScreen({ navigation }: Props) {
               </Text>
             </View>
           </View>
+        ) : (
+          <Text style={styles.emptyText}>لا توجد قراءات حتى الآن</Text>
         )}
 
-        <View style={styles.historySection}>
-          <Text style={styles.historyTitle}>السجل</Text>
-          {bpReadings.slice(0, 5).map((reading) => (
-            <View key={reading.id} style={styles.historyItem}>
-              <View style={styles.historyLeft}>
-                <Text style={styles.historyValue}>
-                  {reading.systolic}/{reading.diastolic}
-                </Text>
-                <Text style={styles.historyDate}>
-                  {formatDate(reading.date)}
-                </Text>
+        {bpReadings.length > 1 && (
+          <View style={styles.historySection}>
+            <Text style={styles.historyTitle}>السجل</Text>
+            {bpReadings.slice(0, 5).map((reading) => (
+              <View key={reading.id} style={styles.historyItem}>
+                <View style={styles.historyLeft}>
+                  <Text style={styles.historyValue}>
+                    {reading.systolic}/{reading.diastolic}
+                  </Text>
+                  <Text style={styles.historyDate}>
+                    {formatDate(reading.date)}
+                  </Text>
+                </View>
+                <View
+                  style={[
+                    styles.historyStatus,
+                    {
+                      backgroundColor:
+                        getBloodPressureStatus(
+                          reading.systolic,
+                          reading.diastolic,
+                        ) === "normal"
+                          ? "#C8E6C9"
+                          : "#FFCDD2",
+                    },
+                  ]}
+                />
               </View>
-              <View
-                style={[
-                  styles.historyStatus,
-                  {
-                    backgroundColor:
-                      getBloodPressureStatus(
-                        reading.systolic,
-                        reading.diastolic,
-                      ) === "normal"
-                        ? "#C8E6C9"
-                        : "#FFCDD2",
-                  },
-                ]}
-              />
-            </View>
-          ))}
-        </View>
+            ))}
+          </View>
+        )}
       </View>
 
       {/* Blood Sugar Section */}
@@ -147,12 +187,15 @@ export default function MedicalRecordsScreen({ navigation }: Props) {
         <View style={styles.vitalHeader}>
           <Text style={styles.vitalIcon}>🩸</Text>
           <Text style={styles.vitalTitle}>سكر الدم</Text>
-          <TouchableOpacity style={styles.addButton}>
+          <TouchableOpacity 
+            style={styles.addButton}
+            onPress={() => navigation.navigate("AddReading", { type: "sugar" })}
+          >
             <Text style={styles.addButtonText}>+ إضافة</Text>
           </TouchableOpacity>
         </View>
 
-        {latestSugar && (
+        {latestSugar ? (
           <View style={styles.latestReading}>
             <Text style={styles.latestLabel}>آخر قراءة</Text>
             <View style={styles.sugarDisplay}>
@@ -189,137 +232,210 @@ export default function MedicalRecordsScreen({ navigation }: Props) {
               </Text>
             </View>
           </View>
+        ) : (
+          <Text style={styles.emptyText}>لا توجد قراءات حتى الآن</Text>
         )}
 
+        {sugarReadings.length > 1 && (
+          <View style={styles.historySection}>
+            <Text style={styles.historyTitle}>السجل</Text>
+            {sugarReadings.slice(0, 5).map((reading) => (
+              <View key={reading.id} style={styles.historyItem}>
+                <View style={styles.historyLeft}>
+                  <Text style={styles.historyValue}>{reading.value} mg/dL</Text>
+                  <Text style={styles.historyDate}>
+                    {formatDate(reading.date)} •{" "}
+                    {reading.type === "fasting"
+                      ? "صائم"
+                      : reading.type === "postprandial"
+                        ? "بعد الأكل"
+                        : "عشوائي"}
+                  </Text>
+                </View>
+                <View
+                  style={[
+                    styles.historyStatus,
+                    {
+                      backgroundColor:
+                        getBloodSugarStatus(reading.value, reading.type) ===
+                        "normal"
+                          ? "#C8E6C9"
+                          : "#FFCDD2",
+                    },
+                  ]}
+                />
+              </View>
+            ))}
+          </View>
+        )}
+      </View>
+    </View>
+  );
+
+  const renderWeightTab = () => {
+    const sortedWeight = [...weightReadings].sort((a, b) => a.date.getTime() - b.date.getTime());
+    const dataPoints = sortedWeight.map(w => w.weight);
+    const labels = sortedWeight.length > 3 ? sortedWeight.map(w => `أسبوع ${w.week}`).filter((_, i) => i % 2 === 0) : sortedWeight.map(w => `أ${w.week}`);
+
+    return (
+      <View style={styles.tabContent}>
+        <View style={styles.weightSummary}>
+          <View style={styles.weightCard}>
+            <Text style={styles.weightLabel}>الوزن الحالي</Text>
+            <Text style={styles.weightValue}>
+              {latestWeight ? latestWeight.weight : 0} كجم
+            </Text>
+          </View>
+          <View style={styles.weightCard}>
+            <Text style={styles.weightLabel}>الزيادة الكلية</Text>
+            <Text style={[styles.weightValue, { color: theme.colors.primary }]}>
+              +{weightGain.toFixed(1)} كجم
+            </Text>
+          </View>
+        </View>
+
+        <View style={styles.weightChart}>
+          <Text style={styles.chartTitle}>منحنى الوزن</Text>
+          {sortedWeight.length > 1 ? (
+            <LineChart
+              data={{
+                labels: labels,
+                datasets: [{ data: dataPoints }],
+              }}
+              width={screenWidth - 64}
+              height={220}
+              chartConfig={chartConfig}
+              bezier
+              style={{
+                marginVertical: 8,
+                borderRadius: 16,
+              }}
+            />
+          ) : (
+            <View style={styles.chartPlaceholder}>
+              <Text style={styles.chartEmoji}>📊</Text>
+              <Text style={styles.chartText}>أضيفي قراءتين على الأقل لمشاهدة المنحنى</Text>
+            </View>
+          )}
+        </View>
+
         <View style={styles.historySection}>
-          <Text style={styles.historyTitle}>السجل</Text>
-          {sugarReadings.slice(0, 5).map((reading) => (
-            <View key={reading.id} style={styles.historyItem}>
-              <View style={styles.historyLeft}>
-                <Text style={styles.historyValue}>{reading.value} mg/dL</Text>
-                <Text style={styles.historyDate}>
-                  {formatDate(reading.date)} •{" "}
-                  {reading.type === "fasting"
-                    ? "صائم"
-                    : reading.type === "postprandial"
-                      ? "بعد الأكل"
-                      : "عشوائي"}
+          <View style={styles.historyHeader}>
+            <Text style={styles.historyTitle}>سجل الوزن</Text>
+            <TouchableOpacity 
+              style={styles.addButton}
+              onPress={() => navigation.navigate("AddReading", { type: "weight" })}
+            >
+              <Text style={styles.addButtonText}>+ إضافة</Text>
+            </TouchableOpacity>
+          </View>
+          {weightReadings.map((reading) => (
+            <View key={reading.id} style={styles.weightHistoryItem}>
+              <View style={styles.weightHistoryLeft}>
+                <Text style={styles.weightHistoryValue}>
+                  {reading.weight} كجم
+                </Text>
+                <Text style={styles.weightHistoryWeek}>
+                  الأسبوع {reading.week}
                 </Text>
               </View>
-              <View
-                style={[
-                  styles.historyStatus,
-                  {
-                    backgroundColor:
-                      getBloodSugarStatus(reading.value, reading.type) ===
-                      "normal"
-                        ? "#C8E6C9"
-                        : "#FFCDD2",
-                  },
-                ]}
-              />
+              <Text style={styles.weightHistoryDate}>
+                {formatDate(reading.date)}
+              </Text>
             </View>
           ))}
         </View>
       </View>
-    </View>
-  );
-
-  const renderWeightTab = () => (
-    <View style={styles.tabContent}>
-      <View style={styles.weightSummary}>
-        <View style={styles.weightCard}>
-          <Text style={styles.weightLabel}>الوزن الحالي</Text>
-          <Text style={styles.weightValue}>
-            {latestWeight ? latestWeight.weight : 0} كجم
-          </Text>
-        </View>
-        <View style={styles.weightCard}>
-          <Text style={styles.weightLabel}>الزيادة الكلية</Text>
-          <Text style={[styles.weightValue, { color: theme.colors.primary }]}>
-            +{weightGain.toFixed(1)} كجم
-          </Text>
-        </View>
-      </View>
-
-      <View style={styles.weightChart}>
-        <Text style={styles.chartTitle}>منحنى الوزن</Text>
-        <View style={styles.chartPlaceholder}>
-          <Text style={styles.chartEmoji}>📊</Text>
-          <Text style={styles.chartText}>الرسم البياني سيظهر هنا</Text>
-        </View>
-      </View>
-
-      <View style={styles.historySection}>
-        <View style={styles.historyHeader}>
-          <Text style={styles.historyTitle}>سجل الوزن</Text>
-          <TouchableOpacity style={styles.addButton}>
-            <Text style={styles.addButtonText}>+ إضافة</Text>
-          </TouchableOpacity>
-        </View>
-        {weightReadings.map((reading) => (
-          <View key={reading.id} style={styles.weightHistoryItem}>
-            <View style={styles.weightHistoryLeft}>
-              <Text style={styles.weightHistoryValue}>
-                {reading.weight} كجم
-              </Text>
-              <Text style={styles.weightHistoryWeek}>
-                الأسبوع {reading.week}
-              </Text>
-            </View>
-            <Text style={styles.weightHistoryDate}>
-              {formatDate(reading.date)}
-            </Text>
-          </View>
-        ))}
-      </View>
-    </View>
-  );
+    );
+  };
 
   const renderLabsTab = () => (
     <View style={styles.tabContent}>
       <View style={styles.labsHeader}>
         <Text style={styles.sectionTitle}>التحاليل والفحوصات</Text>
-        <TouchableOpacity style={styles.addButton}>
+        <TouchableOpacity 
+          style={styles.addButton}
+          onPress={() => navigation.navigate("AddLabResult")}
+        >
           <Text style={styles.addButtonText}>+ إضافة</Text>
         </TouchableOpacity>
       </View>
 
-      {labResults.map((result) => (
-        <View key={result.id} style={styles.labCard}>
-          <View style={styles.labHeader}>
-            <Text style={styles.labIcon}>
-              {result.category === "blood"
-                ? "🩸"
-                : result.category === "urine"
-                  ? "🧪"
-                  : result.category === "ultrasound"
-                    ? "🔊"
-                    : "📋"}
-            </Text>
-            <View style={styles.labInfo}>
-              <Text style={styles.labName}>{result.testName}</Text>
-              <Text style={styles.labDate}>{formatDate(result.date)}</Text>
+      {labResults.length > 0 ? (
+        labResults.map((result) => (
+          <View key={result.id} style={styles.labCard}>
+            <View style={styles.labHeader}>
+              <Text style={styles.labIcon}>
+                {result.category === "blood"
+                  ? "🩸"
+                  : result.category === "urine"
+                    ? "🧪"
+                    : result.category === "ultrasound"
+                      ? "🔊"
+                      : "📋"}
+              </Text>
+              <View style={styles.labInfo}>
+                <Text style={styles.labName}>{result.testName}</Text>
+                <Text style={styles.labDate}>{formatDate(result.date)}</Text>
+              </View>
             </View>
-          </View>
-          <View style={styles.labResults}>
-            <Text style={styles.labResultsText}>{result.results}</Text>
-          </View>
-          {result.doctorNotes && (
-            <View style={styles.labNotes}>
-              <Text style={styles.labNotesLabel}>ملاحظات الطبيب:</Text>
-              <Text style={styles.labNotesText}>{result.doctorNotes}</Text>
+            <View style={styles.labResults}>
+              <Text style={styles.labResultsText}>{result.results}</Text>
             </View>
-          )}
+            {result.doctorNotes && (
+              <View style={styles.labNotes}>
+                <Text style={styles.labNotesLabel}>ملاحظات الطبيب:</Text>
+                <Text style={styles.labNotesText}>{result.doctorNotes}</Text>
+              </View>
+            )}
+            {result.fileUri && (
+                <TouchableOpacity style={styles.viewFileBtn}>
+                    <Text style={styles.viewFileText}> عرض الملف المرفق 📄</Text>
+                </TouchableOpacity>
+            )}
+          </View>
+        ))
+      ) : (
+        <View style={styles.emptyState}>
+          <Text style={styles.emptyStateEmoji}>📄</Text>
+          <Text style={styles.emptyStateText}>
+            يمكنك إضافة نتائج التحاليل والفحوصات هنا
+          </Text>
         </View>
-      ))}
+      )}
+    </View>
+  );
 
-      <View style={styles.emptyState}>
-        <Text style={styles.emptyStateEmoji}>📄</Text>
-        <Text style={styles.emptyStateText}>
-          يمكنك إضافة نتائج التحاليل والفحوصات هنا
-        </Text>
+  const renderUltrasoundTab = () => (
+    <View style={styles.tabContent}>
+      <View style={styles.labsHeader}>
+        <Text style={styles.sectionTitle}>معرض الإيكو (السونار)</Text>
+        <TouchableOpacity 
+          style={styles.addButton}
+          onPress={() => navigation.navigate("AddUltrasound")}
+        >
+          <Text style={styles.addButtonText}>+ إضافة</Text>
+        </TouchableOpacity>
       </View>
+
+      {ultrasounds.length > 0 ? (
+        <View style={styles.ultrasoundGrid}>
+          {ultrasounds.map((us) => (
+            <View key={us.id} style={styles.ultraCard}>
+              <Image source={{ uri: us.imageUri }} style={styles.ultraImage} />
+              <View style={styles.ultraInfo}>
+                <Text style={styles.ultraWeek}>الأسبوع {us.week}</Text>
+                <Text style={styles.ultraDate}>{formatDate(us.date)}</Text>
+              </View>
+            </View>
+          ))}
+        </View>
+      ) : (
+        <View style={styles.emptyState}>
+          <Text style={styles.emptyStateEmoji}>🔊</Text>
+          <Text style={styles.emptyStateText}>سجلي رحلة طفلك بالصور</Text>
+        </View>
+      )}
     </View>
   );
 
@@ -327,60 +443,44 @@ export default function MedicalRecordsScreen({ navigation }: Props) {
     <View style={styles.container}>
       {/* Header */}
       <View style={styles.header}>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
+            <Text style={styles.backText}>← رجوع</Text>
+        </TouchableOpacity>
         <Text style={styles.headerTitle}>سجلك الطبي</Text>
+        <View style={{ width: 40 }} />
       </View>
 
       {/* Tabs */}
-      <View style={styles.tabs}>
-        <TouchableOpacity
-          style={[styles.tab, activeTab === "vitals" && styles.tabActive]}
-          onPress={() => setActiveTab("vitals")}
-          activeOpacity={0.7}
-        >
-          <Text
-            style={[
-              styles.tabText,
-              activeTab === "vitals" && styles.tabTextActive,
-            ]}
-          >
-            العلامات الحيوية
-          </Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={[styles.tab, activeTab === "weight" && styles.tabActive]}
-          onPress={() => setActiveTab("weight")}
-          activeOpacity={0.7}
-        >
-          <Text
-            style={[
-              styles.tabText,
-              activeTab === "weight" && styles.tabTextActive,
-            ]}
-          >
-            الوزن
-          </Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={[styles.tab, activeTab === "labs" && styles.tabActive]}
-          onPress={() => setActiveTab("labs")}
-          activeOpacity={0.7}
-        >
-          <Text
-            style={[
-              styles.tabText,
-              activeTab === "labs" && styles.tabTextActive,
-            ]}
-          >
-            التحاليل
-          </Text>
-        </TouchableOpacity>
+      <View style={styles.tabsMenu}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabsScroll}>
+            {(["vitals", "weight", "labs", "ultrasound"] as const).map((t) => (
+                <TouchableOpacity
+                    key={t}
+                    style={[styles.tabItem, activeTab === t && styles.tabItemActive]}
+                    onPress={() => setActiveTab(t)}
+                >
+                    <Text style={[styles.tabItemText, activeTab === t && styles.tabItemTextActive]}>
+                        {t === "vitals" ? "العلامات" : t === "weight" ? "الوزن" : t === "labs" ? "التحاليل" : "السونار"}
+                    </Text>
+                </TouchableOpacity>
+            ))}
+        </ScrollView>
       </View>
 
-      <ScrollView style={styles.content}>
-        {activeTab === "vitals" && renderVitalsTab()}
-        {activeTab === "weight" && renderWeightTab()}
-        {activeTab === "labs" && renderLabsTab()}
-      </ScrollView>
+      {loading ? (
+        <View style={styles.loader}>
+            <ActivityIndicator size="large" color={theme.colors.primary} />
+            <Text style={styles.loaderText}>جاري تحميل بياناتك...</Text>
+        </View>
+      ) : (
+        <ScrollView style={styles.scroll}>
+            {activeTab === "vitals" && renderVitalsTab()}
+            {activeTab === "weight" && renderWeightTab()}
+            {activeTab === "labs" && renderLabsTab()}
+            {activeTab === "ultrasound" && renderUltrasoundTab()}
+            <View style={{ height: 40 }} />
+        </ScrollView>
+      )}
     </View>
   );
 }
@@ -395,42 +495,43 @@ const styles = StyleSheet.create({
     paddingTop: theme.spacing["3xl"],
     paddingHorizontal: theme.spacing.xl,
     paddingBottom: theme.spacing.md,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
     ...theme.shadows.sm,
   },
+  backBtn: { padding: 4 },
+  backText: { color: theme.colors.textSecondary, fontSize: 13 },
   headerTitle: {
-    fontSize: theme.fontSize["2xl"],
+    fontSize: theme.fontSize.xl,
     fontWeight: theme.fontWeight.bold,
     color: theme.colors.textPrimary,
-    textAlign: "center",
   },
-  tabs: {
-    flexDirection: "row",
+  tabsMenu: {
     backgroundColor: theme.colors.white,
-    paddingHorizontal: theme.spacing.md,
-    paddingBottom: theme.spacing.sm,
+    borderBottomWidth: 1,
+    borderBottomColor: theme.colors.cardBorder,
   },
-  tab: {
-    flex: 1,
-    paddingVertical: theme.spacing.sm,
-    alignItems: "center",
-    borderBottomWidth: 2,
+  tabsScroll: { paddingHorizontal: theme.spacing.md },
+  tabItem: {
+    paddingHorizontal: 20,
+    paddingVertical: 14,
+    borderBottomWidth: 3,
     borderBottomColor: "transparent",
   },
-  tabActive: {
+  tabItemActive: {
     borderBottomColor: theme.colors.primary,
   },
-  tabText: {
-    fontSize: theme.fontSize.sm,
+  tabItemText: {
+    fontSize: 14,
     color: theme.colors.textSecondary,
-    fontWeight: theme.fontWeight.medium,
+    fontWeight: "500",
   },
-  tabTextActive: {
+  tabItemTextActive: {
     color: theme.colors.primary,
-    fontWeight: theme.fontWeight.semiBold,
+    fontWeight: "bold",
   },
-  content: {
-    flex: 1,
-  },
+  scroll: { flex: 1 },
   tabContent: {
     padding: theme.spacing.xl,
   },
@@ -564,7 +665,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingVertical: theme.spacing.sm,
     borderBottomWidth: 1,
-    borderBottomColor: theme.colors.gray100,
+    borderBottomColor: theme.colors.cardBorder,
   },
   historyLeft: {
     flex: 1,
@@ -624,7 +725,7 @@ const styles = StyleSheet.create({
     textAlign: "right",
   },
   chartPlaceholder: {
-    height: 200,
+    height: 150,
     justifyContent: "center",
     alignItems: "center",
     backgroundColor: theme.colors.gray100,
@@ -667,17 +768,17 @@ const styles = StyleSheet.create({
     fontSize: theme.fontSize.xs,
     color: theme.colors.textLight,
   },
-  labsHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: theme.spacing.md,
-  },
   sectionTitle: {
     fontSize: theme.fontSize.lg,
     fontWeight: theme.fontWeight.bold,
     color: theme.colors.textPrimary,
     textAlign: "right",
+  },
+  labsHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: theme.spacing.md,
   },
   labCard: {
     backgroundColor: theme.colors.white,
@@ -724,7 +825,7 @@ const styles = StyleSheet.create({
   },
   labNotes: {
     borderTopWidth: 1,
-    borderTopColor: theme.colors.gray100,
+    borderTopColor: theme.colors.cardBorder,
     paddingTop: theme.spacing.sm,
   },
   labNotesLabel: {
@@ -740,6 +841,14 @@ const styles = StyleSheet.create({
     textAlign: "right",
     lineHeight: 20,
   },
+  viewFileBtn: { marginVertical: 8, padding: 8, backgroundColor: theme.colors.primaryLight, borderRadius: 8, alignItems: "center" },
+  viewFileText: { color: theme.colors.primary, fontSize: 13, fontWeight: "600" },
+  ultrasoundGrid: { flexDirection: "row", flexWrap: "wrap", gap: theme.spacing.md },
+  ultraCard: { width: "47%", backgroundColor: theme.colors.white, borderRadius: 12, overflow: "hidden", ...theme.shadows.sm },
+  ultraImage: { width: "100%", height: 120 },
+  ultraInfo: { padding: 8 },
+  ultraWeek: { fontSize: 13, fontWeight: "bold", color: theme.colors.textPrimary, textAlign: "right" },
+  ultraDate: { fontSize: 10, color: theme.colors.textSecondary, textAlign: "right" },
   emptyState: {
     alignItems: "center",
     paddingVertical: theme.spacing["2xl"],
@@ -753,4 +862,7 @@ const styles = StyleSheet.create({
     color: theme.colors.textSecondary,
     textAlign: "center",
   },
+  emptyText: { textAlign: "center", color: theme.colors.textLight, marginVertical: 20 },
+  loader: { flex: 1, justifyContent: "center", alignItems: "center", padding: 40 },
+  loaderText: { marginTop: 16, color: theme.colors.textSecondary },
 });

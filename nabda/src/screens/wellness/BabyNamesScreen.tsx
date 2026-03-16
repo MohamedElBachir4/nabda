@@ -1,18 +1,19 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
+  FlatList,
   TouchableOpacity,
   TextInput,
+  ActivityIndicator,
 } from "react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
-import { babyNames, getNamesByGender, searchNames, BabyName } from "../../data/wellnessData";
-import { useAppDispatch, useAppSelector } from "../../hooks/useRedux";
-import { toggleFavorite } from "../../store/slices/wellnessSlice";
+import { babyNames, BabyName } from "../../data/wellnessData";
+import { useAuth } from "../../hooks/useAuth";
+import { useWellness } from "../../hooks/useWellness";
 
 type BabyNamesScreenNavigationProp = StackNavigationProp<
   RootStackParamList,
@@ -23,34 +24,78 @@ interface Props {
   navigation: BabyNamesScreenNavigationProp;
 }
 
-type GenderFilter = "all" | "girl" | "boy";
-
 export default function BabyNamesScreen({ navigation }: Props) {
-  const [genderFilter, setGenderFilter] = useState<GenderFilter>("all");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
-  const dispatch = useAppDispatch();
-  const favoriteIds = useAppSelector((state) => state.wellness.favoriteNameIds);
+  const { user } = useAuth();
+  const { favoriteNames, toggleFavoriteName, loading: favLoading } = useWellness(user);
 
-  const getFilteredNames = (): BabyName[] => {
-    let filtered =
-      genderFilter === "all" ? babyNames : getNamesByGender(genderFilter);
-    if (searchQuery.trim()) {
-      filtered = searchNames(searchQuery);
+  const [gender, setGender] = useState<"girl" | "boy" | "fav">("girl");
+  const [search, setSearch] = useState("");
+
+  const filteredNames = useMemo(() => {
+    let list = babyNames;
+    if (gender === "girl") list = list.filter((n) => n.gender === "girl");
+    else if (gender === "boy") list = list.filter((n) => n.gender === "boy");
+    else if (gender === "fav")
+      list = list.filter((n) => favoriteNames.includes(n.id));
+
+    if (search) {
+      const q = search.toLowerCase();
+      list = list.filter(
+        (n) =>
+          n.nameAr.includes(q) ||
+          n.name.toLowerCase().includes(q) ||
+          n.meaning.includes(q),
+      );
     }
-    if (showFavoritesOnly) {
-      filtered = filtered.filter((n) => favoriteIds.includes(n.id));
-    }
-    return filtered;
+    return list;
+  }, [gender, search, favoriteNames]);
+
+  const renderItem = ({ item }: { item: BabyName }) => {
+    const isFav = favoriteNames.includes(item.id);
+    return (
+      <View style={styles.nameCard}>
+        <TouchableOpacity
+          style={styles.heartButton}
+          onPress={() => toggleFavoriteName(item.id)}
+        >
+          <Text style={styles.heartIcon}>{isFav ? "❤️" : "🤍"}</Text>
+        </TouchableOpacity>
+        <View style={styles.nameLeft}>
+          <Text style={styles.nameAr}>{item.nameAr}</Text>
+          <Text style={styles.nameLatin}>{item.name}</Text>
+          <Text style={styles.nameMeaning}>{item.meaning}</Text>
+          <View style={styles.tagRow}>
+            <View style={styles.originTag}>
+              <Text style={styles.originTagText}>{item.origin}</Text>
+            </View>
+            <View
+              style={[
+                styles.genderTag,
+                {
+                  backgroundColor:
+                    item.gender === "girl" ? "#FCE4EC" : "#E3F2FD",
+                },
+              ]}
+            >
+              <Text
+                style={[
+                  styles.genderTagText,
+                  {
+                    color: item.gender === "girl" ? "#C2185B" : "#1565C0",
+                  },
+                ]}
+              >
+                {item.gender === "girl" ? "🎀 بنت" : "🧢 ولد"}
+              </Text>
+            </View>
+          </View>
+        </View>
+        <View style={styles.letterBox}>
+          <Text style={styles.letter}>{item.letter}</Text>
+        </View>
+      </View>
+    );
   };
-
-  const filteredNames = getFilteredNames();
-
-  const genderOptions: { value: GenderFilter; label: string; emoji: string }[] = [
-    { value: "all", label: "الكل", emoji: "✨" },
-    { value: "girl", label: "بنت", emoji: "🎀" },
-    { value: "boy", label: "ولد", emoji: "🧢" },
-  ];
 
   return (
     <View style={styles.container}>
@@ -63,111 +108,68 @@ export default function BabyNamesScreen({ navigation }: Props) {
           <Text style={styles.backText}>← رجوع</Text>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>أسماء المولود 👶</Text>
-        <Text style={styles.headerSubtitle}>
-          {babyNames.length} اسم مع معانيهم الجميلة
-        </Text>
+        <View style={{ width: 40 }} />
+      </View>
 
-        {/* Search */}
+      {/* Search */}
+      <View style={styles.searchRow}>
         <View style={styles.searchContainer}>
           <TextInput
             style={styles.searchInput}
-            placeholder="ابحثي عن اسم..."
+            placeholder="ابحثي عن اسم أو معنى..."
             placeholderTextColor={theme.colors.textLight}
-            value={searchQuery}
-            onChangeText={setSearchQuery}
+            value={search}
+            onChangeText={setSearch}
             textAlign="right"
           />
           <Text style={styles.searchIcon}>🔍</Text>
         </View>
-
-        {/* Gender Filter */}
-        <View style={styles.filterRow}>
-          {genderOptions.map((opt) => (
-            <TouchableOpacity
-              key={opt.value}
-              style={[
-                styles.filterChip,
-                genderFilter === opt.value && styles.filterChipActive,
-              ]}
-              onPress={() => setGenderFilter(opt.value)}
-              activeOpacity={0.7}
-            >
-              <Text style={styles.filterChipText}>
-                {opt.emoji} {opt.label}
-              </Text>
-            </TouchableOpacity>
-          ))}
-          <TouchableOpacity
-            style={[
-              styles.filterChip,
-              showFavoritesOnly && styles.filterChipFavorite,
-            ]}
-            onPress={() => setShowFavoritesOnly(!showFavoritesOnly)}
-            activeOpacity={0.7}
-          >
-            <Text style={styles.filterChipText}>
-              {showFavoritesOnly ? "❤️" : "🤍"} مفضلة
-            </Text>
-          </TouchableOpacity>
-        </View>
       </View>
 
-      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
-        <Text style={styles.countText}>{filteredNames.length} اسم</Text>
-        {filteredNames.length === 0 ? (
-          <View style={styles.emptyState}>
-            <Text style={styles.emptyEmoji}>🔎</Text>
-            <Text style={styles.emptyText}>لا توجد أسماء تطابق البحث</Text>
-          </View>
-        ) : (
-          filteredNames.map((name) => {
-            const isFav = favoriteIds.includes(name.id);
-            return (
-              <View key={name.id} style={styles.nameCard}>
-                <View style={styles.nameLeft}>
-                  <Text style={styles.nameAr}>{name.nameAr}</Text>
-                  <Text style={styles.nameLatin}>{name.name}</Text>
-                  <Text style={styles.nameMeaning}>✨ {name.meaning}</Text>
-                  <View style={styles.tagRow}>
-                    <View style={styles.originTag}>
-                      <Text style={styles.originTagText}>{name.origin}</Text>
-                    </View>
-                    <View
-                      style={[
-                        styles.genderTag,
-                        {
-                          backgroundColor:
-                            name.gender === "girl" ? "#FCE4EC" : "#E3F2FD",
-                        },
-                      ]}
-                    >
-                      <Text
-                        style={[
-                          styles.genderTagText,
-                          {
-                            color:
-                              name.gender === "girl" ? "#C2185B" : "#1565C0",
-                          },
-                        ]}
-                      >
-                        {name.gender === "girl" ? "🎀 بنت" : "🧢 ولد"}
-                      </Text>
-                    </View>
-                  </View>
-                </View>
-                <TouchableOpacity
-                  style={styles.heartButton}
-                  onPress={() => dispatch(toggleFavorite(name.id))}
-                  activeOpacity={0.7}
-                >
-                  <Text style={styles.heartIcon}>{isFav ? "❤️" : "🤍"}</Text>
-                </TouchableOpacity>
-              </View>
-            );
-          })
-        )}
-        <View style={{ height: 40 }} />
-      </ScrollView>
+      {/* Tabs */}
+      <View style={styles.tabsMenu}>
+        {(["girl", "boy", "fav"] as const).map((g) => (
+          <TouchableOpacity
+            key={g}
+            style={[styles.tabItem, gender === g && styles.tabItemActive]}
+            onPress={() => setGender(g)}
+          >
+            <Text
+              style={[
+                styles.tabItemText,
+                gender === g && styles.tabItemTextActive,
+              ]}
+            >
+              {g === "girl" ? "بنات 🌸" : g === "boy" ? "أولاد 💙" : "المفضلة ⭐"}
+            </Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+
+      {favLoading && favoriteNames.length === 0 ? (
+        <View style={styles.loader}>
+          <ActivityIndicator size="large" color={theme.colors.primary} />
+        </View>
+      ) : (
+        <FlatList
+          data={filteredNames}
+          renderItem={renderItem}
+          keyExtractor={(item) => item.id}
+          contentContainerStyle={styles.list}
+          ListEmptyComponent={
+            <View style={styles.emptyState}>
+              <Text style={styles.emptyEmoji}>
+                {gender === "fav" ? "⭐" : "🔎"}
+              </Text>
+              <Text style={styles.emptyText}>
+                {gender === "fav"
+                  ? "لم تحفظي أي أسماء في المفضلة بعد"
+                  : "لم يتم العثور على نتائج تطابق بحثك"}
+              </Text>
+            </View>
+          }
+        />
+      )}
     </View>
   );
 }
@@ -181,30 +183,23 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.white,
     paddingTop: theme.spacing["3xl"],
     paddingHorizontal: theme.spacing.xl,
-    paddingBottom: theme.spacing.lg,
-    borderBottomLeftRadius: theme.borderRadius["2xl"],
-    borderBottomRightRadius: theme.borderRadius["2xl"],
-    ...theme.shadows.md,
+    paddingBottom: theme.spacing.md,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    ...theme.shadows.sm,
   },
-  backButton: {
-    paddingBottom: theme.spacing.sm,
-  },
-  backText: {
-    color: theme.colors.textSecondary,
-    fontSize: theme.fontSize.base,
-  },
+  backButton: { padding: 4 },
+  backText: { color: theme.colors.textSecondary, fontSize: 13 },
   headerTitle: {
-    fontSize: theme.fontSize["2xl"],
+    fontSize: theme.fontSize.xl,
     fontWeight: theme.fontWeight.bold,
     color: theme.colors.textPrimary,
-    textAlign: "center",
-    marginBottom: theme.spacing.xs,
   },
-  headerSubtitle: {
-    fontSize: theme.fontSize.sm,
-    color: theme.colors.textSecondary,
-    textAlign: "center",
-    marginBottom: theme.spacing.md,
+  searchRow: {
+    backgroundColor: theme.colors.white,
+    paddingHorizontal: theme.spacing.xl,
+    paddingBottom: theme.spacing.md,
   },
   searchContainer: {
     flexDirection: "row",
@@ -212,7 +207,6 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.gray100,
     borderRadius: theme.borderRadius.lg,
     paddingHorizontal: theme.spacing.md,
-    marginBottom: theme.spacing.md,
   },
   searchInput: {
     flex: 1,
@@ -220,46 +214,34 @@ const styles = StyleSheet.create({
     fontSize: theme.fontSize.base,
     color: theme.colors.textPrimary,
   },
-  searchIcon: {
-    fontSize: 18,
-  },
-  filterRow: {
+  searchIcon: { fontSize: 18, marginLeft: 8 },
+  tabsMenu: {
     flexDirection: "row",
-    flexWrap: "wrap",
-    gap: theme.spacing.sm,
-  },
-  filterChip: {
-    paddingVertical: theme.spacing.xs,
+    backgroundColor: theme.colors.white,
     paddingHorizontal: theme.spacing.md,
-    borderRadius: theme.borderRadius.full,
-    backgroundColor: theme.colors.gray100,
-    borderWidth: 1,
-    borderColor: theme.colors.gray200,
+    borderBottomWidth: 1,
+    borderBottomColor: theme.colors.cardBorder,
   },
-  filterChipActive: {
-    backgroundColor: theme.colors.primary,
-    borderColor: theme.colors.primary,
-  },
-  filterChipFavorite: {
-    backgroundColor: "#FCE4EC",
-    borderColor: "#F06292",
-  },
-  filterChipText: {
-    fontSize: theme.fontSize.sm,
-    color: theme.colors.textPrimary,
-    fontWeight: theme.fontWeight.medium,
-  },
-  content: {
+  tabItem: {
     flex: 1,
-    paddingHorizontal: theme.spacing.xl,
+    paddingVertical: 14,
+    alignItems: "center",
+    borderBottomWidth: 3,
+    borderBottomColor: "transparent",
   },
-  countText: {
-    fontSize: theme.fontSize.sm,
+  tabItemActive: {
+    borderBottomColor: theme.colors.primary,
+  },
+  tabItemText: {
+    fontSize: 14,
     color: theme.colors.textSecondary,
-    textAlign: "right",
-    marginTop: theme.spacing.md,
-    marginBottom: theme.spacing.sm,
+    fontWeight: "500",
   },
+  tabItemTextActive: {
+    color: theme.colors.primary,
+    fontWeight: "bold",
+  },
+  list: { padding: theme.spacing.xl, paddingBottom: 60 },
   nameCard: {
     backgroundColor: theme.colors.white,
     borderRadius: theme.borderRadius.xl,
@@ -267,70 +249,85 @@ const styles = StyleSheet.create({
     marginBottom: theme.spacing.md,
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "space-between",
     ...theme.shadows.sm,
+  },
+  letterBox: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: theme.colors.primaryLight,
+    justifyContent: "center",
+    alignItems: "center",
+    marginLeft: theme.spacing.md,
+  },
+  letter: {
+    fontSize: 22,
+    fontWeight: "bold",
+    color: theme.colors.primary,
   },
   nameLeft: {
     flex: 1,
     alignItems: "flex-end",
   },
   nameAr: {
-    fontSize: theme.fontSize["2xl"],
-    fontWeight: theme.fontWeight.bold,
-    color: theme.colors.primary,
+    fontSize: theme.fontSize.xl,
+    fontWeight: "bold",
+    color: theme.colors.textPrimary,
     marginBottom: 2,
   },
   nameLatin: {
-    fontSize: theme.fontSize.sm,
+    fontSize: 12,
     color: theme.colors.textSecondary,
-    marginBottom: theme.spacing.xs,
+    marginBottom: 4,
   },
   nameMeaning: {
-    fontSize: theme.fontSize.sm,
+    fontSize: 13,
     color: theme.colors.textPrimary,
-    marginBottom: theme.spacing.sm,
     textAlign: "right",
+    lineHeight: 18,
   },
   tagRow: {
     flexDirection: "row",
-    gap: theme.spacing.xs,
+    gap: 6,
+    marginTop: 8,
   },
   originTag: {
-    backgroundColor: theme.colors.primaryLight,
+    backgroundColor: theme.colors.gray100,
     paddingVertical: 2,
-    paddingHorizontal: theme.spacing.sm,
-    borderRadius: theme.borderRadius.md,
+    paddingHorizontal: 8,
+    borderRadius: 4,
   },
   originTagText: {
-    fontSize: theme.fontSize.xs,
-    color: theme.colors.primary,
+    fontSize: 10,
+    color: theme.colors.textSecondary,
   },
   genderTag: {
     paddingVertical: 2,
-    paddingHorizontal: theme.spacing.sm,
-    borderRadius: theme.borderRadius.md,
+    paddingHorizontal: 8,
+    borderRadius: 4,
   },
   genderTagText: {
-    fontSize: theme.fontSize.xs,
-    fontWeight: theme.fontWeight.medium,
+    fontSize: 10,
+    fontWeight: "600",
   },
   heartButton: {
-    padding: theme.spacing.sm,
-    marginLeft: theme.spacing.md,
+    padding: 8,
   },
   heartIcon: {
-    fontSize: 28,
+    fontSize: 24,
   },
+  loader: { flex: 1, justifyContent: "center", alignItems: "center" },
   emptyState: {
     alignItems: "center",
-    paddingVertical: theme.spacing["3xl"],
+    paddingVertical: 60,
   },
   emptyEmoji: {
     fontSize: 60,
-    marginBottom: theme.spacing.md,
+    marginBottom: 16,
   },
   emptyText: {
-    fontSize: theme.fontSize.base,
+    fontSize: 15,
     color: theme.colors.textSecondary,
+    textAlign: "center",
   },
 });

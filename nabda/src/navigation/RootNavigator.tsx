@@ -47,12 +47,17 @@ import HospitalBagScreen from "../screens/birthprep/HospitalBagScreen";
 // ── Medical Record ─────────────────────────────────────────────────────────
 import MedicalRecordScreen from "../screens/medical/MedicalRecordScreen";
 import MedicalRecordsScreen from "../screens/medical/MedicalRecordsScreen"; // measurements + charts
+import AddReadingScreen from "../screens/medical/AddReadingScreen";
+import AddLabResultScreen from "../screens/medical/AddLabResultScreen";
+import AddUltrasoundScreen from "../screens/medical/AddUltrasoundScreen";
 
 // ── Wellness ───────────────────────────────────────────────────────────────
 import WellnessScreen from "../screens/wellness/WellnessScreen";
 import BabyNamesScreen from "../screens/wellness/BabyNamesScreen";
 import StoriesScreen from "../screens/wellness/StoriesScreen";
 import GamesScreen from "../screens/wellness/GamesScreen";
+import PuzzleGameScreen from "../screens/wellness/PuzzleGameScreen";
+import LuckyBoxScreen from "../screens/wellness/LuckyBoxScreen";
 import NurseryScreen from "../screens/wellness/NurseryScreen";
 import BeautyCareScreen from "../screens/wellness/BeautyCareScreen";
 import RelationshipScreen from "../screens/wellness/RelationshipScreen";
@@ -122,6 +127,9 @@ export type RootStackParamList = {
   LabResults: undefined;
   Ultrasound: undefined;
   ExportPDF: undefined;
+  AddReading: { type: "bp" | "sugar" | "weight" };
+  AddLabResult: undefined;
+  AddUltrasound: undefined;
   // Wellness
   Wellness: undefined;
   BabyNames: undefined;
@@ -267,13 +275,16 @@ export default function RootNavigator() {
             <Stack.Screen name="LabResults" component={MeasurementsScreen} />
             <Stack.Screen name="Ultrasound" component={MeasurementsScreen} />
             <Stack.Screen name="ExportPDF" component={MeasurementsScreen} />
+            <Stack.Screen name="AddReading" component={AddReadingScreen} />
+            <Stack.Screen name="AddLabResult" component={AddLabResultScreen} />
+            <Stack.Screen name="AddUltrasound" component={AddUltrasoundScreen} />
 
             {/* Wellness */}
             <Stack.Screen name="Wellness" component={WellnessScreen} />
             <Stack.Screen name="BabyNames" component={BabyNamesScreen} />
             <Stack.Screen name="Stories" component={StoriesScreen} />
             <Stack.Screen name="Games" component={GamesScreen} />
-            <Stack.Screen name="PuzzleGame" component={VoiceRecorderScreen} />
+            <Stack.Screen name="PuzzleGame" component={PuzzleGameScreen} />
             <Stack.Screen name="LuckyBox" component={LuckyBoxScreen} />
             <Stack.Screen name="Nursery" component={NurseryScreen} />
             <Stack.Screen name="BeautyCare" component={BeautyCareScreen} />
