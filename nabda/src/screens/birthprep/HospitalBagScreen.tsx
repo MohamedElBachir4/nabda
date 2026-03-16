@@ -8,28 +8,28 @@ type P = { navigation: StackNavigationProp<RootStackParamList, "HospitalBag"> };
 
 type ChecklistItem = { label: string; checked: boolean };
 
-const MOM_BAG: ChecklistItem[] = [
-  { label: "بطاقة الهوية + دفتر الصحة", checked: false },
-  { label: "ملابس مريحة زائدة", checked: false },
-  { label: "الأدوات الشخصية والنظافة", checked: false },
-  { label: "شاحن الهاتف", checked: false },
-  { label: "نعال", checked: false },
-  { label: "وجبات خفيفة وماء", checked: false },
-  { label: "نسخة خطة الولادة", checked: false },
+const MOM_BAG_INIT: ChecklistItem[] = [
+  { label: "بطاقة الهوية + وثائق طبية 💳", checked: false },
+  { label: "قميص رضاعة مريح (Hama) 👗", checked: false },
+  { label: "أدوات النظافة (فرشاة، صابون) 🧼", checked: false },
+  { label: "شاحن الهاتف 🔌", checked: false },
+  { label: "نعال ومناشف 🧼", checked: false },
+  { label: "ملابس داخلية للاستخدام الواحد 🩲", checked: false },
+  { label: "فوط صحية كبيرة جداً 🧴", checked: false },
 ];
 
-const BABY_BAG: ChecklistItem[] = [
-  { label: "3-5 قطع ملابس المولود", checked: false },
-  { label: "حفاضات ومناديل", checked: false },
-  { label: "بطانية للتقميط", checked: false },
-  { label: "قبعة وجوارب صغيرة", checked: false },
-  { label: "أدوات النظافة للمولود", checked: false },
-  { label: "مقعد السيارة", checked: false },
+const BABY_BAG_INIT: ChecklistItem[] = [
+  { label: "3-5 طقم ملابس كامل للمولود 👶", checked: false },
+  { label: "حفاضات (مقاس 0-1) ومناديل 🧷", checked: false },
+  { label: "بطانية دافئة للتقميط 🧶", checked: false },
+  { label: "قبعة وجوارب صغيرة 🧢", checked: false },
+  { label: "كرسي السيارة (Car Seat) 🚗", checked: false },
+  { label: "منشفة صغيرة وناعمة 🧼", checked: false },
 ];
 
 export default function HospitalBagScreen({ navigation }: P) {
-  const [momItems, setMomItems] = useState(MOM_BAG);
-  const [babyItems, setBabyItems] = useState(BABY_BAG);
+  const [momItems, setMomItems] = useState(MOM_BAG_INIT);
+  const [babyItems, setBabyItems] = useState(BABY_BAG_INIT);
 
   const toggle = (
     list: ChecklistItem[],
