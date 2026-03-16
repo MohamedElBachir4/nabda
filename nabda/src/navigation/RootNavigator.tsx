@@ -35,6 +35,7 @@ import SmartSearchScreen from "../screens/library/SmartSearchScreen";
 import AppointmentsScreen from "../screens/appointments/AppointmentsScreen";
 import AddAppointmentScreen from "../screens/appointments/AddAppointmentScreen";
 import RemindersScreen from "../screens/appointments/RemindersScreen";
+import CalendarScreen from "../screens/appointments/CalendarScreen";
 
 // ── Birth Prep ────────────────────────────────────────────────────────────────
 import BirthPrepScreen from "../screens/birthprep/BirthPrepScreen";
@@ -249,7 +250,7 @@ export default function RootNavigator() {
 
             {/* Appointments */}
             <Stack.Screen name="Appointments" component={AppointmentsScreen} />
-            <Stack.Screen name="CalendarView" component={AddAppointmentScreen} />
+            <Stack.Screen name="CalendarView" component={CalendarScreen} />
             <Stack.Screen name="AddAppointment" component={AddAppointmentScreen} />
             <Stack.Screen name="Reminders" component={RemindersScreen} />
 

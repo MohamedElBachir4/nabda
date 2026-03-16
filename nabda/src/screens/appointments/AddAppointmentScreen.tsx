@@ -1,28 +1,76 @@
 import React, { useState } from "react";
-import { View, Text, TouchableOpacity, ScrollView, StyleSheet, TextInput, Alert } from "react-native";
+import { View, Text, TouchableOpacity, ScrollView, StyleSheet, TextInput, Alert, ActivityIndicator, Platform } from "react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
+import DateTimePicker from "@react-native-community/datetimepicker";
+import { useAppointments } from "../../hooks/useAppointments";
+import { useAuth } from "../../hooks/useAuth";
+import { format } from "date-fns";
+import { ar } from "date-fns/locale";
 
 type P = { navigation: StackNavigationProp<RootStackParamList, "AddAppointment"> };
-type ApptType = "visit" | "lab" | "medication" | "vaccine";
+type ApptType = "visit" | "test" | "medication" | "vaccine";
 
 export default function AddAppointmentScreen({ navigation }: P) {
+  const { user } = useAuth();
+  const { addAppointment } = useAppointments(user);
+  
   const [title, setTitle] = useState("");
   const [type, setType] = useState<ApptType>("visit");
-  const [reminder, setReminder] = useState<"1h" | "3h" | "24h">("3h");
+  const [date, setDate] = useState(new Date());
+  const [showDatePicker, setShowDatePicker] = useState(false);
+  const [showTimePicker, setShowTimePicker] = useState(false);
+  const [description, setDescription] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const TYPE_OPTIONS: { key: ApptType; label: string; icon: string }[] = [
     { key: "visit", label: "زيارة طبية", icon: "🩺" },
-    { key: "lab", label: "تحليل", icon: "🧪" },
+    { key: "test", label: "تحليل", icon: "🧪" },
     { key: "medication", label: "دواء", icon: "💊" },
     { key: "vaccine", label: "تطعيم", icon: "💉" },
   ];
 
-  const handleSave = () => {
-    if (!title.trim()) { Alert.alert("أضيفي عنوانًا للموعد"); return; }
-    Alert.alert("✅ تم الحفظ", `موعد "${title}" تم إضافته`);
-    navigation.goBack();
+  const handleSave = async () => {
+    if (!title.trim()) { Alert.alert("تنبيه", "أضيفي عنوانًا للموعد"); return; }
+    
+    setLoading(true);
+    try {
+      await addAppointment({
+        title,
+        type,
+        date: date.toISOString(),
+        description: description.trim() || null,
+        completed: false,
+      });
+      Alert.alert("✅ تم الحفظ", `تمت إضافة موعد "${title}" بنجاح`);
+      navigation.goBack();
+    } catch (e) {
+      Alert.alert("خطأ", "فشل حفظ الموعد. يرجى المحاولة لاحقًا");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const onDateChange = (event: any, selectedDate?: Date) => {
+    setShowDatePicker(Platform.OS === "ios");
+    if (selectedDate) {
+      const newDate = new Date(date);
+      newDate.setFullYear(selectedDate.getFullYear());
+      newDate.setMonth(selectedDate.getMonth());
+      newDate.setDate(selectedDate.getDate());
+      setDate(newDate);
+    }
+  };
+
+  const onTimeChange = (event: any, selectedTime?: Date) => {
+    setShowTimePicker(Platform.OS === "ios");
+    if (selectedTime) {
+      const newDate = new Date(date);
+      newDate.setHours(selectedTime.getHours());
+      newDate.setMinutes(selectedTime.getMinutes());
+      setDate(newDate);
+    }
   };
 
   return (
@@ -30,35 +78,75 @@ export default function AddAppointmentScreen({ navigation }: P) {
       <TouchableOpacity onPress={() => navigation.goBack()} style={s.back}>
         <Text style={s.backTxt}>← رجوع</Text>
       </TouchableOpacity>
-      <ScrollView contentContainerStyle={s.content}>
-        <Text style={s.title}>إضافة موعد 📅</Text>
+      <ScrollView contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
+        <Text style={s.title}>إضافة موعد جديد 📅</Text>
 
         <Text style={s.label}>عنوان الموعد</Text>
-        <TextInput style={s.input} placeholder="مثال: زيارة شهر 6" value={title} onChangeText={setTitle} textAlign="right" placeholderTextColor={theme.colors.textLight} />
+        <TextInput 
+          style={s.input} 
+          placeholder="مثال: زيارة الدكتورة سارة" 
+          value={title} 
+          onChangeText={setTitle} 
+          textAlign="right" 
+          placeholderTextColor={theme.colors.textLight} 
+        />
 
         <Text style={s.label}>نوع الموعد</Text>
         <View style={s.typeGrid}>
           {TYPE_OPTIONS.map((opt) => (
-            <TouchableOpacity key={opt.key} style={[s.typeCard, type === opt.key && s.typeCardActive]} onPress={() => setType(opt.key)}>
+            <TouchableOpacity 
+              key={opt.key} 
+              style={[s.typeCard, type === opt.key && s.typeCardActive]} 
+              onPress={() => setType(opt.key)}
+            >
               <Text style={s.typeIcon}>{opt.icon}</Text>
               <Text style={[s.typeLabel, type === opt.key && s.typeLabelActive]}>{opt.label}</Text>
             </TouchableOpacity>
           ))}
         </View>
 
-        <Text style={s.label}>التذكير</Text>
-        <View style={s.reminderRow}>
-          {(["1h", "3h", "24h"] as const).map((r) => (
-            <TouchableOpacity key={r} style={[s.reminderBtn, reminder === r && s.reminderBtnActive]} onPress={() => setReminder(r)}>
-              <Text style={[s.reminderTxt, reminder === r && s.reminderTxtActive]}>{r === "1h" ? "ساعة" : r === "3h" ? "3 ساعات" : "يوم"}</Text>
-            </TouchableOpacity>
-          ))}
+        <Text style={s.label}>التوقيـت</Text>
+        <View style={s.dateTimeRow}>
+          <TouchableOpacity style={s.dateTimeBtn} onPress={() => setShowDatePicker(true)}>
+            <Text style={s.dateTimeTxt}>{format(date, "yyyy/MM/dd")}</Text>
+            <Text style={s.dateTimeLabel}>التاريخ</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={s.dateTimeBtn} onPress={() => setShowTimePicker(true)}>
+            <Text style={s.dateTimeTxt}>{format(date, "HH:mm")}</Text>
+            <Text style={s.dateTimeLabel}>الوقت</Text>
+          </TouchableOpacity>
         </View>
 
-        <TouchableOpacity style={s.saveBtn} onPress={handleSave}>
-          <Text style={s.saveTxt}>💾 حفظ الموعد</Text>
+        {showDatePicker && (
+          <DateTimePicker value={date} mode="date" display="default" onChange={onDateChange} />
+        )}
+        {showTimePicker && (
+          <DateTimePicker value={date} mode="time" display="default" onChange={onTimeChange} />
+        )}
+
+        <Text style={s.label}>ملاحظات إضافية (اختياري)</Text>
+        <TextInput 
+          style={[s.input, { height: 100, textAlignVertical: "top" }]} 
+          placeholder="أي تفاصيل أخرى..." 
+          value={description} 
+          onChangeText={setDescription} 
+          textAlign="right" 
+          multiline
+          placeholderTextColor={theme.colors.textLight} 
+        />
+
+        <TouchableOpacity 
+          style={[s.saveBtn, loading && { opacity: 0.7 }]} 
+          onPress={handleSave}
+          disabled={loading}
+        >
+          {loading ? (
+            <ActivityIndicator color="white" />
+          ) : (
+            <Text style={s.saveTxt}>💾 حفظ الموعد</Text>
+          )}
         </TouchableOpacity>
-        <View style={{ height: 40 }} />
+        <View style={{ height: 60 }} />
       </ScrollView>
     </View>
   );
@@ -71,18 +159,17 @@ const s = StyleSheet.create({
   content: { padding: 32 },
   title: { fontSize: 22, fontWeight: "700", color: theme.colors.textPrimary, textAlign: "right", marginBottom: 24 },
   label: { fontSize: 14, fontWeight: "600", color: theme.colors.textSecondary, textAlign: "right", marginBottom: 8, marginTop: 18 },
-  input: { backgroundColor: theme.colors.white, borderRadius: 14, borderWidth: 0.5, borderColor: theme.colors.cardBorder, padding: 16, fontSize: 16, color: theme.colors.textPrimary },
+  input: { backgroundColor: theme.colors.white, borderRadius: 16, borderWidth: 0.5, borderColor: theme.colors.cardBorder, padding: 16, fontSize: 16, color: theme.colors.textPrimary, ...theme.shadows.sm },
   typeGrid: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
-  typeCard: { flex: 1, minWidth: "45%", backgroundColor: theme.colors.white, borderRadius: 14, borderWidth: 0.5, borderColor: theme.colors.cardBorder, padding: 16, alignItems: "center" },
+  typeCard: { flex: 1, minWidth: "45%", backgroundColor: theme.colors.white, borderRadius: 16, borderWidth: 0.5, borderColor: theme.colors.cardBorder, padding: 16, alignItems: "center", ...theme.shadows.sm },
   typeCardActive: { backgroundColor: theme.colors.primaryLight, borderColor: theme.colors.primary },
   typeIcon: { fontSize: 28, marginBottom: 6 },
   typeLabel: { fontSize: 13, color: theme.colors.textPrimary, fontWeight: "500" },
   typeLabelActive: { color: theme.colors.primary, fontWeight: "700" },
-  reminderRow: { flexDirection: "row", gap: 10 },
-  reminderBtn: { flex: 1, backgroundColor: theme.colors.white, borderRadius: 12, borderWidth: 0.5, borderColor: theme.colors.cardBorder, paddingVertical: 14, alignItems: "center" },
-  reminderBtnActive: { backgroundColor: theme.colors.primaryLight, borderColor: theme.colors.primary },
-  reminderTxt: { fontSize: 14, color: theme.colors.textPrimary },
-  reminderTxtActive: { color: theme.colors.primary, fontWeight: "700" },
-  saveBtn: { marginTop: 32, backgroundColor: theme.colors.primary, borderRadius: 16, paddingVertical: 18, alignItems: "center", shadowColor: theme.colors.rose, shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.3, shadowRadius: 12, elevation: 6 },
+  dateTimeRow: { flexDirection: "row", gap: 12 },
+  dateTimeBtn: { flex: 1, backgroundColor: theme.colors.white, borderRadius: 16, padding: 16, alignItems: "center", ...theme.shadows.sm, borderWidth: 0.5, borderColor: theme.colors.cardBorder },
+  dateTimeLabel: { fontSize: 11, color: theme.colors.textLight, marginTop: 4 },
+  dateTimeTxt: { fontSize: 16, color: theme.colors.textPrimary, fontWeight: "600" },
+  saveBtn: { marginTop: 32, backgroundColor: theme.colors.primary, borderRadius: 18, paddingVertical: 18, alignItems: "center", ...theme.shadows.lg },
   saveTxt: { color: "white", fontSize: 16, fontWeight: "700" },
 });
