@@ -75,20 +75,20 @@ export interface MedicalRecords {
 
 export interface JournalEntry {
   id: string;
-  date: Date;
+  date: string; // ISO string
   week: number;
   text: string;
-  mood: "happy" | "neutral" | "sad" | "anxious" | "excited";
-  images: string[];
-  voiceRecording?: string;
+  mood: "happy" | "sad" | "tired" | "anxious" | "loved" | null;
+  image_url?: string | null;
+  voice_url?: string | null;
 }
 
 export interface BabyMessage {
   id: string;
-  date: Date;
+  date: string; // ISO string
   week: number;
   message: string;
-  voiceRecording?: string;
+  voice_url?: string | null;
 }
 
 export interface Journal {

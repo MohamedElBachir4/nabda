@@ -41,6 +41,13 @@ export default function BabyCareScreen({ navigation }: Props) {
           color: theme.colors.secondary,
           onPress: () => navigation.navigate("Vaccines"),
         },
+        {
+          icon: "📝",
+          label: "سجل الرعاية",
+          subtitle: "حفاضات، استحمام، نوم",
+          color: theme.colors.peach,
+          onPress: () => navigation.navigate("BabyCareLogs"),
+        },
       ]}
     />
   );

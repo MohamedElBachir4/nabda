@@ -86,6 +86,7 @@ export default function OnboardingScreen({ navigation }: Props) {
         weight: weight ? parseFloat(weight) : undefined,
         height: height ? parseFloat(height) : undefined,
         medical_conditions: conditions,
+        onboarding_completed: true,
       });
 
       navigation.navigate("Dashboard");

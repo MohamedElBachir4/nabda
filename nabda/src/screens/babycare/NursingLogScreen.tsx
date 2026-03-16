@@ -12,31 +12,43 @@ import { theme } from "../../constants/theme";
 import { format } from "date-fns";
 import { ar } from "date-fns/locale";
 
+import { useNursingLog, NursingSession } from "../../hooks/useNursingLog";
+import { useAuth } from "../../hooks/useAuth";
+
 type NursingLogNavigationProp = StackNavigationProp<RootStackParamList, "NursingLog">;
 interface Props { navigation: NursingLogNavigationProp; }
 
-interface Session { time: Date; duration: number }
-
 export default function NursingLogScreen({ navigation }: Props) {
-  const [sessions, setSessions] = useState<Session[]>([]);
+  const { logs, loading, addLog, deleteLog } = useNursingLog();
   const [isActive, setIsActive] = useState(false);
   const [startTime, setStartTime] = useState<Date | null>(null);
+  const [selectedSide, setSelectedSide] = useState<"left" | "right" | "both">("both");
 
-  const handleLog = () => {
+  const handleLog = async () => {
     if (!isActive) {
       setStartTime(new Date());
       setIsActive(true);
     } else {
       if (startTime) {
-        const duration = Math.round((Date.now() - startTime.getTime()) / 60000);
-        setSessions((prev) => [{ time: startTime, duration: Math.max(1, duration) }, ...prev]);
+        const now = new Date();
+        const duration = Math.round((now.getTime() - startTime.getTime()) / 60000);
+        await addLog(startTime, Math.max(1, duration), selectedSide);
       }
       setIsActive(false);
       setStartTime(null);
     }
   };
 
-  const formatTime = (d: Date) => format(d, "h:mm a", { locale: ar });
+  const formatTime = (isoString: string) => {
+    const d = new Date(isoString);
+    return format(d, "h:mm a", { locale: ar });
+  };
+
+  const todayLogs = logs.filter(log => {
+    const logDate = new Date(log.started_at);
+    const today = new Date();
+    return logDate.toDateString() === today.toDateString();
+  });
 
   return (
     <View style={styles.container}>
@@ -45,7 +57,28 @@ export default function NursingLogScreen({ navigation }: Props) {
       </TouchableOpacity>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <Text style={styles.title}>سجل الرضاعة اليومي 📋</Text>
+        <Text style={styles.title}>سجل الرضاعة 🍼</Text>
+
+        {/* Side Selector */}
+        <View style={styles.sideSelector}>
+          {(["left", "right", "both"] as const).map((side) => (
+            <TouchableOpacity
+              key={side}
+              style={[
+                styles.sideButton,
+                selectedSide === side && styles.sideButtonActive,
+              ]}
+              onPress={() => setSelectedSide(side)}
+            >
+              <Text style={[
+                styles.sideButtonText,
+                selectedSide === side && styles.sideButtonTextActive
+              ]}>
+                {side === "left" ? "يسار" : side === "right" ? "يمين" : "كلاهما"}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </View>
 
         {/* Big log button */}
         <TouchableOpacity style={[styles.logButton, isActive && styles.logButtonActive]} onPress={handleLog} activeOpacity={0.82}>
@@ -58,21 +91,28 @@ export default function NursingLogScreen({ navigation }: Props) {
 
         {/* Today count */}
         <View style={styles.countCard}>
-          <Text style={styles.countNumber}>{sessions.length}</Text>
+          <Text style={styles.countNumber}>{todayLogs.length}</Text>
           <Text style={styles.countLabel}>رضعات اليوم</Text>
         </View>
 
         {/* Sessions list */}
-        {sessions.length === 0 ? (
+        {loading ? (
+          <Text style={styles.loadingText}>جاري التحميل...</Text>
+        ) : logs.length === 0 ? (
           <View style={styles.emptyState}>
             <Text style={styles.emptyEmoji}>🤱</Text>
-            <Text style={styles.emptyText}>لا توجد جلسات مسجلة اليوم بعد</Text>
+            <Text style={styles.emptyText}>لا توجد جلسات مسجلة بعد</Text>
           </View>
         ) : (
-          sessions.map((s, i) => (
-            <View key={i} style={styles.sessionRow}>
-              <Text style={styles.sessionDur}>{s.duration} دقيقة</Text>
-              <Text style={styles.sessionTime}>{formatTime(s.time)}</Text>
+          logs.map((s) => (
+            <View key={s.id} style={styles.sessionRow}>
+              <TouchableOpacity onPress={() => deleteLog(s.id)}>
+                <Text style={{ color: theme.colors.rose, fontSize: 12 }}>حذف</Text>
+              </TouchableOpacity>
+              <View style={{ alignItems: "flex-end" }}>
+                <Text style={styles.sessionDur}>{s.duration_minutes} دقيقة ({s.side === "left" ? "يسار" : s.side === "right" ? "يمين" : "كلاهما"})</Text>
+                <Text style={styles.sessionTime}>{formatTime(s.started_at)}</Text>
+              </View>
             </View>
           ))
         )}
@@ -144,4 +184,10 @@ const styles = StyleSheet.create({
     marginTop: theme.spacing.md,
   },
   reminderText: { fontSize: theme.fontSize.sm, color: theme.colors.primaryDark, textAlign: "right", lineHeight: 22 },
+  sideSelector: { flexDirection: "row", justifyContent: "space-between", marginBottom: theme.spacing.lg },
+  sideButton: { flex: 1, backgroundColor: theme.colors.white, padding: theme.spacing.md, borderRadius: 12, borderWidth: 1, borderColor: theme.colors.cardBorder, marginHorizontal: 4, alignItems: "center" },
+  sideButtonActive: { backgroundColor: theme.colors.rose, borderColor: theme.colors.rose },
+  sideButtonText: { fontSize: 13, color: theme.colors.textPrimary, fontWeight: theme.fontWeight.semiBold },
+  sideButtonTextActive: { color: theme.colors.white },
+  loadingText: { textAlign: "center", color: theme.colors.textSecondary, marginVertical: 20 },
 });

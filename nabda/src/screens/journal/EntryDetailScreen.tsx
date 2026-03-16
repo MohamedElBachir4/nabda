@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -6,17 +6,20 @@ import {
   ScrollView,
   TouchableOpacity,
   Share,
+  Image,
   Alert,
+  ActivityIndicator,
 } from "react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RouteProp } from "@react-navigation/native";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
-import { useAppSelector, useAppDispatch } from "../../hooks/useRedux";
-import { deleteEntry, deleteBabyMessage } from "../../store/slices/journalSlice";
+import { useAuth } from "../../hooks/useAuth";
+import { useJournal } from "../../hooks/useJournal";
 import { getMoodByType } from "../../data/journalData";
 import { format } from "date-fns";
 import { ar } from "date-fns/locale";
+import { Audio } from "expo-av";
 
 type EntryDetailScreenNavigationProp = StackNavigationProp<
   RootStackParamList,
@@ -31,15 +34,54 @@ interface Props {
 
 export default function EntryDetailScreen({ navigation, route }: Props) {
   const { entryId, isLetter = false } = route.params;
-  const dispatch = useAppDispatch();
-  const entries = useAppSelector((state) => state.journal.entries);
-  const babyMessages = useAppSelector((state) => state.journal.babyMessages);
+  const { user } = useAuth();
+  const { entries, letters, deleteEntry, deleteLetter } = useJournal(user);
+  const [sound, setSound] = useState<Audio.Sound | null>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   const found = isLetter
-    ? babyMessages.find((m) => m.id === entryId)
+    ? letters.find((m) => m.id === entryId)
     : entries.find((e) => e.id === entryId);
 
-  const formatDate = (date: Date | string) => {
+  useEffect(() => {
+    return sound
+      ? () => {
+          sound.unloadAsync();
+        }
+      : undefined;
+  }, [sound]);
+
+  const playVoice = async (url: string) => {
+    try {
+      if (sound) {
+        if (isPlaying) {
+          await sound.pauseAsync();
+          setIsPlaying(false);
+        } else {
+          await sound.playAsync();
+          setIsPlaying(true);
+        }
+        return;
+      }
+
+      const { sound: newSound } = await Audio.Sound.createAsync(
+        { uri: url },
+        { shouldPlay: true }
+      );
+      setSound(newSound);
+      setIsPlaying(true);
+      newSound.setOnPlaybackStatusUpdate((status) => {
+        if ("didJustFinish" in status && status.didJustFinish) {
+          setIsPlaying(false);
+          newSound.setPositionAsync(0);
+        }
+      });
+    } catch (e) {
+      console.error("Audio error:", e);
+    }
+  };
+
+  const formatDate = (date: string) => {
     try {
       return format(new Date(date), "EEEE d MMMM yyyy", { locale: ar });
     } catch {
@@ -50,8 +92,8 @@ export default function EntryDetailScreen({ navigation, route }: Props) {
   const handleShare = async () => {
     if (!found) return;
     const text = isLetter
-      ? `رسالة لطفلي — ${formatDate((found as any).date)}\n\n${"message" in found ? found.message : ""}`
-      : `يومياتي — ${formatDate((found as any).date)}\n\n${"text" in found ? found.text : ""}`;
+      ? `رسالة لطفلي — ${formatDate(found.date)}\n\n${(found as any).message}`
+      : `يومياتي — ${formatDate(found.date)}\n\n${(found as any).text}`;
     try {
       await Share.share({ message: text });
     } catch (e) {
@@ -68,11 +110,11 @@ export default function EntryDetailScreen({ navigation, route }: Props) {
         {
           text: "حذف",
           style: "destructive",
-          onPress: () => {
+          onPress: async () => {
             if (isLetter) {
-              dispatch(deleteBabyMessage(entryId));
+              await deleteLetter(entryId);
             } else {
-              dispatch(deleteEntry(entryId));
+              await deleteEntry(entryId);
             }
             navigation.goBack();
           },
@@ -84,18 +126,22 @@ export default function EntryDetailScreen({ navigation, route }: Props) {
   if (!found) {
     return (
       <View style={styles.container}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <Text style={styles.backText}>← رجوع</Text>
-        </TouchableOpacity>
-        <Text style={styles.notFoundText}>لا توجد مذكرة بهذا المعرف</Text>
+        <View style={styles.header}>
+          <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
+            <Text style={styles.backText}>← رجوع</Text>
+          </TouchableOpacity>
+        </View>
+        <View style={styles.notFoundContainer}>
+          <ActivityIndicator size="large" color={theme.colors.primary} />
+          <Text style={styles.notFoundText}>جاري البحث عن المذكرة...</Text>
+        </View>
       </View>
     );
   }
 
-  const entryText = "text" in found ? found.text : "";
-  const letterMessage = "message" in found ? found.message : "";
-  const displayText = isLetter ? letterMessage : entryText;
-  const mood = !isLetter && "mood" in found ? getMoodByType((found as any).mood) : null;
+  const mood = (!isLetter && "mood" in found && found.mood) ? getMoodByType(found.mood as any) : null;
+  const image_url = "image_url" in found ? (found as any).image_url : null;
+  const voice_url = found.voice_url;
 
   return (
     <View style={styles.container}>
@@ -113,11 +159,11 @@ export default function EntryDetailScreen({ navigation, route }: Props) {
         <View style={styles.metaRow}>
           {isLetter && <Text style={styles.letterBadge}>💌 رسالة لطفلي</Text>}
           <Text style={styles.dateText}>
-            {"date" in found ? formatDate((found as any).date) : ""}
+            {formatDate(found.date)}
           </Text>
-          {(found as any).week > 0 && (
+          {found.week > 0 && (
             <Text style={styles.weekText}>
-              الأسبوع {(found as any).week}
+              الأسبوع {found.week}
             </Text>
           )}
         </View>
@@ -130,13 +176,32 @@ export default function EntryDetailScreen({ navigation, route }: Props) {
           </View>
         )}
 
+        {/* Media */}
+        {image_url && (
+          <Image source={{ uri: image_url }} style={styles.mainImage} />
+        )}
+
+        {voice_url && (
+          <TouchableOpacity 
+            style={styles.voicePlayer} 
+            onPress={() => playVoice(voice_url)}
+          >
+            <Text style={styles.voiceIcon}>{isPlaying ? "⏸️" : "▶️"}</Text>
+            <Text style={styles.voiceText}>
+              {isPlaying ? "جاري التشغيل..." : "تشغيل الملاحظة الصوتية"}
+            </Text>
+          </TouchableOpacity>
+        )}
+
         {/* Letter salutation */}
         {isLetter && (
           <Text style={styles.letterSalutation}>طفلي الحبيب،</Text>
         )}
 
         {/* Main text */}
-        <Text style={styles.entryText}>{displayText}</Text>
+        <Text style={styles.entryText}>
+          {isLetter ? (found as any).message : (found as any).text}
+        </Text>
 
         {/* Delete button */}
         <TouchableOpacity style={styles.deleteButton} onPress={handleDelete} activeOpacity={0.8}>
@@ -193,6 +258,26 @@ const styles = StyleSheet.create({
   },
   moodDisplayEmoji: { fontSize: 20 },
   moodDisplayLabel: { fontSize: theme.fontSize.sm, color: theme.colors.primary },
+  mainImage: {
+    width: "100%",
+    height: 300,
+    borderRadius: 20,
+    marginBottom: theme.spacing.lg,
+    backgroundColor: theme.colors.gray100,
+  },
+  voicePlayer: {
+    flexDirection: "row-reverse",
+    backgroundColor: theme.colors.primaryLight,
+    padding: theme.spacing.md,
+    borderRadius: 16,
+    alignItems: "center",
+    gap: 12,
+    marginBottom: theme.spacing.lg,
+    borderWidth: 1,
+    borderColor: theme.colors.primary,
+  },
+  voiceIcon: { fontSize: 24 },
+  voiceText: { color: theme.colors.primary, fontWeight: "bold", fontSize: 14 },
   letterSalutation: {
     fontSize: theme.fontSize.lg,
     fontWeight: theme.fontWeight.semiBold,
@@ -224,9 +309,10 @@ const styles = StyleSheet.create({
     fontSize: theme.fontSize.sm,
     fontWeight: theme.fontWeight.medium,
   },
+  notFoundContainer: { flex: 1, justifyContent: "center", alignItems: "center", padding: 40 },
   notFoundText: {
     textAlign: "center",
-    marginTop: 100,
+    marginTop: 20,
     color: theme.colors.textSecondary,
     fontSize: theme.fontSize.base,
   },

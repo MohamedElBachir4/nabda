@@ -46,7 +46,7 @@ import HospitalBagScreen from "../screens/birthprep/HospitalBagScreen";
 
 // ── Medical Record ─────────────────────────────────────────────────────────
 import MedicalRecordScreen from "../screens/medical/MedicalRecordScreen";
-import MedicalRecordsScreen from "../screens/medical/MedicalRecordsScreen"; // measurements + charts
+import MedicalRecordsScreen from "../screens/medical/MedicalRecordsScreen";
 import AddReadingScreen from "../screens/medical/AddReadingScreen";
 import AddLabResultScreen from "../screens/medical/AddLabResultScreen";
 import AddUltrasoundScreen from "../screens/medical/AddUltrasoundScreen";
@@ -76,6 +76,7 @@ import BreastfeedingScreen from "../screens/postpartum/BreastfeedingScreen";
 import NursingLogScreen from "../screens/babycare/NursingLogScreen";
 import FirstDaysScreen from "../screens/babycare/FirstDaysScreen";
 import PostpartumCareScreen from "../screens/babycare/PostpartumCareScreen";
+import BabyCareLogsScreen from "../screens/babycare/BabyCareLogsScreen";
 
 // ── Postpartum ──────────────────────────────────────────────────────────────
 import PhysicalRecoveryScreen from "../screens/postpartum/PhysicalRecoveryScreen";
@@ -155,6 +156,7 @@ export type RootStackParamList = {
   Vaccines: undefined;
   PostpartumCare: undefined;
   PostpartumVisits: undefined;
+  BabyCareLogs: undefined;
   // Postpartum sub-screens
   Postpartum: undefined;
   PhysicalRecovery: undefined;
@@ -177,9 +179,10 @@ function MeasurementsScreen(props: any) {
 }
 
 export default function RootNavigator() {
-  const { session, loading } = useAuth();
+  const { session, user, loading } = useAuth();
+  const { profile, loading: profileLoading } = useProfile(user ?? null);
 
-  if (loading) {
+  if (loading || profileLoading) {
     return (
       <View style={{ flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: "#FDF6EC" }}>
         <ActivityIndicator size="large" color="#E8889A" />
@@ -187,10 +190,8 @@ export default function RootNavigator() {
     );
   }
 
-  const isLoggedIn = !!session;
-  // For now, if logged in, we show Dashboard. 
-  // In a real app, we might check if profile. LMP_date is set to decide Onboarding vs Dashboard.
-  // But SignUp already prompts for LMP, so usually isLoggedIn means Onboarding is done or in progress.
+  const isLoggedIn = !!user;
+  const isOnboarded = profile?.onboarding_completed;
 
   return (
     <NavigationContainer>
@@ -205,13 +206,13 @@ export default function RootNavigator() {
         {!isLoggedIn ? (
           <>
             <Stack.Screen name="SignIn" component={SignInScreen} />
-            {/* Legacy Welcome/Onboarding could be here if user hasn't set LMP via signup */}
             <Stack.Screen name="Welcome" component={WelcomeScreen} />
             <Stack.Screen name="Onboarding" component={OnboardingScreen} />
           </>
+        ) : !isOnboarded ? (
+          <Stack.Screen name="Onboarding" component={OnboardingScreen} />
         ) : (
           <>
-            {/* Dashboard */}
             <Stack.Screen name="Dashboard" component={DashboardScreen} />
 
             {/* Tracking */}
@@ -306,6 +307,7 @@ export default function RootNavigator() {
             <Stack.Screen name="PostpartumCare" component={PostpartumCareScreen} />
             <Stack.Screen name="Vaccines" component={VisitScheduleScreen} />
             <Stack.Screen name="PostpartumVisits" component={VisitScheduleScreen} />
+            <Stack.Screen name="BabyCareLogs" component={BabyCareLogsScreen} />
 
             {/* Postpartum sub-screens */}
             <Stack.Screen name="PhysicalRecovery" component={PhysicalRecoveryScreen} />
@@ -412,35 +414,4 @@ const ms = StyleSheet.create({
   truthText: { fontSize: 16, color: "#2E7D32", textAlign: "right", lineHeight: 26, fontWeight: "500" },
   sourceLabel: { fontSize: 11, color: colors.textLight, textAlign: "left", marginTop: 12 },
 });
-
-function LuckyBoxScreen({ navigation }: { navigation: any }) {
-  const messages = [
-    "🌟 أنتِ أقوى مما تتخيلين",
-    "🌸 كل يوم تقتربين أكثر من لقائه",
-    "❤️ حبك لطفلك يبدأ الآن، قبل أن تريه",
-    "✨ جسمك يصنع معجزة. أنتِ المعجزة",
-    "🌙 كل غثيانة وكل إرهاق هو حب خفي",
-    "🦋 الأم لا تُولد في اليوم الأول — هي تتشكل مع كل لحظة",
-    "💪 تحملتِ الكثير. وستتحملين أكثر. وستكونين بخير",
-  ];
-  const today = new Date().getDay() % messages.length;
-
-  return (
-    <View style={{ flex: 1, backgroundColor: colors.background, paddingTop: 64 }}>
-      <TouchableOpacity onPress={() => navigation.goBack()} style={{ paddingHorizontal: 32, marginBottom: 8 }}>
-        <Text style={{ fontSize: 13, color: colors.textSecondary }}>← رجوع</Text>
-      </TouchableOpacity>
-      <View style={{ flex: 1, justifyContent: "center", alignItems: "center", padding: 32 }}>
-        <Text style={{ fontSize: 80, marginBottom: 24 }}>🎁</Text>
-        <Text style={{ fontSize: 18, fontWeight: "700", color: colors.textPrimary, marginBottom: 16 }}>صندوق الحظ اليومي</Text>
-        <View style={{ backgroundColor: colors.white, borderRadius: 24, borderWidth: 0.5, borderColor: colors.cardBorder, padding: 32, alignItems: "center", shadowColor: "#E8889A", shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.15, shadowRadius: 20, elevation: 8 }}>
-          <Text style={{ fontSize: 20, color: colors.textPrimary, textAlign: "center", lineHeight: 32, fontWeight: "600" }}>
-            {messages[today]}
-          </Text>
-          <Text style={{ marginTop: 16, fontSize: 12, color: colors.textLight }}>تجددت هديتك اليوم ✨</Text>
-        </View>
-      </View>
-    </View>
-  );
-}
 

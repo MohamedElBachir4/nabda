@@ -48,6 +48,7 @@ export function useAuth() {
     medical_conditions: string[];
     is_first_pregnancy: boolean;
     previous_pregnancies: number;
+    onboarding_completed: boolean;
   }>) => {
     if (!user) throw new Error("Not authenticated");
     const { error } = await supabase.from("profiles").update(fields).eq("id", user.id);

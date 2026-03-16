@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   View,
   Text,
@@ -6,6 +6,9 @@ import {
   ScrollView,
   TouchableOpacity,
   TextInput,
+  Image,
+  ActivityIndicator,
+  Alert,
 } from "react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RouteProp } from "@react-navigation/native";
@@ -14,9 +17,9 @@ import { theme } from "../../constants/theme";
 import { useAuth } from "../../hooks/useAuth";
 import { useProfile } from "../../hooks/useProfile";
 import { useJournal } from "../../hooks/useJournal";
-import { ActivityIndicator, Alert } from "react-native";
 import { moods, reflectionPrompts, MoodType } from "../../data/journalData";
-import type { JournalEntry, BabyMessage } from "../../types";
+import * as ImagePicker from "expo-image-picker";
+import { Audio } from "expo-av";
 
 type NewEntryScreenNavigationProp = StackNavigationProp<
   RootStackParamList,
@@ -33,15 +36,60 @@ export default function NewEntryScreen({ navigation, route }: Props) {
   const { isLetter = false } = route.params ?? {};
   const { user } = useAuth();
   const { profile } = useProfile(user);
-  const { addEntry, addLetter } = useJournal(user);
+  const { addEntry, addLetter, uploadFile } = useJournal(user);
   
   const [text, setText] = useState("");
   const [selectedMood, setSelectedMood] = useState<MoodType | null>(null);
   const [showPrompts, setShowPrompts] = useState(false);
-  const [selectedPrompt, setSelectedPrompt] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
-  const canSave = text.trim().length > 0 && !saving;
+  // Media states
+  const [imageUri, setImageUri] = useState<string | null>(null);
+  const [recording, setRecording] = useState<Audio.Recording | null>(null);
+  const [recordingUri, setRecordingUri] = useState<string | null>(null);
+  const [isRecording, setIsRecording] = useState(false);
+
+  const canSave = (text.trim().length > 0 || imageUri || recordingUri) && !saving;
+
+  const pickImage = async () => {
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      allowsEditing: true,
+      quality: 0.7,
+    });
+
+    if (!result.canceled) {
+      setImageUri(result.assets[0].uri);
+    }
+  };
+
+  async function startRecording() {
+    try {
+      const permission = await Audio.requestPermissionsAsync();
+      if (permission.status === "granted") {
+        await Audio.setAudioModeAsync({
+          allowsRecordingIOS: true,
+          playsInSilentModeIOS: true,
+        });
+        const { recording } = await Audio.Recording.createAsync(
+          Audio.RecordingOptionsPresets.HIGH_QUALITY
+        );
+        setRecording(recording);
+        setIsRecording(true);
+      }
+    } catch (err) {
+      console.error("Failed to start recording", err);
+    }
+  }
+
+  async function stopRecording() {
+    if (!recording) return;
+    setIsRecording(false);
+    await recording.stopAndUnloadAsync();
+    const uri = recording.getURI();
+    setRecordingUri(uri);
+    setRecording(null);
+  }
 
   const handleSave = async () => {
     if (!canSave || !user) return;
@@ -49,11 +97,22 @@ export default function NewEntryScreen({ navigation, route }: Props) {
     const week = profile?.current_week ?? 1;
 
     try {
+      let finalImageUrl = null;
+      let finalVoiceUrl = null;
+
+      if (imageUri) {
+        finalImageUrl = await uploadFile("journal_media", imageUri, `photo_${Date.now()}.jpg`);
+      }
+      if (recordingUri) {
+        finalVoiceUrl = await uploadFile("journal_media", recordingUri, `voice_${Date.now()}.m4a`);
+      }
+
       if (isLetter) {
         await addLetter({
           date: new Date().toISOString(),
           week,
           message: text.trim(),
+          voice_url: finalVoiceUrl,
         });
       } else {
         await addEntry({
@@ -61,6 +120,8 @@ export default function NewEntryScreen({ navigation, route }: Props) {
           week,
           text: text.trim(),
           mood: selectedMood ?? "happy",
+          image_url: finalImageUrl,
+          voice_url: finalVoiceUrl,
         });
       }
       navigation.goBack();
@@ -71,7 +132,6 @@ export default function NewEntryScreen({ navigation, route }: Props) {
   };
 
   const usePrompt = (prompt: string) => {
-    setSelectedPrompt(prompt);
     setText((prev) => (prev ? `${prev}\n\n${prompt}\n` : `${prompt}\n`));
     setShowPrompts(false);
   };
@@ -131,16 +191,49 @@ export default function NewEntryScreen({ navigation, route }: Props) {
           </View>
         )}
 
-        {/* Prompt picker */}
-        <TouchableOpacity
-          style={styles.promptButton}
-          onPress={() => setShowPrompts(!showPrompts)}
-          activeOpacity={0.7}
-        >
-          <Text style={styles.promptButtonText}>
-            💡 {showPrompts ? "أغلق الأسئلة" : "استلهمي سؤالًا"}
-          </Text>
-        </TouchableOpacity>
+        {/* Media Buttons */}
+        <View style={styles.mediaButtons}>
+          <TouchableOpacity style={styles.mediaBtn} onPress={pickImage}>
+            <Text style={styles.mediaBtnIcon}>🖼️</Text>
+            <Text style={styles.mediaBtnText}>صورة</Text>
+          </TouchableOpacity>
+          <TouchableOpacity 
+            style={[styles.mediaBtn, isRecording && styles.mediaBtnActive]} 
+            onPress={isRecording ? stopRecording : startRecording}
+          >
+            <Text style={styles.mediaBtnIcon}>{isRecording ? "⏹️" : "🎙️"}</Text>
+            <Text style={styles.mediaBtnText}>{isRecording ? "توقف" : "صوت"}</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.mediaBtn}
+            onPress={() => setShowPrompts(!showPrompts)}
+          >
+            <Text style={styles.mediaBtnIcon}>💡</Text>
+            <Text style={styles.mediaBtnText}>إلهام</Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* Media Previews */}
+        {(imageUri || recordingUri) && (
+          <View style={styles.previews}>
+            {imageUri && (
+              <View style={styles.imagePreviewContainer}>
+                <Image source={{ uri: imageUri }} style={styles.imagePreview} />
+                <TouchableOpacity style={styles.removeMedia} onPress={() => setImageUri(null)}>
+                  <Text style={styles.removeMediaText}>✕</Text>
+                </TouchableOpacity>
+              </View>
+            )}
+            {recordingUri && (
+              <View style={styles.audioPreview}>
+                <Text style={styles.audioPreviewText}>🎙️ ملاحظة صوتية جاهزة</Text>
+                <TouchableOpacity onPress={() => setRecordingUri(null)}>
+                  <Text style={styles.removeMediaText}>✕</Text>
+                </TouchableOpacity>
+              </View>
+            )}
+          </View>
+        )}
 
         {showPrompts && (
           <View style={styles.promptsList}>
@@ -176,7 +269,6 @@ export default function NewEntryScreen({ navigation, route }: Props) {
             textAlign="right"
             textAlignVertical="top"
           />
-          <Text style={styles.charCount}>{text.length} حرف</Text>
         </View>
 
         <View style={{ height: 60 }} />
@@ -209,6 +301,8 @@ const styles = StyleSheet.create({
     paddingVertical: theme.spacing.xs,
     paddingHorizontal: theme.spacing.md,
     borderRadius: theme.borderRadius.lg,
+    minWidth: 60,
+    alignItems: "center",
   },
   saveButtonDisabled: { backgroundColor: theme.colors.gray300 },
   saveText: { color: theme.colors.white, fontWeight: theme.fontWeight.semiBold, fontSize: theme.fontSize.sm },
@@ -242,17 +336,58 @@ const styles = StyleSheet.create({
   moodOptionActive: { backgroundColor: theme.colors.primaryLight },
   moodOptionEmoji: { fontSize: 28 },
   moodOptionLabel: { fontSize: 11, color: theme.colors.textSecondary, marginTop: 2 },
-  promptButton: {
-    backgroundColor: "#FFF8E1",
-    borderRadius: theme.borderRadius.lg,
-    paddingVertical: theme.spacing.sm,
-    paddingHorizontal: theme.spacing.md,
-    alignItems: "center",
-    marginBottom: theme.spacing.md,
-    borderWidth: 1,
-    borderColor: "#FFD54F",
+  mediaButtons: {
+    flexDirection: "row-reverse",
+    gap: 12,
+    marginBottom: 20,
   },
-  promptButtonText: { fontSize: theme.fontSize.sm, color: "#F57F17", fontWeight: theme.fontWeight.medium },
+  mediaBtn: {
+    flex: 1,
+    backgroundColor: "white",
+    borderRadius: 16,
+    padding: 12,
+    alignItems: "center",
+    ...theme.shadows.sm,
+    borderWidth: 1,
+    borderColor: theme.colors.cardBorder,
+  },
+  mediaBtnActive: {
+    borderColor: theme.colors.primary,
+    backgroundColor: theme.colors.primaryLight,
+  },
+  mediaBtnIcon: { fontSize: 20, marginBottom: 4 },
+  mediaBtnText: { fontSize: 12, fontWeight: "600", color: theme.colors.textSecondary },
+  previews: { marginBottom: 20 },
+  imagePreviewContainer: {
+    width: "100%",
+    height: 200,
+    borderRadius: 16,
+    overflow: "hidden",
+    position: "relative",
+  },
+  imagePreview: { width: "100%", height: "100%" },
+  audioPreview: {
+    backgroundColor: theme.colors.primaryLight,
+    padding: 12,
+    borderRadius: 12,
+    flexDirection: "row-reverse",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginTop: 10,
+  },
+  audioPreviewText: { color: theme.colors.primary, fontWeight: "600", fontSize: 13 },
+  removeMedia: {
+    position: "absolute",
+    top: 10,
+    left: 10,
+    backgroundColor: "rgba(0,0,0,0.5)",
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  removeMediaText: { color: "white", fontSize: 14, fontWeight: "bold" },
   promptsList: {
     backgroundColor: theme.colors.white,
     borderRadius: theme.borderRadius.xl,
@@ -276,6 +411,7 @@ const styles = StyleSheet.create({
     borderRadius: theme.borderRadius.xl,
     padding: theme.spacing.md,
     ...theme.shadows.sm,
+    minHeight: 250,
   },
   letterIntro: {
     fontSize: theme.fontSize.base,
@@ -290,10 +426,6 @@ const styles = StyleSheet.create({
     minHeight: 200,
     lineHeight: 26,
   },
-  charCount: {
-    fontSize: theme.fontSize.xs,
-    color: theme.colors.textLight,
-    textAlign: "left",
-    marginTop: theme.spacing.sm,
-  },
 });
+
+

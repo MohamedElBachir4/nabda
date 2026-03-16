@@ -13,6 +13,7 @@ export interface Profile {
   weight: number | null;
   height: number | null;
   medical_conditions: string[];
+  onboarding_completed: boolean;
 }
 
 export function useProfile(user: User | null) {
@@ -31,7 +32,23 @@ export function useProfile(user: User | null) {
     setLoading(false);
   }, [user]);
 
-  useEffect(() => { fetchProfile(); }, [fetchProfile]);
+  useEffect(() => { 
+    fetchProfile(); 
+
+    // Subscribe to profile changes
+    if (user?.id) {
+      const channel = supabase
+        .channel(`profile:${user.id}`)
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "profiles", filter: `id=eq.${user.id}` },
+          (payload) => setProfile(payload.new as Profile)
+        )
+        .subscribe();
+
+      return () => { supabase.removeChannel(channel); };
+    }
+  }, [fetchProfile, user?.id]);
 
   const updateProfile = async (fields: Partial<Omit<Profile, "id">>) => {
     if (!user) return;
