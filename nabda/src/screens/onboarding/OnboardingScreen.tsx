@@ -9,6 +9,7 @@ import {
   Dimensions,
   Alert,
   ActivityIndicator,
+  Platform,
 } from "react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
@@ -139,16 +140,25 @@ export default function OnboardingScreen({ navigation }: Props) {
       case "date":
         return (
           <View style={styles.stepContent}>
-            <View style={styles.datePickerContainer}>
-              <DateTimePicker
-                value={lmpDate}
-                mode="date"
-                display="spinner"
-                onChange={(_: any, date?: Date) => date && setLmpDate(date)}
-                maximumDate={new Date()}
-                textColor={theme.colors.textPrimary}
+            {Platform.OS === "web" ? (
+              <TextInput
+                style={styles.input}
+                value={lmpDate.toISOString().split("T")[0]}
+                onChangeText={(val) => setLmpDate(new Date(val))}
+                placeholder="YYYY-MM-DD"
               />
-            </View>
+            ) : (
+              <View style={styles.datePickerContainer}>
+                <DateTimePicker
+                  value={lmpDate}
+                  mode="date"
+                  display="spinner"
+                  onChange={(_: any, date?: Date) => date && setLmpDate(date)}
+                  maximumDate={new Date()}
+                  textColor={theme.colors.textPrimary}
+                />
+              </View>
+            )}
             <Text style={styles.datePreview}>
               تاريخ الولادة المتوقع: {new Date(lmpDate.getTime() + 280 * 24 * 60 * 60 * 1000).toLocaleDateString("ar-EG")}
             </Text>
