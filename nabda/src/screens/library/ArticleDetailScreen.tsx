@@ -3,36 +3,74 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { RouteProp } from "@react-navigation/native";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from "react-native";
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Share } from "react-native";
+import { sampleArticles } from "../../data/libraryData";
 
 type Prop = { navigation: StackNavigationProp<RootStackParamList, "Article">; route: RouteProp<RootStackParamList, "Article"> };
 
-const ARTICLES: Record<string, { body: string; source?: string }> = {
-  "bf-positions": { body: "الوضعية الكلاسيكية: أمسكي رأس طفلك بيدك وتأكدي من أن بطنه ملاصق لبطنك. وضعية الكرة: احملي طفلك من تحت ذراعك كالكرة. وضعية الاستلقاء: مريحة جدًا ليلًا.", source: "WHO" },
-  "bf-issues": { body: "تشقق الحلمات: استخدمي كريم اللانولين. احتقان الثدي: أرضعي كثيرًا أو احلبي. إذا استمرت المشكلة استشيري مرشدة رضاعة.", source: "WHO" },
-  default: { body: "هذا المحتوى سيتوفر قريبًا. نحن نعمل على إضافة مقالات عالية الجودة مستندة إلى إرشادات منظمة الصحة العالمية.", source: "WHO" },
-};
-
 export default function ArticleDetailScreen({ navigation, route }: Prop) {
-  const { title, articleId } = route.params ?? { title: "المقالة", articleId: "default" };
-  const content = ARTICLES[articleId] ?? ARTICLES.default;
+  const { title: fallbackTitle, articleId } = route.params ?? { title: "المقالة", articleId: "" };
+  
+  const article = sampleArticles.find(a => a.id === articleId) || {
+    title: fallbackTitle,
+    content: "هذا المحتوى سيتوفر قريبًا. نحن نعمل على إضافة مقالات عالية الجودة مستندة إلى إرشادات منظمة الصحة العالمية (OMS).",
+  };
+
+  const onShare = async () => {
+    try {
+      await Share.share({
+        message: `${article.title}\n\n${article.content}\n\nتمت المشاركة من تطبيق نَبضة 🌸`,
+      });
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  // Simple rich text renderer for basic Markdown-like syntax
+  const renderContent = (text: string) => {
+    return text.split("\n").map((line, i) => {
+      if (line.startsWith("**") && line.endsWith("**")) {
+        return <Text key={i} style={s.boldLine}>{line.replace(/\*\*/g, "")}</Text>;
+      }
+      if (line.startsWith("- ")) {
+        return (
+          <View key={i} style={s.bulletRow}>
+            <Text style={s.bulletPoint}>•</Text>
+            <Text style={s.bulletText}>{line.substring(2)}</Text>
+          </View>
+        );
+      }
+      if (line.trim() === "") return <View key={i} style={{ height: 12 }} />;
+      return <Text key={i} style={s.paragraph}>{line}</Text>;
+    });
+  };
 
   return (
     <View style={s.container}>
-      <TouchableOpacity onPress={() => navigation.goBack()} style={s.back}>
-        <Text style={s.backTxt}>← رجوع</Text>
-      </TouchableOpacity>
-      <ScrollView contentContainerStyle={s.content}>
-        <Text style={s.title}>{title}</Text>
-        <View style={s.bodyCard}>
-          <Text style={s.body}>{content.body}</Text>
+      <View style={s.nav}>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={s.back}>
+          <Text style={s.backTxt}>← رجوع</Text>
+        </TouchableOpacity>
+        <View style={s.actions}>
+          <TouchableOpacity onPress={onShare} style={s.actionBtn}>
+            <Text style={{ fontSize: 18 }}>🔗</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={s.actionBtn} onPress={() => alert("نسخة صوتية ستتوفر قريبًا 🎙️")}>
+            <Text style={{ fontSize: 18 }}>🔊</Text>
+          </TouchableOpacity>
         </View>
-        {content.source && (
-          <View style={s.sourceRow}>
-            <Text style={s.source}>📋 المصدر: {content.source}</Text>
-          </View>
-        )}
-        <View style={{ height: 40 }} />
+      </View>
+
+      <ScrollView contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
+        <Text style={s.title}>{article.title}</Text>
+        <View style={s.bodyCard}>
+          {renderContent(article.content)}
+        </View>
+        <View style={s.footer}>
+          <Text style={s.source}>📋 المصدر: إرشادات OMS الدولية</Text>
+          <Text style={s.appNote}>نَبضة: مرافقتكِ الموثوقة طوال 9 أشهر</Text>
+        </View>
+        <View style={{ height: 60 }} />
       </ScrollView>
     </View>
   );
@@ -40,12 +78,20 @@ export default function ArticleDetailScreen({ navigation, route }: Prop) {
 
 const s = StyleSheet.create({
   container: { flex: 1, backgroundColor: theme.colors.background, paddingTop: 64 },
-  back: { paddingHorizontal: 32, marginBottom: 8 },
+  nav: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingHorizontal: 24, marginBottom: 16 },
+  back: { padding: 8 },
   backTxt: { fontSize: 13, color: theme.colors.textSecondary },
-  content: { padding: 32 },
-  title: { fontSize: 24, fontWeight: "700", color: theme.colors.textPrimary, textAlign: "right", marginBottom: 20, lineHeight: 34 },
-  bodyCard: { backgroundColor: theme.colors.white, borderRadius: 20, borderWidth: 0.5, borderColor: theme.colors.cardBorder, padding: 24, marginBottom: 16, shadowColor: "#E8889A", shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.07, shadowRadius: 12, elevation: 2 },
-  body: { fontSize: 16, color: theme.colors.textPrimary, lineHeight: 28, textAlign: "right" },
-  sourceRow: { paddingHorizontal: 8 },
-  source: { fontSize: 12, color: theme.colors.textSecondary, textAlign: "right" },
+  actions: { flexDirection: "row", gap: 12 },
+  actionBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: theme.colors.white, justifyContent: "center", alignItems: "center", ...theme.shadows.sm },
+  content: { padding: 24 },
+  title: { fontSize: 24, fontWeight: "700", color: theme.colors.textPrimary, textAlign: "right", marginBottom: 24, lineHeight: 34 },
+  bodyCard: { backgroundColor: theme.colors.white, borderRadius: 24, padding: 24, marginBottom: 24, ...theme.shadows.md },
+  paragraph: { fontSize: 16, color: theme.colors.textPrimary, lineHeight: 28, textAlign: "right", marginBottom: 8 },
+  boldLine: { fontSize: 18, fontWeight: "bold", color: theme.colors.textPrimary, textAlign: "right", marginTop: 16, marginBottom: 12 },
+  bulletRow: { flexDirection: "row-reverse", marginBottom: 8, paddingRight: 4 },
+  bulletPoint: { color: theme.colors.primary, fontSize: 18, marginLeft: 8 },
+  bulletText: { flex: 1, fontSize: 15, color: theme.colors.textPrimary, textAlign: "right", lineHeight: 24 },
+  footer: { alignItems: "center", marginTop: 16 },
+  source: { fontSize: 12, color: theme.colors.textSecondary, marginBottom: 8 },
+  appNote: { fontSize: 12, color: theme.colors.primary, fontWeight: "600" },
 });

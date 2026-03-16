@@ -3,12 +3,14 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator
 import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
 import { useAuth } from "../hooks/useAuth";
+import { useProfile } from "../hooks/useProfile";
 
 // ── Auth ──────────────────────────────────────────────────────────────────
 import SignInScreen from "../screens/auth/SignInScreen";
 
 // ── Onboarding ──────────────────────────────────────────────────────────────
 import WelcomeScreen from "../screens/onboarding/WelcomeScreen";
+import OnboardingScreen from "../screens/onboarding/OnboardingScreen";
 import NameScreen from "../screens/onboarding/NameScreen";
 import LMPDateScreen from "../screens/onboarding/LMPDateScreen";
 import PregnancyHistoryScreen from "../screens/onboarding/PregnancyHistoryScreen";
@@ -80,6 +82,7 @@ export type RootStackParamList = {
   SignIn: undefined;
   // Onboarding (kept for legacy)
   Welcome: undefined;
+  Onboarding: undefined;
   Name: undefined;
   LMPDate: undefined;
   PregnancyHistory: undefined;
@@ -195,6 +198,7 @@ export default function RootNavigator() {
             <Stack.Screen name="SignIn" component={SignInScreen} />
             {/* Legacy Welcome/Onboarding could be here if user hasn't set LMP via signup */}
             <Stack.Screen name="Welcome" component={WelcomeScreen} />
+            <Stack.Screen name="Onboarding" component={OnboardingScreen} />
           </>
         ) : (
           <>
@@ -203,10 +207,6 @@ export default function RootNavigator() {
 
             {/* Tracking */}
             <Stack.Screen name="Tracking" component={TrackingScreen} />
-            <Stack.Screen name="BabyDevelopment" component={BabyDevelopmentScreen} />
-            <Stack.Screen name="MomChanges" component={MomChangesScreen} />
-            <Stack.Screen name="DailyTips" component={DailyTipsScreen} />
-            <Stack.Screen name="DangerSigns" component={DangerSignsScreen} />
 
             {/* Library */}
             <Stack.Screen name="Library" component={LibraryScreen} />

@@ -1,48 +1,29 @@
 import React from "react";
-import { View, Text, StyleSheet } from "react-native";
+import { View, Text, StyleSheet, ScrollView } from "react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { GridScreen } from "../../components/GridScreen";
 import { theme } from "../../constants/theme";
 import { useAuth } from "../../hooks/useAuth";
 import { useProfile } from "../../hooks/useProfile";
+import { useAppointments } from "../../hooks/useAppointments";
 import { ActivityIndicator } from "react-native";
+import { getWeeklyData } from "../../data/pregnancyData";
+import Svg, { Circle } from "react-native-svg";
 
 type DashboardNavigationProp = StackNavigationProp<RootStackParamList, "Dashboard">;
 interface Props { navigation: DashboardNavigationProp; }
 
-// Fruit comparisons per trimester (simplified)
-const BABY_SIZE: Record<number, { fruit: string; weight: string; length: string }> = {
-  4: { fruit: "🫐 حبة توت", weight: "< 1 غ", length: "0.4 سم" },
-  8: { fruit: "🫑 فاصولياء", weight: "1 غ", length: "1.6 سم" },
-  12: { fruit: "🍋 ليمونة", weight: "14 غ", length: "5.4 سم" },
-  16: { fruit: "🥑 أفوكادو", weight: "100 غ", length: "11.6 سم" },
-  20: { fruit: "🍌 موزة", weight: "300 غ", length: "16.4 سم" },
-  24: { fruit: "🌽 ذرة", weight: "600 غ", length: "30 سم" },
-  28: { fruit: "🍆 باذنجان", weight: "1 كغ", length: "38 سم" },
-  32: { fruit: "🥦 بروكلي", weight: "1.7 كغ", length: "42 سم" },
-  36: { fruit: "🥬 خس رومان", weight: "2.6 كغ", length: "47 سم" },
-  40: { fruit: "🍉 بطيخ", weight: "3.4 كغ", length: "51 سم" },
-};
-
-function getBabySize(week: number) {
-  const keys = Object.keys(BABY_SIZE).map(Number).sort((a, b) => a - b);
-  let closest = keys[0];
-  for (const k of keys) {
-    if (week >= k) closest = k;
-  }
-  return BABY_SIZE[closest];
-}
-
 export default function DashboardScreen({ navigation }: Props) {
   const { user } = useAuth();
-  const { profile, loading } = useProfile(user);
+  const { profile, loading: profileLoading } = useProfile(user);
+  const { appointments, loading: apptLoading } = useAppointments(user);
   
   const week = profile?.current_week ?? 1;
   const name = profile?.name ?? "بكِ";
-  const babySize = getBabySize(week);
+  const data = getWeeklyData(week);
 
-  if (loading) {
+  if (profileLoading) {
     return (
       <View style={{ flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: theme.colors.background }}>
         <ActivityIndicator size="large" color={theme.colors.primary} />
@@ -50,128 +31,263 @@ export default function DashboardScreen({ navigation }: Props) {
     );
   }
 
+  // Progress Ring Logic
+  const size = 80;
+  const strokeWidth = 6;
+  const center = size / 2;
+  const radius = (size - strokeWidth) / 2;
+  const circumference = 2 * Math.PI * radius;
+  const progress = week / 40;
+  const strokeDashoffset = circumference - progress * circumference;
+
   const heroCard = (
-    <View style={styles.heroCard}>
-      <View style={styles.heroTop}>
-        <View style={styles.progressRing}>
-          <Text style={styles.progressWeek}>{week}</Text>
-          <Text style={styles.progressOver}>/40</Text>
+    <View style={styles.heroWrapper}>
+      <View style={styles.heroCard}>
+        <View style={styles.heroTop}>
+          <View style={styles.ringContainer}>
+            <Svg width={size} height={size}>
+              <Circle
+                cx={center}
+                cy={center}
+                r={radius}
+                stroke={theme.colors.gray200}
+                strokeWidth={strokeWidth}
+                fill="none"
+              />
+              <Circle
+                cx={center}
+                cy={center}
+                r={radius}
+                stroke={theme.colors.primary}
+                strokeWidth={strokeWidth}
+                strokeDasharray={circumference}
+                strokeDashoffset={strokeDashoffset}
+                strokeLinecap="round"
+                fill="none"
+                transform={`rotate(-90 ${center} ${center})`}
+              />
+            </Svg>
+            <View style={styles.ringContent}>
+              <Text style={styles.progressWeek}>{week}</Text>
+              <Text style={styles.progressLabel}>أسبوع</Text>
+            </View>
+          </View>
+          
+          <View style={styles.heroInfo}>
+            <Text style={styles.heroGreeting}>مرحبًا {name} 🌸</Text>
+            <Text style={styles.heroStatus}>أنتِ في الأسبوع {week} من رحلتكِ</Text>
+            <View style={styles.trimesterBadge}>
+              <Text style={styles.trimesterText}>
+                {week <= 13 ? "الثلث الأول" : week <= 26 ? "الثلث الثاني" : "الثلث الثالث"}
+              </Text>
+            </View>
+          </View>
         </View>
-        <View style={styles.heroRight}>
-          <Text style={styles.heroGreeting}>
-            مرحبًا {name} 🌸
-          </Text>
-          <Text style={styles.heroWeekLabel}>الأسبوع {week} من الحمل</Text>
-          <Text style={styles.heroTrimester}>
-            {week <= 13 ? "الثلث الأول" : week <= 26 ? "الثلث الثاني" : "الثلث الثالث"}
-          </Text>
+
+        <View style={styles.babyCard}>
+          <Text style={styles.babyFruitEmoji}>{data.fruitEmoji}</Text>
+          <View style={styles.babyDetails}>
+            <Text style={styles.babySizeTitle}>جنينكِ الآن بحجم {data.fruit}</Text>
+            <Text style={styles.babyStats}>{data.length} · {data.weight}</Text>
+          </View>
         </View>
-      </View>
-      <View style={styles.heroDivider} />
-      <View style={styles.heroBottom}>
-        <Text style={styles.babyFruit}>{babySize.fruit}</Text>
-        <View style={styles.babyInfo}>
-          <Text style={styles.babyLabel}>طفلك بحجم</Text>
-          <Text style={styles.babyText}>{babySize.length} — {babySize.weight}</Text>
+
+        <View style={styles.babyQuoteCard}>
+          <Text style={styles.babyQuoteText}>
+            " {data.babyMessage} "
+          </Text>
+          <Text style={styles.babyQuoteSign}>— طفلكِ الصغير ❤️</Text>
         </View>
       </View>
     </View>
   );
 
   const buttons = [
-    { icon: "🫀", label: "متابعة الحمل", subtitle: `الأسبوع ${week}`, color: theme.colors.rose, onPress: () => navigation.navigate("Tracking") },
-    { icon: "📚", label: "المكتبة", subtitle: "مقالات موثوقة", color: theme.colors.sage, onPress: () => navigation.navigate("Library") },
-    { icon: "📅", label: "المواعيد", subtitle: "التقويم والتذكيرات", color: theme.colors.lavender, onPress: () => navigation.navigate("Appointments") },
-    { icon: "🍼", label: "التحضير للولادة", subtitle: `${Math.max(0, 280 - week * 7)} يومًا متبقيًا`, color: theme.colors.peach, onPress: () => navigation.navigate("BirthPrep") },
-    { icon: "📋", label: "السجل الطبي", subtitle: "القياسات والفحوصات", color: theme.colors.skyBlue, onPress: () => navigation.navigate("MedicalRecord") },
-    { icon: "🌸", label: "الرفاهية", subtitle: "أسماء وقصص وعناية", color: theme.colors.lilac, onPress: () => navigation.navigate("Wellness") },
-    { icon: "👶", label: "رعاية الطفل", subtitle: "الرضاعة وما بعد الولادة", color: theme.colors.mint, onPress: () => navigation.navigate("BabyCare") },
-    { icon: "📖", label: "تجربتي", subtitle: "يومياتي ورسائل لطفلي", color: theme.colors.creamGold, onPress: () => navigation.navigate("Journal") },
+    { icon: "🤰", label: "متابعة الحمل", subtitle: "تطور أسبوعي", color: theme.colors.rose, onPress: () => navigation.navigate("Tracking") },
+    { icon: "📚", label: "المكتبة", subtitle: "نصائح WHO", color: theme.colors.sage, onPress: () => navigation.navigate("Library") },
+    { icon: "📅", label: "المواعيد", subtitle: "تذكيرات هامة", color: theme.colors.lavender, onPress: () => navigation.navigate("Appointments") },
+    { icon: "🍼", label: "استعدي للولادة", subtitle: "تحضير وتمارين", color: theme.colors.peach, onPress: () => navigation.navigate("BirthPrep") },
+    { icon: "📋", label: "السجل الطبي", subtitle: "وزن وضغط وسكر", color: theme.colors.skyBlue, onPress: () => navigation.navigate("MedicalRecord") },
+    { icon: "🌸", label: "الرفاهية", subtitle: "عناية وراحة", color: theme.colors.lilac, onPress: () => navigation.navigate("Wellness") },
+    { icon: "👶", label: "رعاية الرضيع", subtitle: "ما بعد الولادة", color: theme.colors.mint, onPress: () => navigation.navigate("BabyCare") },
+    { icon: "📖", label: "تجربتك", subtitle: "يوميات ورسائل", color: theme.colors.creamGold, onPress: () => navigation.navigate("Journal") },
   ];
+
+  const dashboardFooter = (
+    <View style={styles.feedContainer}>
+      <Text style={styles.feedTitle}>تحديثات لكِ 💡</Text>
+      
+      {/* Tip of the day */}
+      <View style={[styles.feedCard, { borderRightColor: theme.colors.primary, borderRightWidth: 4 }]}>
+        <Text style={styles.feedLabel}>نصيحة اليوم</Text>
+        <Text style={styles.feedText}>{data.tipOfDay}</Text>
+      </View>
+
+      {/* Upcoming notification placeholder */}
+      {appointments.filter(a => !a.completed).slice(0, 1).map(appt => (
+        <View key={appt.id} style={[styles.feedCard, { borderRightColor: theme.colors.skyBlue, borderRightWidth: 4 }]}>
+          <Text style={styles.feedLabel}>موعد قادم</Text>
+          <Text style={styles.feedText}>{appt.title} — {new Date(appt.date).toLocaleDateString("ar-EG")}</Text>
+        </View>
+      ))}
+
+      {appointments.filter(a => !a.completed).length === 0 && (
+        <View style={[styles.feedCard, { borderRightColor: theme.colors.sage, borderRightWidth: 4 }]}>
+          <Text style={styles.feedLabel}>الإشعارات</Text>
+          <Text style={styles.feedText}>لا توجد مواعيد قادمة اليوم. استمتعي بوقتكِ!</Text>
+        </View>
+      )}
+    </View>
+  );
 
   return (
     <GridScreen
-      title={`الأسبوع ${week} · نَبضة`}
+      title="نَبضة · رفيقتكِ"
       heroCard={heroCard}
       buttons={buttons}
+      footer={dashboardFooter}
     />
   );
 }
 
 const styles = StyleSheet.create({
+  heroWrapper: {
+    paddingBottom: theme.spacing.sm,
+  },
   heroCard: {
     backgroundColor: theme.colors.white,
-    borderRadius: 20,
-    borderWidth: 0.5,
-    borderColor: theme.colors.cardBorder,
+    borderRadius: 24,
     padding: theme.spacing.lg,
-    shadowColor: "#E8889A",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.12,
-    shadowRadius: 16,
-    elevation: 4,
+    ...theme.shadows.md,
+    borderWidth: 1,
+    borderColor: theme.colors.gray200,
   },
   heroTop: {
-    flexDirection: "row",
+    flexDirection: "row-reverse",
     alignItems: "center",
-    gap: theme.spacing.md,
+    marginBottom: theme.spacing.lg,
   },
-  progressRing: {
-    width: 72,
-    height: 72,
-    borderRadius: 36,
-    borderWidth: 4,
-    borderColor: theme.colors.primary,
+  ringContainer: {
+    width: 80,
+    height: 80,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: theme.colors.primaryLight,
+  },
+  ringContent: {
+    position: "absolute",
+    alignItems: "center",
   },
   progressWeek: {
-    fontSize: 22,
+    fontSize: 24,
     fontWeight: theme.fontWeight.bold,
-    color: theme.colors.primaryDark,
-    lineHeight: 26,
+    color: theme.colors.primary,
+    marginBottom: -4,
   },
-  progressOver: {
-    fontSize: 11,
+  progressLabel: {
+    fontSize: 10,
     color: theme.colors.textSecondary,
-    lineHeight: 14,
-    textAlign: "center",
   },
-  heroRight: { flex: 1, alignItems: "flex-end" },
+  heroInfo: {
+    flex: 1,
+    marginRight: theme.spacing.md,
+    alignItems: "flex-end",
+  },
   heroGreeting: {
-    fontSize: theme.fontSize.xl,
+    fontSize: 20,
     fontWeight: theme.fontWeight.bold,
     color: theme.colors.textPrimary,
     marginBottom: 4,
   },
-  heroWeekLabel: {
-    fontSize: theme.fontSize.base,
-    color: theme.colors.primary,
+  heroStatus: {
+    fontSize: 14,
+    color: theme.colors.textSecondary,
+    marginBottom: 8,
+  },
+  trimesterBadge: {
+    backgroundColor: theme.colors.primaryLight,
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    borderRadius: 12,
+  },
+  trimesterText: {
+    color: theme.colors.primaryDark,
+    fontSize: 12,
     fontWeight: theme.fontWeight.semiBold,
   },
-  heroTrimester: {
-    fontSize: theme.fontSize.sm,
+  babyCard: {
+    flexDirection: "row-reverse",
+    backgroundColor: theme.colors.gray100,
+    borderRadius: 16,
+    padding: 12,
+    alignItems: "center",
+    marginBottom: theme.spacing.md,
+  },
+  babyFruitEmoji: {
+    fontSize: 32,
+    marginLeft: 12,
+  },
+  babyDetails: {
+    flex: 1,
+    alignItems: "flex-end",
+  },
+  babySizeTitle: {
+    fontSize: 15,
+    fontWeight: theme.fontWeight.semiBold,
+    color: theme.colors.textPrimary,
+  },
+  babyStats: {
+    fontSize: 13,
     color: theme.colors.textSecondary,
     marginTop: 2,
   },
-  heroDivider: {
-    height: 1,
-    backgroundColor: theme.colors.gray200,
-    marginVertical: theme.spacing.md,
+  babyQuoteCard: {
+    backgroundColor: "#FFF9F9",
+    borderRadius: 16,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: "#FFE4E8",
   },
-  heroBottom: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: theme.spacing.md,
-    justifyContent: "flex-end",
+  babyQuoteText: {
+    fontSize: 14,
+    fontStyle: "italic",
+    color: theme.colors.primaryDark,
+    textAlign: "center",
+    lineHeight: 22,
   },
-  babyFruit: { fontSize: 36 },
-  babyInfo: { alignItems: "flex-end" },
-  babyLabel: { fontSize: theme.fontSize.xs, color: theme.colors.textSecondary },
-  babyText: {
-    fontSize: theme.fontSize.base,
-    fontWeight: theme.fontWeight.semiBold,
+  babyQuoteSign: {
+    fontSize: 11,
+    color: theme.colors.textSecondary,
+    textAlign: "center",
+    marginTop: 8,
+  },
+  feedContainer: {
+    marginTop: theme.spacing.lg,
+  },
+  feedTitle: {
+    fontSize: 18,
+    fontWeight: theme.fontWeight.bold,
     color: theme.colors.textPrimary,
+    textAlign: "right",
+    marginBottom: theme.spacing.md,
+  },
+  feedCard: {
+    backgroundColor: theme.colors.white,
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: theme.spacing.md,
+    ...theme.shadows.sm,
+  },
+  feedLabel: {
+    fontSize: 12,
+    fontWeight: theme.fontWeight.bold,
+    color: theme.colors.textSecondary,
+    textAlign: "right",
+    marginBottom: 4,
+  },
+  feedText: {
+    fontSize: 14,
+    color: theme.colors.textPrimary,
+    textAlign: "right",
+    lineHeight: 20,
   },
 });
