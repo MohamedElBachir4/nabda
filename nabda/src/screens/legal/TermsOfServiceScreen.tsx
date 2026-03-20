@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
   backText: { color: theme.colors.textSecondary },
   content: { padding: theme.spacing.xl },
   sectionTitle: {
-    fontSize: theme.fontSize.md,
+    fontSize: theme.fontSize.base,
     fontWeight: theme.fontWeight.bold,
     color: theme.colors.textPrimary,
     marginTop: theme.spacing.lg,

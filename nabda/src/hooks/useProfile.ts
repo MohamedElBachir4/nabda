@@ -28,7 +28,11 @@ export function useProfile(user: User | null) {
       .select("*")
       .eq("id", user.id)
       .single();
-    if (!error && data) setProfile(data as Profile);
+    if (error) {
+      console.error("Profile Fetch Error:", error);
+    } else if (data) {
+      setProfile(data as Profile);
+    }
     setLoading(false);
   }, [user]);
 

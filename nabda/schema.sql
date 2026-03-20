@@ -1,131 +1,146 @@
--- Nabda Database Schema
--- Paste this into Supabase SQL Editor (https://supabase.com/dashboard/project/_/editor)
+-- 🚨 Nabda: FULL DATABASE RESET SCRIPT
+-- WARNING: This will DELETE all existing data in your Supabase tables!
 
--- User profiles (extends auth.users)
-create table if not exists profiles (
-  id uuid primary key references auth.users(id) on delete cascade,
-  name text,
-  lmp_date date not null,
-  edd date not null,
-  current_week int not null default 1,
-  is_first_pregnancy boolean default true,
-  previous_pregnancies int default 0,
-  weight numeric,
-  height numeric,
-  medical_conditions text[] default '{}',
-  onboarding_completed boolean default false,
-  created_at timestamptz default now()
+-- 1. DROP EVERYTHING
+DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
+DROP FUNCTION IF EXISTS public.handle_new_user() CASCADE;
+DROP TABLE IF EXISTS public.baby_care_logs CASCADE;
+DROP TABLE IF EXISTS public.wellness_favorites CASCADE;
+DROP TABLE IF EXISTS public.nursing_sessions CASCADE;
+DROP TABLE IF EXISTS public.measurements CASCADE;
+DROP TABLE IF EXISTS public.appointments CASCADE;
+DROP TABLE IF EXISTS public.baby_letters CASCADE;
+DROP TABLE IF EXISTS public.journal_entries CASCADE;
+DROP TABLE IF EXISTS public.profiles CASCADE;
+
+-- 2. CREATE TABLES
+
+-- Profiles
+CREATE TABLE public.profiles (
+  id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+  name TEXT,
+  lmp_date DATE NOT NULL DEFAULT CURRENT_DATE,
+  edd DATE NOT NULL DEFAULT (CURRENT_DATE + INTERVAL '280 DAYS'),
+  current_week INT NOT NULL DEFAULT 1,
+  is_first_pregnancy BOOLEAN DEFAULT true,
+  previous_pregnancies INT DEFAULT 0,
+  weight NUMERIC,
+  height NUMERIC,
+  medical_conditions TEXT[] DEFAULT '{}',
+  onboarding_completed BOOLEAN DEFAULT false,
+  created_at TIMESTAMPTZ DEFAULT now()
 );
 
--- Journal entries
-create table if not exists journal_entries (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid references auth.users(id) on delete cascade,
-  date timestamptz default now(),
-  week int not null,
-  text text not null,
-  mood text check (mood in ('happy','sad','tired','anxious','loved')),
-  image_url text,
-  voice_url text,
-  created_at timestamptz default now()
+-- Journal
+CREATE TABLE public.journal_entries (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
+  date TIMESTAMPTZ DEFAULT now(),
+  week INT NOT NULL,
+  text TEXT NOT NULL,
+  mood TEXT CHECK (mood IN ('happy','sad','tired','anxious','loved')),
+  image_url TEXT,
+  voice_url TEXT,
+  created_at TIMESTAMPTZ DEFAULT now()
 );
 
--- Baby letters (messages to baby)
-create table if not exists baby_letters (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid references auth.users(id) on delete cascade,
-  date timestamptz default now(),
-  week int not null,
-  message text not null,
-  image_url text,
-  voice_url text,
-  created_at timestamptz default now()
+-- Baby Letters
+CREATE TABLE public.baby_letters (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
+  date TIMESTAMPTZ DEFAULT now(),
+  week INT NOT NULL,
+  message TEXT NOT NULL,
+  image_url TEXT,
+  voice_url TEXT,
+  created_at TIMESTAMPTZ DEFAULT now()
 );
 
 -- Appointments
-create table if not exists appointments (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid references auth.users(id) on delete cascade,
-  title text not null,
-  type text check (type in ('visit','test','medication','vaccine')),
-  date timestamptz not null,
-  description text,
-  completed boolean default false,
-  created_at timestamptz default now()
+CREATE TABLE public.appointments (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  type TEXT CHECK (type in ('visit','test','medication','vaccine')),
+  date TIMESTAMPTZ NOT NULL,
+  description TEXT,
+  completed BOOLEAN DEFAULT false,
+  created_at TIMESTAMPTZ DEFAULT now()
 );
 
--- Medical measurements
-create table if not exists measurements (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid references auth.users(id) on delete cascade,
-  type text check (type in ('blood_pressure','blood_sugar','weight')),
-  date timestamptz default now(),
-  value_1 numeric,  -- systolic / fasting sugar / weight
-  value_2 numeric,  -- diastolic / postprandial sugar / null
-  unit text,
-  week int,
-  created_at timestamptz default now()
-);
--- Nursing sessions
-create table if not exists nursing_sessions (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid references auth.users(id) on delete cascade,
-  started_at timestamptz not null,
-  duration_minutes int not null,
-  side text check (side in ('left','right','both')),
-  created_at timestamptz default now()
+-- Vitals
+CREATE TABLE public.measurements (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
+  type TEXT CHECK (type in ('blood_pressure','blood_sugar','weight')),
+  date TIMESTAMPTZ DEFAULT now(),
+  value_1 NUMERIC,
+  value_2 NUMERIC,
+  unit TEXT,
+  week INT,
+  created_at TIMESTAMPTZ DEFAULT now()
 );
 
--- Wellness Favorites (Baby Names)
-create table if not exists wellness_favorites (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid references auth.users(id) on delete cascade,
-  item_id text not null,
-  item_type text not null, -- e.g., 'baby_name'
-  created_at timestamptz default now(),
-  unique(user_id, item_id, item_type)
+-- Postpartum / Nursing
+CREATE TABLE public.nursing_sessions (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
+  started_at TIMESTAMPTZ NOT NULL,
+  duration_minutes INT NOT NULL,
+  side TEXT CHECK (side IN ('left','right','both')),
+  created_at TIMESTAMPTZ DEFAULT now()
 );
 
--- Baby care logs (checks for diapers, bath, etc.)
-create table if not exists baby_care_logs (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid references auth.users(id) on delete cascade,
-  type text check (type in ('diaper','bath','sleep','other')),
-  note text,
-  occurred_at timestamptz default now(),
-  created_at timestamptz default now()
+-- Wellness / Favorites
+CREATE TABLE public.wellness_favorites (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
+  item_id TEXT NOT NULL,
+  item_type TEXT NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT now(),
+  UNIQUE(user_id, item_id, item_type)
 );
 
--- Enable RLS
-alter table profiles enable row level security;
-alter table journal_entries enable row level security;
-alter table baby_letters enable row level security;
-alter table appointments enable row level security;
-alter table measurements enable row level security;
-alter table nursing_sessions enable row level security;
-alter table wellness_favorites enable row level security;
-alter table baby_care_logs enable row level security;
+-- Baby Care
+CREATE TABLE public.baby_care_logs (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
+  type TEXT CHECK (type in ('diaper','bath','sleep','other')),
+  note TEXT,
+  occurred_at TIMESTAMPTZ DEFAULT now(),
+  created_at TIMESTAMPTZ DEFAULT now()
+);
 
--- RLS Policies
-create policy "Users can only access their own profile" on profiles for all using (auth.uid() = id);
-create policy "Users can only access their own journal" on journal_entries for all using (auth.uid() = user_id);
-create policy "Users can only access their own baby letters" on baby_letters for all using (auth.uid() = user_id);
-create policy "Users can only access their own appointments" on appointments for all using (auth.uid() = user_id);
-create policy "Users can only access their own measurements" on measurements for all using (auth.uid() = user_id);
-create policy "Users can only access their own nursing sessions" on nursing_sessions for all using (auth.uid() = user_id);
-create policy "Users can only access their own wellness favorites" on wellness_favorites for all using (auth.uid() = user_id);
-create policy "Users can only access their own baby care logs" on baby_care_logs for all using (auth.uid() = user_id);
+-- 3. SECURITY (RLS)
+ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.journal_entries ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.baby_letters ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.appointments ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.measurements ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.nursing_sessions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.wellness_favorites ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.baby_care_logs ENABLE ROW LEVEL SECURITY;
 
--- Profile Trigger (Auto-create profile on signup)
-create or replace function public.handle_new_user()
-returns trigger language plpgsql security definer as $$
-begin
-  insert into public.profiles (id, lmp_date, edd, current_week)
-  values (new.id, current_date, current_date + interval '280 days', 1);
-  return new;
-end;
-$$;
-drop trigger if exists on_auth_user_created on auth.users;
-create trigger on_auth_user_created
-  after insert on auth.users
-  for each row execute function public.handle_new_user();
+-- 4. POLICIES
+CREATE POLICY "own_profile" ON public.profiles FOR ALL USING (auth.uid() = id);
+CREATE POLICY "own_journal" ON public.journal_entries FOR ALL USING (auth.uid() = user_id);
+CREATE POLICY "own_letters" ON public.baby_letters FOR ALL USING (auth.uid() = user_id);
+CREATE POLICY "own_appointments" ON public.appointments FOR ALL USING (auth.uid() = user_id);
+CREATE POLICY "own_measurements" ON public.measurements FOR ALL USING (auth.uid() = user_id);
+CREATE POLICY "own_nursing" ON public.nursing_sessions FOR ALL USING (auth.uid() = user_id);
+CREATE POLICY "own_favs" ON public.wellness_favorites FOR ALL USING (auth.uid() = user_id);
+CREATE POLICY "own_babycare" ON public.baby_care_logs FOR ALL USING (auth.uid() = user_id);
+
+-- 5. AUTH TRIGGER (Auto-create profile)
+CREATE OR REPLACE FUNCTION public.handle_new_user()
+RETURNS trigger AS $$
+BEGIN
+  INSERT INTO public.profiles (id)
+  VALUES (new.id);
+  RETURN new;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+CREATE TRIGGER on_auth_user_created
+  AFTER INSERT ON auth.users
+  FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
