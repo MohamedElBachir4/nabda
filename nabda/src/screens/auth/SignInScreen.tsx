@@ -69,7 +69,21 @@ export default function SignInScreen({ navigation }: Props) {
 
           <View style={styles.footerNote}>
             <Text style={styles.footerNoteText}>
-              من خلال المتابعة، فإنك توافقين على شروط الاستخدام وسياسة الخصوصية.
+              من خلال المتابعة، فإنك توافقين على{" "}
+              <Text 
+                style={styles.link} 
+                onPress={() => navigation.navigate("Terms" as any)}
+              >
+                شروط الاستخدام
+              </Text>{" "}
+              و
+              <Text 
+                style={styles.link} 
+                onPress={() => navigation.navigate("Privacy" as any)}
+              >
+                سياسة الخصوصية
+              </Text>
+              .
             </Text>
           </View>
         </View>
@@ -158,5 +172,10 @@ const styles = StyleSheet.create({
     color: theme.colors.textLight,
     textAlign: "center",
     lineHeight: 18,
+  },
+  link: {
+    color: theme.colors.primary,
+    fontWeight: "bold",
+    textDecorationLine: "underline",
   },
 });

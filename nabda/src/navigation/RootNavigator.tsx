@@ -15,6 +15,8 @@ import NameScreen from "../screens/onboarding/NameScreen";
 import LMPDateScreen from "../screens/onboarding/LMPDateScreen";
 import PregnancyHistoryScreen from "../screens/onboarding/PregnancyHistoryScreen";
 import HealthInfoScreen from "../screens/onboarding/HealthInfoScreen";
+import PrivacyPolicyScreen from "../screens/legal/PrivacyPolicyScreen";
+import TermsOfServiceScreen from "../screens/legal/TermsOfServiceScreen";
 
 // ── Core / Dashboard ────────────────────────────────────────────────────────
 import DashboardScreen from "../screens/dashboard/DashboardScreen";
@@ -163,6 +165,8 @@ export type RootStackParamList = {
   EmotionalRecovery: undefined;
   PostpartumNutrition: undefined;
   VisitSchedule: undefined;
+  Privacy: undefined;
+  Terms: undefined;
   // Legacy names (kept for compatibility)
   MedicalRecords: undefined;
   BabyFirstDays: undefined;
@@ -208,6 +212,8 @@ export default function RootNavigator() {
             <Stack.Screen name="SignIn" component={SignInScreen} />
             <Stack.Screen name="Welcome" component={WelcomeScreen} />
             <Stack.Screen name="Onboarding" component={OnboardingScreen} />
+            <Stack.Screen name="Privacy" component={PrivacyPolicyScreen} />
+            <Stack.Screen name="Terms" component={TermsOfServiceScreen} />
           </>
         ) : !isOnboarded ? (
           <Stack.Screen name="Onboarding" component={OnboardingScreen} />
@@ -314,6 +320,8 @@ export default function RootNavigator() {
             <Stack.Screen name="EmotionalRecovery" component={EmotionalRecoveryScreen} />
             <Stack.Screen name="PostpartumNutrition" component={PostpartumNutritionScreen} />
             <Stack.Screen name="VisitSchedule" component={VisitScheduleScreen} />
+            <Stack.Screen name="Privacy" component={PrivacyPolicyScreen} />
+            <Stack.Screen name="Terms" component={TermsOfServiceScreen} />
           </>
         )}
       </Stack.Navigator>

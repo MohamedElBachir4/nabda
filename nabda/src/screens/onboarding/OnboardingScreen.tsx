@@ -92,7 +92,11 @@ export default function OnboardingScreen({ navigation }: Props) {
 
       navigation.navigate("Dashboard");
     } catch (err: any) {
-      Alert.alert("خطأ", "فشل حفظ البيانات. حاولي مرة أخرى.");
+      console.error("Onboarding Error:", err);
+      Alert.alert(
+        "خطأ في الحفظ",
+        `حدثت مشكلة أثناء حفظ بياناتك: ${err.message || "تأكدي من تحديث قاعدة البيانات."}`
+      );
     } finally {
       setLoading(false);
     }
