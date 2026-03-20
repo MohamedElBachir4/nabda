@@ -17,6 +17,7 @@ import PregnancyHistoryScreen from "../screens/onboarding/PregnancyHistoryScreen
 import HealthInfoScreen from "../screens/onboarding/HealthInfoScreen";
 import PrivacyPolicyScreen from "../screens/legal/PrivacyPolicyScreen";
 import TermsOfServiceScreen from "../screens/legal/TermsOfServiceScreen";
+import { runDiagnostics } from "../diagnostics";
 
 // ── Core / Dashboard ────────────────────────────────────────────────────────
 import DashboardScreen from "../screens/dashboard/DashboardScreen";
@@ -185,6 +186,10 @@ function MeasurementsScreen(props: any) {
 export default function RootNavigator() {
   const { session, user, loading } = useAuth();
   const { profile, loading: profileLoading } = useProfile(user ?? null);
+
+  useEffect(() => {
+    runDiagnostics();
+  }, []);
 
   if (loading || profileLoading) {
     return (
