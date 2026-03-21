@@ -96,8 +96,9 @@ export default function AIChatScreen({ navigation }: Props) {
         data={messages}
         renderItem={renderMessage}
         keyExtractor={(item) => item.id}
+        style={{ flex: 1 }}
         contentContainerStyle={styles.chatContent}
-        showsVerticalScrollIndicator={false}
+        showsVerticalScrollIndicator={true}
         ListFooterComponent={
           isTyping ? (
             <View style={styles.typingIndicator}>
@@ -136,7 +137,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: theme.colors.background,
-    ...(Platform.OS === "web" ? { height: "100vh" as any } : {}),
+    ...(Platform.OS === "web" ? { height: "100vh" as any, overflow: "hidden" as any } : {}),
   },
   header: {
     backgroundColor: theme.colors.white,

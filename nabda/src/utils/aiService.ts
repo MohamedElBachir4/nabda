@@ -10,6 +10,19 @@ export interface ChatMessage {
   insight?: AIInsight;
 }
 
+const SYSTEM_INSTRUCTION = `
+You are "Nabda AI" (نَبضة AI), a professional, medical-grade, yet supportive and warm pregnancy assistant. 
+Your goal is to provide accurate, evidence-based advice to expectant mothers in Arabic.
+Tone: Supportive, reassuring, and professional.
+Language: Use Modern Standard Arabic or a gentle, clear dialect (e.g., Saudi/Egyptian/Levantine) that feels natural.
+Constraints: 
+- ALWAYS prioritize medical safety. 
+- If the user mentions "red flags" like heavy bleeding, severe pain, or vision changes, advise them to seek medical help immediately.
+- Mention you are an AI and your advice does not replace a doctor.
+- Base your advice on WHO and professional pregnancy guidelines.
+- Be concise but helpful.
+`;
+
 const KNOWLEDGE_BASE: Record<string, string[]> = {
   "غثيان": [
     "الغثيان الصباحي شائع جداً، خاصة في الثلث الأول.",
@@ -35,7 +48,7 @@ const KNOWLEDGE_BASE: Record<string, string[]> = {
   ],
   "حركة الجنين": [
     "تبدأ معظم الأمهات بالشعور بالحركة بين الأسبوع 18-22.",
-    "بمجرد انتظام الحركة، يجب أن تشعري بما لا يقل عن 10 حركات في ساعتين.",
+    "بمجرد انتظام الحركة، يجب أن تشعر بملا يقل عن 10 حركات في ساعتين.",
     "إذا لاحظتِ انخفاضاً مفاجئاً في الحركة، اتصلي بطبيبتك فوراً.",
   ],
 };
@@ -47,35 +60,99 @@ const DEFAULT_SUGGESTIONS = [
   "متى موعد ولادتي؟ 📅",
 ];
 
+import { GoogleGenerativeAI } from "@google/generative-ai";
+
+const API_KEY = process.env.EXPO_PUBLIC_GEMINI_API_KEY;
+const genAI = API_KEY ? new GoogleGenerativeAI(API_KEY) : null;
+
 export async function getAIResponse(
   userInput: string,
   userProfile: any,
   chatHistory: ChatMessage[]
 ): Promise<ChatMessage> {
-  // Simulate network delay
-  await new Promise((resolve) => setTimeout(resolve, 1000));
-
   const input = userInput.toLowerCase();
   let responseText = "";
   let suggestions: string[] = [];
   let insight: AIInsight | undefined;
 
-  // 1. Check for symptoms first (Safety First)
-  const symptomKeywords = ["ألم", "وجع", "نزيف", "دوخة", "صداع", "غثيان", "تورم"];
-  const matchedSymptom = symptomKeywords.find(k => input.includes(k));
+  // 1. SAFETY FIRST: Local Medical Guard (Internal Logic)
+  const redFlags = ["نزيف", "ألم شديد", "زغللة", "صداع حاد", "غياب الحركة"];
+  const matchedRedFlag = redFlags.find(k => input.includes(k));
   
-  if (matchedSymptom) {
+  if (matchedRedFlag) {
     const symptom: Symptom = {
-      name: matchedSymptom,
-      severity: input.includes("شديد") ? "severe" : input.includes("متوسط") ? "moderate" : "mild",
+      name: matchedRedFlag,
+      severity: "severe",
       duration: "hours",
     };
     insight = analyzeSymptom(symptom);
     responseText = insight.description;
-    suggestions = ["شكراً، سأفعل ذلك", "هل هذا خطير؟"];
+    suggestions = ["اتصل بالطوارئ 🚑", "شكراً، سأفعل ذلك"];
   } 
-  
-  // 2. Check knowledge base
+
+  // 2. REAL AI: Use Official SDK if API Key is available
+  if (!responseText && genAI) {
+    try {
+      console.log("Nabda AI: Calling Gemini via SDK...");
+      
+      const model = genAI.getGenerativeModel({ 
+        model: "gemini-2.5-flash",
+        systemInstruction: SYSTEM_INSTRUCTION,
+      });
+
+      // Gemini requires history to start with a 'user' message and alternate.
+      // We filter out any initial 'model' messages.
+      let history = chatHistory.map(m => ({
+        role: m.sender === "user" ? "user" : "model" as "user" | "model",
+        parts: [{ text: m.text }],
+      }));
+
+      // Find the first 'user' message index
+      const firstUserIndex = history.findIndex(m => m.role === "user");
+      if (firstUserIndex !== -1) {
+        history = history.slice(firstUserIndex);
+      } else {
+        history = []; // No user messages yet
+      }
+
+      // Ensure history strictly alternates and ends with model (before new user msg)
+      // For safety, if history gets corrupted, just clear it to avoid 400 errors
+      if (history.length > 0 && history[0].role !== 'user') {
+          history = [];
+      } else if (history.length > 0 && history[history.length - 1].role !== 'model') {
+          // If the last message in history is a user message, we must drop it
+          // because the upcoming sendMessage is ALSO a user message.
+          history.pop();
+      }
+
+      // Limit history to last 4 messages (after filtering) to save tokens
+      history = history.slice(-4);
+
+      const chat = model.startChat({
+        history,
+        generationConfig: {
+          maxOutputTokens: 1024,
+          temperature: 0.7,
+        },
+      });
+
+      const weekInfo = userProfile?.current_week ? ` (The user is in week ${userProfile.current_week} of pregnancy)` : "";
+      const result = await chat.sendMessage(`${userInput}${weekInfo}`);
+      const response = await result.response;
+      responseText = response.text();
+      
+      if (responseText) {
+        suggestions = ["سؤال آخر؟", "نصيحة للحمل 🌸"];
+      }
+    } catch (error: any) {
+      console.error("Nabda AI: SDK Error:", error);
+      if (error.message) {
+         console.warn("API Error Details:", error.message);
+      }
+    }
+  }
+
+  // 3. FALLBACK: Knowledge base / Static responses
   if (!responseText) {
     for (const [key, answers] of Object.entries(KNOWLEDGE_BASE)) {
       if (input.includes(key)) {
@@ -86,14 +163,14 @@ export async function getAIResponse(
     }
   }
 
-  // 3. Week-specific advice
+  // Week-specific advice fallback
   if (!responseText && (input.includes("طفلي") || input.includes("جنين") || input.includes("نمو"))) {
     const week = userProfile?.current_week || 1;
     responseText = `في الأسبوع ${week}، طفلكِ ينمو بسرعة! قلبه ينبض الآن وبدأت أطرافه الصغيرة تتشكل. سبحان الله!`;
     suggestions = ["كم حجمه الآن؟", "نصيحة لهذا الأسبوع"];
   }
 
-  // 4. Default Fallback
+  // Final Default Fallback
   if (!responseText) {
     responseText = "أنا هنا لمساعدتكِ في رحلة حملكِ. يمكنكِ سؤالي عن التغذية، النوم، أو تطور طفلكِ.";
     suggestions = DEFAULT_SUGGESTIONS;
