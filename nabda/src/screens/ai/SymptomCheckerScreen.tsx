@@ -334,6 +334,7 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
     padding: theme.spacing.xl,
+    ...(Platform.OS === "web" ? { maxWidth: 600, alignSelf: "center", width: "100%" as any } : {}),
   },
   disclaimer: {
     backgroundColor: "#FFF3E0",

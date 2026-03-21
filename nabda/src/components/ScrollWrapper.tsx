@@ -1,11 +1,11 @@
 import React from "react";
-import { ScrollView, View, Platform, StyleSheet, ViewStyle, ScrollViewProps } from "react-native";
+import { ScrollView, View, Platform, StyleSheet, ViewStyle, ScrollViewProps, StyleProp } from "react-native";
 import { theme } from "../constants/theme";
 
 interface ScrollWrapperProps extends ScrollViewProps {
   children: React.ReactNode;
-  containerStyle?: ViewStyle;
-  contentContainerStyle?: ViewStyle;
+  containerStyle?: StyleProp<ViewStyle>;
+  contentContainerStyle?: StyleProp<ViewStyle>;
 }
 
 /**
@@ -20,6 +20,7 @@ export function ScrollWrapper({
   ...props
 }: ScrollWrapperProps) {
   if (Platform.OS === "web") {
+    const flatStyle = StyleSheet.flatten(contentContainerStyle) || {};
     return (
       <View style={[styles.baseContainer, containerStyle, { position: "relative" as any }]}>
         <div
@@ -33,16 +34,24 @@ export function ScrollWrapper({
             flexDirection: "column",
             overflowY: "auto",
             overflowX: "hidden",
-            padding: (contentContainerStyle?.padding as any) || 0,
-            paddingHorizontal: (contentContainerStyle?.paddingHorizontal as any) || 0,
-            paddingVertical: (contentContainerStyle?.paddingVertical as any) || 0,
-            paddingTop: (contentContainerStyle?.paddingTop as any) || 0,
-            paddingBottom: (contentContainerStyle?.paddingBottom as any) || 0,
-            paddingLeft: (contentContainerStyle?.paddingLeft as any) || 0,
-            paddingRight: (contentContainerStyle?.paddingRight as any) || 0,
+            padding: (flatStyle.padding as any) || 0,
+            paddingHorizontal: (flatStyle.paddingHorizontal as any) || 0,
+            paddingVertical: (flatStyle.paddingVertical as any) || 0,
+            paddingTop: (flatStyle.paddingTop as any) || 0,
+            paddingBottom: (flatStyle.paddingBottom as any) || 0,
+            paddingLeft: (flatStyle.paddingLeft as any) || 0,
+            paddingRight: (flatStyle.paddingRight as any) || 0,
           } as React.CSSProperties}
         >
-          {children}
+          <View style={{
+            maxWidth: (flatStyle.maxWidth as any) || "none",
+            alignSelf: (flatStyle.alignSelf as any) || "stretch",
+            width: "100%",
+            display: "flex",
+            flexDirection: "column",
+          }}>
+            {children}
+          </View>
         </div>
       </View>
     );

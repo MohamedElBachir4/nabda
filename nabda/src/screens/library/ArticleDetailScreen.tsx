@@ -3,7 +3,7 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { RouteProp } from "@react-navigation/native";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
-import { View, Text, StyleSheet, TouchableOpacity, Share } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity, Share, Platform } from "react-native";
 import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { sampleArticles } from "../../data/libraryData";
 
@@ -62,7 +62,13 @@ export default function ArticleDetailScreen({ navigation, route }: Prop) {
         </View>
       </View>
 
-      <ScrollWrapper contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
+      <ScrollWrapper 
+        contentContainerStyle={[
+          s.content,
+          Platform.OS === "web" ? { maxWidth: 700, alignSelf: "center", width: "100%" as any } : {}
+        ] as any} 
+        showsVerticalScrollIndicator={false}
+      >
         <Text style={s.title}>{article.title}</Text>
         <View style={s.bodyCard}>
           {renderContent(article.content)}

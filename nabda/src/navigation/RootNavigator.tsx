@@ -81,6 +81,8 @@ import NursingLogScreen from "../screens/babycare/NursingLogScreen";
 import FirstDaysScreen from "../screens/babycare/FirstDaysScreen";
 import PostpartumCareScreen from "../screens/babycare/PostpartumCareScreen";
 import BabyCareLogsScreen from "../screens/babycare/BabyCareLogsScreen";
+import AIChatScreen from "../screens/ai/AIChatScreen";
+import SymptomCheckerScreen from "../screens/ai/SymptomCheckerScreen";
 
 // ── Postpartum ──────────────────────────────────────────────────────────────
 import PhysicalRecoveryScreen from "../screens/postpartum/PhysicalRecoveryScreen";
@@ -174,6 +176,8 @@ export type RootStackParamList = {
   // Legacy names (kept for compatibility)
   MedicalRecords: undefined;
   BabyFirstDays: undefined;
+  AIChat: undefined;
+  SymptomChecker: undefined;
 };
 
 const Stack = createStackNavigator<RootStackParamList>();
@@ -364,6 +368,8 @@ export default function RootNavigator() {
             <Stack.Screen name="Vaccines" component={VisitScheduleScreen} />
             <Stack.Screen name="PostpartumVisits" component={VisitScheduleScreen} />
             <Stack.Screen name="BabyCareLogs" component={BabyCareLogsScreen} />
+            <Stack.Screen name="AIChat" component={AIChatScreen} />
+            <Stack.Screen name="SymptomChecker" component={SymptomCheckerScreen} />
 
             {/* Postpartum sub-screens */}
             <Stack.Screen name="PhysicalRecovery" component={PhysicalRecoveryScreen} />

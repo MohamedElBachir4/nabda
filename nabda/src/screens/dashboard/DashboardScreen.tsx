@@ -111,6 +111,7 @@ export default function DashboardScreen({ navigation }: Props) {
     { icon: "🌸", label: "الرفاهية", subtitle: "عناية وراحة", color: theme.colors.lilac, onPress: () => navigation.navigate("Wellness") },
     { icon: "👶", label: "رعاية الرضيع", subtitle: "ما بعد الولادة", color: theme.colors.mint, onPress: () => navigation.navigate("BabyCare") },
     { icon: "📖", label: "تجربتك", subtitle: "يوميات ورسائل", color: theme.colors.creamGold, onPress: () => navigation.navigate("Journal") },
+    { icon: "✨", label: "نبضة AI", subtitle: "مساعدتكِ الذكية", color: theme.colors.primary, onPress: () => navigation.navigate("AIChat" as any) },
   ];
 
   const dashboardFooter = (

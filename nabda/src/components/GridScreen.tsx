@@ -96,6 +96,7 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: theme.spacing.xl,
     paddingBottom: theme.spacing.xl,
+    ...(Platform.OS === "web" ? { maxWidth: 640, alignSelf: "center", width: "100%" as any } : {}),
   },
   title: {
     fontSize: theme.fontSize["2xl"],
