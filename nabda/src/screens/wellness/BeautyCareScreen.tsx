@@ -3,9 +3,10 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   TouchableOpacity,
+  Platform,
 } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -36,7 +37,7 @@ export default function BeautyCareScreen({ navigation }: Props) {
         </Text>
       </View>
 
-      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollWrapper style={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.infoCard}>
           <Text style={styles.infoText}>
             ✨ كثير من منتجات التجميل آمنة أثناء الحمل — ابقي متألقة مع الاختيار الصحيح
@@ -80,13 +81,17 @@ export default function BeautyCareScreen({ navigation }: Props) {
         </View>
 
         <View style={{ height: 40 }} />
-      </ScrollView>
+      </ScrollWrapper>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background },
+  container: { 
+    flex: 1, 
+    backgroundColor: theme.colors.background,
+    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
+  },
   header: {
     backgroundColor: theme.colors.white,
     paddingTop: theme.spacing["3xl"],

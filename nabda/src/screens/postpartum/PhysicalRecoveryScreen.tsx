@@ -3,9 +3,9 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   TouchableOpacity,
 } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -32,7 +32,7 @@ export default function PhysicalRecoveryScreen({ navigation }: Props) {
         <Text style={styles.headerSubtitle}>جسمك يتعافى بطريقة رائعة — دعيه يأخذ وقته</Text>
       </View>
 
-      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollWrapper style={styles.content} showsVerticalScrollIndicator={false}>
         {/* Status legend */}
         <View style={styles.legend}>
           {Object.entries(statusConfig).map(([key, val]) => (
@@ -67,7 +67,7 @@ export default function PhysicalRecoveryScreen({ navigation }: Props) {
         </View>
 
         <View style={{ height: 40 }} />
-      </ScrollView>
+      </ScrollWrapper>
     </View>
   );
 }

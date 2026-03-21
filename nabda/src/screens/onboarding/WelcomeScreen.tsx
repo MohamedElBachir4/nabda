@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   Image,
   I18nManager,
+  Platform,
 } from "react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
@@ -65,6 +66,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: theme.colors.background,
+    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
   },
   content: {
     flex: 1,

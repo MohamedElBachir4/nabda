@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { View, Text, TouchableOpacity, ScrollView, StyleSheet } from "react-native";
+import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -49,7 +50,7 @@ export default function HospitalBagScreen({ navigation }: P) {
       <TouchableOpacity onPress={() => navigation.goBack()} style={s.back}>
         <Text style={s.backTxt}>← رجوع</Text>
       </TouchableOpacity>
-      <ScrollView contentContainerStyle={s.content}>
+      <ScrollWrapper contentContainerStyle={s.content}>
         <Text style={s.title}>حقيبة المستشفى 🧳</Text>
 
         {/* Mom's bag */}
@@ -102,7 +103,7 @@ export default function HospitalBagScreen({ navigation }: P) {
           ))}
         </View>
         <View style={{ height: 40 }} />
-      </ScrollView>
+      </ScrollWrapper>
     </View>
   );
 }

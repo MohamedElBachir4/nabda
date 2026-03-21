@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { View, Text, TouchableOpacity, ScrollView, StyleSheet, TextInput, Alert, ActivityIndicator, Platform } from "react-native";
+import { View, Text, TouchableOpacity, StyleSheet, TextInput, Alert, ActivityIndicator, Platform } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -78,7 +79,7 @@ export default function AddAppointmentScreen({ navigation }: P) {
       <TouchableOpacity onPress={() => navigation.goBack()} style={s.back}>
         <Text style={s.backTxt}>← رجوع</Text>
       </TouchableOpacity>
-      <ScrollView contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
+      <ScrollWrapper contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
         <Text style={s.title}>إضافة موعد جديد 📅</Text>
 
         <Text style={s.label}>عنوان الموعد</Text>
@@ -147,13 +148,18 @@ export default function AddAppointmentScreen({ navigation }: P) {
           )}
         </TouchableOpacity>
         <View style={{ height: 60 }} />
-      </ScrollView>
+      </ScrollWrapper>
     </View>
   );
 }
 
 const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background, paddingTop: 64 },
+  container: { 
+    flex: 1, 
+    backgroundColor: theme.colors.background, 
+    paddingTop: 64,
+    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
+  },
   back: { paddingHorizontal: 32, marginBottom: 8 },
   backTxt: { fontSize: 13, color: theme.colors.textSecondary },
   content: { padding: 32 },

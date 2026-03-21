@@ -3,9 +3,10 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   TouchableOpacity,
+  Platform,
 } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -40,7 +41,7 @@ export default function NurseryScreen({ navigation }: Props) {
         <Text style={styles.headerSubtitle}>أفكار لخلق عشّ دافئ لمولودك</Text>
       </View>
 
-      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollWrapper style={styles.content} showsVerticalScrollIndicator={false}>
         {/* Themes */}
         <Text style={styles.sectionTitle}>أفكار الديكور</Text>
         {nurseryThemes.map((theme_item) => (
@@ -89,13 +90,17 @@ export default function NurseryScreen({ navigation }: Props) {
         </View>
 
         <View style={{ height: 40 }} />
-      </ScrollView>
+      </ScrollWrapper>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background },
+  container: { 
+    flex: 1, 
+    backgroundColor: theme.colors.background,
+    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
+  },
   header: {
     backgroundColor: theme.colors.white,
     paddingTop: theme.spacing["3xl"],

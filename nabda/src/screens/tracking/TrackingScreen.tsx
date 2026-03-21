@@ -8,6 +8,7 @@ import {
   Dimensions,
   Linking,
 } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -89,7 +90,7 @@ export default function TrackingScreen({ navigation }: Props) {
   };
 
   const renderDevelopment = () => (
-    <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+    <ScrollWrapper style={styles.content} showsVerticalScrollIndicator={false}>
       <View style={styles.fetusHero}>
         <Text style={styles.fetusEmoji}>{data.fruitEmoji}</Text>
         <Text style={styles.fetusTitle}>الأسبوع {selectedWeek}: حجم الـ {data.fruit}</Text>
@@ -136,11 +137,11 @@ export default function TrackingScreen({ navigation }: Props) {
         ))}
       </View>
       <View style={{ height: 40 }} />
-    </ScrollView>
+    </ScrollWrapper>
   );
 
   const renderMom = () => (
-    <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+    <ScrollWrapper style={styles.content} showsVerticalScrollIndicator={false}>
       <Text style={styles.sectionTitle}>تغيرات جسمكِ هذا الأسبوع</Text>
       {data.motherSymptoms.map((s, i) => (
         <View key={i} style={styles.symptomCard}>
@@ -155,7 +156,7 @@ export default function TrackingScreen({ navigation }: Props) {
         </View>
       ))}
       <View style={{ height: 40 }} />
-    </ScrollView>
+    </ScrollWrapper>
   );
 
   const renderTips = () => (
@@ -175,7 +176,7 @@ export default function TrackingScreen({ navigation }: Props) {
   );
 
   const renderDanger = () => (
-    <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+    <ScrollWrapper style={styles.content} showsVerticalScrollIndicator={false}>
       <View style={styles.dangerHeader}>
         <Text style={styles.dangerTitle}>علامات تستدعي الانتباه ⚠️</Text>
         <Text style={styles.dangerSub}>لا تترددي في طلب المساعدة الطبية عند الشعور بأي من هذه الأعراض</Text>
@@ -205,7 +206,7 @@ export default function TrackingScreen({ navigation }: Props) {
         <Text style={styles.sosText}>اتصال طوارئ سريع</Text>
       </TouchableOpacity>
       <View style={{ height: 40 }} />
-    </ScrollView>
+    </ScrollWrapper>
   );
 
   return (
@@ -338,7 +339,7 @@ const styles = StyleSheet.create({
   symptomTitle: { fontSize: 16, fontWeight: "bold", color: theme.colors.textPrimary },
   symptomDesc: { fontSize: 14, color: theme.colors.textSecondary, textAlign: "right", lineHeight: 20, marginBottom: 12 },
   reliefAction: { backgroundColor: theme.colors.primaryLight, padding: 12, borderRadius: 12 },
-  reliefText: { fontSize: 13, color: theme.colors.primaryDark, textAlign: "right", fontWeight: "500" },
+  reliefText: { fontSize: 13, color: "#7D5260", textAlign: "right", fontWeight: "500" },
 
   dailyTipCard: {
     backgroundColor: theme.colors.white,

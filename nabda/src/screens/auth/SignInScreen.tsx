@@ -94,7 +94,11 @@ export default function SignInScreen({ navigation }: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background },
+  container: { 
+    flex: 1, 
+    backgroundColor: theme.colors.background,
+    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
+  },
   content: {
     flex: 1,
     justifyContent: "center",

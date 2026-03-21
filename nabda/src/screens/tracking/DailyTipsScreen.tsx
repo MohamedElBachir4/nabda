@@ -1,9 +1,11 @@
 import React from "react";
-import { View, Text, TouchableOpacity, ScrollView, StyleSheet } from "react-native";
+import { View, Text, TouchableOpacity, StyleSheet, Platform } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
-import { useAppSelector } from "../../hooks/useRedux";
+import { useAuth } from "../../hooks/useAuth";
+import { useProfile } from "../../hooks/useProfile";
 
 type P = { navigation: StackNavigationProp<RootStackParamList, "DailyTips"> };
 
@@ -16,14 +18,17 @@ for (let w = 1; w <= 40; w++) {
 }
 
 export default function DailyTipsScreen({ navigation }: P) {
-  const week = useAppSelector((s) => s.user.user?.currentWeek ?? 22);
+  const { user } = useAuth();
+  const { profile } = useProfile(user);
+  const week = profile?.current_week ?? 22;
   const tip = TIPS[week] ?? TIPS[22];
+
   return (
     <View style={s.container}>
       <TouchableOpacity onPress={() => navigation.goBack()} style={s.back}>
         <Text style={s.backTxt}>← رجوع</Text>
       </TouchableOpacity>
-      <ScrollView contentContainerStyle={s.content}>
+      <ScrollWrapper contentContainerStyle={s.content}>
         <Text style={s.title}>نصيحة اليوم 💡</Text>
         <View style={s.bigCard}>
           <Text style={s.bigEmoji}>{tip.emoji}</Text>
@@ -32,13 +37,18 @@ export default function DailyTipsScreen({ navigation }: P) {
         </View>
         <View style={s.weekChip}><Text style={s.weekChipTxt}>الأسبوع {week} من 40</Text></View>
         <View style={{ height: 40 }} />
-      </ScrollView>
+      </ScrollWrapper>
     </View>
   );
 }
 
 const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background, paddingTop: 64 },
+  container: { 
+    flex: 1, 
+    backgroundColor: theme.colors.background, 
+    paddingTop: 64,
+    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
+  },
   back: { paddingHorizontal: 32, marginBottom: 8 },
   backTxt: { fontSize: 13, color: theme.colors.textSecondary },
   content: { padding: 32 },

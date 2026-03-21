@@ -78,6 +78,7 @@ const styles = StyleSheet.create({
     minHeight: 0,
     backgroundColor: theme.colors.background,
     paddingTop: theme.spacing["3xl"],
+    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
   },
   backButton: {
     marginHorizontal: theme.spacing.xl,

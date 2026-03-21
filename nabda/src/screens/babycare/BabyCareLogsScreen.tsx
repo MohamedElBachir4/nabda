@@ -3,11 +3,12 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   TouchableOpacity,
   ActivityIndicator,
   TextInput,
+  Platform,
 } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -54,7 +55,7 @@ export default function BabyCareLogsScreen({ navigation }: Props) {
         <Text style={styles.backText}>← رجوع</Text>
       </TouchableOpacity>
 
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollWrapper style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <Text style={styles.title}>سجل العناية بالطفل 👶</Text>
 
         {/* Entry Form */}
@@ -134,13 +135,18 @@ export default function BabyCareLogsScreen({ navigation }: Props) {
         )}
         
         <View style={{ height: 40 }} />
-      </ScrollView>
+      </ScrollWrapper>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background, paddingTop: 64 },
+  container: { 
+    flex: 1, 
+    backgroundColor: theme.colors.background, 
+    paddingTop: 64,
+    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
+  },
   backButton: { paddingHorizontal: 32, marginBottom: 8 },
   backText: { fontSize: 13, color: theme.colors.textSecondary, fontWeight: "500" },
   scroll: { flex: 1 },

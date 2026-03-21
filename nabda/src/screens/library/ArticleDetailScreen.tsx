@@ -3,7 +3,8 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { RouteProp } from "@react-navigation/native";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Share } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity, Share } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { sampleArticles } from "../../data/libraryData";
 
 type Prop = { navigation: StackNavigationProp<RootStackParamList, "Article">; route: RouteProp<RootStackParamList, "Article"> };
@@ -61,7 +62,7 @@ export default function ArticleDetailScreen({ navigation, route }: Prop) {
         </View>
       </View>
 
-      <ScrollView contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
+      <ScrollWrapper contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
         <Text style={s.title}>{article.title}</Text>
         <View style={s.bodyCard}>
           {renderContent(article.content)}
@@ -71,7 +72,7 @@ export default function ArticleDetailScreen({ navigation, route }: Prop) {
           <Text style={s.appNote}>نَبضة: مرافقتكِ الموثوقة طوال 9 أشهر</Text>
         </View>
         <View style={{ height: 60 }} />
-      </ScrollView>
+      </ScrollWrapper>
     </View>
   );
 }

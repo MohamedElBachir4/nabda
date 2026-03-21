@@ -1,5 +1,6 @@
 import React, { useMemo } from "react";
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -101,7 +102,7 @@ export default function CalendarScreen({ navigation }: P) {
         <Text style={s.listTitle}>مواعيد اليـوم</Text>
       </View>
 
-      <ScrollView contentContainerStyle={s.listContent} showsVerticalScrollIndicator={false}>
+      <ScrollWrapper contentContainerStyle={s.listContent} showsVerticalScrollIndicator={false}>
         {selectedAppointments.length === 0 ? (
           <View style={s.empty}>
             <Text style={s.emptyEmoji}>🎉</Text>
@@ -124,7 +125,7 @@ export default function CalendarScreen({ navigation }: P) {
             );
           })
         )}
-      </ScrollView>
+      </ScrollWrapper>
 
       <TouchableOpacity 
         style={s.fab} 

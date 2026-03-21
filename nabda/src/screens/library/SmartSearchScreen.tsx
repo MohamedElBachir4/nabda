@@ -3,10 +3,11 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   TouchableOpacity,
   TextInput,
+  Platform,
 } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -57,7 +58,7 @@ export default function SmartSearchScreen({ navigation }: Props) {
         </View>
       </View>
 
-      <ScrollView style={styles.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollWrapper style={styles.scroll} showsVerticalScrollIndicator={false}>
         {query.trim() === "" ? (
           <View style={styles.recentSection}>
             <Text style={styles.recentTitle}>🕐 عمليات بحث سابقة</Text>
@@ -99,13 +100,18 @@ export default function SmartSearchScreen({ navigation }: Props) {
           </View>
         )}
         <View style={{ height: 40 }} />
-      </ScrollView>
+      </ScrollWrapper>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background, paddingTop: theme.spacing["3xl"] },
+  container: { 
+    flex: 1, 
+    backgroundColor: theme.colors.background, 
+    paddingTop: theme.spacing["3xl"],
+    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
+  },
   backButton: { paddingHorizontal: theme.spacing.xl, marginBottom: theme.spacing.sm },
   backText: { fontSize: 13, color: theme.colors.textSecondary, fontWeight: theme.fontWeight.medium },
   header: { paddingHorizontal: theme.spacing.xl, paddingBottom: theme.spacing.lg },

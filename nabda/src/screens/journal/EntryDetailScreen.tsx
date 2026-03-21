@@ -3,13 +3,14 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   TouchableOpacity,
   Share,
   Image,
   Alert,
   ActivityIndicator,
+  Platform,
 } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RouteProp } from "@react-navigation/native";
 import { RootStackParamList } from "../../navigation/RootNavigator";
@@ -154,7 +155,7 @@ export default function EntryDetailScreen({ navigation, route }: Props) {
         </TouchableOpacity>
       </View>
 
-      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollWrapper style={styles.content} showsVerticalScrollIndicator={false}>
         {/* Date & week */}
         <View style={styles.metaRow}>
           {isLetter && <Text style={styles.letterBadge}>💌 رسالة لطفلي</Text>}
@@ -209,13 +210,17 @@ export default function EntryDetailScreen({ navigation, route }: Props) {
         </TouchableOpacity>
 
         <View style={{ height: 60 }} />
-      </ScrollView>
+      </ScrollWrapper>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background },
+  container: { 
+    flex: 1, 
+    backgroundColor: theme.colors.background,
+    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
+  },
   header: {
     backgroundColor: theme.colors.white,
     paddingTop: theme.spacing["3xl"],

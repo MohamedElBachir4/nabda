@@ -3,10 +3,10 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   TouchableOpacity,
   Modal,
 } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -49,7 +49,7 @@ export default function StoriesScreen({ navigation }: Props) {
         </Text>
       </View>
 
-      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollWrapper style={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.introCard}>
           <Text style={styles.introText}>
             🤝 كل رحلة حمل فريدة... هنا أمهات شاركن لحظاتهن الأصدق
@@ -95,7 +95,7 @@ export default function StoriesScreen({ navigation }: Props) {
           </Text>
         </View>
         <View style={{ height: 40 }} />
-      </ScrollView>
+      </ScrollWrapper>
 
       {/* Story detail modal */}
       <Modal
@@ -113,7 +113,7 @@ export default function StoriesScreen({ navigation }: Props) {
                 <Text style={styles.modalCloseText}>✕ إغلاق</Text>
               </TouchableOpacity>
             </View>
-            <ScrollView style={styles.modalContent}>
+            <ScrollWrapper style={styles.modalContent}>
               <Text style={styles.modalEmoji}>{selectedStory.emoji}</Text>
               <Text style={styles.modalTitle}>{selectedStory.title}</Text>
               <Text style={styles.modalBody}>{selectedStory.content}</Text>
@@ -123,7 +123,7 @@ export default function StoriesScreen({ navigation }: Props) {
                 </Text>
               )}
               <View style={{ height: 40 }} />
-            </ScrollView>
+            </ScrollWrapper>
           </View>
         )}
       </Modal>

@@ -3,12 +3,12 @@ import {
   View, 
   Text, 
   StyleSheet, 
-  ScrollView, 
   TouchableOpacity, 
   TextInput, 
   ActivityIndicator,
   Alert
 } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RouteProp } from "@react-navigation/native";
 import { RootStackParamList } from "../../navigation/RootNavigator";
@@ -192,7 +192,7 @@ export default function AddReadingScreen({ navigation, route }: P) {
         <View style={{ width: 40 }} />
       </View>
 
-      <ScrollView contentContainerStyle={s.content}>
+      <ScrollWrapper contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
         <Text style={s.label}>التاريخ والوقت</Text>
         <TouchableOpacity style={s.input} onPress={() => setShowDatePicker(true)}>
           <Text style={{ textAlign: "right", color: theme.colors.textPrimary }}>
@@ -231,7 +231,7 @@ export default function AddReadingScreen({ navigation, route }: P) {
         >
           {loading ? <ActivityIndicator color="#fff" /> : <Text style={s.saveBtnText}>حفظ القراءة</Text>}
         </TouchableOpacity>
-      </ScrollView>
+      </ScrollWrapper>
     </View>
   );
 }

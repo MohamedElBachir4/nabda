@@ -3,9 +3,9 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   TouchableOpacity,
 } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -89,7 +89,7 @@ export default function BabyFirstDaysScreen({ navigation }: Props) {
         <Text style={styles.headerSubtitle}>دليل خطوة بخطوة لأيامك الأولى</Text>
       </View>
 
-      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollWrapper style={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.encourageCard}>
           <Text style={styles.encourageText}>
             🌟 {'"'}كل أم تتعلم تدريجيًا — لا أحد يولد خبيرة من اليوم الأول{'"'}
@@ -137,7 +137,7 @@ export default function BabyFirstDaysScreen({ navigation }: Props) {
         </View>
 
         <View style={{ height: 40 }} />
-      </ScrollView>
+      </ScrollWrapper>
     </View>
   );
 }

@@ -1,5 +1,6 @@
 import React from "react";
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, SafeAreaView } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, Platform } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { theme } from "../../constants/theme";
 
 export default function TermsOfServiceScreen({ navigation }: any) {
@@ -11,7 +12,7 @@ export default function TermsOfServiceScreen({ navigation }: any) {
         </TouchableOpacity>
         <Text style={styles.headerTitle}>شروط الاستخدام</Text>
       </View>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollWrapper contentContainerStyle={styles.content}>
         <Text style={styles.sectionTitle}>1. قبول الشروط</Text>
         <Text style={styles.text}>
           باستخدامك لتطبيق "نَبضة"، فإنك توافقين على الالتزام بهذه الشروط. هذا التطبيق مخصص لأغراض تعليمية وتثقيفية فقط.
@@ -33,13 +34,17 @@ export default function TermsOfServiceScreen({ navigation }: any) {
         </Text>
 
         <Text style={styles.footer}>آخر تحديث: مارس 2026</Text>
-      </ScrollView>
+      </ScrollWrapper>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background },
+  container: { 
+    flex: 1, 
+    backgroundColor: theme.colors.background,
+    ...(Platform.OS === "web" ? { height: "100vh" as any } : {}),
+  },
   header: {
     flexDirection: "row-reverse",
     alignItems: "center",

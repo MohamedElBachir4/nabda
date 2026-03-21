@@ -3,13 +3,14 @@ import {
   View, 
   Text, 
   StyleSheet, 
-  ScrollView, 
   TouchableOpacity, 
   TextInput, 
   ActivityIndicator,
   Alert,
-  Image
+  Image,
+  Platform
 } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -79,7 +80,7 @@ export default function AddUltrasoundScreen({ navigation }: P) {
         <View style={{ width: 40 }} />
       </View>
 
-      <ScrollView contentContainerStyle={s.content}>
+      <ScrollWrapper contentContainerStyle={s.content}>
         <Text style={s.label}>التاريخ</Text>
         <TouchableOpacity style={s.input} onPress={() => setShowDatePicker(true)}>
           <Text style={{ textAlign: "right", color: theme.colors.textPrimary }}>
@@ -131,13 +132,18 @@ export default function AddUltrasoundScreen({ navigation }: P) {
         >
           {loading ? <ActivityIndicator color="#fff" /> : <Text style={s.saveBtnText}>حفظ في المعرض</Text>}
         </TouchableOpacity>
-      </ScrollView>
+      </ScrollWrapper>
     </View>
   );
 }
 
 const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background, paddingTop: 64 },
+  container: { 
+    flex: 1, 
+    backgroundColor: theme.colors.background, 
+    paddingTop: 64,
+    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
+  },
   header: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingHorizontal: 24, marginBottom: 16 },
   backTxt: { color: theme.colors.primary, fontSize: 16 },
   title: { fontSize: 20, fontWeight: "bold", color: theme.colors.textPrimary },

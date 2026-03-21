@@ -3,9 +3,10 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   TouchableOpacity,
+  Platform,
 } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -13,7 +14,6 @@ import { format } from "date-fns";
 import { ar } from "date-fns/locale";
 
 import { useNursingLog, NursingSession } from "../../hooks/useNursingLog";
-import { useAuth } from "../../hooks/useAuth";
 
 type NursingLogNavigationProp = StackNavigationProp<RootStackParamList, "NursingLog">;
 interface Props { navigation: NursingLogNavigationProp; }
@@ -56,7 +56,7 @@ export default function NursingLogScreen({ navigation }: Props) {
         <Text style={styles.backText}>← رجوع</Text>
       </TouchableOpacity>
 
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollWrapper style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <Text style={styles.title}>سجل الرضاعة 🍼</Text>
 
         {/* Side Selector */}
@@ -122,13 +122,18 @@ export default function NursingLogScreen({ navigation }: Props) {
         </View>
 
         <View style={{ height: 40 }} />
-      </ScrollView>
+      </ScrollWrapper>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background, paddingTop: theme.spacing["3xl"] },
+  container: { 
+    flex: 1, 
+    backgroundColor: theme.colors.background, 
+    paddingTop: theme.spacing["3xl"],
+    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
+  },
   backButton: { paddingHorizontal: theme.spacing.xl, marginBottom: theme.spacing.sm },
   backText: { fontSize: 13, color: theme.colors.textSecondary, fontWeight: theme.fontWeight.medium },
   scroll: { flex: 1 },

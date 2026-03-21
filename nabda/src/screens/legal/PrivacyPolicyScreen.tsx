@@ -1,5 +1,6 @@
 import React from "react";
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, SafeAreaView } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, Platform } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { theme } from "../../constants/theme";
 
 export default function PrivacyPolicyScreen({ navigation }: any) {
@@ -11,7 +12,7 @@ export default function PrivacyPolicyScreen({ navigation }: any) {
         </TouchableOpacity>
         <Text style={styles.headerTitle}>سياسة الخصوصية</Text>
       </View>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollWrapper contentContainerStyle={styles.content}>
         <Text style={styles.sectionTitle}>1. جمع المعلومات</Text>
         <Text style={styles.text}>
           نحن نجمع المعلومات التي تقدمينها مباشرة إلينا، مثل اسمك، وتفاصيل حملك (تاريخ آخر دورة شهرية)، وبياناتك الصحية (الوزن، الضغط، السكر) لتوفير تجربة مخصصة ومتابعة دقيقة.
@@ -33,13 +34,17 @@ export default function PrivacyPolicyScreen({ navigation }: any) {
         </Text>
 
         <Text style={styles.footer}>آخر تحديث: مارس 2026</Text>
-      </ScrollView>
+      </ScrollWrapper>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background },
+  container: { 
+    flex: 1, 
+    backgroundColor: theme.colors.background,
+    ...(Platform.OS === "web" ? { height: "100vh" as any } : {}),
+  },
   header: {
     flexDirection: "row-reverse",
     alignItems: "center",

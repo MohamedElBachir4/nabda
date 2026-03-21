@@ -4,8 +4,9 @@ import {
   Text,
   StyleSheet,
   TouchableOpacity,
-  ScrollView,
+  Platform,
 } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -38,7 +39,7 @@ export default function PregnancyHistoryScreen({ navigation }: Props) {
   };
 
   return (
-    <ScrollView style={styles.container}>
+    <ScrollWrapper style={styles.container}>
       <View style={styles.content}>
         <View style={styles.iconContainer}>
           <Text style={styles.emoji}>👶</Text>
@@ -138,7 +139,7 @@ export default function PregnancyHistoryScreen({ navigation }: Props) {
           <Text style={styles.backText}>← رجوع</Text>
         </TouchableOpacity>
       </View>
-    </ScrollView>
+    </ScrollWrapper>
   );
 }
 
@@ -146,6 +147,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: theme.colors.background,
+    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
   },
   content: {
     flex: 1,

@@ -1,5 +1,6 @@
 import React from "react";
-import { View, Text, TouchableOpacity, ScrollView, StyleSheet } from "react-native";
+import { View, Text, TouchableOpacity, StyleSheet, Platform } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -22,7 +23,7 @@ export default function DangerSignsScreen({ navigation }: P) {
       <TouchableOpacity onPress={() => navigation.goBack()} style={s.back}>
         <Text style={s.backTxt}>← رجوع</Text>
       </TouchableOpacity>
-      <ScrollView contentContainerStyle={s.content}>
+      <ScrollWrapper contentContainerStyle={s.content}>
         <Text style={s.title}>علامات الخطر ⚠️</Text>
         <Text style={s.sub}>اضغطي على أي علامة لمعرفة ما يجب فعله الآن</Text>
         {SIGNS.map((item, i) => (
@@ -37,13 +38,18 @@ export default function DangerSignsScreen({ navigation }: P) {
           <Text style={s.emergencyTxt}>📞 اتصلي بالطوارئ: 15</Text>
         </TouchableOpacity>
         <View style={{ height: 40 }} />
-      </ScrollView>
+      </ScrollWrapper>
     </View>
   );
 }
 
 const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#FFF5F5", paddingTop: 64 },
+  container: { 
+    flex: 1, 
+    backgroundColor: "#FFF5F5", 
+    paddingTop: 64,
+    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
+  },
   back: { paddingHorizontal: 32, marginBottom: 8 },
   backTxt: { fontSize: 13, color: theme.colors.textSecondary },
   content: { padding: 32 },

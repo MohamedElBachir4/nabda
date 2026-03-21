@@ -1,9 +1,11 @@
 import React from "react";
-import { View, Text, TouchableOpacity, ScrollView, StyleSheet } from "react-native";
+import { View, Text, TouchableOpacity, StyleSheet, Platform } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
-import { useAppSelector } from "../../hooks/useRedux";
+import { useAuth } from "../../hooks/useAuth";
+import { useProfile } from "../../hooks/useProfile";
 
 type P = { navigation: StackNavigationProp<RootStackParamList, "MomChanges"> };
 
@@ -23,13 +25,16 @@ const STATUS_STYLE: Record<string, { bg: string; text: string; label: string }> 
 };
 
 export default function MomChangesScreen({ navigation }: P) {
-  const week = useAppSelector((s) => s.user.user?.currentWeek ?? 22);
+  const { user } = useAuth();
+  const { profile } = useProfile(user);
+  const week = profile?.current_week ?? 22;
+
   return (
     <View style={s.container}>
       <TouchableOpacity onPress={() => navigation.goBack()} style={s.back}>
         <Text style={s.backTxt}>← رجوع</Text>
       </TouchableOpacity>
-      <ScrollView contentContainerStyle={s.content}>
+      <ScrollWrapper contentContainerStyle={s.content}>
         <Text style={s.title}>تغيرات الأم — الأسبوع {week} 🌸</Text>
         {SYMPTOMS.map((item, i) => {
           const st = STATUS_STYLE[item.status];
@@ -46,13 +51,18 @@ export default function MomChangesScreen({ navigation }: P) {
           );
         })}
         <View style={{ height: 40 }} />
-      </ScrollView>
+      </ScrollWrapper>
     </View>
   );
 }
 
 const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background, paddingTop: 64 },
+  container: { 
+    flex: 1, 
+    backgroundColor: theme.colors.background, 
+    paddingTop: 64,
+    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
+  },
   back: { paddingHorizontal: 32, marginBottom: 8 },
   backTxt: { fontSize: 13, color: theme.colors.textSecondary },
   content: { padding: 32 },

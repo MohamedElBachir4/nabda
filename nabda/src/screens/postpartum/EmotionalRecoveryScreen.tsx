@@ -3,9 +3,9 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   TouchableOpacity,
 } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -35,7 +35,7 @@ export default function EmotionalRecoveryScreen({ navigation }: Props) {
         <Text style={styles.headerSubtitle}>مشاعرك مهمة مثل صحتك الجسدية تمامًا</Text>
       </View>
 
-      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollWrapper style={styles.content} showsVerticalScrollIndicator={false}>
         {/* Daily encouragement */}
         <View style={styles.encourageCard}>
           <Text style={styles.encourageEmoji}>☀️</Text>
@@ -77,7 +77,7 @@ export default function EmotionalRecoveryScreen({ navigation }: Props) {
         </View>
 
         <View style={{ height: 40 }} />
-      </ScrollView>
+      </ScrollWrapper>
     </View>
   );
 }

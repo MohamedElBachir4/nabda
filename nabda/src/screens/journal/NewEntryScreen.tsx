@@ -3,13 +3,14 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   TouchableOpacity,
   TextInput,
   Image,
   ActivityIndicator,
   Alert,
+  Platform,
 } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RouteProp } from "@react-navigation/native";
 import { RootStackParamList } from "../../navigation/RootNavigator";
@@ -155,7 +156,7 @@ export default function NewEntryScreen({ navigation, route }: Props) {
         </TouchableOpacity>
       </View>
 
-      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollWrapper style={styles.content} showsVerticalScrollIndicator={false}>
         {/* Week badge */}
         {profile?.current_week && (
           <View style={styles.weekBadge}>
@@ -272,63 +273,67 @@ export default function NewEntryScreen({ navigation, route }: Props) {
         </View>
 
         <View style={{ height: 60 }} />
-      </ScrollView>
+      </ScrollWrapper>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background },
+  container: { 
+    flex: 1, 
+    backgroundColor: theme.colors.background,
+    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
+  },
   header: {
     backgroundColor: theme.colors.white,
-    paddingTop: theme.spacing["3xl"],
-    paddingHorizontal: theme.spacing.xl,
-    paddingBottom: theme.spacing.md,
+    paddingTop: 60,
+    paddingHorizontal: 20,
+    paddingBottom: 16,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     ...theme.shadows.sm,
   },
-  cancelButton: { padding: theme.spacing.xs },
-  cancelText: { color: theme.colors.textSecondary, fontSize: theme.fontSize.base },
+  cancelButton: { padding: 4 },
+  cancelText: { color: theme.colors.textSecondary, fontSize: 16 },
   headerTitle: {
-    fontSize: theme.fontSize.lg,
-    fontWeight: theme.fontWeight.bold,
+    fontSize: 18,
+    fontWeight: "bold",
     color: theme.colors.textPrimary,
   },
   saveButton: {
     backgroundColor: theme.colors.primary,
-    paddingVertical: theme.spacing.xs,
-    paddingHorizontal: theme.spacing.md,
-    borderRadius: theme.borderRadius.lg,
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    borderRadius: 12,
     minWidth: 60,
     alignItems: "center",
   },
   saveButtonDisabled: { backgroundColor: theme.colors.gray300 },
-  saveText: { color: theme.colors.white, fontWeight: theme.fontWeight.semiBold, fontSize: theme.fontSize.sm },
-  content: { flex: 1, padding: theme.spacing.xl },
+  saveText: { color: "white", fontWeight: "600", fontSize: 14 },
+  content: { flex: 1, padding: 20 },
   weekBadge: {
     backgroundColor: theme.colors.primaryLight,
     alignSelf: "flex-end",
     paddingVertical: 4,
-    paddingHorizontal: theme.spacing.md,
-    borderRadius: theme.borderRadius.full,
-    marginBottom: theme.spacing.md,
+    paddingHorizontal: 16,
+    borderRadius: 99,
+    marginBottom: 16,
   },
-  weekBadgeText: { fontSize: theme.fontSize.xs, color: theme.colors.primary, fontWeight: theme.fontWeight.medium },
-  moodSection: { marginBottom: theme.spacing.md },
+  weekBadgeText: { fontSize: 12, color: theme.colors.primary, fontWeight: "500" },
+  moodSection: { marginBottom: 16 },
   sectionLabel: {
-    fontSize: theme.fontSize.base,
-    fontWeight: theme.fontWeight.semiBold,
+    fontSize: 16,
+    fontWeight: "600",
     color: theme.colors.textPrimary,
     textAlign: "right",
-    marginBottom: theme.spacing.sm,
+    marginBottom: 8,
   },
   moodRow: { flexDirection: "row", justifyContent: "space-around" },
   moodOption: {
     alignItems: "center",
-    padding: theme.spacing.sm,
-    borderRadius: theme.borderRadius.lg,
+    padding: 8,
+    borderRadius: 12,
     borderWidth: 2,
     borderColor: "transparent",
     minWidth: 56,
@@ -390,42 +395,40 @@ const styles = StyleSheet.create({
   removeMediaText: { color: "white", fontSize: 14, fontWeight: "bold" },
   promptsList: {
     backgroundColor: theme.colors.white,
-    borderRadius: theme.borderRadius.xl,
-    padding: theme.spacing.md,
-    marginBottom: theme.spacing.md,
+    borderRadius: 20,
+    padding: 16,
+    marginBottom: 16,
     ...theme.shadows.sm,
   },
   promptItem: {
-    paddingVertical: theme.spacing.sm,
+    paddingVertical: 8,
     borderBottomWidth: 1,
     borderBottomColor: theme.colors.gray100,
   },
   promptItemText: {
-    fontSize: theme.fontSize.sm,
+    fontSize: 14,
     color: theme.colors.textPrimary,
     textAlign: "right",
     lineHeight: 22,
   },
   textEditorContainer: {
     backgroundColor: theme.colors.white,
-    borderRadius: theme.borderRadius.xl,
-    padding: theme.spacing.md,
+    borderRadius: 20,
+    padding: 16,
     ...theme.shadows.sm,
     minHeight: 250,
   },
   letterIntro: {
-    fontSize: theme.fontSize.base,
+    fontSize: 16,
     color: theme.colors.primary,
-    fontWeight: theme.fontWeight.semiBold,
+    fontWeight: "600",
     textAlign: "right",
-    marginBottom: theme.spacing.sm,
+    marginBottom: 8,
   },
   textEditor: {
-    fontSize: theme.fontSize.base,
+    fontSize: 16,
     color: theme.colors.textPrimary,
     minHeight: 200,
     lineHeight: 26,
   },
 });
-
-

@@ -3,18 +3,18 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   TouchableOpacity,
   TextInput,
   Alert,
+  Platform,
 } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { RouteProp } from "@react-navigation/native";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
-import { useAppDispatch, useAppSelector } from "../../hooks/useRedux";
-import { addBabyMessage, deleteBabyMessage } from "../../store/slices/journalSlice";
-import type { BabyMessage } from "../../types";
+import { useAuth } from "../../hooks/useAuth";
+import { useProfile } from "../../hooks/useProfile";
+import { useJournal } from "../../hooks/useJournal";
 import { format } from "date-fns";
 import { ar } from "date-fns/locale";
 
@@ -22,21 +22,19 @@ type BabyLettersNavigationProp = StackNavigationProp<RootStackParamList, "BabyLe
 interface Props { navigation: BabyLettersNavigationProp; }
 
 export default function BabyLettersScreen({ navigation }: Props) {
-  const dispatch = useAppDispatch();
-  const messages = useAppSelector((s) => s.journal.babyMessages);
-  const user = useAppSelector((s) => s.user.user);
+  const { user } = useAuth();
+  const { profile } = useProfile(user);
+  const { letters, addLetter, deleteLetter } = useJournal(user);
   const [text, setText] = useState("");
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if (!text.trim()) return;
-    const msg: BabyMessage = {
-      id: Date.now().toString(),
-      date: new Date(),
-      week: user?.currentWeek ?? 0,
-      message: text.trim(),
-    };
-    dispatch(addBabyMessage(msg));
-    setText("");
+    try {
+      await addLetter(text.trim());
+      setText("");
+    } catch (e) {
+      console.error(e);
+    }
   };
 
   const formatDate = (d: Date | string) => {
@@ -50,7 +48,7 @@ export default function BabyLettersScreen({ navigation }: Props) {
         <Text style={styles.backText}>← رجوع</Text>
       </TouchableOpacity>
 
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollWrapper style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <Text style={styles.title}>رسائل لطفلي 💌</Text>
 
         {/* Info card */}
@@ -85,19 +83,20 @@ export default function BabyLettersScreen({ navigation }: Props) {
         </TouchableOpacity>
 
         {/* Past letters timeline */}
-        {messages.length > 0 && (
+        {letters.length > 0 && (
           <>
             <Text style={styles.timelineTitle}>📜 رسائلي السابقة</Text>
-            {messages.map((msg) => (
+            {letters.map((msg) => (
               <TouchableOpacity
                 key={msg.id}
                 style={styles.letterCard}
                 onLongPress={() =>
-                  Alert.alert("حذف الرسالة", "هل تريدين حذفها؟", [
+                   Alert.alert("حذف الرسالة", "هل تريدين حذفها؟", [
                     { text: "إلغاء", style: "cancel" },
-                    { text: "حذف", style: "destructive", onPress: () => dispatch(deleteBabyMessage(msg.id)) },
+                    { text: "حذف", style: "destructive", onPress: () => deleteLetter(msg.id) },
                   ])
                 }
+                onPress={() => navigation.navigate("EntryDetail", { entryId: msg.id, isLetter: true })}
                 activeOpacity={0.85}
               >
                 <Text style={styles.letterDate}>{formatDate(msg.date)}</Text>
@@ -113,13 +112,18 @@ export default function BabyLettersScreen({ navigation }: Props) {
         )}
 
         <View style={{ height: 40 }} />
-      </ScrollView>
+      </ScrollWrapper>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background, paddingTop: theme.spacing["3xl"] },
+  container: { 
+    flex: 1, 
+    backgroundColor: theme.colors.background, 
+    paddingTop: theme.spacing["3xl"],
+    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
+  },
   backButton: { paddingHorizontal: theme.spacing.xl, marginBottom: theme.spacing.sm },
   backText: { fontSize: 13, color: theme.colors.textSecondary, fontWeight: theme.fontWeight.medium },
   scroll: { flex: 1 },

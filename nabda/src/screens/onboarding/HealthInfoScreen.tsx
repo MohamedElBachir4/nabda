@@ -5,10 +5,10 @@ import {
   TextInput,
   StyleSheet,
   TouchableOpacity,
-  ScrollView,
   KeyboardAvoidingView,
   Platform,
 } from "react-native";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -77,7 +77,7 @@ export default function HealthInfoScreen({ navigation }: Props) {
       style={styles.container}
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
-      <ScrollView style={styles.scrollView}>
+      <ScrollWrapper style={styles.scrollView}>
         <View style={styles.content}>
           <View style={styles.iconContainer}>
             <Text style={styles.emoji}>💪</Text>
@@ -161,7 +161,7 @@ export default function HealthInfoScreen({ navigation }: Props) {
             </TouchableOpacity>
           </View>
         </View>
-      </ScrollView>
+      </ScrollWrapper>
 
       <View style={styles.footer}>
         <TouchableOpacity
@@ -188,6 +188,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: theme.colors.background,
+    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
   },
   scrollView: {
     flex: 1,
