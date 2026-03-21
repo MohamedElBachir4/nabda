@@ -22,7 +22,6 @@ interface Props { navigation: AIChatScreenNavigationProp; }
 export default function AIChatScreen({ navigation }: Props) {
   const { messages, sendMessage, isTyping } = useAIChat();
   const [inputText, setInputText] = useState("");
-  const flatListRef = useRef<FlatList>(null);
 
   const handleSend = () => {
     if (!inputText.trim()) return;
@@ -33,12 +32,6 @@ export default function AIChatScreen({ navigation }: Props) {
   const handleSuggestion = (suggestion: string) => {
     sendMessage(suggestion);
   };
-
-  useEffect(() => {
-    setTimeout(() => {
-      flatListRef.current?.scrollToEnd({ animated: true });
-    }, 100);
-  }, [messages, isTyping]);
 
   const renderMessage = ({ item }: { item: any }) => {
     const isAi = item.sender === "ai";
@@ -69,11 +62,15 @@ export default function AIChatScreen({ navigation }: Props) {
     );
   };
 
+  const Container = Platform.OS === "web" ? View : KeyboardAvoidingView;
+
   return (
-    <KeyboardAvoidingView
+    <Container
       style={styles.container}
-      behavior={Platform.OS === "ios" ? "padding" : undefined}
-      keyboardVerticalOffset={Platform.OS === "ios" ? 90 : 0}
+      {...(Platform.OS !== "web" ? {
+        behavior: Platform.OS === "ios" ? "padding" : undefined,
+        keyboardVerticalOffset: Platform.OS === "ios" ? 90 : 0
+      } : {})}
     >
       {/* Header */}
       <View style={styles.header}>
@@ -91,23 +88,22 @@ export default function AIChatScreen({ navigation }: Props) {
       </View>
 
       {/* Chat Area */}
-      <FlatList
-        ref={flatListRef}
-        data={messages}
-        renderItem={renderMessage}
-        keyExtractor={(item) => item.id}
+      <ScrollWrapper
         style={{ flex: 1 }}
         contentContainerStyle={styles.chatContent}
-        showsVerticalScrollIndicator={true}
-        ListFooterComponent={
-          isTyping ? (
-            <View style={styles.typingIndicator}>
-              <ActivityIndicator size="small" color={theme.colors.primary} />
-              <Text style={styles.typingText}>نبضة تكتب...</Text>
-            </View>
-          ) : null
-        }
-      />
+      >
+        {messages.map((item) => (
+          <React.Fragment key={item.id}>
+            {renderMessage({ item })}
+          </React.Fragment>
+        ))}
+        {isTyping && (
+          <View style={styles.typingIndicator}>
+            <ActivityIndicator size="small" color={theme.colors.primary} />
+            <Text style={styles.typingText}>نبضة تكتب...</Text>
+          </View>
+        )}
+      </ScrollWrapper>
 
       {/* Input Area */}
       <View style={styles.inputContainer}>
@@ -129,7 +125,7 @@ export default function AIChatScreen({ navigation }: Props) {
           </TouchableOpacity>
         </View>
       </View>
-    </KeyboardAvoidingView>
+    </Container>
   );
 }
 
@@ -137,7 +133,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: theme.colors.background,
-    ...(Platform.OS === "web" ? { height: "calc(100vh - 60px)" as any, overflow: "hidden" as any } : {}),
+    ...(Platform.OS === "web" ? { height: "100%" as any, minHeight: 0 } : {}),
   },
   header: {
     backgroundColor: theme.colors.white,
