@@ -16,6 +16,7 @@ import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
 import { useAuth } from "../../hooks/useAuth";
 import DateTimePicker from "@react-native-community/datetimepicker";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 
 const { width } = Dimensions.get("window");
 
@@ -148,7 +149,10 @@ export default function OnboardingScreen({ navigation }: Props) {
               <TextInput
                 style={styles.input}
                 value={lmpDate.toISOString().split("T")[0]}
-                onChangeText={(val) => setLmpDate(new Date(val))}
+                onChangeText={(val) => {
+                  const d = new Date(val);
+                  if (!isNaN(d.getTime())) setLmpDate(d);
+                }}
                 placeholder="YYYY-MM-DD"
               />
             ) : (
@@ -238,6 +242,14 @@ export default function OnboardingScreen({ navigation }: Props) {
     }
   };
 
+  const onboardingInner = (
+    <View style={styles.header}>
+      <Text style={styles.stepTitle}>{STEPS[currentStep].title}</Text>
+      <Text style={styles.stepSubtitle}>{STEPS[currentStep].subtitle}</Text>
+      {renderStepContent()}
+    </View>
+  );
+
   return (
     <View style={styles.container}>
       {/* ProgressBar */}
@@ -253,14 +265,9 @@ export default function OnboardingScreen({ navigation }: Props) {
         )}
       </View>
 
-      <ScrollView contentContainerStyle={styles.scrollContent}>
-        <View style={styles.header}>
-          <Text style={styles.stepTitle}>{STEPS[currentStep].title}</Text>
-          <Text style={styles.stepSubtitle}>{STEPS[currentStep].subtitle}</Text>
-        </View>
-
-        {renderStepContent()}
-      </ScrollView>
+      <ScrollWrapper contentContainerStyle={styles.scrollContent}>
+        {onboardingInner}
+      </ScrollWrapper>
 
       {/* Footer Navigation */}
       <View style={styles.footer}>

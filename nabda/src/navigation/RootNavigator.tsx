@@ -58,6 +58,7 @@ import AddUltrasoundScreen from "../screens/medical/AddUltrasoundScreen";
 import WellnessScreen from "../screens/wellness/WellnessScreen";
 import BabyNamesScreen from "../screens/wellness/BabyNamesScreen";
 import StoriesScreen from "../screens/wellness/StoriesScreen";
+import { ScrollWrapper } from "../components/ScrollWrapper";
 import GamesScreen from "../screens/wellness/GamesScreen";
 import PuzzleGameScreen from "../screens/wellness/PuzzleGameScreen";
 import LuckyBoxScreen from "../screens/wellness/LuckyBoxScreen";
@@ -245,7 +246,8 @@ export default function RootNavigator() {
   const isOnboarded = profile?.onboarding_completed;
 
   return (
-    <NavigationContainer>
+    <View style={{ flex: 1, minHeight: 0 }}>
+      <NavigationContainer>
       <Stack.Navigator
         screenOptions={{
           headerShown: false,
@@ -344,7 +346,8 @@ export default function RootNavigator() {
           </>
         )}
       </Stack.Navigator>
-    </NavigationContainer>
+      </NavigationContainer>
+    </View>
   );
 }
 
@@ -394,33 +397,39 @@ function MythsScreen({ navigation }: { navigation: any }) {
   const [flipped, setFlipped] = React.useState<Record<number, boolean>>({});
   const toggle = (i: number) => setFlipped((prev) => ({ ...prev, [i]: !prev[i] }));
 
+  const mythsInner = (
+    <>
+      <Text style={ms.title}>خرافة أم حقيقة؟ 🃏</Text>
+      <Text style={ms.sub}>اضغطي على البطاقة لكشف الحقيقة</Text>
+      {MYTHS.map((item, i) => (
+        <TouchableOpacity key={i} style={[ms.card, flipped[i] && ms.cardFlipped]} onPress={() => toggle(i)} activeOpacity={0.82}>
+          {!flipped[i] ? (
+            <>
+              <Text style={ms.mythLabel}>🤔 خرافة</Text>
+              <Text style={ms.mythText}>{item.myth}</Text>
+              <Text style={ms.tapHint}>اضغطي لكشف الحقيقة</Text>
+            </>
+          ) : (
+            <>
+              <Text style={ms.truthLabel}>✅ الحقيقة</Text>
+              <Text style={ms.truthText}>{item.truth}</Text>
+              <Text style={ms.sourceLabel}>المصدر: WHO</Text>
+            </>
+          )}
+        </TouchableOpacity>
+      ))}
+      <View style={{ height: 40 }} />
+    </>
+  );
+
   return (
     <View style={ms.container}>
       <TouchableOpacity onPress={() => navigation.goBack()} style={ms.back}>
         <Text style={ms.backTxt}>← رجوع</Text>
       </TouchableOpacity>
-      <ScrollView contentContainerStyle={ms.content} showsVerticalScrollIndicator={false}>
-        <Text style={ms.title}>خرافة أم حقيقة؟ 🃏</Text>
-        <Text style={ms.sub}>اضغطي على البطاقة لكشف الحقيقة</Text>
-        {MYTHS.map((item, i) => (
-          <TouchableOpacity key={i} style={[ms.card, flipped[i] && ms.cardFlipped]} onPress={() => toggle(i)} activeOpacity={0.82}>
-            {!flipped[i] ? (
-              <>
-                <Text style={ms.mythLabel}>🤔 خرافة</Text>
-                <Text style={ms.mythText}>{item.myth}</Text>
-                <Text style={ms.tapHint}>اضغطي لكشف الحقيقة</Text>
-              </>
-            ) : (
-              <>
-                <Text style={ms.truthLabel}>✅ الحقيقة</Text>
-                <Text style={ms.truthText}>{item.truth}</Text>
-                <Text style={ms.sourceLabel}>المصدر: WHO</Text>
-              </>
-            )}
-          </TouchableOpacity>
-        ))}
-        <View style={{ height: 40 }} />
-      </ScrollView>
+      <ScrollWrapper contentContainerStyle={ms.content} showsVerticalScrollIndicator={false}>
+        {mythsInner}
+      </ScrollWrapper>
     </View>
   );
 }

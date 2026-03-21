@@ -15,6 +15,7 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
 import { useAuth } from "../../hooks/useAuth";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 
 type Props = { navigation: StackNavigationProp<RootStackParamList, "SignIn"> };
 
@@ -35,7 +36,7 @@ export default function SignInScreen({ navigation }: Props) {
 
   return (
     <View style={styles.container}>
-      <View style={styles.content}>
+      <ScrollWrapper contentContainerStyle={styles.content}>
         {/* Logo / Hero */}
         <View style={styles.hero}>
           <Text style={styles.logo}>🤰</Text>
@@ -87,7 +88,7 @@ export default function SignInScreen({ navigation }: Props) {
             </Text>
           </View>
         </View>
-      </View>
+      </ScrollWrapper>
     </View>
   );
 }

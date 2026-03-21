@@ -161,6 +161,15 @@ CREATE TRIGGER on_auth_user_created
   FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
 
 -- ────────────────────────────────────────────────────────────
--- STEP 6: FORCE REFRESH SUPABASE API CACHE
+-- STEP 6: ENABLE REALTIME
+-- ────────────────────────────────────────────────────────────
+BEGIN;
+  -- Remove existing if exists to avoid errors on run
+  DROP PUBLICATION IF EXISTS supabase_realtime;
+  CREATE PUBLICATION supabase_realtime FOR TABLE public.user_profiles;
+COMMIT;
+
+-- ────────────────────────────────────────────────────────────
+-- STEP 7: FORCE REFRESH SUPABASE API CACHE
 -- ────────────────────────────────────────────────────────────
 NOTIFY pgrst, 'reload schema';

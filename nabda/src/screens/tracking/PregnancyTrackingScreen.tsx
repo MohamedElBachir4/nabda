@@ -10,6 +10,7 @@ import {
 import { theme } from "../../constants/theme";
 import { useAppSelector } from "../../hooks/useRedux";
 import { getWeekData } from "../../data/weeklyData";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 
 const { width } = Dimensions.get("window");
 
@@ -95,7 +96,7 @@ export default function PregnancyTrackingScreen() {
 
   const renderDevelopmentTab = () => {
     return (
-      <ScrollView style={styles.tabContent}>
+      <ScrollWrapper style={styles.tabContent}>
         {/* Fetus Visualization */}
         <View style={styles.fetusCard}>
           <Text style={styles.fetusEmoji}>{weekData.fruitEmoji}</Text>
@@ -145,13 +146,13 @@ export default function PregnancyTrackingScreen() {
             </View>
           ))}
         </View>
-      </ScrollView>
+      </ScrollWrapper>
     );
   };
 
   const renderMotherTab = () => {
     return (
-      <ScrollView style={styles.tabContent}>
+      <ScrollWrapper style={styles.tabContent}>
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>الأعراض الشائعة</Text>
           <View style={styles.symptomCard}>
@@ -201,13 +202,13 @@ export default function PregnancyTrackingScreen() {
             {"\n"}• قيء شديد ومستمر
           </Text>
         </View>
-      </ScrollView>
+      </ScrollWrapper>
     );
   };
 
   const renderTipsTab = () => {
     return (
-      <ScrollView style={styles.tabContent}>
+      <ScrollWrapper style={styles.tabContent}>
         <View style={styles.tipCard}>
           <Text style={styles.tipEmoji}>💧</Text>
           <Text style={styles.tipTitle}>نصيحة اليوم</Text>
@@ -250,13 +251,13 @@ export default function PregnancyTrackingScreen() {
             </View>
           </View>
         </View>
-      </ScrollView>
+      </ScrollWrapper>
     );
   };
 
   const renderDangerTab = () => {
     return (
-      <ScrollView style={styles.tabContent}>
+      <ScrollWrapper style={styles.tabContent}>
         <View style={styles.emergencyHeader}>
           <Text style={styles.emergencyIcon}>🚨</Text>
           <Text style={styles.emergencyTitle}>علامات الخطر</Text>
@@ -321,7 +322,7 @@ export default function PregnancyTrackingScreen() {
           <Text style={styles.emergencyCallIcon}>📞</Text>
           <Text style={styles.emergencyCallText}>اتصال طوارئ</Text>
         </TouchableOpacity>
-      </ScrollView>
+      </ScrollWrapper>
     );
   };
 

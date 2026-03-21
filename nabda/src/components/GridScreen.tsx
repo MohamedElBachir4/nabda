@@ -9,13 +9,13 @@ import {
 } from "react-native";
 import { theme } from "../constants/theme";
 import { ButtonCard, ButtonCardProps } from "./ButtonCard";
+import { ScrollWrapper } from "./ScrollWrapper";
 
 interface GridScreenProps {
   title: string;
   onBack?: () => void;
   heroCard?: React.ReactNode;
   buttons: ButtonCardProps[];
-  /** Extra content rendered below the grid */
   footer?: React.ReactNode;
 }
 
@@ -26,48 +26,48 @@ export function GridScreen({
   buttons,
   footer,
 }: GridScreenProps) {
-  // Split buttons into pairs for the 2-column grid
   const rows: ButtonCardProps[][] = [];
   for (let i = 0; i < buttons.length; i += 2) {
     rows.push(buttons.slice(i, i + 2));
   }
 
+  const inner = (
+    <>
+      <Text style={styles.title}>{title}</Text>
+      {heroCard && <View style={styles.heroSlot}>{heroCard}</View>}
+      <View style={styles.grid}>
+        {rows.map((row, rowI) => (
+          <View key={rowI} style={styles.row}>
+            {row.map((btn, colI) => (
+              <ButtonCard key={colI} {...btn} />
+            ))}
+            {row.length === 1 && <View style={styles.emptyCell} />}
+          </View>
+        ))}
+      </View>
+      {footer && <View style={styles.footer}>{footer}</View>}
+      <View style={{ height: 40 }} />
+    </>
+  );
+
   return (
     <View style={styles.container}>
-      {/* Back button */}
       {onBack && (
-        <TouchableOpacity onPress={onBack} style={styles.backButton} hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}>
+        <TouchableOpacity
+          onPress={onBack}
+          style={styles.backButton}
+          hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+        >
           <Text style={styles.backText}>← رجوع</Text>
         </TouchableOpacity>
       )}
 
-      <ScrollView
-        style={styles.scroll}
+      <ScrollWrapper
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        {/* Title */}
-        <Text style={styles.title}>{title}</Text>
-
-        {/* Optional hero card */}
-        {heroCard && <View style={styles.heroSlot}>{heroCard}</View>}
-
-        {/* 2-column button grid */}
-        <View style={styles.grid}>
-          {rows.map((row, rowI) => (
-            <View key={rowI} style={styles.row}>
-              {row.map((btn, colI) => (
-                <ButtonCard key={colI} {...btn} />
-              ))}
-              {/* If odd number, fill last slot with empty space */}
-              {row.length === 1 && <View style={styles.emptyCell} />}
-            </View>
-          ))}
-        </View>
-
-        {footer && <View style={styles.footer}>{footer}</View>}
-        <View style={{ height: 40 }} />
-      </ScrollView>
+        {inner}
+      </ScrollWrapper>
     </View>
   );
 }
@@ -75,10 +75,9 @@ export function GridScreen({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    minHeight: 0,
     backgroundColor: theme.colors.background,
     paddingTop: theme.spacing["3xl"],
-    // On web, flex:1 alone doesn't give a bounded height — we need an explicit one
-    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
   },
   backButton: {
     marginHorizontal: theme.spacing.xl,
@@ -92,8 +91,6 @@ const styles = StyleSheet.create({
   },
   scroll: {
     flex: 1,
-    // On web, make overflow scrollable explicitly
-    ...(Platform.OS === "web" ? { overflow: "auto" as any } : {}),
   },
   scrollContent: {
     paddingHorizontal: theme.spacing.xl,
