@@ -90,7 +90,7 @@ export default function OnboardingScreen({ navigation }: Props) {
         onboarding_completed: true,
       });
 
-      navigation.navigate("Dashboard");
+      // navigation.navigate("Dashboard"); // NOT NEEDED: RootNavigator re-renders automatically
     } catch (err: any) {
       console.error("Onboarding Error:", err);
       Alert.alert(

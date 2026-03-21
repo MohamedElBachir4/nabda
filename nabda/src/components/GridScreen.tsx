@@ -5,6 +5,7 @@ import {
   StyleSheet,
   ScrollView,
   TouchableOpacity,
+  Platform,
 } from "react-native";
 import { theme } from "../constants/theme";
 import { ButtonCard, ButtonCardProps } from "./ButtonCard";
@@ -76,6 +77,8 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: theme.colors.background,
     paddingTop: theme.spacing["3xl"],
+    // On web, flex:1 alone doesn't give a bounded height — we need an explicit one
+    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
   },
   backButton: {
     marginHorizontal: theme.spacing.xl,
@@ -87,7 +90,11 @@ const styles = StyleSheet.create({
     color: theme.colors.textSecondary,
     fontWeight: theme.fontWeight.medium,
   },
-  scroll: { flex: 1 },
+  scroll: {
+    flex: 1,
+    // On web, make overflow scrollable explicitly
+    ...(Platform.OS === "web" ? { overflow: "auto" as any } : {}),
+  },
   scrollContent: {
     paddingHorizontal: theme.spacing.xl,
     paddingBottom: theme.spacing.xl,

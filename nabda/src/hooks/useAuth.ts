@@ -51,7 +51,7 @@ export function useAuth() {
     onboarding_completed: boolean;
   }>) => {
     if (!user) throw new Error("Not authenticated");
-    const { error } = await supabase.from("profiles").update(fields).eq("id", user.id);
+    const { error } = await supabase.from("user_profiles").upsert({ id: user.id, ...fields });
     if (error) throw error;
   };
 

@@ -11,12 +11,24 @@ export async function runDiagnostics() {
   console.log("🌐 Origin:", typeof window !== "undefined" ? window.location.origin : "N/A");
 
   try {
-    const { data, error } = await supabase.from("profiles").select("count").limit(1);
+    const { data, error } = await supabase.from("user_profiles").select("count").limit(1);
     if (error) {
       console.error("❌ Database Connection Failed:", error.message);
-      console.error("Error Code:", error.code);
     } else {
-      console.log("✅ Database Connection Successful! Profiles found:", data);
+      console.log("✅ Database Baseline OK! Profiles checked.");
+    }
+
+    // RAW FETCH TEST (To see why 404/406 happens)
+    const rawResponse = await fetch(`${url}/rest/v1/user_profiles?select=id&limit=1`, {
+      headers: {
+        "apikey": key || "",
+        "Authorization": `Bearer ${key}`,
+        "Accept": "application/json"
+      }
+    });
+    console.log("🌐 Raw API Status:", rawResponse.status);
+    if (rawResponse.status === 406) {
+      console.warn("⚠️ 406 CONFIRMED: Supabase API cache is out of sync.");
     }
   } catch (e: any) {
     console.error("❌ Unexpected Error:", e.message);
