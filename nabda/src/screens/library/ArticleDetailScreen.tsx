@@ -77,13 +77,13 @@ export default function ArticleDetailScreen({ navigation, route }: Prop) {
 }
 
 const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background, paddingTop: 64 },
-  nav: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingHorizontal: 24, marginBottom: 16 },
+  container: { flex: 1, backgroundColor: theme.colors.background },
+  nav: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingHorizontal: 24, paddingTop: 64, marginBottom: 16 },
   back: { padding: 8 },
   backTxt: { fontSize: 13, color: theme.colors.textSecondary },
   actions: { flexDirection: "row", gap: 12 },
   actionBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: theme.colors.white, justifyContent: "center", alignItems: "center", ...theme.shadows.sm },
-  content: { padding: 24 },
+  content: { padding: 24, flexGrow: 1 },
   title: { fontSize: 24, fontWeight: "700", color: theme.colors.textPrimary, textAlign: "right", marginBottom: 24, lineHeight: 34 },
   bodyCard: { backgroundColor: theme.colors.white, borderRadius: 24, padding: 24, marginBottom: 24, ...theme.shadows.md },
   paragraph: { fontSize: 16, color: theme.colors.textPrimary, lineHeight: 28, textAlign: "right", marginBottom: 8 },

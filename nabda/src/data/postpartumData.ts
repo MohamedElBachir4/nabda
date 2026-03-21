@@ -78,8 +78,11 @@ export const vaccinationSchedule: VaccinationItem[] = [
   { id: "v2", name: "BCG (السل)", ageMonths: 0, description: "عند الولادة أو في أول أسبوع" },
   { id: "v3", name: "DTP + Polio (الجرعة الأولى)", ageMonths: 2, description: "الشهر الثاني: الدفتيريا، التيتانوس، السعال الديكي، شلل الأطفال" },
   { id: "v4", name: "DTP + Polio (الجرعة الثانية)", ageMonths: 3, description: "الشهر الثالث" },
-  { id: "v5", name: "DTP + Polio (الجرعة الثالثة)", ageMonths: 4, description: "الشهر الرابع" },
-  { id: "v6", name: "الحصبة والنكاف والحصبة الألمانية (MMR)", ageMonths: 12, description: "في الشهر 12-15" },
+  { id: "v5", name: "DTP + Polio (الجرعة الثالثة) + المكورات الرئوية", ageMonths: 4, description: "الشهر الرابع" },
+  { id: "v6", name: "DTP + Polio (الجرعة الرابعة) + المكورات الرئوية", ageMonths: 6, description: "الشهر السادس" },
+  { id: "v7", name: "المكورات السحائية + فيتامين A", ageMonths: 9, description: "الشهر التاسع" },
+  { id: "v8", name: "الحصبة والنكاف والحصبة الألمانية (MMR)", ageMonths: 12, description: "في الشهر 12-15" },
+  { id: "v9", name: "الجديري المائي + هيباتايتس A", ageMonths: 18, description: "في الشهر 18" },
 ];
 
 export const ppDepresssionSigns = [
