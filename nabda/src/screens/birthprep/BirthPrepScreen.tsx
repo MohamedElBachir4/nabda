@@ -70,6 +70,13 @@ export default function BirthPrepScreen({ navigation }: Props) {
           color: theme.colors.peach,
           onPress: () => navigation.navigate("HospitalBag"),
         },
+        {
+          icon: "❤️",
+          label: "ما بعد الولادة فورا",
+          subtitle: "أبغار، فيتامين K..",
+          color: theme.colors.rose,
+          onPress: () => navigation.navigate("PostBirth"),
+        },
       ]}
     />
   );

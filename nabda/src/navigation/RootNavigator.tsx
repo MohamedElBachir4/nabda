@@ -64,7 +64,7 @@ import PuzzleGameScreen from "../screens/wellness/PuzzleGameScreen";
 import LuckyBoxScreen from "../screens/wellness/LuckyBoxScreen";
 import NurseryScreen from "../screens/wellness/NurseryScreen";
 import BeautyCareScreen from "../screens/wellness/BeautyCareScreen";
-import RelationshipScreen from "../screens/wellness/RelationshipScreen";
+// Wellness
 
 // ── Journal ────────────────────────────────────────────────────────────────
 import JournalScreen from "../screens/journal/JournalScreen";
@@ -115,6 +115,8 @@ export type RootStackParamList = {
   CommonIssues: undefined;
   Myths: undefined;
   FamilySupport: undefined;
+  Religious: undefined;
+  Relationship: undefined;
   // Appointments
   Appointments: undefined;
   CalendarView: undefined;
@@ -126,6 +128,7 @@ export type RootStackParamList = {
   BirthPreparation: undefined;
   DeliveryDay: undefined;
   HospitalBag: undefined;
+  PostBirth: undefined;
   // Medical
   MedicalRecord: undefined;
   Measurements: undefined;
@@ -144,7 +147,6 @@ export type RootStackParamList = {
   LuckyBox: undefined;
   Nursery: undefined;
   BeautyCare: undefined;
-  Relationship: undefined;
   // Journal
   Journal: undefined;
   NewEntry: { isLetter?: boolean; promptText?: string };
@@ -185,44 +187,69 @@ function MeasurementsScreen(props: any) {
 }
 
 // Named hub screens (extracted to avoid inline component warning)
+// Named hub screens (extracted to avoid inline component warning)
 function NutritionScreen(p: any) {
   return <GridHubProxy {...p} title="التغذية 🥗" items={[
-    { icon: "✅", label: "مسموح هذا الأسبوع", color: "#A8C5A0", id: "nutrition-allowed" },
-    { icon: "🚫", label: "أطعمة ممنوعة", color: "#E8889A", id: "nutrition-avoid" },
-    { icon: "🤢", label: "نصائح الغثيان", color: "#F5C9A0", id: "nausea-tips" },
-    { icon: "🍳", label: "وصفات سهلة", color: "#90CAF9", id: "easy-recipes" },
-    { icon: "🥩", label: "وجبات غنية بالحديد", color: "#CE93D8", id: "iron-meals" },
-    { icon: "💊", label: "نصائح الإمساك", color: "#80CBC4", id: "constipation" },
+    { icon: "🥗", label: "دليل المسموح والممنوع", color: "#A8C5A0", id: "nut-1" },
+    { icon: "🧠", label: "أطعمة ذكاء الجنين", color: "#E8889A", id: "nut-4" },
+    { icon: "🤢", label: "نصائح الغثيان", color: "#F5C9A0", id: "nut-2" },
+    { icon: "💧", label: "دليل شرب الماء", color: "#90CAF9", id: "nut-5" },
+    { icon: "🥩", label: "وجبات غنية بالحديد", color: "#CE93D8", id: "nut-3" },
+    { icon: "🍓", label: "بدائل الحلويات", color: "#80CBC4", id: "nut-6" },
   ]} />;
 }
 function HealthMindScreen(p: any) {
   return <GridHubProxy {...p} title="الصحة والنفس 🧠" items={[
-    { icon: "😰", label: "القلق والتوتر", color: "#CE93D8", id: "anxiety" },
-    { icon: "💨", label: "تمارين التنفس", color: "#80CBC4", id: "breathing-lib" },
-    { icon: "🏃‍♀️", label: "رياضة آمنة", color: "#A8C5A0", id: "safe-workout" },
-    { icon: "😴", label: "وضعيات النوم", color: "#C9B8E8", id: "sleep-positions" },
-    { icon: "🕌", label: "الركن الديني", color: "#F0D080", id: "religious" },
-    { icon: "▶️", label: "مقاطع قصيرة", color: "#90CAF9", id: "videos" },
+    { icon: "🧘‍♀️", label: "تخفيف القلق والتوتر", color: "#CE93D8", id: "health-1" },
+    { icon: "🌬️", label: "تمارين التنفس", color: "#80CBC4", id: "health-2" },
+    { icon: "🏃‍♀️", label: "رياضة الثلث الثالث", color: "#A8C5A0", id: "health-6" },
+    { icon: "😴", label: "وضعيات النوم", color: "#C9B8E8", id: "health-3" },
+    { icon: "✨", label: "تمارين الكيجل", color: "#F0D080", id: "health-4" },
+    { icon: "💖", label: "الثقة بالنفس", color: "#90CAF9", id: "health-5" },
   ]} />;
 }
 function CommonIssuesScreen(p: any) {
   return <GridHubProxy {...p} title="مشاكل شائعة 💊" items={[
-    { icon: "🤢", label: "الغثيان", color: "#A8C5A0", id: "nausea" },
-    { icon: "😴", label: "الإرهاق", color: "#C9B8E8", id: "fatigue" },
-    { icon: "🔙", label: "آلام الظهر", color: "#F5C9A0", id: "backpain" },
-    { icon: "🔥", label: "حرقة المعدة", color: "#E8889A", id: "heartburn" },
-    { icon: "💧", label: "كثرة اللعاب", color: "#90CAF9", id: "saliva" },
-    { icon: "🦶", label: "تورم القدمين", color: "#80CBC4", id: "swelling" },
-    { icon: "💫", label: "الدوار", color: "#CE93D8", id: "dizziness" },
-    { icon: "🚽", label: "الإمساك", color: "#F0D080", id: "constipation2" },
+    { icon: "🥱", label: "التعب والإرهاق", color: "#A8C5A0", id: "common-1" },
+    { icon: "🔙", label: "آلام الظهر", color: "#C9B8E8", id: "common-2" },
+    { icon: "🔥", label: "حرقة المعدة", color: "#F5C9A0", id: "common-3" },
+    { icon: "🦶", label: "تورم القدمين", color: "#E8889A", id: "common-4" },
+    { icon: "🦷", label: "نزيف اللثة", color: "#90CAF9", id: "common-5" },
+    { icon: "⚡", label: "تشنجات الساق", color: "#80CBC4", id: "common-6" },
   ]} />;
 }
 function FamilySupportScreen(p: any) {
   return <GridHubProxy {...p} title="الأسرة والدعم 👨‍👩‍👧" items={[
-    { icon: "👨", label: "دور الزوج بحسب الثلثي", color: "#90CAF9", id: "partner-role" },
-    { icon: "💬", label: "التواصل بين الزوجين", color: "#CE93D8", id: "couple-comm" },
-    { icon: "👧", label: "تحضير الأشقاء", color: "#A8C5A0", id: "siblings" },
-    { icon: "❤️", label: "دعم العائلة", color: "#E8889A", id: "family-tips" },
+    { icon: "👨", label: "دور الزوج", color: "#90CAF9", id: "fam-1" },
+    { icon: "👧", label: "تحضير الأشقاء", color: "#CE93D8", id: "fam-2" },
+    { icon: "📝", label: "اختيار الاسم", color: "#A8C5A0", id: "fam-3" },
+    { icon: "👵", label: "دعم الجدات", color: "#E8889A", id: "fam-4" },
+  ]} />;
+}
+function ReligiousScreen(p: any) {
+  return <GridHubProxy {...p} title="المحتوى الديني 🤲" items={[
+    { icon: "📖", label: "سورة مريم", color: "#CE93D8", id: "rel-1" },
+    { icon: "🌅", label: "أذكار وأدعية وحفظ", color: "#80CBC4", id: "rel-2" },
+    { icon: "🤲", label: "أدعية من السنة", color: "#F0D080", id: "rel-3" },
+    { icon: "✨", label: "تأملات قرآنية", color: "#90CAF9", id: "rel-4" },
+  ]} />;
+}
+function RelationshipScreen(p: any) {
+  return <GridHubProxy {...p} title="نصائح العلاقة 💑" items={[
+    { icon: "💑", label: "وقت مستقطع للزوجين", color: "#90CAF9", id: "rel-tip-1" },
+    { icon: "🏥", label: "المشاركة في المواعيد", color: "#CE93D8", id: "rel-tip-2" },
+    { icon: "🙏", label: "التعبير عن الامتنان", color: "#A8C5A0", id: "rel-tip-3" },
+    { icon: "💆‍♀️", label: "التدليك المتبادل", color: "#F5C9A0", id: "rel-tip-4" },
+    { icon: "🏠", label: "التخطيط معاً", id: "rel-tip-5", color: "#E8889A" },
+  ]} />;
+}
+function PostBirthScreen(p: any) {
+  return <GridHubProxy {...p} title="إجراءات ما بعد الولادة 👶" items={[
+    { icon: "👶", label: "اختبار أبغار", color: "#90CAF9", id: "pb-1" },
+    { icon: "💉", label: "فيتامين K", color: "#CE93D8", id: "pb-2" },
+    { icon: "💧", label: "قطرات العين", color: "#80CBC4", id: "pb-3" },
+    { icon: "💖", label: "التلامس المباشر", color: "#E8889A", id: "pb-4" },
+    { icon: "🛡️", label: "تطعيم الكبد ب", id: "pb-5", color: "#F0D080" },
   ]} />;
 }
 
@@ -281,8 +308,9 @@ export default function RootNavigator() {
             <Stack.Screen name="Nutrition" component={NutritionScreen} />
             <Stack.Screen name="HealthMind" component={HealthMindScreen} />
             <Stack.Screen name="CommonIssues" component={CommonIssuesScreen} />
-            <Stack.Screen name="Myths" component={MythsScreen} />
-            <Stack.Screen name="FamilySupport" component={FamilySupportScreen} />
+              <Stack.Screen name="Myths" component={MythsScreen} />
+              <Stack.Screen name="FamilySupport" component={FamilySupportScreen} />
+              <Stack.Screen name="Religious" component={ReligiousScreen} />
 
             {/* Appointments */}
             <Stack.Screen name="Appointments" component={AppointmentsScreen} />
@@ -296,6 +324,7 @@ export default function RootNavigator() {
             <Stack.Screen name="BirthPreparation" component={BirthPreparationScreen} />
             <Stack.Screen name="DeliveryDay" component={DeliveryDayScreen} />
             <Stack.Screen name="HospitalBag" component={HospitalBagScreen} />
+            <Stack.Screen name="PostBirth" component={PostBirthScreen} />
 
             {/* Medical */}
             <Stack.Screen name="MedicalRecord" component={MedicalRecordScreen} />
@@ -381,16 +410,16 @@ function GridHubProxy({
 }
 
 const MYTHS = [
-  { myth: "الشاي الأخضر آمن تمامًا أثناء الحمل", truth: "الكافيين في الشاي الأخضر يجب تقليله — لا أكثر من 200مغ يوميًا من جميع المصادر" },
-  { myth: "يجب على الحامل أن تأكل لاثنين", truth: "الحامل تحتاج فقط 300-500 سعرة إضافية يوميًا — الجودة أهم من الكمية" },
-  { myth: "الرياضة خطر على الجنين", truth: "الرياضة الخفيفة آمنة ومفيدة جدًا للأم والجنين وفق إرشادات WHO" },
-  { myth: "مظهر البطن يحدد جنس الطفل", truth: "لا أساس علمي لهذا — الطريقة الوحيدة هي الإيكو" },
-  { myth: "الحرقة تعني أن الطفل شعره كثيف", truth: "الحرقة تسببها الهرمونات والضغط على المعدة — لا علاقة لها بشعر الجنين" },
-  { myth: "رفع اليدين يلف الحبل السري", truth: "الحركة الطبيعية لا تؤثر على وضع الحبل السري" },
-  { myth: "القطط خطر مطلق أثناء الحمل", truth: "الخطر هو فضلات القطط (Toxoplasma) — تجنبي تنظيف صندوق الرمال فقط" },
-  { myth: "الحمام الساخن جدًا مفيد للاسترخاء", truth: "الحمام الساخن جدًا يرفع حرارة الجسم بشكل قد يضر بالجنين في الثلث الأول" },
-  { myth: "الألم أثناء الولادة يضر الجنين", truth: "الولادة الطبيعية لا تضر الجنين — يكيّف جسمه نفسه" },
-  { myth: "الزعفران يجعل الطفل أبيض البشرة", truth: "لون البشرة يتحدد وراثيًا فقط — لا تأثير للزعفران" },
+  { myth: "حجم أو شكل البطن يحدد جنس الجنين", truth: "لا علاقة لشكل البطن بالجنس؛ الأمر يعتمد على بنية الأم ووضعية الجنين وقوة عضلاتها." },
+  { myth: "يجب على الحامل أن تأكل لشخصين", truth: "تحتاجين فقط لـ 300-500 سعرة إضافية يومياً في الثلثين الأخيرين. الجودة أهم من الكمية." },
+  { myth: "صبغة الشعر والمكياج خطر مطلق", truth: "معظم الصبغات والمكياج آمنة، لكن يفضل تجنب الأمونيا والريتينول والانتظار للثلث الثاني." },
+  { myth: "الحرقة (حموضة المعدة) تعني أن الطفل كثيف الشعر", truth: "الحرقة ناتجة عن ضغط الرحم على المعدة وتغير الهرمونات، ولا علاقة لها بشعر الجنين." },
+  { myth: "الرياضة قد تسبب الإجهاض", truth: "الرياضة المعتدلة كالمشي واليوغا تحسن الصحة وتسهل الولادة. استشيري طبيبتك دائماً." },
+  { myth: "رفع اليدين للأعلى يلف الحبل السري حول الجنين", truth: "الحبل السري يتحرك استجابة لحركة الجنين نفسه ولا يتأثر بحركات يد الأم العلوية." },
+  { myth: "القطط تسبب العقم أو تسقط الجنين فوراً", truth: "الخطر هو طفيل التوكسوبلازما في فضلات القطط. تجنبي تنظيف الصندوق وستكونين بخير." },
+  { myth: "الحمام الساخن جداً مفيد لراحة الحامل", truth: "الحرارة العالية جداً ترفع درجة حرارة الجنين وقد تكون خطرة في الثلث الأول." },
+  { myth: "شرب الحليب البارد يجعل بشرة الطفل بيضاء", truth: "لون البشرة وراثي 100%. الحليب مفيد للكالسيوم وليس لتغيير الجينات!" },
+  { myth: "التمر يسبب الإجهاض في الثلث الأول", truth: "التمر غذاء ممتاز للحامل، ولا يسبب الطلق إلا بكميات هائلة جداً في نهاية الحمل." },
 ];
 
 function MythsScreen({ navigation }: { navigation: any }) {

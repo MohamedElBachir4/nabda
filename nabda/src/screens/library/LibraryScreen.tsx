@@ -58,6 +58,13 @@ export default function LibraryScreen({ navigation }: Props) {
           onPress: () => navigation.navigate("FamilySupport"),
         },
         {
+          icon: "🤲",
+          label: "المحتوى الديني",
+          subtitle: "أدعية، أذكار، قرآن",
+          color: theme.colors.rose,
+          onPress: () => navigation.navigate("Religious"),
+        },
+        {
           icon: "🔍",
           label: "بحث ذكي",
           subtitle: "اكتبي عرضًا أو سؤالاً",

@@ -37,6 +37,13 @@ export interface BeautyTip {
   emoji: string;
 }
 
+export interface RelationshipTip {
+  id: string;
+  title: string;
+  content: string;
+  emoji: string;
+}
+
 export const babyNames: BabyName[] = [
   // Girls
   { id: "g1", name: "Nour", nameAr: "نور", meaning: "النور والضياء", origin: "عربي", gender: "girl", letter: "ن" },
@@ -51,9 +58,34 @@ export const babyNames: BabyName[] = [
   { id: "g10", name: "Dina", nameAr: "دينا", meaning: "المؤمنة المتدينة", origin: "عربي", gender: "girl", letter: "د" },
   { id: "g11", name: "Rim", nameAr: "ريم", meaning: "الغزالة الرشيقة", origin: "عربي", gender: "girl", letter: "ر" },
   { id: "g12", name: "Mariam", nameAr: "مريم", meaning: "خادمة الله", origin: "عبري", gender: "girl", letter: "م" },
-  { id: "g13", name: "Zaid", nameAr: "زيد", meaning: "الزيادة والنماء", origin: "عربي", gender: "girl", letter: "ز" },
+  { id: "g13", name: "Zuhour", nameAr: "زهور", meaning: "الورود والجمال", origin: "عربي", gender: "girl", letter: "ز" },
   { id: "g14", name: "Asma", nameAr: "أسماء", meaning: "السامية النبيلة", origin: "عربي", gender: "girl", letter: "أ" },
   { id: "g15", name: "Khadija", nameAr: "خديجة", meaning: "المولودة قبل أوانها", origin: "عربي", gender: "girl", letter: "خ" },
+  { id: "g16", name: "Dalia", nameAr: "داليا", meaning: "زهرة الداليا أو الكرمة", origin: "عربي", gender: "girl", letter: "د" },
+  { id: "g17", name: "Salma", nameAr: "سلمى", meaning: "السليمة الناجية", origin: "عربي", gender: "girl", letter: "س" },
+  { id: "g18", name: "Layla", nameAr: "ليلى", meaning: "ليل شديد السواد", origin: "عربي", gender: "girl", letter: "ل" },
+  { id: "g19", name: "Maya", nameAr: "مايا", meaning: "الأم المرضعة أو الربيع", origin: "لاتيني", gender: "girl", letter: "م" },
+  { id: "g20", name: "Areej", nameAr: "أريج", meaning: "رائحة الطيب والعطر", origin: "عربي", gender: "girl", letter: "أ" },
+  { id: "g21", name: "Tasnim", nameAr: "تسنيم", meaning: "عين في الجنة", origin: "عربي", gender: "girl", letter: "ت" },
+  { id: "g22", name: "Arwa", nameAr: "أروى", meaning: "أنثى الوعل والجمال", origin: "عربي", gender: "girl", letter: "أ" },
+  { id: "g23", name: "Jinan", nameAr: "جنان", meaning: "الحدائق والرياض", origin: "عربي", gender: "girl", letter: "ج" },
+  { id: "g24", name: "Rawan", nameAr: "روان", meaning: "الجارية والمسرعة", origin: "فارسي", gender: "girl", letter: "ر" },
+  { id: "g25", name: "Inas", nameAr: "إيناس", meaning: "المؤانسة واللطف", origin: "عربي", gender: "girl", letter: "إ" },
+  { id: "g26", name: "Sabrin", nameAr: "صابرين", meaning: "جمع صابرة", origin: "عربي", gender: "girl", letter: "ص" },
+  { id: "g27", name: "Rafif", nameAr: "رفيف", meaning: "البريق والطرف", origin: "عربي", gender: "girl", letter: "ر" },
+  { id: "g28", name: "Lujain", nameAr: "لجين", meaning: "الفضة واللمعان", origin: "عربي", gender: "girl", letter: "ل" },
+  { id: "g29", name: "Sufiya", nameAr: "صفية", meaning: "النقية المختارة", origin: "عربي", gender: "girl", letter: "ص" },
+  { id: "g30", name: "Batoul", nameAr: "بتول", meaning: "المتفرغة للعبادة", origin: "عربي", gender: "girl", letter: "ب" },
+  { id: "g31", name: "Tala", nameAr: "تالا", meaning: "النخلة الصغيرة", origin: "عربي", gender: "girl", letter: "ت" },
+  { id: "g32", name: "Judy", nameAr: "جودي", meaning: "الجسم الصلب أو الجبل", origin: "عربي", gender: "girl", letter: "ج" },
+  { id: "g33", name: "Nadine", nameAr: "نادين", meaning: "الرجاء والأمل", origin: "روسي", gender: "girl", letter: "ن" },
+  { id: "g34", name: "Sama", nameAr: "سما", meaning: "العلو والارتفاع", origin: "عربي", gender: "girl", letter: "س" },
+  { id: "g35", name: "Kinda", nameAr: "كندة", meaning: "قطعة من الجبل", origin: "عربي", gender: "girl", letter: "ك" },
+  { id: "g36", name: "Lara", nameAr: "لارا", meaning: "المضيئة والمشهورة", origin: "لاتيني", gender: "girl", letter: "ل" },
+  { id: "g37", name: "Razan", nameAr: "رزان", meaning: "الوقار والحشمة", origin: "عربي", gender: "girl", letter: "ر" },
+  { id: "g38", name: "Jana", nameAr: "جنى", meaning: "ما يُجنى من الثمر", origin: "عربي", gender: "girl", letter: "ج" },
+  { id: "g39", name: "Haya", nameAr: "هيا", meaning: "الهيئة الجميلة", origin: "عربي", gender: "girl", letter: "هـ" },
+  { id: "g40", name: "Ghalia", nameAr: "غالية", meaning: "عزيزة القدر", origin: "عربي", gender: "girl", letter: "غ" },
   // Boys
   { id: "b1", name: "Adam", nameAr: "آدم", meaning: "أبو البشرية", origin: "عبري", gender: "boy", letter: "آ" },
   { id: "b2", name: "Youssef", nameAr: "يوسف", meaning: "الله يزيد", origin: "عبري", gender: "boy", letter: "ي" },
@@ -65,6 +97,36 @@ export const babyNames: BabyName[] = [
   { id: "b8", name: "Hamza", nameAr: "حمزة", meaning: "الأسد الشجاع", origin: "عربي", gender: "boy", letter: "ح" },
   { id: "b9", name: "Bilal", nameAr: "بلال", meaning: "الماء المنعش", origin: "عربي", gender: "boy", letter: "ب" },
   { id: "b10", name: "Anas", nameAr: "أنس", meaning: "الألفة والمحبة", origin: "عربي", gender: "boy", letter: "أ" },
+  { id: "b11", name: "Samir", nameAr: "سامر", meaning: "السهر والسمر", origin: "عربي", gender: "boy", letter: "س" },
+  { id: "b12", name: "Fares", nameAr: "فارس", meaning: "الفارس الشجاع", origin: "عربي", gender: "boy", letter: "ف" },
+  { id: "b13", name: "Nabil", nameAr: "نبيل", meaning: "النبيل الكريم", origin: "عربي", gender: "boy", letter: "ن" },
+  { id: "b14", name: "Malek", nameAr: "مالك", meaning: "الملك والسيد", origin: "عربي", gender: "boy", letter: "م" },
+  { id: "b15", name: "Karim", nameAr: "كريم", meaning: "الكريم السخي", origin: "عربي", gender: "boy", letter: "ك" },
+  { id: "b16", name: "Mostafa", nameAr: "مصطفى", meaning: "المختار والمفضل", origin: "عربي", gender: "boy", letter: "م" },
+  { id: "b17", name: "Ahmed", nameAr: "أحمد", meaning: "الأكثر حمداً وشكراً", origin: "عربي", gender: "boy", letter: "أ" },
+  { id: "b18", name: "Sami", nameAr: "سامي", meaning: "العلو والرفعة", origin: "عربي", gender: "boy", letter: "س" },
+  { id: "b19", name: "Wael", nameAr: "وائل", meaning: "طالب العون والحماية", origin: "عربي", gender: "boy", letter: "و" },
+  { id: "b20", name: "Ramy", nameAr: "رامي", meaning: "الهداف ومن يرمي السهام", origin: "عربي", gender: "boy", letter: "ر" },
+  { id: "b21", name: "Hassan", nameAr: "حسن", meaning: "الجميل والمنظر الطيب", origin: "عربي", gender: "boy", letter: "ح" },
+  { id: "b22", name: "Hosein", nameAr: "حسين", meaning: "تصغير حسن (الجميل)", origin: "عربي", gender: "boy", letter: "ح" },
+  { id: "b23", name: "Abdel", nameAr: "عبد الرحمن", meaning: "خادم الرحمن الرحيم", origin: "عربي", gender: "boy", letter: "ع" },
+  { id: "b24", name: "Ali", nameAr: "علي", meaning: "المرتفع والشريف", origin: "عربي", gender: "boy", letter: "ع" },
+  { id: "b25", name: "Jasem", nameAr: "جاسم", meaning: "عظيم الجسم والهيبة", origin: "عربي", gender: "boy", letter: "ج" },
+  { id: "b26", name: "Sultan", nameAr: "سلطان", meaning: "القوي وذو الحجة", origin: "عربي", gender: "boy", letter: "س" },
+  { id: "b27", name: "Tamim", nameAr: "تميم", meaning: "صاحب الخلق الكامل", origin: "عربي", gender: "boy", letter: "ت" },
+  { id: "b28", name: "Ghaith", nameAr: "غيث", meaning: "المطر والفرج", origin: "عربي", gender: "boy", letter: "غ" },
+  { id: "b29", name: "Yahya", nameAr: "يحيى", meaning: "الحي ومن يطول عمره", origin: "عربي", gender: "boy", letter: "ي" },
+  { id: "b30", name: "Firas", nameAr: "فراس", meaning: "الذكي الماهر بالخيل", origin: "عربي", gender: "boy", letter: "ف" },
+  { id: "b31", name: "Amin", nameAr: "أمين", meaning: "المؤتمن والمخلص", origin: "عربي", gender: "boy", letter: "أ" },
+  { id: "b32", name: "Badr", nameAr: "بدر", meaning: "القمر ليلة تمامه", origin: "عربي", gender: "boy", letter: "ب" },
+  { id: "b33", name: "Saif", nameAr: "سيف", meaning: "السلاح والقوة", origin: "عربي", gender: "boy", letter: "س" },
+  { id: "b34", name: "Iyad", nameAr: "إياد", meaning: "القوة والستر", origin: "عربي", gender: "boy", letter: "إ" },
+  { id: "b35", name: "Hani", nameAr: "هاني", meaning: "المسرور والمنعم عليه", origin: "عربي", gender: "boy", letter: "هـ" },
+  { id: "b36", name: "Majed", nameAr: "ماجد", meaning: "الشريف ذو المجد", origin: "عربي", gender: "boy", letter: "م" },
+  { id: "b37", name: "Tariq", nameAr: "طارق", meaning: "النجم الذي يأتي ليلاً", origin: "عربي", gender: "boy", letter: "ط" },
+  { id: "b38", name: "Mounir", nameAr: "منير", meaning: "المضيء والمشرق", origin: "عربي", gender: "boy", letter: "م" },
+  { id: "b39", name: "Adnan", nameAr: "عدنان", meaning: "المقيم والمتوطن", origin: "عربي", gender: "boy", letter: "ع" },
+  { id: "b40", name: "Ismael", nameAr: "إسماعيل", meaning: "يسمع الله", origin: "عبري", gender: "boy", letter: "إ" },
   { id: "b11", name: "Samir", nameAr: "سامر", meaning: "السهر والسمر", origin: "عربي", gender: "boy", letter: "س" },
   { id: "b12", name: "Fares", nameAr: "فارس", meaning: "الفارس الشجاع", origin: "عربي", gender: "boy", letter: "ف" },
   { id: "b13", name: "Nabil", nameAr: "نبيل", meaning: "النبيل الكريم", origin: "عربي", gender: "boy", letter: "ن" },
@@ -116,6 +178,46 @@ export const motherStories: Story[] = [
     type: "postpartum",
     emoji: "🤱",
   },
+  {
+    id: "s6",
+    title: "تجربة الحمل مع العمل",
+    excerpt: "كيف استطعت الموازنة بين طموحي المهني وصحتي وصحة طفلي...",
+    content: `كنت في بداية ترقية مهمة حين عرفت أنني حامل. خفت أن يؤثر ذلك على عملي، لكنني تعلمت درساً في الموازنة. كنت أضع سماعاتي وأستمع لقرآن هادئ في مكتبي حين أشعر بالتوتر. زملائي كانوا داعمين جداً. الرسالة هي: يمكنكِ أن تكوني أماً رائعة وموظفة ناجحة، فقط اعطي جسدكِ حق الاستراحة حين يطلب ذلك.`,
+    type: "pregnancy",
+    emoji: "💼",
+  },
+  {
+    id: "s7",
+    title: "مفاجأة التوأم!",
+    excerpt: "حين أخبرتنا الطبيبة أن هناك نبضين... تغيرت كل خططنا فوراً",
+    content: `ذهبنا للكشف فإذا بالطبيبة تبتسم وتقول: "هناك مفاجأة.. انظري، هذا قلب.. وهذا قلب ثانٍ!" لم أصدق. زوجي جلس على الكرسي من الصدمة. حمل التوأم كان متعباً جداً، لكنه علمني الصبر والاستمتاع بكل لحظة. رعاية اثنين ليست سهلة، لكن الحب مضاعف بكل معنى الكلمة.`,
+    type: "pregnancy",
+    emoji: "👶👶",
+  },
+  {
+    id: "s8",
+    title: "صعوبة الرضاعة الأولى",
+    excerpt: "قصتي في التعلم والصبر حتى نجحت في إرضاع طفلي طبيعياً",
+    content: `في الأيام الأولى، كنت أبكي مع كل محاولة رضاعة. الألم كان شديداً وكنت أشعر بالتقصير. لكن بمساعدة استشارية رضاعة وتشجيع أمي، استمريت. بعد الأسبوع الثاني، أصبح الأمر أسهل بكثير وتحول من ألم إلى لحظات ارتباط سحرية. لا تستسلمي في البداية، الصبر هو المفتاح.`,
+    type: "postpartum",
+    emoji: "🤱",
+  },
+  {
+    id: "s9",
+    title: "الانتظار الطويل",
+    excerpt: "بعد سنوات من المحاولة، جاء أخيراً النبض الذي انتظره الجميع",
+    content: `انتظرنا 5 سنوات حتى حدث الحمل. كل شهر كان يمر بخيبة أمل جديدة. وحين رأيت الخطين في الاختبار، لم أصدق. سجدت لله شكراً. طيلة فترة الحمل كنت أشعر بالامتنان لكل تعب، لأنه الثمن الجميل الذي دفعته لأكون أماً. طفلي الآن في حضني وهو أجمل هدية من الله.`,
+    type: "pregnancy",
+    emoji: "🙌",
+  },
+  {
+    id: "s10",
+    title: "الغربة والحمل",
+    excerpt: "كيف تغلبت على شعور الوحدة بعيداً عن أهلي بمساعدة زوجي والمجتمع الجديد",
+    content: `كنت أعيش في بلد غريب بعيداً عن أمي وأخواتي حين حملت. كنت أخشى لحظة الولادة وما بعدها. لكن زوجي كان "الجيش" الذي ساندني. انضممت لمجموعات أمهات عربيات في منطقتي وأصبحنا عائلة بديلة. الغربة علمتني القوة والاعتماد على النفس، وأن الحب لا يعرف حدوداً.`,
+    type: "pregnancy",
+    emoji: "✈️",
+  },
 ];
 
 export const nurseryThemes: NurseryTheme[] = [
@@ -125,6 +227,10 @@ export const nurseryThemes: NurseryTheme[] = [
   { id: "nt4", title: "سماء الربيع", emoji: "☁️", colors: ["#B3E5FC", "#E1F5FE", "#64B5F6"], description: "أزرق سماوي صافٍ مع غيوم بيضاء" },
   { id: "nt5", title: "ألوان الدفء", emoji: "🍂", colors: ["#F5C9A0", "#FFF8E1", "#FFB74D"], description: "دفء خشبي ومريح بলোন خوخي وذهبي" },
   { id: "nt6", title: "مغامرة صغيرة", emoji: "🦁", colors: ["#A5D6A7", "#FFFDE7", "#FF8F00"], description: "رسومات حيوانات مرحة وملونة" },
+  { id: "nt7", title: "سفاري الغابة", emoji: "🐘", colors: ["#D4E157", "#FFF9C4", "#795548"], description: "أجواء برية مع ورق حائط الغابة" },
+  { id: "nt8", title: "بحر الأحلام", emoji: "🐳", colors: ["#81D4FA", "#E0F7FA", "#0277BD"], description: "درجات زرقاء مائية مع حيتان وأسماك" },
+  { id: "nt9", title: "بوهيمي مودرن", emoji: "🧶", colors: ["#D7CCC8", "#F5F5F5", "#8D6E63"], description: "خامات طبيعية (خوص وكتان) وألوان ترابية" },
+  { id: "nt10", title: "الفضاء البعيد", emoji: "🚀", colors: ["#1A237E", "#E8EAF6", "#FFD600"], description: "كواكب ونجوم على خلفية كحلية عميقة" },
 ];
 
 export const beautyTips: BeautyTip[] = [
@@ -134,6 +240,18 @@ export const beautyTips: BeautyTip[] = [
   { id: "bt4", title: "زيت جوز الهند للشعر", content: "ترطيب عميق طبيعي وآمن 100%. يقوي الشعر ويمنع التكسر الذي يكثر أثناء الحمل بسبب التغيرات الهرمونية.", category: "hair", isSafe: true, emoji: "🥥" },
   { id: "bt5", title: "منتجات تجنبيها", content: "تجنبي: الريتينول - السيرة - هيدروكينون - حمض الساليسيليك بتركيزات عالية - بعض الزيوت الأساسية كالمريمية والنعناع.", category: "safe-products", isSafe: false, emoji: "⚠️" },
   { id: "bt6", title: "مساج مريح وآمن", content: "مساج البطن والظهر بزيت اللوز الحلو أو الجوجوبا يخفف التوتر ويقلل التشققات. تجنبي المنطقة السفلى من البطن في الثلث الأول.", category: "general", isSafe: true, emoji: "💆‍♀️" },
+  { id: "bt7", title: "علاج تشققات الجلد", content: "ابدئي بترطيب البطن والأرداف من الشهر الرابع بكريمات غنية بفيتامين E أو زبدة الشيا مرتين يومياً.", category: "skincare", isSafe: true, emoji: "🧴" },
+  { id: "bt8", title: "العناية بالأظافر", content: "تجنبي طلاء الأظافر الذي يحتوي على التولوين أو الفورمالديهايد. الأظافر تنمو أسرع في الحمل فاستغلي ذلك للترطيب الطبيعي.", category: "safe-products", isSafe: true, emoji: "💅" },
+  { id: "bt9", title: "تساقط الشعر بعد الولادة", content: "توقعي تساقط الشعر بعد 3-6 أشهر من الولادة. هذا طبيعي جداً. استمري في تناول الفيتامينات والترطيب.", category: "hair", isSafe: true, emoji: "💇‍♀️" },
+  { id: "bt10", title: "تبييض الأسنان الطبيعي", content: "تجنبي منتجات التبييض الكيميائية القوية. اعتمدي على الفرشاة الناعمة والمضمضة بالماء والملح لتقوية اللثة.", category: "general", isSafe: true, emoji: "🦷" },
+];
+
+export const relationshipTips: RelationshipTip[] = [
+  { id: "rt1", title: "وقت مستقطع للزوجين", content: "خصصا 15 دقيقة يومياً للحديث في أي شيء عدا الحمل ولوازم الطفل. هذا يحافظ على شرارة العلاقة.", emoji: "💑" },
+  { id: "rt2", title: "المشاركة في المواعيد", content: "حضور الزوج لمواعيد السونار يجعله يشعر بالارتباط الفعلي مع الطفل مبكراً.", emoji: "🏥" },
+  { id: "rt3", title: "التعبير عن الامتنان", content: "كلمة شكراً بسيطة من الزوج على تعب الحمل، أو من الزوجة على مساندته، تفرق كثيراً في النفسية.", emoji: "🙏" },
+  { id: "rt4", title: "التدليك المتبادل", content: "تدليك القدمين أو الظهر للزوجة ليس فقط لراحة جسدها، بل هو لغة حب وتواصل جسدي مهمة.", emoji: "💆‍♀️" },
+  { id: "rt5", title: "التخطيط معاً", content: "تشاركوا في اختيار الاسم وتجهيز الغرفة. اجعلوا كل قرار رحلة مشتركة وممتعة.", emoji: "🏠" },
 ];
 
 export function getNamesByGender(gender: "girl" | "boy"): BabyName[] {

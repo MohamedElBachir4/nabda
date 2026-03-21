@@ -48,12 +48,13 @@ export const laborStages: LaborStage[] = [
       "اتساع عنق الرحم من 0-10 سم",
     ],
     whatToDo: [
-      "ابقي هادئة ومسترخية",
-      "تحركي وامشي إذا كنت مرتاحة",
-      "اشربي السوائل",
-      "استخدمي تقنيات التنفس",
-      "استحمي بماء دافئ",
-      "اتصلي بالمستشفى عندما تصبح الانقباضات كل 5 دقائق",
+      "ابقي هادئة ومسترخية؛ الخوف يزيد من توتر العضلات والألم.",
+      "تحركي وامشي أو استخدمي كرة الولادة (Birth Ball) إذا كنتِ مرتاحة.",
+      "اشربي السوائل (ماء، عصير خفيف) لتجنب الجفاف.",
+      "استخدمي تقنيات التنفس بانتظام مع كل انقباضة.",
+      "استحمي بماء دافئ؛ فهو مسكن طبيعي رائع للآلام.",
+      "فرغي مثانتكِ بانتظام لتسهيل نزول رأس الجنين.",
+      "اتصلي بالمستشفى عندما تصبح الانقباضات منتظمة (كل 5 دقائق) وتستمر لمدة دقيقة.",
     ],
     breathingTechnique: {
       name: "تنفس بطيء وعميق",
@@ -293,16 +294,65 @@ export const hospitalBagItems: HospitalBagItem[] = [
   {
     id: "d1",
     category: "documents",
-    item: "خطة الولادة",
+    item: "خطة الولادة (نسخة مطبوعة)",
     checked: false,
     essential: false,
   },
   {
     id: "d2",
     category: "documents",
-    item: "أرقام الطوارئ",
+    item: "أرقام الطوارئ وعنوان المستشفى",
     checked: false,
     essential: true,
+  },
+  {
+    id: "m13",
+    category: "mother",
+    item: "رداء حمام (روب) دافئ",
+    checked: false,
+    essential: false,
+  },
+  {
+    id: "m14",
+    category: "mother",
+    item: "ربطات شعر ومرطب شفاه",
+    checked: false,
+    essential: true,
+  },
+  {
+    id: "m15",
+    category: "mother",
+    item: "سماعات أذن (للموسيقى أو الأذكار)",
+    checked: false,
+    essential: false,
+  },
+  {
+    id: "b9",
+    category: "baby",
+    item: "منشفة ناعمة خاصة بالمولود",
+    checked: false,
+    essential: true,
+  },
+  {
+    id: "b10",
+    category: "baby",
+    item: "قفازات قطنية (لمنع خدش الوجه)",
+    checked: false,
+    essential: true,
+  },
+  {
+    id: "p4",
+    category: "partner",
+    item: "ملابس داخلية وجوارب إضافية",
+    checked: false,
+    essential: false,
+  },
+  {
+    id: "p5",
+    category: "partner",
+    item: "عملات نقدية صغيرة للخدمات السريعة",
+    checked: false,
+    essential: false,
   },
 ];
 
@@ -337,6 +387,51 @@ export const birthPlanQuestions: BirthPlanOption[] = [
     category: "feeding",
     question: "ما هي خطتك للرضاعة؟",
     options: ["رضاعة طبيعية", "رضاعة صناعية", "مختلطة", "لم أقرر بعد"],
+  },
+  {
+    id: "q6",
+    category: "medic",
+    question: "هل تفضلين تجنب شق العجان (Episiotomy) ما لم يكن ضرورياً؟",
+    options: ["نعم، أفضل التجنب", "أترك القرار للطبيبة", "لا مانع لدي"],
+  },
+  {
+    id: "q7",
+    category: "environment",
+    question: "كيف تفضلين إضاءة غرفة الولادة؟",
+    options: ["خافتة وهادئة", "إضاءة عادية", "لا تفضيل"],
+  },
+];
+
+export const postBirthProcedures = [
+  {
+    id: "pb1",
+    title: "اختبار أبغار (APGAR Score)",
+    content: "يُجرى في الدقيقة الأولى والخامسة بعد الولادة لتقييم لون الطفل، نبضه، رده فعله، نشاطه وتنفسه. درجة 7-10 تعني أن الطفل بحالة جيدة جداً.",
+    emoji: "👶",
+  },
+  {
+    id: "pb2",
+    title: "حقنة فيتامين K",
+    content: "تُعطى للمولود لمنع حدوث نزيف نادر ولكنه خطير. هي إجراء روتيني وآمن جداً.",
+    emoji: "💉",
+  },
+  {
+    id: "pb3",
+    title: "قطرات العين",
+    content: "تُستخدم لمنع أي التهاب قد ينتقل للطفل أثناء مروره في قناة الولادة.",
+    emoji: "💧",
+  },
+  {
+    id: "pb4",
+    title: "التلامس المباشر (Skin-to-Skin)",
+    content: "وضع الطفل على صدر الأم مباشرة بعد الولادة يساعد في تنظيم حرارته، نبضه، ويبدأ رحلة الرضاعة الطبيعية بنجاح.",
+    emoji: "💖",
+  },
+  {
+    id: "pb5",
+    title: "تطعيم التهاب الكبد B",
+    content: "الجرعة الأولى تُعطى عادة خلال أول 24 ساعة من حياة الطفل.",
+    emoji: "🛡️",
   },
 ];
 
