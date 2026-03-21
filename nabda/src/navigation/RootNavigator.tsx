@@ -183,6 +183,48 @@ function MeasurementsScreen(props: any) {
   return <MedicalRecordsScreen {...props} />;
 }
 
+// Named hub screens (extracted to avoid inline component warning)
+function NutritionScreen(p: any) {
+  return <GridHubProxy {...p} title="التغذية 🥗" items={[
+    { icon: "✅", label: "مسموح هذا الأسبوع", color: "#A8C5A0", id: "nutrition-allowed" },
+    { icon: "🚫", label: "أطعمة ممنوعة", color: "#E8889A", id: "nutrition-avoid" },
+    { icon: "🤢", label: "نصائح الغثيان", color: "#F5C9A0", id: "nausea-tips" },
+    { icon: "🍳", label: "وصفات سهلة", color: "#90CAF9", id: "easy-recipes" },
+    { icon: "🥩", label: "وجبات غنية بالحديد", color: "#CE93D8", id: "iron-meals" },
+    { icon: "💊", label: "نصائح الإمساك", color: "#80CBC4", id: "constipation" },
+  ]} />;
+}
+function HealthMindScreen(p: any) {
+  return <GridHubProxy {...p} title="الصحة والنفس 🧠" items={[
+    { icon: "😰", label: "القلق والتوتر", color: "#CE93D8", id: "anxiety" },
+    { icon: "💨", label: "تمارين التنفس", color: "#80CBC4", id: "breathing-lib" },
+    { icon: "🏃‍♀️", label: "رياضة آمنة", color: "#A8C5A0", id: "safe-workout" },
+    { icon: "😴", label: "وضعيات النوم", color: "#C9B8E8", id: "sleep-positions" },
+    { icon: "🕌", label: "الركن الديني", color: "#F0D080", id: "religious" },
+    { icon: "▶️", label: "مقاطع قصيرة", color: "#90CAF9", id: "videos" },
+  ]} />;
+}
+function CommonIssuesScreen(p: any) {
+  return <GridHubProxy {...p} title="مشاكل شائعة 💊" items={[
+    { icon: "🤢", label: "الغثيان", color: "#A8C5A0", id: "nausea" },
+    { icon: "😴", label: "الإرهاق", color: "#C9B8E8", id: "fatigue" },
+    { icon: "🔙", label: "آلام الظهر", color: "#F5C9A0", id: "backpain" },
+    { icon: "🔥", label: "حرقة المعدة", color: "#E8889A", id: "heartburn" },
+    { icon: "💧", label: "كثرة اللعاب", color: "#90CAF9", id: "saliva" },
+    { icon: "🦶", label: "تورم القدمين", color: "#80CBC4", id: "swelling" },
+    { icon: "💫", label: "الدوار", color: "#CE93D8", id: "dizziness" },
+    { icon: "🚽", label: "الإمساك", color: "#F0D080", id: "constipation2" },
+  ]} />;
+}
+function FamilySupportScreen(p: any) {
+  return <GridHubProxy {...p} title="الأسرة والدعم 👨‍👩‍👧" items={[
+    { icon: "👨", label: "دور الزوج بحسب الثلثي", color: "#90CAF9", id: "partner-role" },
+    { icon: "💬", label: "التواصل بين الزوجين", color: "#CE93D8", id: "couple-comm" },
+    { icon: "👧", label: "تحضير الأشقاء", color: "#A8C5A0", id: "siblings" },
+    { icon: "❤️", label: "دعم العائلة", color: "#E8889A", id: "family-tips" },
+  ]} />;
+}
+
 export default function RootNavigator() {
   const { session, user, loading } = useAuth();
   const { profile, loading: profileLoading } = useProfile(user ?? null);
@@ -234,39 +276,11 @@ export default function RootNavigator() {
             <Stack.Screen name="Article" component={ArticleDetailScreen} />
             <Stack.Screen name="SmartSearch" component={SmartSearchScreen} />
             {/* Library sub-hubs — reuse Article with section as articleId */}
-            <Stack.Screen name="Nutrition" component={(p: any) => <GridHubProxy {...p} title="التغذية 🥗" items={[
-              { icon: "✅", label: "مسموح هذا الأسبوع", color: "#A8C5A0", id: "nutrition-allowed" },
-              { icon: "🚫", label: "أطعمة ممنوعة", color: "#E8889A", id: "nutrition-avoid" },
-              { icon: "🤢", label: "نصائح الغثيان", color: "#F5C9A0", id: "nausea-tips" },
-              { icon: "🍳", label: "وصفات سهلة", color: "#90CAF9", id: "easy-recipes" },
-              { icon: "🥩", label: "وجبات غنية بالحديد", color: "#CE93D8", id: "iron-meals" },
-              { icon: "💊", label: "نصائح الإمساك", color: "#80CBC4", id: "constipation" },
-            ]} />} />
-            <Stack.Screen name="HealthMind" component={(p: any) => <GridHubProxy {...p} title="الصحة والنفس 🧠" items={[
-              { icon: "😰", label: "القلق والتوتر", color: "#CE93D8", id: "anxiety" },
-              { icon: "💨", label: "تمارين التنفس", color: "#80CBC4", id: "breathing-lib" },
-              { icon: "🏃‍♀️", label: "رياضة آمنة", color: "#A8C5A0", id: "safe-workout" },
-              { icon: "😴", label: "وضعيات النوم", color: "#C9B8E8", id: "sleep-positions" },
-              { icon: "🕌", label: "الركن الديني", color: "#F0D080", id: "religious" },
-              { icon: "▶️", label: "مقاطع قصيرة", color: "#90CAF9", id: "videos" },
-            ]} />} />
-            <Stack.Screen name="CommonIssues" component={(p: any) => <GridHubProxy {...p} title="مشاكل شائعة 💊" items={[
-              { icon: "🤢", label: "الغثيان", color: "#A8C5A0", id: "nausea" },
-              { icon: "😴", label: "الإرهاق", color: "#C9B8E8", id: "fatigue" },
-              { icon: "🔙", label: "آلام الظهر", color: "#F5C9A0", id: "backpain" },
-              { icon: "🔥", label: "حرقة المعدة", color: "#E8889A", id: "heartburn" },
-              { icon: "💧", label: "كثرة اللعاب", color: "#90CAF9", id: "saliva" },
-              { icon: "🦶", label: "تورم القدمين", color: "#80CBC4", id: "swelling" },
-              { icon: "💫", label: "الدوار", color: "#CE93D8", id: "dizziness" },
-              { icon: "🚽", label: "الإمساك", color: "#F0D080", id: "constipation2" },
-            ]} />} />
+            <Stack.Screen name="Nutrition" component={NutritionScreen} />
+            <Stack.Screen name="HealthMind" component={HealthMindScreen} />
+            <Stack.Screen name="CommonIssues" component={CommonIssuesScreen} />
             <Stack.Screen name="Myths" component={MythsScreen} />
-            <Stack.Screen name="FamilySupport" component={(p: any) => <GridHubProxy {...p} title="الأسرة والدعم 👨‍👩‍👧" items={[
-              { icon: "👨", label: "دور الزوج بحسب الثلثي", color: "#90CAF9", id: "partner-role" },
-              { icon: "💬", label: "التواصل بين الزوجين", color: "#CE93D8", id: "couple-comm" },
-              { icon: "👧", label: "تحضير الأشقاء", color: "#A8C5A0", id: "siblings" },
-              { icon: "❤️", label: "دعم العائلة", color: "#E8889A", id: "family-tips" },
-            ]} />} />
+            <Stack.Screen name="FamilySupport" component={FamilySupportScreen} />
 
             {/* Appointments */}
             <Stack.Screen name="Appointments" component={AppointmentsScreen} />
@@ -412,7 +426,9 @@ function MythsScreen({ navigation }: { navigation: any }) {
 }
 
 const ms = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.background, paddingTop: 64 },
+  container: { flex: 1, backgroundColor: colors.background, paddingTop: 64,
+    ...(require("react-native").Platform.OS === "web" ? { height: "100%" as any } : {}),
+  },
   back: { paddingHorizontal: 32, marginBottom: 8 },
   backTxt: { fontSize: 13, color: colors.textSecondary },
   content: { padding: 32 },
