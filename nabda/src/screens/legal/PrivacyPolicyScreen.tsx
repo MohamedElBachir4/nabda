@@ -8,14 +8,14 @@ export default function PrivacyPolicyScreen({ navigation }: any) {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Text style={styles.backText}>← رجوع</Text>
+          <View style={{flexDirection:"row-reverse",alignItems:"center",backgroundColor:"#ffffff",paddingHorizontal:16,paddingVertical:10,borderRadius:24,shadowColor:"#E8889A",shadowOffset:{width:0,height:4},shadowOpacity:0.12,shadowRadius:12,elevation:4,alignSelf:"flex-start"}}><Text style={{fontSize:18,color:"#E8889A",marginLeft:8}}>❯</Text><Text style={{fontSize:15,fontWeight:"700",color:"#4B5563"}}>رجوع</Text></View>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>سياسة الخصوصية</Text>
       </View>
       <ScrollWrapper contentContainerStyle={styles.content}>
         <Text style={styles.sectionTitle}>1. جمع المعلومات</Text>
         <Text style={styles.text}>
-          نحن نجمع المعلومات التي تقدمينها مباشرة إلينا، مثل اسمك، وتفاصيل حملك (تاريخ آخر دورة شهرية)، وبياناتك الصحية (الوزن، الضغط، السكر) لتوفير تجربة مخصصة ومتابعة دقيقة.
+          نحن نجمع المعلومات التي تقدمينها مباشرة إلينا، مثل اسمك، وتفاصيل حملك (تاريخ بداية الحمل)، وبياناتك الصحية (الوزن، الضغط، السكر) لتوفير تجربة مخصصة ومتابعة دقيقة.
         </Text>
 
         <Text style={styles.sectionTitle}>2. استخدام المعلومات</Text>

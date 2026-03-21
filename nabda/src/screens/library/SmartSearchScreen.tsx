@@ -39,7 +39,7 @@ export default function SmartSearchScreen({ navigation }: Props) {
   return (
     <View style={styles.container}>
       <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-        <Text style={styles.backText}>← رجوع</Text>
+        <View style={{flexDirection:"row-reverse",alignItems:"center",backgroundColor:"#ffffff",paddingHorizontal:16,paddingVertical:10,borderRadius:24,shadowColor:"#E8889A",shadowOffset:{width:0,height:4},shadowOpacity:0.12,shadowRadius:12,elevation:4,alignSelf:"flex-start"}}><Text style={{fontSize:18,color:"#E8889A",marginLeft:8}}>❯</Text><Text style={{fontSize:15,fontWeight:"700",color:"#4B5563"}}>رجوع</Text></View>
       </TouchableOpacity>
 
       <View style={styles.header}>
@@ -69,7 +69,7 @@ export default function SmartSearchScreen({ navigation }: Props) {
                 onPress={() => setQuery(term)}
                 activeOpacity={0.7}
               >
-                <Text style={styles.recentArrow}>←</Text>
+                <View style={{flexDirection:"row-reverse",alignItems:"center",backgroundColor:"#ffffff",paddingHorizontal:16,paddingVertical:10,borderRadius:24,shadowColor:"#E8889A",shadowOffset:{width:0,height:4},shadowOpacity:0.12,shadowRadius:12,elevation:4,alignSelf:"flex-start"}}><Text style={{fontSize:18,color:"#E8889A",marginLeft:8}}>❯</Text><Text style={{fontSize:15,fontWeight:"700",color:"#4B5563"}}>رجوع</Text></View>
                 <Text style={styles.recentText}>{term}</Text>
               </TouchableOpacity>
             ))}
@@ -94,7 +94,7 @@ export default function SmartSearchScreen({ navigation }: Props) {
                   <Text style={styles.resultTitle}>{r.title}</Text>
                   <Text style={styles.resultSection}>{getCategoryName(r.category)}</Text>
                 </View>
-                <Text style={styles.resultArrow}>←</Text>
+                <View style={{flexDirection:"row-reverse",alignItems:"center",backgroundColor:"#ffffff",paddingHorizontal:16,paddingVertical:10,borderRadius:24,shadowColor:"#E8889A",shadowOffset:{width:0,height:4},shadowOpacity:0.12,shadowRadius:12,elevation:4,alignSelf:"flex-start"}}><Text style={{fontSize:18,color:"#E8889A",marginLeft:8}}>❯</Text><Text style={{fontSize:15,fontWeight:"700",color:"#4B5563"}}>رجوع</Text></View>
               </TouchableOpacity>
             ))}
           </View>

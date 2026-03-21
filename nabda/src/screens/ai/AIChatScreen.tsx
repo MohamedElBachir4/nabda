@@ -78,7 +78,7 @@ export default function AIChatScreen({ navigation }: Props) {
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <Text style={styles.backIcon}>←</Text>
+          <View style={{flexDirection:"row-reverse",alignItems:"center",backgroundColor:"#ffffff",paddingHorizontal:16,paddingVertical:10,borderRadius:24,shadowColor:"#E8889A",shadowOffset:{width:0,height:4},shadowOpacity:0.12,shadowRadius:12,elevation:4,alignSelf:"flex-start"}}><Text style={{fontSize:18,color:"#E8889A",marginLeft:8}}>❯</Text><Text style={{fontSize:15,fontWeight:"700",color:"#4B5563"}}>رجوع</Text></View>
         </TouchableOpacity>
         <View style={styles.headerTitleContainer}>
           <Text style={styles.headerTitle}>نبضة AI ✨</Text>
@@ -137,11 +137,11 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: theme.colors.background,
-    ...(Platform.OS === "web" ? { height: "100vh" as any, overflow: "hidden" as any } : {}),
+    ...(Platform.OS === "web" ? { height: "calc(100vh - 60px)" as any, overflow: "hidden" as any } : {}),
   },
   header: {
     backgroundColor: theme.colors.white,
-    paddingTop: theme.spacing["3xl"],
+    paddingTop: Platform.OS === "ios" ? theme.spacing["3xl"] : theme.spacing.xl,
     paddingHorizontal: theme.spacing.xl,
     paddingBottom: theme.spacing.md,
     flexDirection: "row",
@@ -178,9 +178,16 @@ const styles = StyleSheet.create({
   suggestionText: { fontSize: 12, color: theme.colors.primary, fontWeight: theme.fontWeight.medium },
   typingIndicator: { flexDirection: "row", alignItems: "center", marginTop: 8, marginLeft: 8 },
   typingText: { fontSize: 12, color: theme.colors.textSecondary, marginLeft: 8 },
-  inputContainer: { backgroundColor: theme.colors.white, padding: theme.spacing.md, paddingBottom: Platform.OS === "ios" ? theme.spacing.xl : theme.spacing.md, borderTopWidth: 1, borderTopColor: theme.colors.gray100 },
+  inputContainer: { 
+    backgroundColor: theme.colors.white, 
+    padding: theme.spacing.md, 
+    paddingBottom: Platform.OS === "ios" ? theme.spacing.xl : theme.spacing.md, 
+    borderTopWidth: 1, 
+    borderTopColor: theme.colors.gray100,
+    ...(Platform.OS === "web" ? { maxWidth: 600, alignSelf: "center", width: "100%" as any } : {}),
+  },
   inputWrapper: { flexDirection: "row", alignItems: "center", backgroundColor: theme.colors.gray100, borderRadius: 24, paddingHorizontal: 16, paddingVertical: 8 },
-  input: { flex: 1, maxHeight: 100, fontSize: 16, color: theme.colors.textPrimary, paddingVertical: 8 },
+  input: { flex: 1, maxHeight: 100, fontSize: 16, color: theme.colors.textPrimary, paddingVertical: 8, outlineStyle: "none" as any },
   sendButton: { width: 40, height: 40, borderRadius: 20, backgroundColor: theme.colors.primary, justifyContent: "center", alignItems: "center", marginLeft: 8 },
   sendButtonDisabled: { backgroundColor: theme.colors.gray300 },
   sendIcon: { fontSize: 18 },

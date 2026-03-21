@@ -15,7 +15,10 @@ import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
 import { useAuth } from "../../hooks/useAuth";
 import { useMeasurements } from "../../hooks/useMeasurements";
-import DateTimePicker from "@react-native-community/datetimepicker";
+let DateTimePicker: any = null;
+if (Platform.OS !== "web") {
+  DateTimePicker = require("@react-native-community/datetimepicker").default;
+}
 import { format } from "date-fns";
 import { ar } from "date-fns/locale";
 import * as DocumentPicker from "expo-document-picker";

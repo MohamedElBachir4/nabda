@@ -15,7 +15,10 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
 import { useAuth } from "../../hooks/useAuth";
-import DateTimePicker from "@react-native-community/datetimepicker";
+let DateTimePicker: any = null;
+if (Platform.OS !== "web") {
+  DateTimePicker = require("@react-native-community/datetimepicker").default;
+}
 import { ScrollWrapper } from "../../components/ScrollWrapper";
 
 const { width } = Dimensions.get("window");
@@ -25,9 +28,8 @@ type OnboardingNavigationProp = StackNavigationProp<RootStackParamList, "Welcome
 interface Props { navigation: any; }
 
 const STEPS = [
-  { id: "language", title: "مرحبًا بكِ في نَبضة! اختاري اللغة", subtitle: "Welcome to Nabda! Choose your language.", optional: false },
   { id: "name", title: "ما هو اسمكِ؟", subtitle: "اختياري — لنتمكن من تخصيص تجربتكِ.", optional: true },
-  { id: "date", title: "تاريخ آخر دورة شهرية؟", subtitle: "ضروري لحساب عمر الجنين وموعد الولادة.", optional: false },
+  { id: "date", title: "تاريخ بداية الحمل؟", subtitle: "ضروري لحساب المتوقع لموعد الولادة.", optional: false },
   { id: "history", title: "هل هذا حملكِ الأول؟", subtitle: "تساعدنا هذه المعلومات في تقديم نصائح أدق.", optional: false },
   { id: "medical", title: "معلومات صحية", subtitle: "اختياري — الوزن، الطول، وحالات طبية.", optional: true },
 ];
@@ -38,7 +40,6 @@ export default function OnboardingScreen({ navigation }: Props) {
   const [loading, setLoading] = useState(false);
 
   // Form State
-  const [language, setLanguage] = useState("ar");
   const [name, setName] = useState("");
   const [lmpDate, setLmpDate] = useState(new Date());
   const [isFirstPregnancy, setIsFirstPregnancy] = useState(true);
@@ -110,25 +111,6 @@ export default function OnboardingScreen({ navigation }: Props) {
   const renderStepContent = () => {
     const step = STEPS[currentStep];
     switch (step.id) {
-      case "language":
-        return (
-          <View style={styles.stepContent}>
-            <TouchableOpacity 
-              style={[styles.optionCard, language === "ar" && styles.optionCardActive]}
-              onPress={() => setLanguage("ar")}
-            >
-              <Text style={[styles.optionLabel, language === "ar" && styles.optionLabelActive]}>العربية (فصحى)</Text>
-              <Text style={styles.optionEmoji}>🌍</Text>
-            </TouchableOpacity>
-            <TouchableOpacity 
-              style={[styles.optionCard, language === "fr" && styles.optionCardActive]}
-              onPress={() => setLanguage("fr")}
-            >
-              <Text style={[styles.optionLabel, language === "fr" && styles.optionLabelActive]}>Français</Text>
-              <Text style={styles.optionEmoji}>🇫🇷</Text>
-            </TouchableOpacity>
-          </View>
-        );
       case "name":
         return (
           <View style={styles.stepContent}>
@@ -154,6 +136,7 @@ export default function OnboardingScreen({ navigation }: Props) {
                   if (!isNaN(d.getTime())) setLmpDate(d);
                 }}
                 placeholder="YYYY-MM-DD"
+                textAlign="right"
               />
             ) : (
               <View style={styles.datePickerContainer}>
@@ -270,26 +253,28 @@ export default function OnboardingScreen({ navigation }: Props) {
       </ScrollWrapper>
 
       {/* Footer Navigation */}
-      <View style={styles.footer}>
-        <TouchableOpacity
-          style={[styles.nextButton, loading && styles.disabledButton]}
-          onPress={handleNext}
-          disabled={loading}
-        >
-          {loading ? (
-            <ActivityIndicator color="white" />
-          ) : (
-            <Text style={styles.nextButtonText}>
-              {currentStep === STEPS.length - 1 ? "ابدئي الآن" : "التالي"}
-            </Text>
-          )}
-        </TouchableOpacity>
-
-        {currentStep > 0 && (
-          <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-            <Text style={styles.backButtonText}>رجوع</Text>
+      <View style={styles.footerOuter}>
+        <View style={styles.footer}>
+          <TouchableOpacity
+            style={[styles.nextButton, loading && styles.disabledButton]}
+            onPress={handleNext}
+            disabled={loading}
+          >
+            {loading ? (
+              <ActivityIndicator color="white" />
+            ) : (
+              <Text style={styles.nextButtonText}>
+                {currentStep === STEPS.length - 1 ? "ابدئي الآن" : "التالي"}
+              </Text>
+            )}
           </TouchableOpacity>
-        )}
+
+          {currentStep > 0 && (
+            <TouchableOpacity style={styles.backButton} onPress={handleBack}>
+              <Text style={styles.backButtonText}>رجوع</Text>
+            </TouchableOpacity>
+          )}
+        </View>
       </View>
     </View>
   );
@@ -299,13 +284,14 @@ const styles = StyleSheet.create({
   container: { 
     flex: 1, 
     backgroundColor: theme.colors.background,
-    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
+    ...(Platform.OS === "web" ? { height: "calc(100vh - 0px)" as any, overflow: "hidden" as any } : {}),
   },
   progressContainer: {
     height: 6,
     backgroundColor: theme.colors.gray200,
     width: "100%",
-    marginTop: 60,
+    marginTop: Platform.OS === "ios" ? 60 : 30,
+    ...(Platform.OS === "web" ? { maxWidth: 600, alignSelf: "center" as any } : {}),
   },
   progressBar: {
     height: "100%",
@@ -315,6 +301,7 @@ const styles = StyleSheet.create({
     height: 40,
     justifyContent: "center",
     paddingHorizontal: theme.spacing.xl,
+    ...(Platform.OS === "web" ? { maxWidth: 600, alignSelf: "center", width: "100%" as any } : {}),
   },
   skipBtn: { alignSelf: "flex-start" },
   skipText: { color: theme.colors.textSecondary, fontWeight: "500" },
@@ -322,6 +309,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     padding: theme.spacing.xl,
     paddingTop: theme.spacing.md,
+    ...(Platform.OS === "web" ? { maxWidth: 600, alignSelf: "center", width: "100%" as any } : {}),
   },
   header: { marginBottom: theme.spacing.xl },
   stepTitle: {
@@ -395,10 +383,15 @@ const styles = StyleSheet.create({
   tagActive: { backgroundColor: theme.colors.primary, borderColor: theme.colors.primary },
   tagText: { color: theme.colors.textPrimary, fontSize: theme.fontSize.sm },
   tagTextActive: { color: "white", fontWeight: "bold" },
+  footerOuter: {
+    width: "100%",
+    backgroundColor: theme.colors.background,
+  },
   footer: {
     padding: theme.spacing.xl,
-    paddingBottom: theme.spacing["2xl"],
+    paddingBottom: theme.spacing["2xl"] || 32,
     gap: theme.spacing.sm,
+    ...(Platform.OS === "web" ? { maxWidth: 600, alignSelf: "center", width: "100%" as any } : {}),
   },
   nextButton: {
     backgroundColor: theme.colors.primary,
@@ -416,3 +409,4 @@ const styles = StyleSheet.create({
   backButtonText: { color: theme.colors.textSecondary, fontSize: theme.fontSize.base },
   disabledButton: { backgroundColor: theme.colors.gray400 },
 });
+

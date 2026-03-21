@@ -4,11 +4,15 @@ import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
-import DateTimePicker from "@react-native-community/datetimepicker";
 import { useAppointments } from "../../hooks/useAppointments";
 import { useAuth } from "../../hooks/useAuth";
 import { format } from "date-fns";
 import { ar } from "date-fns/locale";
+
+let DateTimePicker: any = null;
+if (Platform.OS !== "web") {
+  DateTimePicker = require("@react-native-community/datetimepicker").default;
+}
 
 type P = { navigation: StackNavigationProp<RootStackParamList, "AddAppointment"> };
 type ApptType = "visit" | "test" | "medication" | "vaccine";
@@ -77,7 +81,7 @@ export default function AddAppointmentScreen({ navigation }: P) {
   return (
     <View style={s.container}>
       <TouchableOpacity onPress={() => navigation.goBack()} style={s.back}>
-        <Text style={s.backTxt}>← رجوع</Text>
+        <View style={{flexDirection:"row-reverse",alignItems:"center",backgroundColor:"#ffffff",paddingHorizontal:16,paddingVertical:10,borderRadius:24,shadowColor:"#E8889A",shadowOffset:{width:0,height:4},shadowOpacity:0.12,shadowRadius:12,elevation:4,alignSelf:"flex-start"}}><Text style={{fontSize:18,color:"#E8889A",marginLeft:8}}>❯</Text><Text style={{fontSize:15,fontWeight:"700",color:"#4B5563"}}>رجوع</Text></View>
       </TouchableOpacity>
       <ScrollWrapper contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
         <Text style={s.title}>إضافة موعد جديد 📅</Text>

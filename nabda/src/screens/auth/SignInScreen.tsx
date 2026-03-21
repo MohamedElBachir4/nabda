@@ -103,6 +103,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     padding: theme.spacing.xl,
+    ...(Platform.OS === "web" ? { maxWidth: 600, alignSelf: "center", width: "100%" as any } : {}),
   },
   hero: { alignItems: "center", marginBottom: theme.spacing["2xl"] },
   logo: { fontSize: 72, marginBottom: theme.spacing.sm },

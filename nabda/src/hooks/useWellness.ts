@@ -16,12 +16,13 @@ export function useWellness(user: User | null) {
     try {
       setLoading(true);
       const { data, error } = await supabase
-        .from("favorite_names")
-        .select("name_id")
-        .eq("user_id", user?.id);
+        .from("wellness_favorites")
+        .select("item_id")
+        .eq("user_id", user?.id)
+        .eq("item_type", "name");
 
       if (error) throw error;
-      setFavoriteNames((data || []).map((item: any) => item.name_id));
+      setFavoriteNames((data || []).map((item: any) => item.item_id));
     } catch (e) {
       console.error("Error fetching favorite names:", e);
     } finally {
@@ -35,16 +36,17 @@ export function useWellness(user: User | null) {
     try {
       if (isFav) {
         const { error } = await supabase
-          .from("favorite_names")
+          .from("wellness_favorites")
           .delete()
           .eq("user_id", user.id)
-          .eq("name_id", nameId);
+          .eq("item_id", nameId)
+          .eq("item_type", "name");
         if (error) throw error;
         setFavoriteNames((prev) => prev.filter((id) => id !== nameId));
       } else {
         const { error } = await supabase
-          .from("favorite_names")
-          .insert({ user_id: user.id, name_id: nameId });
+          .from("wellness_favorites")
+          .insert({ user_id: user.id, item_id: nameId, item_type: "name" });
         if (error) throw error;
         setFavoriteNames((prev) => [...prev, nameId]);
       }
