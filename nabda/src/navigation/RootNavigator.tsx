@@ -46,6 +46,7 @@ import LaborInfoScreen from "../screens/birthprep/LaborInfoScreen";
 import BirthPreparationScreen from "../screens/birthprep/BirthPreparationScreen";
 import DeliveryDayScreen from "../screens/birthprep/DeliveryDayScreen";
 import HospitalBagScreen from "../screens/birthprep/HospitalBagScreen";
+import PostBirthScreen from "../screens/birthprep/PostBirthScreen";
 
 // ── Medical Record ─────────────────────────────────────────────────────────
 import MedicalRecordScreen from "../screens/medical/MedicalRecordScreen";
@@ -247,15 +248,7 @@ function RelationshipScreen(p: any) {
     { icon: "🏠", label: "التخطيط معاً", id: "rel-tip-5", color: "#E8889A" },
   ]} />;
 }
-function PostBirthScreen(p: any) {
-  return <GridHubProxy {...p} title="إجراءات ما بعد الولادة 👶" items={[
-    { icon: "👶", label: "اختبار أبغار", color: "#90CAF9", id: "pb-1" },
-    { icon: "💉", label: "فيتامين K", color: "#CE93D8", id: "pb-2" },
-    { icon: "💧", label: "قطرات العين", color: "#80CBC4", id: "pb-3" },
-    { icon: "💖", label: "التلامس المباشر", color: "#E8889A", id: "pb-4" },
-    { icon: "🛡️", label: "تطعيم الكبد ب", id: "pb-5", color: "#F0D080" },
-  ]} />;
-}
+
 
 export default function RootNavigator() {
   const { session, user, loading } = useAuth();
