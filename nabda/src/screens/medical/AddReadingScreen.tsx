@@ -6,7 +6,8 @@ import {
   TouchableOpacity, 
   TextInput, 
   ActivityIndicator,
-  Alert
+  Alert,
+  Platform
 } from "react-native";
 import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { StackNavigationProp } from "@react-navigation/stack";
