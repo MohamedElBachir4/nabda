@@ -17,12 +17,13 @@ export function ScrollWrapper({
   children,
   containerStyle,
   contentContainerStyle,
+  style,
   ...props
 }: ScrollWrapperProps) {
   if (Platform.OS === "web") {
     const flatStyle = StyleSheet.flatten(contentContainerStyle) || {};
     return (
-      <View style={[styles.baseContainer, containerStyle, { position: "relative" as any }]}>
+      <View style={[styles.baseContainer, style, containerStyle, { position: "relative" as any }]}>
         <div
           style={{
             position: "absolute",
@@ -60,7 +61,7 @@ export function ScrollWrapper({
   return (
     <ScrollView
       {...props}
-      style={[styles.baseContainer, containerStyle]}
+      style={[styles.baseContainer, style, containerStyle]}
       contentContainerStyle={contentContainerStyle}
     >
       {children}

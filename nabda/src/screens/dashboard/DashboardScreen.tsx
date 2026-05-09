@@ -104,12 +104,12 @@ export default function DashboardScreen({ navigation }: Props) {
 
   const buttons = [
     { icon: "🤰", label: "متابعة الحمل", subtitle: "تطور أسبوعي", color: theme.colors.rose, onPress: () => navigation.navigate("Tracking") },
+    { icon: "🧳", label: "حقيبة الولادة", subtitle: "المستلزمات كاملة", color: theme.colors.peach, onPress: () => navigation.navigate("HospitalBag") },
+    { icon: "🍼", label: "ما بعد الولادة", subtitle: "الأم والرضيع", color: theme.colors.mint, onPress: () => navigation.navigate("Postpartum") },
+    { icon: "📋", label: "السجل الطبي", subtitle: "وزن وضغط وسكر", color: theme.colors.skyBlue, onPress: () => navigation.navigate("MedicalRecord") },
     { icon: "📚", label: "المكتبة", subtitle: "نصائح WHO", color: theme.colors.sage, onPress: () => navigation.navigate("Library") },
     { icon: "📅", label: "المواعيد", subtitle: "تذكيرات هامة", color: theme.colors.lavender, onPress: () => navigation.navigate("Appointments") },
-    { icon: "🍼", label: "استعدي للولادة", subtitle: "تحضير وتمارين", color: theme.colors.peach, onPress: () => navigation.navigate("BirthPrep") },
-    { icon: "📋", label: "السجل الطبي", subtitle: "وزن وضغط وسكر", color: theme.colors.skyBlue, onPress: () => navigation.navigate("MedicalRecord") },
     { icon: "🌸", label: "الرفاهية", subtitle: "عناية وراحة", color: theme.colors.lilac, onPress: () => navigation.navigate("Wellness") },
-    { icon: "🍼", label: "ما بعد الولادة", subtitle: "رعاية الأم والرضيع", color: theme.colors.mint, onPress: () => navigation.navigate("Postpartum") },
     { icon: "📖", label: "تجربتك", subtitle: "يوميات ورسائل", color: theme.colors.creamGold, onPress: () => navigation.navigate("Journal") },
     { icon: "✨", label: "نبضة AI", subtitle: "مساعدتكِ الذكية", color: theme.colors.primary, onPress: () => navigation.navigate("AIChat" as any) },
   ];
