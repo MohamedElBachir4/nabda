@@ -25,7 +25,7 @@ export default function PostpartumScreen({ navigation }: Props) {
     PhysicalRecovery: "PhysicalRecovery",
     EmotionalRecovery: "EmotionalRecovery",
     Breastfeeding: "Breastfeeding",
-    BabyFirstDays: "FirstDays",
+    BabyCare: "BabyCare",
     PostpartumNutrition: "PostpartumNutrition",
     VisitSchedule: "VisitSchedule",
   };

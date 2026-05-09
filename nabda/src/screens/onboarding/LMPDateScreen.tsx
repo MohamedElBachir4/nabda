@@ -52,7 +52,7 @@ export default function LMPDateScreen({ navigation }: Props) {
           </View>
         </View>
 
-        <Text style={styles.title}>تاريخ آخر دورة</Text>
+        <Text style={styles.title}>تاريخ آخر دورة شهرية</Text>
         <Text style={styles.subtitle}>اختاري التاريخ من التقويم الميلادي</Text>
 
         <View style={styles.dateContainer}>

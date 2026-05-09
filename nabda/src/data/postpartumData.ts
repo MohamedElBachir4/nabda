@@ -35,7 +35,7 @@ export const postpartumSections: PostpartumSection[] = [
   { id: "physical", title: "التعافي الجسدي", icon: "🌿", color: "#81C784", description: "الجروح والنزيف والعناية اليومية", screen: "PhysicalRecovery" },
   { id: "emotional", title: "التعافي النفسي", icon: "💜", color: "#9575CD", description: "اكتئاب ما بعد الولادة والدعم", screen: "EmotionalRecovery" },
   { id: "breastfeeding", title: "الرضاعة الطبيعية", icon: "🤱", color: "#F06292", description: "وضعيات، مشاكل، وسجل الرضاعة", screen: "Breastfeeding" },
-  { id: "baby", title: "رعاية المولود", icon: "👶", color: "#FFB74D", description: "الحبل السري، الحمام، الكوليك", screen: "BabyFirstDays" },
+  { id: "baby", title: "بوابة العناية بالرضيع", icon: "👶", color: "#FFB74D", description: "سجل الرضاعة والتطعيمات والنمو", screen: "BabyCare" },
   { id: "nutrition", title: "تغذية ما بعد الولادة", icon: "🥗", color: "#64B5F6", description: "أطعمة تدعم الشفاء وتزيد الحليب", screen: "PostpartumNutrition" },
   { id: "visits", title: "جدول الزيارات الطبية", icon: "📅", color: "#E8889A", description: "مواعيد الأم والمولود واللقاحات", screen: "VisitSchedule" },
 ];
@@ -51,6 +51,7 @@ export const physicalRecoveryCards: RecoveryCard[] = [
   { id: "pr8", title: "الإمساك بعد الولادة", content: "شرب الماء بكثرة وتناول الألياف والمشي ضروري لتجنب الإمساك، خاصة بعد القيصرية. مكملات المغنيسيوم قد تساعد.", status: "normal", emoji: "🥦" },
   { id: "pr9", title: "علامات اكتئاب ما بعد الولادة", content: "الحزن المستمر لاكثر من اسبوعين، البكاء، الشعور بعدم الكفاءة؛ هذه علامات تستدعي الدعم النفسي فوراً.", status: "doctor", emoji: "💜" },
   { id: "pr10", title: "التعرق الليلي", content: "تغير الهرمونات يسبب تعرقاً شديداً أحياناً في الأسبوع الأول. هذا طبيعي جداً للتخلص من سوائل الحمل الزائدة.", status: "normal", emoji: "💦" },
+  { id: "pr11", title: "العناية بجرح شق العجان (الخياطة)", content: "حافظي على نظافة المنطقة بغسلها بماء دافئ بعد كل استخدام للمرحاض، جففيها بلطف بالتربيت وليس المسح. مغاطس الماء الدافئ والملح قد تساعد في سرعة الالتئام.", status: "normal", emoji: "🩹" },
 ];
 
 export const breastfeedingPositions = [
