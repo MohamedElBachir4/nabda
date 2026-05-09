@@ -10,7 +10,7 @@ import {
 } from "react-native";
 import { theme } from "../../constants/theme";
 import { useAppSelector } from "../../hooks/useRedux";
-import { getWeekData } from "../../data/weeklyData";
+import { getWeeklyData, getWeek3DImage, DANGER_SIGNS } from "../../data/pregnancyData";
 import { ScrollWrapper } from "../../components/ScrollWrapper";
 
 const { width } = Dimensions.get("window");
@@ -22,7 +22,7 @@ export default function PregnancyTrackingScreen() {
     "development" | "mother" | "tips" | "danger"
   >("development");
 
-  const weekData = getWeekData(selectedWeek);
+  const weekData = getWeeklyData(selectedWeek);
 
   const renderWeekSlider = () => {
     return (
@@ -163,52 +163,37 @@ export default function PregnancyTrackingScreen() {
     return (
       <ScrollWrapper style={styles.tabContent}>
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>الأعراض الشائعة</Text>
-          <View style={styles.symptomCard}>
-            <View style={styles.symptomHeader}>
-              <Text style={styles.symptomIcon}>😴</Text>
-              <Text style={styles.symptomTitle}>التعب والإرهاق</Text>
+          <Text style={styles.sectionTitle}>الأعراض الشائعة هذا الأسبوع</Text>
+          
+          {weekData.motherSymptoms?.map((symptom, index) => (
+            <View 
+              key={index} 
+              style={[
+                styles.symptomCard, 
+                symptom.isWarning ? { borderLeftColor: theme.colors.error, borderLeftWidth: 4, backgroundColor: '#FFF5F5' } : {}
+              ]}
+            >
+              <View style={styles.symptomHeader}>
+                <Text style={styles.symptomIcon}>{symptom.icon}</Text>
+                <Text style={[styles.symptomTitle, symptom.isWarning ? { color: theme.colors.error } : {}]}>
+                  {symptom.title}
+                </Text>
+              </View>
+              <Text style={styles.symptomDescription}>
+                {symptom.description}
+              </Text>
+              <Text style={styles.symptomRelief}>
+                💡 {symptom.relief}
+              </Text>
             </View>
-            <Text style={styles.symptomDescription}>
-              طبيعي جدًا في هذه المرحلة بسبب التغيرات الهرمونية
-            </Text>
-            <Text style={styles.symptomRelief}>
-              💡 احصلي على قسط كافٍ من النوم واستريحي عند الحاجة
-            </Text>
-          </View>
-
-          <View style={styles.symptomCard}>
-            <View style={styles.symptomHeader}>
-              <Text style={styles.symptomIcon}>🤢</Text>
-              <Text style={styles.symptomTitle}>الغثيان</Text>
-            </View>
-            <Text style={styles.symptomDescription}>
-              شائع في الأشهر الأولى، عادة ما يتحسن بعد الأسبوع 12
-            </Text>
-            <Text style={styles.symptomRelief}>
-              💡 تناولي وجبات صغيرة متكررة وتجنبي الروائح القوية
-            </Text>
-          </View>
-
-          <View style={styles.symptomCard}>
-            <View style={styles.symptomHeader}>
-              <Text style={styles.symptomIcon}>🔄</Text>
-              <Text style={styles.symptomTitle}>تقلبات المزاج</Text>
-            </View>
-            <Text style={styles.symptomDescription}>
-              التغيرات الهرمونية قد تؤثر على مزاجك
-            </Text>
-            <Text style={styles.symptomRelief}>
-              💡 تحدثي مع شريكك وعائلتك عن مشاعرك
-            </Text>
-          </View>
+          ))}
         </View>
 
         <View style={styles.warningBox}>
           <Text style={styles.warningTitle}>⚠️ متى تتصلين بالطبيبة؟</Text>
           <Text style={styles.warningText}>
             • نزيف مهبلي{"\n"}• ألم شديد في البطن{"\n"}• حمى أعلى من 38 درجة
-            {"\n"}• قيء شديد ومستمر
+            {"\n"}• قيء شديد ومستمر{"\n"}• زغللة في العين أو صداع مستمر
           </Text>
         </View>
       </ScrollWrapper>
