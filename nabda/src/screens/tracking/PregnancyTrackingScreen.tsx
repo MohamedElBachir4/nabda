@@ -6,6 +6,7 @@ import {
   ScrollView,
   TouchableOpacity,
   Dimensions,
+  Image,
 } from "react-native";
 import { theme } from "../../constants/theme";
 import { useAppSelector } from "../../hooks/useRedux";
@@ -99,17 +100,25 @@ export default function PregnancyTrackingScreen() {
       <ScrollWrapper style={styles.tabContent}>
         {/* Fetus Visualization */}
         <View style={styles.fetusCard}>
-          <Text style={styles.fetusEmoji}>{weekData.fruitEmoji}</Text>
-          <Text style={styles.fetusTitle}>حجم {weekData.fruitComparison}</Text>
+          {weekData.image ? (
+            <Image 
+              source={weekData.image} 
+              style={styles.fetusImage} 
+              resizeMode="contain"
+            />
+          ) : (
+            <Text style={styles.fetusEmoji}>{weekData.fruitEmoji}</Text>
+          )}
+          <Text style={styles.fetusTitle}>حجم {weekData.fruitComparison || weekData.fruit}</Text>
           <View style={styles.statsRow}>
             <View style={styles.statItem}>
               <Text style={styles.statLabel}>الطول</Text>
-              <Text style={styles.statValue}>{weekData.lengthCm} سم</Text>
+              <Text style={styles.statValue}>{weekData.length}</Text>
             </View>
             <View style={styles.statDivider} />
             <View style={styles.statItem}>
               <Text style={styles.statLabel}>الوزن</Text>
-              <Text style={styles.statValue}>{weekData.weightGrams} غ</Text>
+              <Text style={styles.statValue}>{weekData.weight}</Text>
             </View>
           </View>
         </View>
@@ -454,6 +463,12 @@ const styles = StyleSheet.create({
   fetusEmoji: {
     fontSize: 100,
     marginBottom: theme.spacing.md,
+  },
+  fetusImage: {
+    width: width * 0.7,
+    height: 200,
+    marginBottom: theme.spacing.md,
+    borderRadius: theme.borderRadius.xl,
   },
   fetusTitle: {
     fontSize: theme.fontSize.xl,

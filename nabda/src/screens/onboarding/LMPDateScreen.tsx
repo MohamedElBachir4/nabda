@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   Platform,
 } from "react-native";
+import DateTimePicker from "@react-native-community/datetimepicker";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -26,6 +27,13 @@ interface Props {
 export default function LMPDateScreen({ navigation }: Props) {
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const [showDatePicker, setShowDatePicker] = useState(false);
+
+  const onChange = (event: any, date?: Date) => {
+    setShowDatePicker(Platform.OS === 'ios');
+    if (date) {
+      setSelectedDate(date);
+    }
+  };
 
   const handleContinue = () => {
     const week = calculatePregnancyWeek(selectedDate);
@@ -74,8 +82,15 @@ export default function LMPDateScreen({ navigation }: Props) {
           </View>
         </View>
 
-        {/* Note: In a real implementation, we would use a proper date picker component */}
-        {/* For now, this is a placeholder. We'll add react-native-date-picker or similar */}
+        {showDatePicker && (
+          <DateTimePicker
+            value={selectedDate}
+            mode="date"
+            display="default"
+            onChange={onChange}
+            maximumDate={new Date()}
+          />
+        )}
       </View>
 
       <View style={styles.footer}>

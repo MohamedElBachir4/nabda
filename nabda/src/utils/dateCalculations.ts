@@ -3,9 +3,13 @@
  */
 export function calculatePregnancyWeek(lmpDate: Date): number {
   const today = new Date();
-  const diffTime = Math.abs(today.getTime() - lmpDate.getTime());
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-  return Math.floor(diffDays / 7);
+  const diffTime = today.getTime() - lmpDate.getTime();
+  const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+  
+  if (diffDays < 0) return 1;
+  
+  // Return current week (e.g., day 0-6 is week 1)
+  return Math.floor(diffDays / 7) + 1;
 }
 
 /**

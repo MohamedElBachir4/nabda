@@ -147,6 +147,14 @@ export const hospitalBagItems: HospitalBagItem[] = [
   { id: "p3", category: "partner", item: "شاحن هاتف إضافي", checked: false, essential: false },
 ];
 
+export const babyClothingTips = [
+  "اختاري ملابس قطنية، مريحة وخالية من العقاش لراحة طفلك.",
+  "إذا احترتِ كم قطعة تلبسين الطفل، أضيفي قطعة واحدة على ما ترتدينه أنتِ.",
+  "القبعة (le bonnet) ضرورية في كل الجو لأن حرارة الطفل تنخفض بعد الولادة وتبدأ من الرأس.",
+  "القفازات (les mouffles) والجوارب (les sokettes) ضروريان إذا كانت البدلة بدون قدمين، لتغطية أطراف الطفل لأنها تبرد بسرعة.",
+  "الوسادة ممنوعة تماماً للرضع لتجنب خطر الاختناق.",
+];
+
 // Birth plan questions
 export const birthPlanQuestions: BirthPlanOption[] = [
   {
