@@ -14,8 +14,8 @@ import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
 import { useAuth } from "../../hooks/useAuth";
 import { useProfile } from "../../hooks/useProfile";
-import { getWeeklyData, DANGER_SIGNS } from "../../data/pregnancyData";
-import { ActivityIndicator } from "react-native";
+import { getWeeklyData, getWeek3DImage, DANGER_SIGNS } from "../../data/pregnancyData";
+import { ActivityIndicator, Image, Modal, TouchableWithoutFeedback } from "react-native";
 
 type TrackingNavigationProp = StackNavigationProp<RootStackParamList, "Tracking">;
 interface Props { navigation: TrackingNavigationProp; }
@@ -29,6 +29,7 @@ export default function TrackingScreen({ navigation }: Props) {
   const currentWeek = profile?.current_week ?? 22;
   const [selectedWeek, setSelectedWeek] = useState(currentWeek);
   const [activeTab, setActiveTab] = useState<"development" | "mother" | "tips" | "danger">("development");
+  const [isImageExpanded, setIsImageExpanded] = useState(false);
 
   const data = getWeeklyData(selectedWeek);
 
@@ -92,7 +93,22 @@ export default function TrackingScreen({ navigation }: Props) {
   const renderDevelopment = () => (
     <ScrollWrapper style={styles.content} showsVerticalScrollIndicator={false}>
       <View style={styles.fetusHero}>
-        <Text style={styles.fetusEmoji}>{data.fruitEmoji}</Text>
+        <TouchableOpacity 
+          activeOpacity={0.9} 
+          onPress={() => setIsImageExpanded(true)}
+          style={styles.imageFrameContainer}
+        >
+          <View style={styles.imageFrameInner}>
+            <Image 
+              source={getWeek3DImage(selectedWeek)} 
+              style={styles.framedImage} 
+              resizeMode="cover"
+            />
+            <View style={styles.expandBadge}>
+              <Text style={styles.expandBadgeText}>🔍 تكبير الصورة</Text>
+            </View>
+          </View>
+        </TouchableOpacity>
         <Text style={styles.fetusTitle}>الأسبوع {selectedWeek}: حجم الـ {data.fruit}</Text>
         <View style={styles.statsRow}>
           <View style={styles.statBox}>
@@ -227,6 +243,35 @@ export default function TrackingScreen({ navigation }: Props) {
         {activeTab === "tips" && renderTips()}
         {activeTab === "danger" && renderDanger()}
       </View>
+
+      <Modal
+        visible={isImageExpanded}
+        transparent={true}
+        animationType="fade"
+        onRequestClose={() => setIsImageExpanded(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <TouchableOpacity 
+            style={styles.modalCloseArea} 
+            activeOpacity={1} 
+            onPress={() => setIsImageExpanded(false)} 
+          />
+          <View style={styles.modalContent}>
+            <TouchableOpacity 
+              style={styles.closeButton} 
+              onPress={() => setIsImageExpanded(false)}
+            >
+              <Text style={styles.closeButtonText}>✕</Text>
+            </TouchableOpacity>
+            <Image 
+              source={getWeek3DImage(selectedWeek)} 
+              style={styles.fullscreenImage} 
+              resizeMode="contain"
+            />
+            <Text style={styles.modalTitle}>تطور الجنين - الأسبوع {selectedWeek}</Text>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -305,6 +350,43 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: 20,
     ...theme.shadows.md,
+  },
+  imageFrameContainer: {
+    width: width * 0.75,
+    height: width * 0.75,
+    marginBottom: 20,
+    borderRadius: 200, // Circular frame
+    padding: 8,
+    backgroundColor: theme.colors.white,
+    ...theme.shadows.lg,
+    elevation: 8,
+    shadowColor: theme.colors.primary,
+  },
+  imageFrameInner: {
+    flex: 1,
+    borderRadius: 200,
+    overflow: "hidden",
+    backgroundColor: "#FAF5F7", // Very subtle warm tint
+    borderWidth: 2,
+    borderColor: theme.colors.primaryLight,
+  },
+  framedImage: {
+    width: "100%",
+    height: "100%",
+  },
+  expandBadge: {
+    position: "absolute",
+    bottom: 16,
+    alignSelf: "center",
+    backgroundColor: "rgba(255, 255, 255, 0.85)",
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 16,
+  },
+  expandBadgeText: {
+    fontSize: 10,
+    fontWeight: "bold",
+    color: theme.colors.primary,
   },
   fetusEmoji: { fontSize: 80, marginBottom: 16 },
   fetusTitle: { fontSize: 18, fontWeight: "700", color: theme.colors.textPrimary, marginBottom: 16 },
@@ -389,4 +471,57 @@ const styles = StyleSheet.create({
   },
   sosEmoji: { fontSize: 24 },
   sosText: { color: theme.colors.white, fontSize: 18, fontWeight: "bold" },
+
+  // Modal styles
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: "rgba(0, 0, 0, 0.75)",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  modalCloseArea: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+  },
+  modalContent: {
+    width: width * 0.9,
+    height: width * 1.2,
+    backgroundColor: theme.colors.white,
+    borderRadius: 24,
+    padding: 20,
+    alignItems: "center",
+    justifyContent: "center",
+    ...theme.shadows.xl,
+  },
+  closeButton: {
+    position: "absolute",
+    top: 16,
+    right: 16,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: theme.colors.gray100,
+    justifyContent: "center",
+    alignItems: "center",
+    zIndex: 10,
+  },
+  closeButtonText: {
+    fontSize: 16,
+    fontWeight: "bold",
+    color: theme.colors.textSecondary,
+  },
+  fullscreenImage: {
+    width: "100%",
+    height: "80%",
+    borderRadius: 16,
+    marginBottom: 16,
+  },
+  modalTitle: {
+    fontSize: 18,
+    fontWeight: "bold",
+    color: theme.colors.textPrimary,
+  },
 });

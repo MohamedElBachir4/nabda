@@ -24,10 +24,6 @@ import DashboardScreen from "../screens/dashboard/DashboardScreen";
 
 // ── Tracking ────────────────────────────────────────────────────────────────
 import TrackingScreen from "../screens/tracking/TrackingScreen";
-import PregnancyTrackingScreen from "../screens/tracking/PregnancyTrackingScreen"; // baby dev content
-import MomChangesScreen from "../screens/tracking/MomChangesScreen";
-import DailyTipsScreen from "../screens/tracking/DailyTipsScreen";
-import DangerSignsScreen from "../screens/tracking/DangerSignsScreen";
 
 // ── Library ─────────────────────────────────────────────────────────────────
 import LibraryScreen from "../screens/library/LibraryScreen";
@@ -86,6 +82,7 @@ import AIChatScreen from "../screens/ai/AIChatScreen";
 import SymptomCheckerScreen from "../screens/ai/SymptomCheckerScreen";
 
 // ── Postpartum ──────────────────────────────────────────────────────────────
+import PostpartumScreen from "../screens/postpartum/PostpartumScreen";
 import PhysicalRecoveryScreen from "../screens/postpartum/PhysicalRecoveryScreen";
 import EmotionalRecoveryScreen from "../screens/postpartum/EmotionalRecoveryScreen";
 import PostpartumNutritionScreen from "../screens/postpartum/PostpartumNutritionScreen";
@@ -105,10 +102,6 @@ export type RootStackParamList = {
   Dashboard: undefined;
   // Tracking
   Tracking: undefined;
-  BabyDevelopment: undefined;
-  MomChanges: undefined;
-  DailyTips: undefined;
-  DangerSigns: undefined;
   // Library
   Library: undefined;
   Article: { articleId: string; title?: string };
@@ -184,9 +177,6 @@ export type RootStackParamList = {
 const Stack = createStackNavigator<RootStackParamList>();
 
 // Stub screens for routes that navigate to existing screens under a different name
-function BabyDevelopmentScreen(props: any) {
-  return <PregnancyTrackingScreen {...props} />;
-}
 function MeasurementsScreen(props: any) {
   return <MedicalRecordsScreen {...props} />;
 }
@@ -365,6 +355,7 @@ export default function RootNavigator() {
             <Stack.Screen name="SymptomChecker" component={SymptomCheckerScreen} />
 
             {/* Postpartum sub-screens */}
+            <Stack.Screen name="Postpartum" component={PostpartumScreen} />
             <Stack.Screen name="PhysicalRecovery" component={PhysicalRecoveryScreen} />
             <Stack.Screen name="EmotionalRecovery" component={EmotionalRecoveryScreen} />
             <Stack.Screen name="PostpartumNutrition" component={PostpartumNutritionScreen} />
