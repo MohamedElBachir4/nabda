@@ -1078,8 +1078,33 @@ export function getWeek3DImage(week: number): any {
     case 11: return require("../../assets/weeks/week11_3d.png");
     case 12: return require("../../assets/weeks/week12_3d.png");
     case 13: return require("../../assets/weeks/week13_3d.png");
+    case 14: return require("../../assets/weeks/week14_3d.png");
+    case 15: return require("../../assets/weeks/week15_3d.png");
+    case 16: return require("../../assets/weeks/week16_3d.png");
+    case 17: return require("../../assets/weeks/week17_3d.png");
+    case 18: return require("../../assets/weeks/week18_3d.png");
+    case 19: return require("../../assets/weeks/week19_3d.png");
     case 20: return require("../../assets/weeks/week20_3d.png");
-    // Fallback for missing weeks
+    case 21: return require("../../assets/weeks/week21_3d.png");
+    case 22: return require("../../assets/weeks/week22_3d.png");
+    case 23: return require("../../assets/weeks/week23_3d.png");
+    case 24: return require("../../assets/weeks/week24_3d.png");
+    case 25: return require("../../assets/weeks/week25_3d.png");
+    case 26: return require("../../assets/weeks/week26_3d.png");
+    case 27: return require("../../assets/weeks/week27_3d.png");
+    case 28: return require("../../assets/weeks/week28_3d.png");
+    case 29: return require("../../assets/weeks/week29_3d.png");
+    case 30: return require("../../assets/weeks/week30_3d.png");
+    case 31: return require("../../assets/weeks/week31_3d.png");
+    case 32: return require("../../assets/weeks/week32_3d.png");
+    case 33: return require("../../assets/weeks/week33_3d.png");
+    case 34: return require("../../assets/weeks/week34_3d.png");
+    case 35: return require("../../assets/weeks/week35_3d.png");
+    case 36: return require("../../assets/weeks/week36_3d.png");
+    case 37: return require("../../assets/weeks/week37_3d.png");
+    case 38: return require("../../assets/weeks/week38_3d.png");
+    case 39: return require("../../assets/weeks/week39_3d.png");
+    case 40: return require("../../assets/weeks/week40_3d.png");
     default: return require("../../assets/weeks/default_3d.png");
   }
 }
