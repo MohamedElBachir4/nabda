@@ -10,22 +10,23 @@ type P = { navigation: StackNavigationProp<RootStackParamList, "HospitalBag"> };
 type ChecklistItem = { label: string; checked: boolean };
 
 const MOM_BAG_INIT: ChecklistItem[] = [
-  { label: "بطاقة الهوية + وثائق طبية 💳", checked: false },
-  { label: "قميص رضاعة مريح (Hama) 👗", checked: false },
-  { label: "أدوات النظافة (فرشاة، صابون) 🧼", checked: false },
-  { label: "شاحن الهاتف 🔌", checked: false },
-  { label: "نعال ومناشف 🧼", checked: false },
-  { label: "ملابس داخلية للاستخدام الواحد 🩲", checked: false },
-  { label: "فوط صحية كبيرة جداً 🧴", checked: false },
+  { label: "المفروشات (غطاء السرير + غطاء + وسادة) 🛏️", checked: false },
+  { label: "فوطة صحية + 2 حفاظات كبيرة للأم 🩸", checked: false },
+  { label: "ملابس داخلية 🩲", checked: false },
+  { label: "بيجاما تساعد في الرضاعة 👗", checked: false },
+  { label: "مستلزمات العناية: فرشاة أسنان + معجون + صابون .. إلخ 🪥", checked: false },
+  { label: "منشفة 🧖‍♀️", checked: false },
 ];
 
 const BABY_BAG_INIT: ChecklistItem[] = [
-  { label: "3-5 طقم ملابس كامل للمولود 👶", checked: false },
-  { label: "حفاضات (مقاس 0-1) ومناديل 🧷", checked: false },
-  { label: "بطانية دافئة للتقميط 🧶", checked: false },
-  { label: "قبعة وجوارب صغيرة 🧢", checked: false },
-  { label: "كرسي السيارة (Car Seat) 🚗", checked: false },
-  { label: "منشفة صغيرة وناعمة 🧼", checked: false },
+  { label: "المفروشات: بساط + غطاء (الوسادة ممنوعة) 🧶", checked: false },
+  { label: "حفاظات رقم 1 🧷", checked: false },
+  { label: "Body demi manche + bonnet 👕", checked: false },
+  { label: "grenouillère + Body + culotte 🩱", checked: false },
+  { label: "les couches + Body demi manche culotte ou body demi manche + grenouillère + bonnet", checked: false },
+  { label: "La serviette en coton + les moufles et les sachettes 🧤", checked: false },
+  { label: "La biberon 🍼", checked: false },
+  { label: "Deux carrés blancs + خيط القماطة 🤍", checked: false },
 ];
 
 export default function HospitalBagScreen({ navigation }: P) {
@@ -102,6 +103,30 @@ export default function HospitalBagScreen({ navigation }: P) {
             </TouchableOpacity>
           ))}
         </View>
+
+        {/* Baby Clothes Tips */}
+        <View style={s.tipsSection}>
+          <Text style={s.tipsTitle}>💡 نصائح لملابس البيبي:</Text>
+          <Text style={s.tipText}>• اختاري ملابس قطنية، مريحة وخالية من العقاش لراحة طفلك.</Text>
+          <Text style={s.tipText}>• إذا احترتِ كم قطعة تلبسين الطفل، أضيفي قطعة واحدة على ما ترتدينه.</Text>
+          <Text style={s.tipText}>• القبعة (le bonnet) ضرورية في كل الجو لأن حرارة الطفل تنخفض بعد الولادة وتبدأ من الرأس.</Text>
+          <Text style={s.tipText}>• القفازات (les mouffles) والجوارب (les sokettes) إذا كانت البدلة بدون قدمين، ضروريان لأن أطراف الطفل تبرد بسرعة.</Text>
+          
+          <Text style={s.seasonTitle}>❄️ في الشتاء:</Text>
+          <Text style={s.tipText}>- بدلة كاملة (Grenouillère)</Text>
+          <Text style={s.tipText}>- قميص داخلي بأكمام طويلة (tricot de peau manches longues)</Text>
+          <Text style={s.tipText}>- قميص داخلي يغطي الجزء السفلي (Body culotte avec manches longues)</Text>
+          <Text style={s.tipText}>- سروال داخلي</Text>
+
+          <Text style={s.seasonTitle}>☀️ في الصيف:</Text>
+          <Text style={s.tipText}>- بدلة كاملة (Grenouillère)</Text>
+          <Text style={s.tipText}>- قميص داخلي بدون أكمام (tricot de peau)</Text>
+
+          <Text style={s.seasonTitle}>🌸 في الربيع والخريف:</Text>
+          <Text style={s.tipText}>- بدلة كاملة (Grenouillère)</Text>
+          <Text style={s.tipText}>- قميص داخلي بدون أكمام (tricot de peau)</Text>
+          <Text style={s.tipText}>- قميص داخلي بأكمام طويلة يغطي الجزء السفلي (Body culotte avec manches longues)</Text>
+        </View>
         <View style={{ height: 40 }} />
       </ScrollWrapper>
     </View>
@@ -124,4 +149,8 @@ const s = StyleSheet.create({
   checkbox: { width: 24, height: 24, borderRadius: 8, borderWidth: 1.5, borderColor: theme.colors.gray400, justifyContent: "center", alignItems: "center" },
   checkboxDone: { backgroundColor: theme.colors.success, borderColor: theme.colors.success },
   checkmark: { color: "white", fontSize: 13, fontWeight: "700" },
+  tipsSection: { backgroundColor: theme.colors.primaryLight + "40", borderRadius: 20, padding: 20, marginBottom: 20 },
+  tipsTitle: { fontSize: 17, fontWeight: "bold", color: theme.colors.primary, marginBottom: 12, textAlign: "right" },
+  tipText: { fontSize: 14, color: theme.colors.textPrimary, textAlign: "right", marginBottom: 8, lineHeight: 22 },
+  seasonTitle: { fontSize: 15, fontWeight: "bold", color: theme.colors.primary, textAlign: "right", marginTop: 12, marginBottom: 8 },
 });

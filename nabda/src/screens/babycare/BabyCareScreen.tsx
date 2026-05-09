@@ -10,7 +10,7 @@ interface Props { navigation: BabyCareNavigationProp; }
 export default function BabyCareScreen({ navigation }: Props) {
   return (
     <GridScreen
-      title="رعاية الطفل 👶"
+      title="بوابة العناية بالرضيع 👶"
       onBack={() => navigation.goBack()}
       buttons={[
         {

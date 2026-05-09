@@ -15,10 +15,8 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
 import { useAuth } from "../../hooks/useAuth";
-let DateTimePicker: any = null;
-if (Platform.OS !== "web") {
-  DateTimePicker = require("@react-native-community/datetimepicker").default;
-}
+import DateTimePicker from "@react-native-community/datetimepicker";
+import { calculatePregnancyWeek, calculateEDD } from "../../utils/dateCalculations";
 import { ScrollWrapper } from "../../components/ScrollWrapper";
 
 const { width } = Dimensions.get("window");
@@ -29,7 +27,7 @@ interface Props { navigation: any; }
 
 const STEPS = [
   { id: "name", title: "ما هو اسمكِ؟", subtitle: "اختياري — لنتمكن من تخصيص تجربتكِ.", optional: true },
-  { id: "date", title: "تاريخ بداية الحمل؟", subtitle: "ضروري لحساب المتوقع لموعد الولادة.", optional: false },
+  { id: "date", title: "تاريخ أول يوم من آخر دورة شهرية؟", subtitle: "ضروري لحساب المتوقع لموعد الولادة.", optional: false },
   { id: "history", title: "هل هذا حملكِ الأول؟", subtitle: "تساعدنا هذه المعلومات في تقديم نصائح أدق.", optional: false },
   { id: "medical", title: "معلومات صحية", subtitle: "اختياري — الوزن، الطول، وحالات طبية.", optional: true },
 ];
@@ -73,11 +71,8 @@ export default function OnboardingScreen({ navigation }: Props) {
   const handleFinish = async () => {
     setLoading(true);
     try {
-      const edd = new Date(lmpDate);
-      edd.setDate(edd.getDate() + 280);
-      const currentWeek = Math.max(1, Math.min(40, Math.floor(
-        (Date.now() - lmpDate.getTime()) / (7 * 24 * 60 * 60 * 1000)
-      )));
+      const edd = calculateEDD(lmpDate);
+      const currentWeek = calculatePregnancyWeek(lmpDate);
 
       await updateProfile({
         name: name.trim() || undefined,
@@ -151,7 +146,7 @@ export default function OnboardingScreen({ navigation }: Props) {
               </View>
             )}
             <Text style={styles.datePreview}>
-              تاريخ الولادة المتوقع: {new Date(lmpDate.getTime() + 280 * 24 * 60 * 60 * 1000).toLocaleDateString("ar-EG")}
+              تاريخ الولادة المتوقع: {calculateEDD(lmpDate).toLocaleDateString("ar-EG")}
             </Text>
           </View>
         );
