@@ -15,8 +15,12 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
 import { useAuth } from "../../hooks/useAuth";
-import DateTimePicker from "@react-native-community/datetimepicker";
 import { calculatePregnancyWeek, calculateEDD } from "../../utils/dateCalculations";
+
+let DateTimePicker: any = null;
+if (Platform.OS !== "web") {
+  DateTimePicker = require("@react-native-community/datetimepicker").default;
+}
 import { ScrollWrapper } from "../../components/ScrollWrapper";
 
 const { width } = Dimensions.get("window");
@@ -123,16 +127,28 @@ export default function OnboardingScreen({ navigation }: Props) {
         return (
           <View style={styles.stepContent}>
             {Platform.OS === "web" ? (
-              <TextInput
-                style={styles.input}
-                value={lmpDate.toISOString().split("T")[0]}
-                onChangeText={(val) => {
-                  const d = new Date(val);
-                  if (!isNaN(d.getTime())) setLmpDate(d);
-                }}
-                placeholder="YYYY-MM-DD"
-                textAlign="right"
-              />
+              <View style={styles.datePickerContainer}>
+                <Text style={{ fontSize: 14, color: theme.colors.textSecondary, textAlign: "right", marginBottom: 8 }}>اختاري التاريخ:</Text>
+                <input
+                  type="date"
+                  value={lmpDate.toISOString().split("T")[0]}
+                  max={new Date().toISOString().split("T")[0]}
+                  onChange={(e: any) => {
+                    const d = new Date(e.target.value);
+                    if (!isNaN(d.getTime())) setLmpDate(d);
+                  }}
+                  style={{
+                    width: "100%",
+                    padding: 16,
+                    fontSize: 18,
+                    borderRadius: 16,
+                    border: `1px solid ${theme.colors.cardBorder}`,
+                    backgroundColor: theme.colors.white,
+                    textAlign: "center",
+                    direction: "ltr",
+                  } as any}
+                />
+              </View>
             ) : (
               <View style={styles.datePickerContainer}>
                 <DateTimePicker
@@ -145,9 +161,17 @@ export default function OnboardingScreen({ navigation }: Props) {
                 />
               </View>
             )}
-            <Text style={styles.datePreview}>
-              تاريخ الولادة المتوقع: {calculateEDD(lmpDate).toLocaleDateString("ar-EG")}
-            </Text>
+            <View style={{ backgroundColor: theme.colors.primaryLight, borderRadius: 16, padding: 16, marginTop: 12 }}>
+              <Text style={{ fontSize: 16, color: theme.colors.primary, fontWeight: "bold", textAlign: "center" }}>
+                تاريخ الولادة المتوقع: {calculateEDD(lmpDate).toLocaleDateString("ar-EG")}
+              </Text>
+              <Text style={{ fontSize: 14, color: theme.colors.textSecondary, textAlign: "center", marginTop: 6 }}>
+                أنتِ في الأسبوع {calculatePregnancyWeek(lmpDate)} من الحمل
+              </Text>
+              <Text style={{ fontSize: 14, color: theme.colors.textSecondary, textAlign: "center", marginTop: 4 }}>
+                باقي {Math.max(0, 280 - Math.floor((new Date().getTime() - lmpDate.getTime()) / (1000 * 60 * 60 * 24)))} يومًا للولادة
+              </Text>
+            </View>
           </View>
         );
       case "history":

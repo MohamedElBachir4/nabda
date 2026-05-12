@@ -181,12 +181,14 @@ export default function TrackingScreen({ navigation }: Props) {
         <Text style={styles.tipDecoration}>✨</Text>
         <Text style={styles.tipLabel}>نصيحة اليوم للأسبوع {selectedWeek}</Text>
         <Text style={styles.tipQuote}>{data.tipOfDay}</Text>
-        <TouchableOpacity 
-          style={styles.moreLibBtn}
-          onPress={() => navigation.navigate("HospitalBag")}
-        >
-          <Text style={styles.moreLibText}>🧳 جهزي حقيبة المستشفى الآن</Text>
-        </TouchableOpacity>
+        {selectedWeek >= 28 && (
+          <TouchableOpacity 
+            style={[styles.moreLibBtn, { backgroundColor: theme.colors.mint + "30" }]}
+            onPress={() => navigation.navigate("HospitalBag")}
+          >
+            <Text style={[styles.moreLibText, { color: theme.colors.mint }]}>🧳 جهزي حقيبة الولادة الآن</Text>
+          </TouchableOpacity>
+        )}
         <TouchableOpacity 
           style={[styles.moreLibBtn, { marginTop: 12, backgroundColor: theme.colors.sage + "22" }]}
           onPress={() => navigation.navigate("Library")}

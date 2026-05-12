@@ -16,17 +16,19 @@ const MOM_BAG_INIT: ChecklistItem[] = [
   { label: "بيجاما تساعد في الرضاعة 👗", checked: false },
   { label: "مستلزمات العناية: فرشاة أسنان + معجون + صابون .. إلخ 🪥", checked: false },
   { label: "منشفة 🧖‍♀️", checked: false },
+  { label: "فوطة قطنية أو قطعة قماش نظيفة ومعقمة لمسح الطفل �", checked: false },
+  { label: "شاحن الهاتف 🔌", checked: false },
+  { label: "الدفتر العائلي �", checked: false },
+  { label: "الدفتر الصحي 📗", checked: false },
+  { label: "بطاقة التعريف الوطنية 🪪", checked: false },
 ];
 
 const BABY_BAG_INIT: ChecklistItem[] = [
   { label: "المفروشات: بساط + غطاء (الوسادة ممنوعة) 🧶", checked: false },
-  { label: "حفاظات رقم 1 🧷", checked: false },
-  { label: "Body demi manche + bonnet 👕", checked: false },
-  { label: "grenouillère + Body + culotte 🩱", checked: false },
-  { label: "les couches + Body demi manche culotte ou body demi manche + grenouillère + bonnet", checked: false },
-  { label: "La serviette en coton + les moufles et les sachettes 🧤", checked: false },
+  { label: "حفاظات رقم 1 �", checked: false },
   { label: "La biberon 🍼", checked: false },
   { label: "Deux carrés blancs + خيط القماطة 🤍", checked: false },
+  { label: "La serviette en coton + les moufles et les sachettes 🧤", checked: false },
 ];
 
 export default function HospitalBagScreen({ navigation }: P) {
@@ -52,7 +54,7 @@ export default function HospitalBagScreen({ navigation }: P) {
         <View style={{flexDirection:"row-reverse",alignItems:"center",backgroundColor:"#ffffff",paddingHorizontal:16,paddingVertical:10,borderRadius:24,shadowColor:"#E8889A",shadowOffset:{width:0,height:4},shadowOpacity:0.12,shadowRadius:12,elevation:4,alignSelf:"flex-start"}}><Text style={{fontSize:18,color:"#E8889A",marginLeft:8}}>❯</Text><Text style={{fontSize:15,fontWeight:"700",color:"#4B5563"}}>رجوع</Text></View>
       </TouchableOpacity>
       <ScrollWrapper contentContainerStyle={s.content}>
-        <Text style={s.title}>حقيبة المستشفى 🧳</Text>
+        <Text style={s.title}>حقيبة الولادة 🧳</Text>
 
         {/* Mom's bag */}
         <View style={s.section}>

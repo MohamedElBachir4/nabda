@@ -111,22 +111,62 @@ export default function AddAppointmentScreen({ navigation }: P) {
         </View>
 
         <Text style={s.label}>التوقيـت</Text>
-        <View style={s.dateTimeRow}>
-          <TouchableOpacity style={s.dateTimeBtn} onPress={() => setShowDatePicker(true)}>
-            <Text style={s.dateTimeTxt}>{format(date, "yyyy/MM/dd")}</Text>
-            <Text style={s.dateTimeLabel}>التاريخ</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={s.dateTimeBtn} onPress={() => setShowTimePicker(true)}>
-            <Text style={s.dateTimeTxt}>{format(date, "HH:mm")}</Text>
-            <Text style={s.dateTimeLabel}>الوقت</Text>
-          </TouchableOpacity>
-        </View>
+        {Platform.OS === "web" ? (
+          <View style={s.dateTimeRow}>
+            <View style={s.dateTimeBtn}>
+              <input
+                type="date"
+                value={format(date, "yyyy-MM-dd")}
+                onChange={(e: any) => {
+                  const d = new Date(e.target.value);
+                  if (!isNaN(d.getTime())) {
+                    const newDate = new Date(date);
+                    newDate.setFullYear(d.getFullYear());
+                    newDate.setMonth(d.getMonth());
+                    newDate.setDate(d.getDate());
+                    setDate(newDate);
+                  }
+                }}
+                style={{ width: "100%", padding: 8, fontSize: 16, border: "none", textAlign: "center", backgroundColor: "transparent" } as any}
+              />
+              <Text style={s.dateTimeLabel}>التاريخ</Text>
+            </View>
+            <View style={s.dateTimeBtn}>
+              <input
+                type="time"
+                value={format(date, "HH:mm")}
+                onChange={(e: any) => {
+                  const [h, m] = e.target.value.split(":").map(Number);
+                  const newDate = new Date(date);
+                  newDate.setHours(h);
+                  newDate.setMinutes(m);
+                  setDate(newDate);
+                }}
+                style={{ width: "100%", padding: 8, fontSize: 16, border: "none", textAlign: "center", backgroundColor: "transparent" } as any}
+              />
+              <Text style={s.dateTimeLabel}>الوقت</Text>
+            </View>
+          </View>
+        ) : (
+          <>
+            <View style={s.dateTimeRow}>
+              <TouchableOpacity style={s.dateTimeBtn} onPress={() => setShowDatePicker(true)}>
+                <Text style={s.dateTimeTxt}>{format(date, "yyyy/MM/dd")}</Text>
+                <Text style={s.dateTimeLabel}>التاريخ</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={s.dateTimeBtn} onPress={() => setShowTimePicker(true)}>
+                <Text style={s.dateTimeTxt}>{format(date, "HH:mm")}</Text>
+                <Text style={s.dateTimeLabel}>الوقت</Text>
+              </TouchableOpacity>
+            </View>
 
-        {showDatePicker && (
-          <DateTimePicker value={date} mode="date" display="default" onChange={onDateChange} />
-        )}
-        {showTimePicker && (
-          <DateTimePicker value={date} mode="time" display="default" onChange={onTimeChange} />
+            {showDatePicker && DateTimePicker && (
+              <DateTimePicker value={date} mode="date" display="default" onChange={onDateChange} />
+            )}
+            {showTimePicker && DateTimePicker && (
+              <DateTimePicker value={date} mode="time" display="default" onChange={onTimeChange} />
+            )}
+          </>
         )}
 
         <Text style={s.label}>ملاحظات إضافية (اختياري)</Text>

@@ -38,7 +38,7 @@ export default function BirthPrepScreen({ navigation }: Props) {
 
   return (
     <GridScreen
-      title="التحضير للولادة 🍼"
+      title="استعدي للولادة 🍼"
       onBack={() => navigation.goBack()}
       heroCard={heroCard}
       buttons={[
@@ -65,7 +65,7 @@ export default function BirthPrepScreen({ navigation }: Props) {
         },
         {
           icon: "🧳",
-          label: "حقيبة المستشفى",
+          label: "حقيبة الولادة",
           subtitle: "قائمة تفاعلية",
           color: theme.colors.peach,
           onPress: () => navigation.navigate("HospitalBag"),
