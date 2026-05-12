@@ -1,3 +1,5 @@
+declare var require: any;
+
 import React, { useState } from "react";
 import {
   View,
@@ -16,18 +18,18 @@ import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
 import { useAuth } from "../../hooks/useAuth";
 import { calculatePregnancyWeek, calculateEDD } from "../../utils/dateCalculations";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 
 let DateTimePicker: any = null;
 if (Platform.OS !== "web") {
   DateTimePicker = require("@react-native-community/datetimepicker").default;
 }
-import { ScrollWrapper } from "../../components/ScrollWrapper";
 
 const { width } = Dimensions.get("window");
 
 type OnboardingNavigationProp = StackNavigationProp<RootStackParamList, "Welcome">; // Reusing Welcome context if needed
 
-interface Props { navigation: any; }
+interface Props { navigation: OnboardingNavigationProp; }
 
 const STEPS = [
   { id: "name", title: "ما هو اسمكِ؟", subtitle: "اختياري — لنتمكن من تخصيص تجربتكِ.", optional: true },
@@ -104,7 +106,7 @@ export default function OnboardingScreen({ navigation }: Props) {
   };
 
   const toggleCondition = (c: string) => {
-    setConditions(prev => prev.includes(c) ? prev.filter(x => x !== c) : [...prev, c]);
+    setConditions((prev: string[]) => prev.includes(c) ? prev.filter((x: string) => x !== c) : [...prev, c]);
   };
 
   const renderStepContent = () => {
@@ -133,7 +135,7 @@ export default function OnboardingScreen({ navigation }: Props) {
                   <View style={{ flex: 1 }}>
                     <Text style={{ fontSize: 12, color: theme.colors.textSecondary, textAlign: "center", marginBottom: 4 }}>اليوم</Text>
                     <ScrollView style={{ height: 120, backgroundColor: theme.colors.background, borderRadius: 12 }} showsVerticalScrollIndicator={false}>
-                      {Array.from({ length: 31 }, (_, i) => i + 1).map(d => (
+                      {Array.from({ length: 31 }, (_: any, i: number) => i + 1).map((d: number) => (
                         <TouchableOpacity key={d} onPress={() => { const nd = new Date(lmpDate); nd.setDate(d); setLmpDate(nd); }} style={{ paddingVertical: 8, backgroundColor: lmpDate.getDate() === d ? theme.colors.primary : "transparent", borderRadius: 8, marginVertical: 1 }}>
                           <Text style={{ textAlign: "center", fontSize: 16, color: lmpDate.getDate() === d ? "white" : theme.colors.textPrimary, fontWeight: lmpDate.getDate() === d ? "bold" : "normal" }}>{d}</Text>
                         </TouchableOpacity>

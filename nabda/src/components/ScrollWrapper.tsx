@@ -2,8 +2,7 @@ import React from "react";
 import { ScrollView, View, Platform, StyleSheet, ViewStyle, ScrollViewProps, StyleProp } from "react-native";
 import { theme } from "../constants/theme";
 
-interface ScrollWrapperProps extends ScrollViewProps {
-  children: React.ReactNode;
+interface ScrollWrapperProps extends React.PropsWithChildren<ScrollViewProps> {
   containerStyle?: StyleProp<ViewStyle>;
   contentContainerStyle?: StyleProp<ViewStyle>;
 }

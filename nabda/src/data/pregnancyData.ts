@@ -1,3 +1,5 @@
+declare var require: any;
+
 export interface WeeklyData {
   week: number;
   fruit: string;

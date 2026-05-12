@@ -1,3 +1,5 @@
+declare var require: any;
+
 import React, { useState } from "react";
 import { View, Text, TouchableOpacity, StyleSheet, TextInput, Alert, ActivityIndicator, Platform } from "react-native";
 import { ScrollWrapper } from "../../components/ScrollWrapper";
