@@ -4,7 +4,7 @@ import {
   Text,
   StyleSheet,
   TouchableOpacity,
-  TextInput,
+  TextInput,  
   ScrollView,
   Dimensions,
   Alert,
@@ -128,37 +128,52 @@ export default function OnboardingScreen({ navigation }: Props) {
           <View style={styles.stepContent}>
             {Platform.OS === "web" ? (
               <View style={styles.datePickerContainer}>
-                <Text style={{ fontSize: 14, color: theme.colors.textSecondary, textAlign: "right", marginBottom: 8 }}>اختاري التاريخ:</Text>
-                <input
-                  type="date"
-                  value={lmpDate.toISOString().split("T")[0]}
-                  max={new Date().toISOString().split("T")[0]}
-                  onChange={(e: any) => {
-                    const d = new Date(e.target.value);
-                    if (!isNaN(d.getTime())) setLmpDate(d);
-                  }}
-                  style={{
-                    width: "100%",
-                    padding: 16,
-                    fontSize: 18,
-                    borderRadius: 16,
-                    border: `1px solid ${theme.colors.cardBorder}`,
-                    backgroundColor: theme.colors.white,
-                    textAlign: "center",
-                    direction: "ltr",
-                  } as any}
-                />
+                <Text style={{ fontSize: 14, color: theme.colors.textSecondary, textAlign: "right", marginBottom: 8, paddingHorizontal: 16, paddingTop: 12 }}>اختاري تاريخ آخر دورة شهرية:</Text>
+                <View style={{ flexDirection: "row", justifyContent: "center", gap: 8, padding: 12 }}>
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ fontSize: 12, color: theme.colors.textSecondary, textAlign: "center", marginBottom: 4 }}>اليوم</Text>
+                    <ScrollView style={{ height: 120, backgroundColor: theme.colors.background, borderRadius: 12 }} showsVerticalScrollIndicator={false}>
+                      {Array.from({ length: 31 }, (_, i) => i + 1).map(d => (
+                        <TouchableOpacity key={d} onPress={() => { const nd = new Date(lmpDate); nd.setDate(d); setLmpDate(nd); }} style={{ paddingVertical: 8, backgroundColor: lmpDate.getDate() === d ? theme.colors.primary : "transparent", borderRadius: 8, marginVertical: 1 }}>
+                          <Text style={{ textAlign: "center", fontSize: 16, color: lmpDate.getDate() === d ? "white" : theme.colors.textPrimary, fontWeight: lmpDate.getDate() === d ? "bold" : "normal" }}>{d}</Text>
+                        </TouchableOpacity>
+                      ))}
+                    </ScrollView>
+                  </View>
+                  <View style={{ flex: 1.3 }}>
+                    <Text style={{ fontSize: 12, color: theme.colors.textSecondary, textAlign: "center", marginBottom: 4 }}>الشهر</Text>
+                    <ScrollView style={{ height: 120, backgroundColor: theme.colors.background, borderRadius: 12 }} showsVerticalScrollIndicator={false}>
+                      {["جانفي","فيفري","مارس","أفريل","ماي","جوان","جويلية","أوت","سبتمبر","أكتوبر","نوفمبر","ديسمبر"].map((m, i) => (
+                        <TouchableOpacity key={i} onPress={() => { const nd = new Date(lmpDate); nd.setMonth(i); setLmpDate(nd); }} style={{ paddingVertical: 8, backgroundColor: lmpDate.getMonth() === i ? theme.colors.primary : "transparent", borderRadius: 8, marginVertical: 1 }}>
+                          <Text style={{ textAlign: "center", fontSize: 14, color: lmpDate.getMonth() === i ? "white" : theme.colors.textPrimary, fontWeight: lmpDate.getMonth() === i ? "bold" : "normal" }}>{m}</Text>
+                        </TouchableOpacity>
+                      ))}
+                    </ScrollView>
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ fontSize: 12, color: theme.colors.textSecondary, textAlign: "center", marginBottom: 4 }}>السنة</Text>
+                    <ScrollView style={{ height: 120, backgroundColor: theme.colors.background, borderRadius: 12 }} showsVerticalScrollIndicator={false}>
+                      {[2024, 2025, 2026].map(y => (
+                        <TouchableOpacity key={y} onPress={() => { const nd = new Date(lmpDate); nd.setFullYear(y); setLmpDate(nd); }} style={{ paddingVertical: 8, backgroundColor: lmpDate.getFullYear() === y ? theme.colors.primary : "transparent", borderRadius: 8, marginVertical: 1 }}>
+                          <Text style={{ textAlign: "center", fontSize: 16, color: lmpDate.getFullYear() === y ? "white" : theme.colors.textPrimary, fontWeight: lmpDate.getFullYear() === y ? "bold" : "normal" }}>{y}</Text>
+                        </TouchableOpacity>
+                      ))}
+                    </ScrollView>
+                  </View>
+                </View>
               </View>
             ) : (
               <View style={styles.datePickerContainer}>
-                <DateTimePicker
-                  value={lmpDate}
-                  mode="date"
-                  display="spinner"
-                  onChange={(_: any, date?: Date) => date && setLmpDate(date)}
-                  maximumDate={new Date()}
-                  textColor={theme.colors.textPrimary}
-                />
+                {DateTimePicker && (
+                  <DateTimePicker
+                    value={lmpDate}
+                    mode="date"
+                    display="spinner"
+                    onChange={(_: any, date?: Date) => date && setLmpDate(date)}
+                    maximumDate={new Date()}
+                    textColor={theme.colors.textPrimary}
+                  />
+                )}
               </View>
             )}
             <View style={{ backgroundColor: theme.colors.primaryLight, borderRadius: 16, padding: 16, marginTop: 12 }}>

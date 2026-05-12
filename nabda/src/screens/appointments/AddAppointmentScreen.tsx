@@ -112,40 +112,57 @@ export default function AddAppointmentScreen({ navigation }: P) {
 
         <Text style={s.label}>التوقيـت</Text>
         {Platform.OS === "web" ? (
-          <View style={s.dateTimeRow}>
-            <View style={s.dateTimeBtn}>
-              <input
-                type="date"
-                value={format(date, "yyyy-MM-dd")}
-                onChange={(e: any) => {
-                  const d = new Date(e.target.value);
-                  if (!isNaN(d.getTime())) {
-                    const newDate = new Date(date);
-                    newDate.setFullYear(d.getFullYear());
-                    newDate.setMonth(d.getMonth());
-                    newDate.setDate(d.getDate());
-                    setDate(newDate);
-                  }
-                }}
-                style={{ width: "100%", padding: 8, fontSize: 16, border: "none", textAlign: "center", backgroundColor: "transparent" } as any}
-              />
-              <Text style={s.dateTimeLabel}>التاريخ</Text>
+          <View>
+            <View style={s.dateTimeRow}>
+              <TouchableOpacity style={s.dateTimeBtn} onPress={() => setShowDatePicker(!showDatePicker)}>
+                <Text style={s.dateTimeTxt}>{format(date, "yyyy/MM/dd")}</Text>
+                <Text style={s.dateTimeLabel}>التاريخ</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={s.dateTimeBtn} onPress={() => setShowTimePicker(!showTimePicker)}>
+                <Text style={s.dateTimeTxt}>{format(date, "HH:mm")}</Text>
+                <Text style={s.dateTimeLabel}>الوقت</Text>
+              </TouchableOpacity>
             </View>
-            <View style={s.dateTimeBtn}>
-              <input
-                type="time"
-                value={format(date, "HH:mm")}
-                onChange={(e: any) => {
-                  const [h, m] = e.target.value.split(":").map(Number);
-                  const newDate = new Date(date);
-                  newDate.setHours(h);
-                  newDate.setMinutes(m);
-                  setDate(newDate);
-                }}
-                style={{ width: "100%", padding: 8, fontSize: 16, border: "none", textAlign: "center", backgroundColor: "transparent" } as any}
-              />
-              <Text style={s.dateTimeLabel}>الوقت</Text>
-            </View>
+            {showDatePicker && (
+              <View style={{ backgroundColor: "#fff", borderRadius: 12, padding: 12, marginTop: 8, borderWidth: 1, borderColor: "#eee" }}>
+                <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 8 }}>
+                  <TouchableOpacity onPress={() => { const nd = new Date(date); nd.setMonth(nd.getMonth() - 1); setDate(nd); }}>
+                    <Text style={{ fontSize: 20, padding: 8 }}>◀</Text>
+                  </TouchableOpacity>
+                  <Text style={{ fontSize: 16, fontWeight: "bold", alignSelf: "center" }}>{format(date, "MMMM yyyy", { locale: ar })}</Text>
+                  <TouchableOpacity onPress={() => { const nd = new Date(date); nd.setMonth(nd.getMonth() + 1); setDate(nd); }}>
+                    <Text style={{ fontSize: 20, padding: 8 }}>▶</Text>
+                  </TouchableOpacity>
+                </View>
+                <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 4 }}>
+                  {Array.from({ length: 31 }, (_, i) => i + 1).map(d => (
+                    <TouchableOpacity key={d} onPress={() => { const nd = new Date(date); nd.setDate(d); setDate(nd); setShowDatePicker(false); }} style={{ width: 38, height: 38, justifyContent: "center", alignItems: "center", borderRadius: 19, backgroundColor: date.getDate() === d ? "#E8889A" : "transparent" }}>
+                      <Text style={{ color: date.getDate() === d ? "#fff" : "#333", fontWeight: date.getDate() === d ? "bold" : "normal" }}>{d}</Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              </View>
+            )}
+            {showTimePicker && (
+              <View style={{ backgroundColor: "#fff", borderRadius: 12, padding: 12, marginTop: 8, borderWidth: 1, borderColor: "#eee" }}>
+                <View style={{ flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 12 }}>
+                  <View style={{ alignItems: "center" }}>
+                    <TouchableOpacity onPress={() => { const nd = new Date(date); nd.setHours(nd.getHours() + 1); setDate(nd); }}><Text style={{ fontSize: 24 }}>▲</Text></TouchableOpacity>
+                    <Text style={{ fontSize: 28, fontWeight: "bold", marginVertical: 8 }}>{format(date, "HH")}</Text>
+                    <TouchableOpacity onPress={() => { const nd = new Date(date); nd.setHours(nd.getHours() - 1); setDate(nd); }}><Text style={{ fontSize: 24 }}>▼</Text></TouchableOpacity>
+                  </View>
+                  <Text style={{ fontSize: 28, fontWeight: "bold" }}>:</Text>
+                  <View style={{ alignItems: "center" }}>
+                    <TouchableOpacity onPress={() => { const nd = new Date(date); nd.setMinutes(nd.getMinutes() + 15); setDate(nd); }}><Text style={{ fontSize: 24 }}>▲</Text></TouchableOpacity>
+                    <Text style={{ fontSize: 28, fontWeight: "bold", marginVertical: 8 }}>{format(date, "mm")}</Text>
+                    <TouchableOpacity onPress={() => { const nd = new Date(date); nd.setMinutes(nd.getMinutes() - 15); setDate(nd); }}><Text style={{ fontSize: 24 }}>▼</Text></TouchableOpacity>
+                  </View>
+                </View>
+                <TouchableOpacity onPress={() => setShowTimePicker(false)} style={{ alignSelf: "center", marginTop: 12, backgroundColor: "#E8889A", borderRadius: 8, paddingHorizontal: 20, paddingVertical: 8 }}>
+                  <Text style={{ color: "#fff", fontWeight: "bold" }}>تأكيد</Text>
+                </TouchableOpacity>
+              </View>
+            )}
           </View>
         ) : (
           <>
