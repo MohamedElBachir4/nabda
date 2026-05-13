@@ -14,6 +14,7 @@ import {
   calculatePregnancyWeek,
   calculateEDD,
 } from "../../utils/dateCalculations";
+import { useAuth } from "../../hooks/useAuth";
 
 type LMPDateScreenNavigationProp = StackNavigationProp<
   RootStackParamList,
@@ -25,6 +26,7 @@ interface Props {
 }
 
 export default function LMPDateScreen({ navigation }: Props) {
+  const { user, updateProfile } = useAuth();
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const [showDatePicker, setShowDatePicker] = useState(false);
 
@@ -35,11 +37,17 @@ export default function LMPDateScreen({ navigation }: Props) {
     }
   };
 
-  const handleContinue = () => {
+  const handleContinue = async () => {
     const week = calculatePregnancyWeek(selectedDate);
     const edd = calculateEDD(selectedDate);
 
-    // Will store this in Redux in the next step
+    // Save to profile
+    await updateProfile({
+      lmp_date: selectedDate.toISOString().split("T")[0],
+      edd: edd.toISOString().split("T")[0],
+      current_week: week,
+    });
+
     navigation.navigate("PregnancyHistory");
   };
 
