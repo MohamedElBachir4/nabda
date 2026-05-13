@@ -5,6 +5,7 @@ import {
   StyleSheet,
   TouchableOpacity,
   Platform,
+  Alert,
 } from "react-native";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { StackNavigationProp } from "@react-navigation/stack";
@@ -40,6 +41,15 @@ export default function LMPDateScreen({ navigation }: Props) {
   const handleContinue = async () => {
     const week = calculatePregnancyWeek(selectedDate);
     const edd = calculateEDD(selectedDate);
+
+    // Validate that pregnancy week is within normal range (1-40 weeks)
+    if (week > 40) {
+      Alert.alert(
+        "تاريخ غير صالح",
+        "تاريخ آخر دورة شهرية المدخل يفيد بأنكِ في الأسبوع " + week + " من الحمل، وهو يتجاوز المدة الطبيعية (40 أسبوع). الرجاء اختيار تاريخ صحيح."
+      );
+      return;
+    }
 
     // Save to profile
     await updateProfile({

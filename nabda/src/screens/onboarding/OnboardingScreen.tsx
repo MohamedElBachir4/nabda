@@ -80,6 +80,16 @@ export default function OnboardingScreen({ navigation }: Props) {
       const edd = calculateEDD(lmpDate);
       const currentWeek = calculatePregnancyWeek(lmpDate);
 
+      // Validate that pregnancy week is within normal range (1-40 weeks)
+      if (currentWeek > 40) {
+        Alert.alert(
+          "تاريخ غير صالح",
+          "تاريخ آخر دورة شهرية المدخل يفيد بأنكِ في الأسبوع " + currentWeek + " من الحمل، وهو يتجاوز المدة الطبيعية (40 أسبوع). الرجاء اختيار تاريخ صحيح."
+        );
+        setLoading(false);
+        return;
+      }
+
       await updateProfile({
         name: name.trim() || undefined,
         lmp_date: lmpDate.toISOString().split("T")[0],
