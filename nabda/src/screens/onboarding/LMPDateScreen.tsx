@@ -1,3 +1,5 @@
+declare var require: any;
+
 import React, { useState } from "react";
 import {
   View,
@@ -6,8 +8,9 @@ import {
   TouchableOpacity,
   Platform,
   Alert,
+  ScrollView,
+  Dimensions,
 } from "react-native";
-import DateTimePicker from "@react-native-community/datetimepicker";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -16,6 +19,14 @@ import {
   calculateEDD,
 } from "../../utils/dateCalculations";
 import { useAuth } from "../../hooks/useAuth";
+import { useProfile } from "../../hooks/useProfile";
+
+let DateTimePicker: any = null;
+if (Platform.OS !== "web") {
+  DateTimePicker = require("@react-native-community/datetimepicker").default;
+}
+
+const { width } = Dimensions.get("window");
 
 type LMPDateScreenNavigationProp = StackNavigationProp<
   RootStackParamList,
@@ -28,7 +39,10 @@ interface Props {
 
 export default function LMPDateScreen({ navigation }: Props) {
   const { user, updateProfile } = useAuth();
-  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+  const { profile } = useProfile(user);
+  const [selectedDate, setSelectedDate] = useState<Date>(
+    profile?.lmp_date ? new Date(profile.lmp_date) : new Date()
+  );
   const [showDatePicker, setShowDatePicker] = useState(false);
 
   const onChange = (event: any, date?: Date) => {
@@ -58,7 +72,7 @@ export default function LMPDateScreen({ navigation }: Props) {
       current_week: week,
     });
 
-    navigation.navigate("PregnancyHistory");
+    navigation.goBack();
   };
 
   const formatDate = (date: Date): string => {
@@ -78,20 +92,74 @@ export default function LMPDateScreen({ navigation }: Props) {
           </View>
         </View>
 
-        <Text style={styles.title}>تاريخ آخر دورة شهرية</Text>
+        <Text style={styles.title}>تعديل تاريخ آخر دورة شهرية</Text>
         <Text style={styles.subtitle}>اختاري التاريخ من التقويم الميلادي</Text>
 
         <View style={styles.dateContainer}>
           <Text style={styles.dateLabel}>اختاري التاريخ</Text>
 
-          <TouchableOpacity
-            style={styles.dateButton}
-            onPress={() => setShowDatePicker(true)}
-            activeOpacity={0.8}
-          >
-            <Text style={styles.dateText}>{formatDate(selectedDate)}</Text>
-            <Text style={styles.calendarIcon}>📅</Text>
-          </TouchableOpacity>
+          {Platform.OS === "web" ? (
+            <View style={styles.datePickerContainer}>
+              <Text style={{ fontSize: 14, color: theme.colors.textSecondary, textAlign: "right", marginBottom: 8, paddingHorizontal: 16, paddingTop: 12 }}>اختاري تاريخ آخر دورة شهرية:</Text>
+              <View style={{ flexDirection: "row", justifyContent: "center", gap: 8, padding: 12 }}>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontSize: 12, color: theme.colors.textSecondary, textAlign: "center", marginBottom: 4 }}>اليوم</Text>
+                  <ScrollView style={{ height: 120, backgroundColor: theme.colors.background, borderRadius: 12 }} showsVerticalScrollIndicator={false}>
+                    {Array.from({ length: 31 }, (_: any, i: number) => i + 1).map((d: number) => (
+                      <TouchableOpacity key={d} onPress={() => { const nd = new Date(selectedDate); nd.setDate(d); setSelectedDate(nd); }} style={{ paddingVertical: 8, backgroundColor: selectedDate.getDate() === d ? theme.colors.primary : "transparent", borderRadius: 8, marginVertical: 1 }}>
+                        <Text style={{ textAlign: "center", fontSize: 16, color: selectedDate.getDate() === d ? "white" : theme.colors.textPrimary, fontWeight: selectedDate.getDate() === d ? "bold" : "normal" }}>{d}</Text>
+                      </TouchableOpacity>
+                    ))}
+                  </ScrollView>
+                </View>
+                <View style={{ flex: 1.3 }}>
+                  <Text style={{ fontSize: 12, color: theme.colors.textSecondary, textAlign: "center", marginBottom: 4 }}>الشهر</Text>
+                  <ScrollView style={{ height: 120, backgroundColor: theme.colors.background, borderRadius: 12 }} showsVerticalScrollIndicator={false}>
+                    {["جانفي","فيفري","مارس","أفريل","ماي","جوان","جويلية","أوت","سبتمبر","أكتوبر","نوفمبر","ديسمبر"].map((m, i) => (
+                      <TouchableOpacity key={i} onPress={() => { const nd = new Date(selectedDate); nd.setMonth(i); setSelectedDate(nd); }} style={{ paddingVertical: 8, backgroundColor: selectedDate.getMonth() === i ? theme.colors.primary : "transparent", borderRadius: 8, marginVertical: 1 }}>
+                        <Text style={{ textAlign: "center", fontSize: 14, color: selectedDate.getMonth() === i ? "white" : theme.colors.textPrimary, fontWeight: selectedDate.getMonth() === i ? "bold" : "normal" }}>{m}</Text>
+                      </TouchableOpacity>
+                    ))}
+                  </ScrollView>
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontSize: 12, color: theme.colors.textSecondary, textAlign: "center", marginBottom: 4 }}>السنة</Text>
+                  <ScrollView style={{ height: 120, backgroundColor: theme.colors.background, borderRadius: 12 }} showsVerticalScrollIndicator={false}>
+                    {[2024, 2025, 2026].map(y => (
+                      <TouchableOpacity key={y} onPress={() => { const nd = new Date(selectedDate); nd.setFullYear(y); setSelectedDate(nd); }} style={{ paddingVertical: 8, backgroundColor: selectedDate.getFullYear() === y ? theme.colors.primary : "transparent", borderRadius: 8, marginVertical: 1 }}>
+                        <Text style={{ textAlign: "center", fontSize: 16, color: selectedDate.getFullYear() === y ? "white" : theme.colors.textPrimary, fontWeight: selectedDate.getFullYear() === y ? "bold" : "normal" }}>{y}</Text>
+                      </TouchableOpacity>
+                    ))}
+                  </ScrollView>
+                </View>
+              </View>
+            </View>
+          ) : (
+            <View style={styles.datePickerContainer}>
+              {DateTimePicker && (
+                <DateTimePicker
+                  value={selectedDate}
+                  mode="date"
+                  display="spinner"
+                  onChange={(_: any, date?: Date) => date && setSelectedDate(date)}
+                  maximumDate={new Date()}
+                  textColor={theme.colors.textPrimary}
+                />
+              )}
+            </View>
+          )}
+
+          <View style={{ backgroundColor: theme.colors.primaryLight, borderRadius: 16, padding: 16, marginTop: 12 }}>
+            <Text style={{ fontSize: 16, color: theme.colors.primary, fontWeight: "bold", textAlign: "center" }}>
+              تاريخ الولادة المتوقع: {calculateEDD(selectedDate).toLocaleDateString("ar-EG")}
+            </Text>
+            <Text style={{ fontSize: 14, color: theme.colors.textSecondary, textAlign: "center", marginTop: 6 }}>
+              أنتِ في الأسبوع {calculatePregnancyWeek(selectedDate)} من الحمل
+            </Text>
+            <Text style={{ fontSize: 14, color: theme.colors.textSecondary, textAlign: "center", marginTop: 4 }}>
+              باقي {Math.max(0, 280 - Math.floor((new Date().getTime() - selectedDate.getTime()) / (1000 * 60 * 60 * 24)))} يومًا للولادة
+            </Text>
+          </View>
 
           <View style={styles.infoBox}>
             <Text style={styles.infoText}>
@@ -99,16 +167,6 @@ export default function LMPDateScreen({ navigation }: Props) {
             </Text>
           </View>
         </View>
-
-        {showDatePicker && (
-          <DateTimePicker
-            value={selectedDate}
-            mode="date"
-            display="default"
-            onChange={onChange}
-            maximumDate={new Date()}
-          />
-        )}
       </View>
 
       <View style={styles.footer}>
@@ -117,7 +175,7 @@ export default function LMPDateScreen({ navigation }: Props) {
           onPress={handleContinue}
           activeOpacity={0.8}
         >
-          <Text style={styles.buttonText}>احسب موعد الولادة</Text>
+          <Text style={styles.buttonText}>حفظ التاريخ</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -172,6 +230,12 @@ const styles = StyleSheet.create({
   },
   dateContainer: {
     marginTop: theme.spacing.xl,
+  },
+  datePickerContainer: {
+    backgroundColor: theme.colors.white,
+    borderRadius: theme.borderRadius.lg,
+    padding: theme.spacing.md,
+    ...theme.shadows.sm,
   },
   dateLabel: {
     fontSize: theme.fontSize.base,
