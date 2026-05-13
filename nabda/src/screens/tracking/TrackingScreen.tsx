@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -25,11 +25,18 @@ const { width } = Dimensions.get("window");
 export default function TrackingScreen({ navigation }: Props) {
   const { user } = useAuth();
   const { profile, loading } = useProfile(user);
-  
-  const currentWeek = profile?.current_week ?? 22;
+
+  const currentWeek = profile?.current_week ?? 1;
   const [selectedWeek, setSelectedWeek] = useState(currentWeek);
   const [activeTab, setActiveTab] = useState<"development" | "mother" | "tips" | "danger">("development");
   const [isImageExpanded, setIsImageExpanded] = useState(false);
+
+  // Auto-update selected week when profile changes
+  useEffect(() => {
+    if (profile?.current_week) {
+      setSelectedWeek(profile.current_week);
+    }
+  }, [profile?.current_week]);
 
   const data = getWeeklyData(selectedWeek);
 
