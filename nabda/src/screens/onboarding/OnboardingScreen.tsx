@@ -188,6 +188,13 @@ export default function OnboardingScreen({ navigation }: Props) {
               <Text style={{ fontSize: 14, color: theme.colors.textSecondary, textAlign: "center", marginTop: 4 }}>
                 باقي {Math.max(0, 280 - Math.floor((new Date().getTime() - lmpDate.getTime()) / (1000 * 60 * 60 * 24)))} يومًا للولادة
               </Text>
+              <View style={{ borderTopWidth: 1, borderTopColor: theme.colors.primary, marginTop: 12, paddingTop: 12 }}>
+                <Text style={{ fontSize: 13, color: theme.colors.textPrimary, textAlign: "center", lineHeight: 20 }}>
+                  <Text style={{ fontWeight: "bold" }}>💡 كيف نحسب موعد الولادة؟</Text>
+                  {"\n"}
+                  نضيف 280 يومًا (40 أسبوعًا) إلى تاريخ آخر دورة شهرية، وهو المعيار الطبي العالمي لحساب موعد الولادة المتوقع.
+                </Text>
+              </View>
             </View>
           </View>
         );
