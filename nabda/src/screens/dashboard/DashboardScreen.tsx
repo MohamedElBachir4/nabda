@@ -104,7 +104,7 @@ export default function DashboardScreen({ navigation }: Props) {
 
   const buttons = [
     { icon: "🤰", label: "متابعة الحمل", subtitle: "تطور أسبوعي", color: theme.colors.rose, onPress: () => navigation.navigate("Tracking") },
-    { icon: "�", label: "استعدي للولادة", subtitle: "عد تنازلي وتحضير", color: theme.colors.peach, onPress: () => navigation.navigate("BirthPrep") },
+    { icon: "🏥", label: "استعدي للولادة", subtitle: "عد تنازلي وتحضير", color: theme.colors.peach, onPress: () => navigation.navigate("BirthPrep") },
     { icon: "🍼", label: "ما بعد الولادة", subtitle: "الأم والرضيع", color: theme.colors.mint, onPress: () => navigation.navigate("Postpartum") },
     { icon: "📋", label: "السجل الطبي", subtitle: "وزن وضغط وسكر", color: theme.colors.skyBlue, onPress: () => navigation.navigate("MedicalRecord") },
     { icon: "📚", label: "المكتبة", subtitle: "نصائح WHO", color: theme.colors.sage, onPress: () => navigation.navigate("Library") },
