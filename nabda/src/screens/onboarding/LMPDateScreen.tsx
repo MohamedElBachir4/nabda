@@ -20,6 +20,7 @@ import {
 } from "../../utils/dateCalculations";
 import { useAuth } from "../../hooks/useAuth";
 import { useProfile } from "../../hooks/useProfile";
+import { ScrollWrapper } from "../../components/ScrollWrapper";
 
 let DateTimePicker: any = null;
 if (Platform.OS !== "web") {
@@ -87,7 +88,7 @@ export default function LMPDateScreen({ navigation }: Props) {
 
   return (
     <View style={styles.container}>
-      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollWrapper style={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.iconContainer}>
           <View style={styles.iconCircle}>
             <Text style={styles.iconText}>📅</Text>
@@ -180,7 +181,7 @@ export default function LMPDateScreen({ navigation }: Props) {
             </Text>
           </View>
         </View>
-      </ScrollView>
+      </ScrollWrapper>
 
       <View style={styles.footer}>
         <TouchableOpacity
