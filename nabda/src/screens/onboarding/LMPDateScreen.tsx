@@ -87,7 +87,7 @@ export default function LMPDateScreen({ navigation }: Props) {
 
   return (
     <View style={styles.container}>
-      <View style={styles.content}>
+      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.iconContainer}>
           <View style={styles.iconCircle}>
             <Text style={styles.iconText}>📅</Text>
@@ -180,7 +180,7 @@ export default function LMPDateScreen({ navigation }: Props) {
             </Text>
           </View>
         </View>
-      </View>
+      </ScrollView>
 
       <View style={styles.footer}>
         <TouchableOpacity
