@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, StyleSheet } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { GridScreen } from "../../components/GridScreen";
@@ -74,7 +74,15 @@ export default function DashboardScreen({ navigation }: Props) {
           </View>
           
           <View style={styles.heroInfo}>
-            <Text style={styles.heroGreeting}>مرحبًا {name} 🌸</Text>
+            <View style={styles.greetingRow}>
+              <Text style={styles.heroGreeting}>مرحبًا {name} 🌸</Text>
+              <TouchableOpacity
+                onPress={() => navigation.navigate("LMPDate")}
+                style={styles.editButton}
+              >
+                <Text style={styles.editButtonText}>✏️ تعديل</Text>
+              </TouchableOpacity>
+            </View>
             <Text style={styles.heroStatus}>أنتِ في الأسبوع {week} من رحلتكِ</Text>
             <View style={styles.trimesterBadge}>
               <Text style={styles.trimesterText}>
@@ -193,11 +201,28 @@ const styles = StyleSheet.create({
     marginRight: theme.spacing.md,
     alignItems: "flex-end",
   },
+  greetingRow: {
+    flexDirection: "row-reverse",
+    alignItems: "center",
+    justifyContent: "space-between",
+    width: "100%",
+  },
   heroGreeting: {
     fontSize: 20,
     fontWeight: theme.fontWeight.bold,
     color: theme.colors.textPrimary,
     marginBottom: 4,
+  },
+  editButton: {
+    backgroundColor: theme.colors.primaryLight,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 12,
+  },
+  editButtonText: {
+    fontSize: 12,
+    color: theme.colors.primary,
+    fontWeight: theme.fontWeight.semiBold,
   },
   heroStatus: {
     fontSize: 14,
