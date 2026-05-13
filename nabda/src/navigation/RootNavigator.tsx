@@ -284,6 +284,9 @@ export default function RootNavigator() {
           <>
             <Stack.Screen name="Dashboard" component={DashboardScreen} />
 
+            {/* Onboarding screens for editing LMP */}
+            <Stack.Screen name="LMPDate" component={LMPDateScreen} />
+
             {/* Tracking */}
             <Stack.Screen name="Tracking" component={TrackingScreen} />
 
