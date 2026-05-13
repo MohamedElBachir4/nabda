@@ -45,6 +45,8 @@ export default function LMPDateScreen({ navigation }: Props) {
   );
   const [showDatePicker, setShowDatePicker] = useState(false);
 
+  const currentWeek = calculatePregnancyWeek(selectedDate);
+
   const onChange = (event: any, date?: Date) => {
     setShowDatePicker(Platform.OS === 'ios');
     if (date) {
@@ -149,12 +151,23 @@ export default function LMPDateScreen({ navigation }: Props) {
             </View>
           )}
 
+          {currentWeek > 40 && (
+            <View style={{ backgroundColor: "#FEE2E2", borderRadius: 16, padding: 16, marginTop: 12, borderWidth: 1, borderColor: "#EF4444" }}>
+              <Text style={{ fontSize: 16, color: "#DC2626", fontWeight: "bold", textAlign: "center" }}>
+                ⚠️ تاريخ غير صالح
+              </Text>
+              <Text style={{ fontSize: 14, color: "#DC2626", textAlign: "center", marginTop: 6 }}>
+                أنتِ في الأسبوع {currentWeek} من الحمل، وهو يتجاوز المدة الطبيعية (40 أسبوع). الرجاء اختيار تاريخ صحيح.
+              </Text>
+            </View>
+          )}
+
           <View style={{ backgroundColor: theme.colors.primaryLight, borderRadius: 16, padding: 16, marginTop: 12 }}>
             <Text style={{ fontSize: 16, color: theme.colors.primary, fontWeight: "bold", textAlign: "center" }}>
               تاريخ الولادة المتوقع: {calculateEDD(selectedDate).toLocaleDateString("ar-EG")}
             </Text>
             <Text style={{ fontSize: 14, color: theme.colors.textSecondary, textAlign: "center", marginTop: 6 }}>
-              أنتِ في الأسبوع {calculatePregnancyWeek(selectedDate)} من الحمل
+              أنتِ في الأسبوع {currentWeek} من الحمل
             </Text>
             <Text style={{ fontSize: 14, color: theme.colors.textSecondary, textAlign: "center", marginTop: 4 }}>
               باقي {Math.max(0, 280 - Math.floor((new Date().getTime() - selectedDate.getTime()) / (1000 * 60 * 60 * 24)))} يومًا للولادة
