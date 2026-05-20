@@ -81,6 +81,11 @@
 \usepackage[toc,page]{appendix}
 \usepackage{adjustbox}
 
+% report class lacks book-class matter commands — define as no-ops
+\providecommand{\frontmatter}{}
+\providecommand{\mainmatter}{}
+\providecommand{\backmatter}{}
+
 %% ─── Code listing style ───────────────────────────────────────────
 \definecolor{codebg}{HTML}{F8F8F8}
 \definecolor{codegreen}{HTML}{2E8B57}
