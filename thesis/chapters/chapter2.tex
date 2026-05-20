@@ -1,201 +1,147 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%  Chapter 2 — Literature Review & State of the Art
+%%  Chapter 1 — State of the Art
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\chapter{Literature Review and State of the Art}
+\chapter{State of the Art}
 \label{ch:literature}
 
 \section{Introduction}
 
-This chapter presents a comprehensive review of the existing literature and state-of-the-art solutions relevant to the development of Nabda. We examine three key domains: women's health tracking applications, \gls{ai} in digital health, and the modern web and mobile technologies that enable such platforms. The chapter concludes with a comparative analysis that positions Nabda within the current landscape and identifies the gaps it aims to fill.
+This chapter surveys the existing body of knowledge relevant to this research. We examine the evolution of women's health tracking applications, the application of AI and LLMs in maternal and reproductive health, and the specific limitations of general-purpose language models when operating in culturally sensitive or linguistically indirect health communication contexts. This review motivates the design choices made in Chapters~2 and~3.
 
 \section{Women's Health Tracking Applications}
 
 \subsection{Evolution of Digital Health Tracking}
 
-The concept of tracking menstrual cycles dates back centuries, but digital solutions emerged only in the early 2010s with the proliferation of smartphones. Early applications such as \textit{Period Tracker} (2009) provided basic calendar functionality, allowing users to log period start and end dates and receive simple predictions based on average cycle length~\cite{epstein2017examining}.
+Digital women's health tracking has evolved through three generations:
 
-The second generation of apps, exemplified by \textit{Clue} (2013) and \textit{Flo} (2015), introduced symptom logging, mood tracking, and more sophisticated prediction algorithms. These applications leveraged statistical models to improve cycle predictions over time as more data was collected~\cite{moglia2016evaluation}.
+\begin{enumerate}
+  \item \textbf{Calendar Apps (2010--2015):} Simple period prediction tools using fixed-window averages. No personalization; high prediction error for irregular cycles.
 
-The current generation is characterized by the integration of \gls{ai} and machine learning capabilities, expanding beyond basic tracking to provide health insights, community features, and clinical-grade analysis~\cite{bull2019real}.
+  \item \textbf{Sensor-Integrated Apps (2015--2020):} Integration with wearables (BBT thermometers, LH test strips) for improved fertility awareness. Examples: Natural Cycles (FDA-cleared 2018), Ovia.
+
+  \item \textbf{AI-Integrated Apps (2020--present):} Integration of ML models and LLMs for pattern recognition and conversational guidance. Still predominantly passive tracking with limited context injection.
+\end{enumerate}
 
 \subsection{Analysis of Existing Solutions}
 
-\subsubsection{Flo Health}
-
-Flo is the most widely used period and ovulation tracker globally, with over 380 million downloads. Key features include~\cite{flo2024}:
-\begin{itemize}
-  \item \gls{ai}-based cycle predictions
-  \item Pregnancy mode with week-by-week tracking
-  \item Health assistant chatbot
-  \item Community forums and expert content
-  \item Integration with Apple Health and Google Fit
-\end{itemize}
-
-\noindent\textit{Limitations:} Flo has faced significant privacy controversies, including a 2021 FTC settlement over sharing user health data with third-party analytics companies. The \gls{ai} features are largely proprietary and not transparent to users.
-
-\subsubsection{Clue}
-
-Clue is known for its science-backed approach and clean interface. Notable aspects include~\cite{clue2024}:
-\begin{itemize}
-  \item Evidence-based predictions using statistical models
-  \item Comprehensive symptom and mood tracking (30+ categories)
-  \item Cycle analysis and pattern visualization
-  \item Partnership with academic researchers
-\end{itemize}
-
-\noindent\textit{Limitations:} Clue lacks \gls{ai}-powered conversational capabilities and has limited pregnancy tracking features. The free tier has become increasingly restricted.
-
-\subsubsection{Ovia Health}
-
-Ovia specializes in fertility and pregnancy tracking with features including~\cite{ovia2024}:
-\begin{itemize}
-  \item Separate apps for fertility, pregnancy, and parenting
-  \item Personalized health assessments
-  \item Employer-sponsored health programs
-  \item Clinical data integration
-\end{itemize}
-
-\noindent\textit{Limitations:} The fragmented multi-app approach creates a disjointed experience. Limited \gls{ai} integration and primarily available only on mobile platforms.
-
-\subsubsection{Natural Cycles}
-
-Natural Cycles is the first FDA-cleared digital contraceptive, distinguished by~\cite{naturalcycles2024}:
-\begin{itemize}
-  \item Basal body temperature integration
-  \item Clinically validated algorithm
-  \item Regulatory approval as a medical device
-  \item Fertility planning and prevention modes
-\end{itemize}
-
-\noindent\textit{Limitations:} Requires external hardware (thermometer), focuses primarily on fertility rather than comprehensive health tracking, and lacks \gls{ai} conversational features.
-
-\subsection{Comparative Analysis}
-
-\Cref{tab:comparison} presents a detailed comparison of existing solutions with Nabda across key feature dimensions.
-
 \begin{table}[H]
 \centering
-\caption{Comparative analysis of women's health tracking applications}
-\label{tab:comparison}
+\caption{Comparative analysis of leading women's health applications}
+\label{tab:apps-comparison}
 \small
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm}XXXXXX}
+\begin{tabularx}{\textwidth}{>{\bfseries}lXXXX}
 \toprule
-\textbf{Feature} & \textbf{Flo} & \textbf{Clue} & \textbf{Ovia} & \textbf{Natural Cycles} & \textbf{Nabda} \\
+\textbf{Application} & \textbf{Cycle Tracking} & \textbf{Pregnancy} & \textbf{AI Features} & \textbf{Privacy Model} \\
 \midrule
-Period Tracking & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
-Mood \& Symptom Logging & \checkmark & \checkmark & Partial & Limited & \checkmark \\
-Pregnancy Tracking & \checkmark & Limited & \checkmark & Limited & \checkmark \\
-Fetal Development & \checkmark & -- & \checkmark & -- & \checkmark \\
-AI Chatbot & Limited & -- & -- & -- & \checkmark \\
-Personalized AI Insights & Limited & -- & -- & -- & \checkmark \\
-Streaming AI Responses & -- & -- & -- & -- & \checkmark \\
-Contraction Timer & -- & -- & \checkmark & -- & \checkmark \\
-Kick Counter & -- & -- & \checkmark & -- & \checkmark \\
-Web Application & \checkmark & \checkmark & -- & \checkmark & \checkmark \\
-Mobile Application & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
-Open Source & -- & -- & -- & -- & Partial \\
-Row-Level Security & Unknown & Unknown & Unknown & Unknown & \checkmark \\
-Fallback AI Mode & -- & -- & -- & -- & \checkmark \\
+Flo & Yes & Limited & Basic predictions & Freemium; data sold \\
+Clue & Yes & No & Statistical patterns & Open research model \\
+Natural Cycles & Yes (BBT) & No & Algorithm-based & FDA-cleared; strict \\
+Ovia & Yes & Yes & Insights & Employer-sold data \\
+\textbf{Nabda} & Yes & Full & Context-injected LLM + RAG & RLS per user \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\section{Artificial Intelligence in Digital Health}
+The key gap: no existing solution combines full pregnancy tracking, context-injected LLM conversations, RAG-grounded medical answers, and database-level privacy in a single open architecture.
 
-\subsection{Machine Learning in Health Applications}
+\subsection{Comparative Analysis}
 
-Machine learning has been increasingly applied to women's health, with applications ranging from cycle prediction to fertility forecasting. Traditional approaches use statistical methods such as moving averages, Bayesian inference, and time-series analysis to predict menstrual cycle patterns~\cite{bull2019real,li2020deep}.
+Recent meta-analyses of women's health apps identify three persistent deficiencies~\cite{moglia2016evaluation}:
+\begin{itemize}
+  \item Lack of clinically validated prediction algorithms
+  \item Absence of personalized AI beyond simple averages
+  \item Privacy practices inconsistent with GDPR and regional health data regulations
+\end{itemize}
 
-Recent studies have demonstrated the effectiveness of deep learning models for cycle prediction, achieving mean absolute errors of 1.6 days for next period prediction---a significant improvement over the standard 28-day assumption~\cite{li2020deep}.
+\section{AI in Maternal and Reproductive Health}
 
-\subsection{Large Language Models in Healthcare}
+\subsection{Large Language Models in Reproductive Health}
 
-The emergence of \glspl{llm} such as GPT-4, Claude, and Gemini has created new possibilities for healthcare applications~\cite{thirunavukarasu2023large}. Key capabilities relevant to health tracking include:
+The application of LLMs to maternal and reproductive health has accelerated since 2023. The systematic review in Appendix~\ref{app:llm-review} (covering 50 papers) identifies a 57\% consensus on the efficacy of context-injection and fine-tuning approaches. Key findings:
+
+\begin{itemize}
+  \item \textbf{Specialized models outperform general ones:} MenstLLaMA, fine-tuned on menstrual health corpora, outperformed GPT-4 on domain-specific accuracy and cultural sensitivity~\cite{Adhikary2025Menstrual}.
+
+  \item \textbf{RAG enhances clinical safety:} RAG pipelines grounded in obstetrics/gynecology literature demonstrate improved accuracy for clinical decision support~\cite{Bhiwgade2025Integrating,Neupane2024MedInsight}.
+
+  \item \textbf{Longitudinal risk stratification:} LLMs integrating physiological sensor data achieve AUC up to 0.94 for gestational diabetes risk detection~\cite{Rasoli2026Designing,AlSaad2025Multimodal}.
+
+  \item \textbf{High acceptability:} Studies consistently report >85\% user acceptability for LLM-driven health chatbots~\cite{Huo2025Large,Rasoli2026Designing}.
+\end{itemize}
+
+\subsection{AI in Maternal Care: Clinical Applications}
+
+\begin{table}[H]
+\centering
+\caption{AI applications in maternal care}
+\label{tab:ai-maternal}
+\begin{tabularx}{\textwidth}{>{\bfseries}lXl}
+\toprule
+\textbf{Category} & \textbf{Application} & \textbf{Evidence Level} \\
+\midrule
+Risk Detection & Gestational diabetes, pre-eclampsia prediction & AUC 0.94~\cite{Rasoli2026Designing} \\
+Psychoeducation & Perinatal mental health support chatbots & 85\%+ acceptability~\cite{AlSaad2025Multimodal} \\
+Information Delivery & Maternal nutrition, medication safety Q\&A & Strong~\cite{Aydin2024Large} \\
+Cultural Adaptation & Multilingual, code-mixed query handling & Emerging~\cite{Deva2025Kya} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Ethical Considerations in Health AI}
 
 \begin{enumerate}
-  \item \textbf{Natural Language Understanding:} \glspl{llm} can interpret complex, nuanced health queries expressed in everyday language, making health information more accessible.
+  \item \textbf{Bias amplification:} Injecting socio-demographic data into prompts can reinforce existing health disparities unless mitigated via fairness frameworks like EquityGuard~\cite{Ji2024Mitigating}.
 
-  \item \textbf{Context-Aware Responses:} When provided with user health data as context, \glspl{llm} can generate personalized responses that account for individual patterns and conditions.
+  \item \textbf{Privacy under context injection:} Transmitting personal health data to external LLM APIs creates GDPR and HIPAA exposure. Database-level isolation must extend to prompt construction~\cite{Mirzaei2024Clinician,Kirk2024The}.
 
-  \item \textbf{Health Education:} \glspl{llm} can explain medical concepts in accessible language, serving as a bridge between clinical knowledge and patient understanding.
-
-  \item \textbf{Symptom Analysis:} While not diagnostic tools, \glspl{llm} can help users understand symptom patterns and identify when professional medical consultation may be warranted.
+  \item \textbf{Hallucination risk:} Unrestricted LLMs generate medically inaccurate information at rates incompatible with clinical deployment. RAG pipelines reduce but do not eliminate this risk~\cite{Bedi2024Testing}.
 \end{enumerate}
 
-\subsection{Ethical Considerations}
+\section{Limitations of General-Purpose LLMs in Coded Communication}
 
-The integration of \gls{ai} in health applications raises important ethical concerns~\cite{char2018implementing}:
+A critical finding from recent research is that general-purpose LLMs fail systematically when reproductive health queries use indirect or coded language---a pattern prevalent in conservative, multilingual, or culturally sensitive contexts~\cite{Humayun2025Between,Dey2025Understanding}.
 
-\begin{itemize}
-  \item \textbf{Accuracy and Liability:} \gls{ai} systems may generate inaccurate health information, potentially leading to harmful decisions.
-  \item \textbf{Data Privacy:} Health data is among the most sensitive personal information, requiring stringent protection.
-  \item \textbf{Bias:} \gls{ai} models may exhibit biases based on their training data, potentially underserving certain populations.
-  \item \textbf{Informed Consent:} Users must understand how their data is used by \gls{ai} systems.
-  \item \textbf{Over-reliance:} Users may place excessive trust in \gls{ai}-generated health advice.
-\end{itemize}
-
-Nabda addresses these concerns through clear disclaimers that the \gls{ai} does not provide medical diagnoses, strict data isolation through \gls{rls}, and a system prompt that consistently encourages professional consultation for medical concerns.
-
-\section{Technology Review}
-
-\subsection{Frontend Technologies}
-
-\subsubsection{Next.js}
-
-Next.js is a React-based framework developed by Vercel that has become the de facto standard for production React applications~\cite{nextjs2024}. Key features relevant to Nabda include:
+\subsection{The Coded Communication Problem}
 
 \begin{itemize}
-  \item \textbf{Server Components:} Allow rendering on the server, reducing client-side JavaScript bundle size and improving initial load performance.
-  \item \textbf{Server Actions:} Enable secure server-side mutations without explicit \gls{api} routes.
-  \item \textbf{App Router:} File-system-based routing with support for layouts, loading states, and error boundaries.
-  \item \textbf{Streaming:} Native support for streaming responses, essential for real-time \gls{ai} chat functionality.
+  \item \textbf{Code-switching and transliteration:} Users in North Africa and the Middle East often mix languages (French/Arabic Darija) in reproductive health queries. Standard LLMs misinterpret transliterated health terms.
+
+  \item \textbf{Euphemistic phrasing:} Social taboos around menstruation lead users to use indirect descriptions (``my monthly visitor is late''). LLMs trained on direct medical language miss these signals.
+
+  \item \textbf{Contextual disambiguation:} The same symptom description maps to different conditions depending on cycle phase or pregnancy status. Without context injection the LLM cannot disambiguate.
 \end{itemize}
 
-\subsubsection{React Native and Expo}
+\subsection{Context Injection as a Mitigation Strategy}
 
-React Native enables building native mobile applications using React, while Expo provides a managed development workflow~\cite{reactnative2024}. This combination allows:
+Research demonstrates that providing user health context at the prompt level significantly improves response quality for coded queries~\cite{Shi2024From,Deva2025Kya}:
+
 \begin{itemize}
-  \item Cross-platform mobile development (iOS and Android) from a single codebase
-  \item Access to native device APIs (camera, notifications, biometrics)
-  \item Over-the-air updates without app store review
-  \item Streamlined development with Expo's managed workflow
+  \item Cycle-phase-aware context allows the LLM to interpret vague symptom descriptions against known biological patterns.
+  \item Pregnancy status context enables trimester-specific guidance even when the user does not explicitly mention pregnancy.
+  \item Longitudinal mood and symptom history provides a behavioral baseline for anomaly detection.
 \end{itemize}
 
-\subsection{Backend Technologies}
+\section{Retrieval-Augmented Generation in Health Informatics}
 
-\subsubsection{Supabase}
+RAG has emerged as the leading technique for grounding LLM outputs in verified medical knowledge without fine-tuning~\cite{Bhiwgade2025Integrating}:
 
-Supabase is an open-source Firebase alternative built on PostgreSQL~\cite{supabase2024}. It provides:
 \begin{itemize}
-  \item \textbf{PostgreSQL Database:} Full relational database with ACID compliance, complex queries, and extensions.
-  \item \textbf{Authentication:} Built-in email/password and \gls{oauth} (Google, GitHub, etc.) with \gls{jwt}-based session management.
-  \item \textbf{Row-Level Security:} Database-level access control policies that enforce data isolation per user.
-  \item \textbf{Real-time Subscriptions:} WebSocket-based real-time data synchronization.
-  \item \textbf{Storage:} S3-compatible object storage for files and media.
+  \item A \textbf{Vector Store} indexes peer-reviewed guidelines, WHO standards, and clinical protocols.
+  \item At query time, semantically similar documents are retrieved and prepended to the prompt.
+  \item The LLM generates responses grounded in retrieved evidence, reducing hallucination rates.
 \end{itemize}
 
-\subsubsection{OpenAI API and Vercel AI SDK}
-
-The OpenAI \gls{api} provides access to state-of-the-art \glspl{llm}. The Vercel \gls{ai} \gls{sdk} simplifies integration by providing~\cite{vercelai2024}:
-\begin{itemize}
-  \item Unified interface for multiple \gls{ai} providers
-  \item Built-in streaming support with React hooks
-  \item Token counting and rate limiting utilities
-  \item Type-safe \gls{api} interfaces
-\end{itemize}
-
-\subsection{UI Component Libraries}
-
-\subsubsection{shadcn/ui and Radix UI}
-
-shadcn/ui is a collection of reusable components built on Radix UI primitives with Tailwind CSS styling~\cite{shadcn2024}. This approach offers:
-\begin{itemize}
-  \item Full accessibility (WAI-ARIA compliance) through Radix UI
-  \item Complete customization through Tailwind CSS utility classes
-  \item Copy-paste component model (no package dependency)
-  \item Consistent design system with theming support
-\end{itemize}
+This architecture is implemented in the Nabda engine described in Chapter~2.
 
 \section{Conclusion}
 
-The literature review reveals that while numerous women's health tracking solutions exist, none fully integrates \gls{ai}-powered conversational capabilities with comprehensive cycle and pregnancy tracking in a dual-platform architecture. Nabda addresses this gap by combining the breadth of health tracking features found in commercial solutions with novel \gls{ai} integration patterns, strong privacy guarantees through \gls{rls}, and modern full-stack development practices. The following chapter presents the detailed requirements analysis and system specification for the proposed platform.
+This review establishes four findings that directly motivate this research:
+
+\begin{enumerate}
+  \item Existing women's health apps fail to leverage longitudinal tracking data for AI personalization.
+  \item Context-injected and RAG-enhanced LLMs consistently outperform zero-shot approaches in reproductive health.
+  \item LLMs have systematic weaknesses in coded and indirect health communication that context injection partially mitigates.
+  \item A 0.94 AUC benchmark for maternal risk detection and 85\% acceptability threshold represent established targets in recent literature.
+\end{enumerate}
+
+The next chapter presents the Nabda architecture designed to address these gaps.

@@ -1,85 +1,89 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%  Chapter 1 — General Introduction
+%%  General Introduction
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \chapter{General Introduction}
 \label{ch:introduction}
 
 \section{Context and Motivation}
 
-The rapid advancement of digital technologies has profoundly transformed the healthcare landscape, giving rise to a new paradigm of personalized health management through mobile and web applications. Among the most impactful domains of digital health is women's reproductive health tracking, which encompasses menstrual cycle monitoring, fertility awareness, pregnancy management, and overall wellness tracking~\cite{epstein2017examining,moglia2016evaluation}.
+The rapid advancement of digital technologies has profoundly transformed the healthcare landscape, giving rise to a new paradigm of personalized health management. Among the most impactful domains of digital health is women's reproductive health tracking, which encompasses menstrual cycle monitoring, fertility awareness, pregnancy management, and overall wellness tracking~\cite{epstein2017examining,moglia2016evaluation}.
 
-Women's health represents a critical yet historically underserved area in both medical research and technology development. Approximately 1.8 billion women worldwide are of reproductive age, and menstrual health directly impacts their daily quality of life, productivity, and long-term health outcomes~\cite{who2022}. Despite this significance, many women lack access to comprehensive, personalized health information and tools that adapt to their unique physiological patterns.
+Women's health represents a critical yet historically underserved area in both medical research and technology development. Approximately 1.8 billion women worldwide are of reproductive age, and menstrual health directly impacts their daily quality of life, productivity, and long-term health outcomes~\cite{who2022}. Despite this significance, most digital health tools remain passive --- they record data but fail to transform it into actionable, personalized intelligence.
 
-The emergence of \gls{ai}, particularly \glspl{llm}, has opened unprecedented opportunities for delivering personalized health insights at scale. Modern \glspl{llm} such as OpenAI's GPT-4 family can understand complex health queries, analyze patterns in user data, and provide contextually relevant guidance---capabilities that traditional rule-based health applications cannot match~\cite{thirunavukarasu2023large}.
+The emergence of \glspl{llm} has opened unprecedented opportunities for delivering personalized health insights at scale. However, deploying LLMs in reproductive health contexts introduces a fundamental research challenge: \textit{how do we move from passive data collection to proactive, context-aware AI intelligence?} This question forms the scientific core of this work.
 
-It is within this context that \textbf{Nabda} was conceived: a comprehensive, \gls{ai}-powered women's health tracking platform designed to bridge the gap between basic period trackers and intelligent health companions. The name ``Nabda'' (Arabic: \textit{heartbeat}) reflects the application's core mission of staying attuned to every aspect of a woman's health journey.
+\section{Problem Statement: The Gap Between Tracking and Actionable Intelligence}
 
-\section{Problem Statement}
-
-Despite the proliferation of women's health applications---with over 100 period tracking apps available on major app stores---several critical shortcomings persist in existing solutions:
+Despite the proliferation of women's health applications---with over 100 period tracking apps available on major app stores---several critical shortcomings persist:
 
 \begin{enumerate}
-  \item \textbf{Limited Intelligence:} Most applications rely on simple calendar-based calculations (average cycle length $\pm$ a fixed window) without leveraging \gls{ai} to detect individual patterns, correlations between symptoms and cycle phases, or personalized predictions.
+  \item \textbf{Passive Tracking:} Most applications record data but provide no intelligent analysis. They apply static calendar averages rather than leveraging longitudinal health history for personalized predictions.
 
-  \item \textbf{Fragmented Health View:} Existing solutions typically address either menstrual tracking \textit{or} pregnancy monitoring, forcing users to switch between applications during different life phases. This fragmentation leads to data loss and a disjointed user experience.
+  \item \textbf{Generic AI Responses:} When AI is integrated, it typically operates in a zero-shot fashion---with no access to the user's health history. The AI cannot distinguish a user in her first trimester from one managing irregular cycles, producing advice that is medically generic and clinically unsafe.
 
-  \item \textbf{Lack of Conversational Support:} Women often have health questions that require nuanced, context-aware responses. Current applications provide static \gls{ui} forms rather than natural language interaction capabilities.
+  \item \textbf{Cultural and Linguistic Barriers:} Research identifies a critical ``cultural nuance gap'': LLMs struggle with indirect language, euphemisms, and code-mixed queries common in reproductive health communication across diverse sociocultural settings~\cite{Humayun2025Between,Dey2025Understanding}.
 
-  \item \textbf{Privacy Concerns:} Several popular tracking applications have faced scrutiny over their data handling practices, particularly following regulatory changes affecting reproductive health data in certain jurisdictions~\cite{fowler2022period}.
+  \item \textbf{Security vs.\ Personalization Tension:} Injecting personal health data into AI prompts creates a privacy and security challenge. Database-level isolation must coexist with context-rich AI interactions.
 
-  \item \textbf{Platform Limitations:} Many solutions are available only on a single platform (typically mobile), limiting accessibility for users who prefer web-based interfaces or need cross-device synchronization.
+  \item \textbf{Absence of Verified Medical Grounding:} Standalone LLMs hallucinate clinical information. Retrieval-Augmented Generation (RAG) pipelines grounded in peer-reviewed literature represent an essential but underexplored solution in this domain.
 \end{enumerate}
 
-\section{Objectives}
+\section{Research Objectives}
 
-This thesis aims to design, develop, and evaluate a comprehensive women's health tracking platform that addresses the identified limitations. The specific objectives are:
+This research is structured around four complementary objectives:
 
 \begin{itemize}
-  \item \textbf{O1:} Design a unified platform supporting both menstrual cycle tracking and pregnancy monitoring within a single, cohesive application.
+  \item \textbf{O1 (Scientific):} Quantify the accuracy gain of RAG-based reproductive health advice versus standalone LLM responses, targeting the 0.94 AUC benchmark for maternal risk detection identified in recent literature~\cite{Rasoli2026Designing}.
 
-  \item \textbf{O2:} Integrate \gls{ai}-powered conversational capabilities using \glspl{llm} to provide personalized health insights, pattern analysis, and predictive forecasting based on individual user data.
+  \item \textbf{O2 (Linguistic):} Evaluate the system's ability to interpret indirect language and health euphemisms common in diverse sociocultural settings.
 
-  \item \textbf{O3:} Implement a dual-platform architecture (web and mobile) with shared backend infrastructure to maximize accessibility and ensure data consistency.
+  \item \textbf{O3 (Architectural):} Design a secure, low-latency context-aggregation engine using Next.js Server Actions and Supabase Row-Level Security (\gls{rls}).
 
-  \item \textbf{O4:} Ensure robust data security through \gls{rls} policies, encrypted communications, and privacy-by-design principles.
-
-  \item \textbf{O5:} Develop a graceful degradation strategy that maintains core functionality when external \gls{ai} services are unavailable.
-
-  \item \textbf{O6:} Evaluate the platform through functional testing, usability assessment, and performance benchmarking.
+  \item \textbf{O4 (Ethical):} Audit the AI for socio-demographic bias using evidence-based fairness frameworks (e.g., EquityGuard principles~\cite{Ji2024Mitigating}).
 \end{itemize}
+
+\section{Research Questions}
+
+The investigation is guided by three focused research questions:
+
+\begin{description}
+  \item[RQ1:] To what extent does providing longitudinal health context (3+ months of tracking data) reduce AI hallucinations compared to zero-shot prompting?
+
+  \item[RQ2:] How does a RAG pipeline grounded in peer-reviewed maternal health data compare to general LLM knowledge in terms of clinical safety and accuracy?
+
+  \item[RQ3:] Can a database-level security model (RLS) effectively prevent data leakage during high-frequency AI context injection?
+\end{description}
 
 \section{Contributions}
 
 The main contributions of this thesis are:
 
 \begin{enumerate}
-  \item A \textbf{comprehensive system design} for an \gls{ai}-integrated women's health platform, combining menstrual tracking, pregnancy monitoring, and intelligent health assistance in a unified architecture.
+  \item A \textbf{context injection pattern} that structures 15+ relational health tables into a prompt-ready JSON format, providing the LLM with comprehensive user health state per query.
 
-  \item A \textbf{novel \gls{ai} integration pattern} that injects user health context into \gls{llm} conversations, enabling personalized responses grounded in actual tracking data, with streaming support for real-time interaction.
+  \item A \textbf{RAG pipeline} integrating a Vector Store to retrieve context-specific medical guidelines (e.g., WHO maternal health standards) in real-time, grounding AI responses in verified literature.
 
-  \item A \textbf{dual-platform implementation} using Next.js~16 for the web and React Native for mobile, sharing a common Supabase backend, demonstrating modern full-stack development practices.
+  \item A \textbf{secure architecture} demonstrating that Supabase \gls{rls} can coexist with high-frequency AI context injection without data leakage, validated through 7 dedicated security test cases.
 
-  \item A \textbf{resilient architecture} featuring graceful degradation with pattern-based fallback logic when the \gls{ai} service is unavailable.
+  \item The \textbf{Nabda testbed} --- a unified Web/Mobile application built with Next.js~16 and React Native serving as an experimental platform for 42 A/B test scenarios comparing generic AI versus context-injected AI.
 
-  \item A \textbf{comprehensive database schema} with 15 tables, custom enumeration types, composite indexes, and \gls{rls} policies ensuring strict user data isolation.
+  \item A \textbf{systematic literature review} of 50 papers on LLM-driven context injection in reproductive health informatics (see Appendix~\ref{app:llm-review}).
 \end{enumerate}
 
 \section{Thesis Organization}
 
-This thesis is organized into seven chapters:
+This thesis is organized as follows:
 
 \begin{description}
-  \item[Chapter~1 (this chapter)] introduces the context, problem statement, objectives, and contributions of this work.
+  \item[Chapter~1] reviews the state of the art in AI-assisted reproductive health, identifying limitations of general-purpose LLMs in coded and culturally sensitive communication.
 
-  \item[Chapter~2] presents a literature review and state-of-the-art analysis of existing women's health tracking applications, \gls{ai} in healthcare, and relevant technologies.
+  \item[Chapter~2] presents the proposed architecture of the Nabda Engine, covering the technology stack, context injection design, RAG pipeline, and dual-platform strategy.
 
-  \item[Chapter~3] covers the requirements analysis, use case modeling, and system specification using \gls{ui}/\gls{ux} principles.
+  \item[Chapter~3] details the secure data modeling layer, including the 15-table schema, \gls{rls} policies, and the context aggregation engine that feeds the AI.
 
-  \item[Chapter~4] details the system design and architecture, including the technology stack selection, database design, \gls{ai} integration architecture, and security model.
+  \item[Chapter~4] describes the experimental design and evaluation, presenting results of 42 functional tests and 7 security tests.
 
-  \item[Chapter~5] describes the implementation of the platform, presenting key code artifacts, screen captures, and technical decisions.
+  \item[Results and Discussion] interprets findings against RQ1--RQ3 and benchmarks performance against the 85\% acceptability and 0.94 AUC targets in recent literature.
 
-  \item[Chapter~6] presents the testing strategy, evaluation results, usability assessment, and performance analysis.
-
-  \item[Chapter~7] concludes the thesis with a summary of achievements, limitations, and directions for future work.
+  \item[Conclusion] validates the context-injection hypothesis, acknowledges limitations (API dependency, hardware sensor gap), and outlines future directions toward on-device Small Language Models (SLMs).
 \end{description}

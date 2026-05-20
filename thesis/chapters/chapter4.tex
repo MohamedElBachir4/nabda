@@ -1,151 +1,180 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%  Chapter 4 — System Design & Architecture
+%%  Chapter 3 — Secure Data Modeling and Context Aggregation
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\chapter{System Design and Architecture}
-\label{ch:design}
+\chapter{Secure Data Modeling and Context Aggregation}
+\label{ch:datamodel}
 
 \section{Introduction}
 
-This chapter presents the detailed system design and architectural decisions that underpin the Nabda platform. We describe the overall system architecture, technology stack justification, database design, \gls{ai} integration architecture, security model, and the dual-platform strategy. Each design decision is motivated by the requirements identified in \cref{ch:analysis}.
+This chapter presents the secure data modeling layer of the Nabda platform. We detail the 15-table PostgreSQL schema, the Row-Level Security (RLS) architecture that prevents data leakage during AI context injection (RQ3), and the context aggregation engine that transforms relational health records into prompt-ready AI input.
 
-\section{Overall System Architecture}
+\section{Database Architecture}
 
-Nabda follows a \textbf{client-server architecture} with a \textbf{Backend-as-a-Service (BaaS)} pattern, where Supabase provides the database, authentication, and real-time infrastructure, while the application logic resides in Next.js Server Components and Server Actions.
+\subsection{Schema Overview}
 
-\section{Technology Stack Justification}
-
-\Cref{tab:techstack} presents the complete technology stack with justification for each selection.
+The database consists of 15 tables organized into three logical domains:
 
 \begin{table}[H]
 \centering
-\caption{Technology stack and justification}
-\label{tab:techstack}
-\small
-\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{2.5cm}p{3.2cm}X}
+\caption{Database schema domains and tables}
+\label{tab:schema-domains}
+\begin{tabularx}{\textwidth}{>{\bfseries}lXl}
 \toprule
-\textbf{Layer} & \textbf{Technology} & \textbf{Justification} \\
+\textbf{Domain} & \textbf{Tables} & \textbf{Purpose} \\
 \midrule
-Web Framework & Next.js 16.1.6 & Server Components, Server Actions, App Router, native streaming support, Vercel deployment optimization \\
+Core Tracking & profiles, period\_logs, mood\_entries, symptom\_entries, cycle\_stats & User health data collection \\
 \addlinespace
-UI Library & React 19.2.3 & Concurrent rendering, Suspense, Server Components support, largest ecosystem \\
+AI / Chat & chat\_messages, ai\_insights, health\_context\_cache & AI interaction and personalization \\
 \addlinespace
-Styling & Tailwind CSS 4 & Utility-first approach, zero runtime CSS, responsive design, theme customization \\
-\addlinespace
-Components & shadcn/ui + Radix UI & Accessible, unstyled primitives, full customization, WAI-ARIA compliant \\
-\addlinespace
-Form Handling & React Hook Form + Zod & Performant uncontrolled forms, schema-based validation, TypeScript-first \\
-\addlinespace
-Mobile & React Native + Expo & Cross-platform native apps, managed workflow, OTA updates \\
-\addlinespace
-State (Mobile) & Redux & Predictable state management, middleware support, DevTools integration \\
-\addlinespace
-Database & Supabase (PostgreSQL) & Open-source BaaS, RLS, real-time subscriptions, built-in auth, REST/GraphQL APIs \\
-\addlinespace
-Authentication & Supabase Auth & JWT sessions, OAuth providers, email verification, MFA support \\
-\addlinespace
-AI Model & GPT-4o-mini & Cost-effective, fast inference, 128K context window, strong reasoning \\
-\addlinespace
-AI SDK & Vercel AI SDK 6.0 & Unified provider interface, React hooks, streaming utilities, type safety \\
-\addlinespace
-Language & TypeScript 5 & Static typing, IDE support, refactoring confidence, compile-time error detection \\
-\addlinespace
-Deployment & Vercel & Serverless functions, edge network, automatic HTTPS, CI/CD integration \\
+Pregnancy & pregnancies, contractions, kick\_counts, weight\_entries, appointments, fetal\_milestones, baby\_names & Comprehensive pregnancy monitoring \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\section{Database Design}
-
-\subsection{Entity-Relationship Model}
-
-The database consists of 15 tables organized into three logical domains: core tracking, \gls{ai}/chat, and pregnancy monitoring. The schema uses PostgreSQL-specific features including custom enumeration types, JSONB columns, and composite indexes.
-
 \subsection{Custom Enumeration Types}
+
+Seven custom types enforce data integrity at the database level:
+
+\begin{table}[H]
+\centering
+\caption{Custom PostgreSQL enumeration types}
+\label{tab:enum-types}
+\begin{tabularx}{\textwidth}{>{\ttfamily}lX}
+\toprule
+\textbf{Type} & \textbf{Values} \\
+\midrule
+flow\_intensity & spotting, light, medium, heavy \\
+mood\_type & happy, sad, anxious, irritable, energetic, tired, calm, stressed \\
+symptom\_type & cramps, headache, bloating, acne, breast\_tenderness, fatigue, nausea, back\_pain, food\_cravings, insomnia, dizziness, hot\_flashes \\
+insight\_type & pattern, prediction, suggestion, pregnancy \\
+appointment\_type & checkup, ultrasound, blood\_test, vaccination, specialist, other \\
+contraction\_status & active, completed \\
+pregnancy\_status & active, completed, miscarried \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \subsection{Core Tables Schema}
 
-\subsection{Row-Level Security Policies}
+The \texttt{profiles} table is the central entity, referenced by all user-specific tables:
 
-A critical aspect of the database design is the implementation of \gls{rls} policies that enforce strict data isolation at the database level:
+\begin{itemize}
+  \item \texttt{profiles}: id (UUID, FK to auth.users), email, full\_name, avg\_cycle\_length, avg\_period\_length, created\_at, updated\_at
+  \item \texttt{period\_logs}: id, user\_id (FK profiles), date, flow\_intensity, notes, created\_at
+  \item \texttt{mood\_entries}: id, user\_id, date, mood\_type, intensity (1--5), notes, created\_at
+  \item \texttt{symptom\_entries}: id, user\_id, date, symptom\_type, severity (1--5), notes, created\_at
+  \item \texttt{cycle\_stats}: id, user\_id, cycle\_start, cycle\_end, cycle\_length, period\_length, created\_at
+\end{itemize}
 
-This approach ensures that even if application-level security is compromised, the database itself prevents unauthorized data access. Every query is automatically filtered by the authenticated user's \gls{jwt}, making cross-user data leakage architecturally impossible.
+\subsection{AI and Chat Schema}
 
-\subsection{Indexing Strategy}
+\begin{itemize}
+  \item \texttt{chat\_messages}: id, user\_id, role (user/assistant), content, created\_at
+  \item \texttt{ai\_insights}: id, user\_id, insight\_type, title, content, is\_read, created\_at
+  \item \texttt{health\_context\_cache}: id, user\_id, context\_json (JSONB), context\_hash, generated\_at
+\end{itemize}
 
-\subsection{Complete Entity-Relationship Diagram}
+The \texttt{health\_context\_cache} table stores the assembled context payload as JSONB alongside a hash of the input data. On each AI query, the system checks whether the data hash has changed; if not, the cached context is reused, reducing database load during high-frequency AI sessions.
 
-\section{AI Integration Architecture}
+\section{Row-Level Security Implementation}
 
-\subsection{Architecture Overview}
+\subsection{RLS Policy Design}
 
-The \gls{ai} integration follows a \textbf{context injection pattern} where user health data is assembled into a structured context payload and prepended to the conversation history before each \gls{llm} call. This enables personalized, data-aware responses without fine-tuning the model.
+Row-Level Security is the primary mechanism ensuring that AI context injection does not leak data between users. Every query is automatically filtered by the authenticated user's JWT at the PostgreSQL engine level, making cross-user data access architecturally impossible.
 
-\subsection{Context Building Strategy}
-
-The context builder aggregates the following user data to provide the \gls{llm} with a comprehensive health profile:
-
-\begin{enumerate}
-  \item \textbf{Profile Data:} Name, average cycle length, average period length
-  \item \textbf{Recent Cycles:} Last 6 cycles with start dates, lengths, and end dates
-  \item \textbf{Mood History:} Last 30 mood entries with types, intensities, and dates
-  \item \textbf{Symptom History:} Last 30 symptom entries with types, severities, and dates
-  \item \textbf{Pregnancy Status:} Active pregnancy details (due date, current week, trimester)
-  \item \textbf{Period Logs:} Recent flow intensity records
-\end{enumerate}
-
-This context is formatted as a structured message and injected as a system-level instruction, ensuring the \gls{llm} has full awareness of the user's health state without requiring persistent memory or fine-tuning.
-
-\subsection{Streaming Architecture}
-
-The chat system uses HTTP streaming via the \texttt{ReadableStream} \gls{api} to deliver real-time responses:
-
-\subsection{Fallback Strategy}
-
-When the OpenAI \gls{api} is unavailable, the system employs a pattern-based fallback mechanism:
+RLS policies follow a consistent pattern across all 15 tables:
 
 \begin{enumerate}
-  \item \textbf{Cycle Predictions:} Calculate next period date using the user's average cycle length from historical data.
-  \item \textbf{Symptom Suggestions:} Provide evidence-based management tips for logged symptoms.
-  \item \textbf{Mood Support:} Offer supportive messages and coping strategies based on logged mood patterns.
-  \item \textbf{Pregnancy Information:} Display pre-loaded fetal milestone data for the current week.
-  \item \textbf{General Guidance:} Return curated health messages from a local content library.
+  \item \textbf{SELECT:} \texttt{auth.uid() = user\_id} --- users read only their own rows.
+  \item \textbf{INSERT:} \texttt{auth.uid() = user\_id} --- users insert only with their own user\_id.
+  \item \textbf{UPDATE:} \texttt{auth.uid() = user\_id} --- users modify only their own rows.
+  \item \textbf{DELETE:} \texttt{auth.uid() = user\_id} --- users delete only their own rows.
 \end{enumerate}
+
+\subsection{RLS and Context Injection Security (RQ3)}
+
+During context injection, the Context Builder executes database queries as the authenticated user. Because RLS filters at the PostgreSQL level, the following properties hold regardless of application-level bugs:
+
+\begin{itemize}
+  \item A context builder query cannot retrieve another user's health data.
+  \item The AI prompt can never contain health data belonging to a different user.
+  \item Next.js Server Actions ensure the context payload is assembled server-side and never exposed in client-side JavaScript bundles.
+\end{itemize}
+
+These properties are experimentally verified in Chapter~4 through 7 dedicated security test cases.
+
+\section{Context Aggregation Engine}
+
+The Context Aggregation Engine transforms 15 relational tables into a structured JSON payload optimized for LLM consumption.
+
+\subsection{Aggregation Queries}
+
+\begin{table}[H]
+\centering
+\caption{Context aggregation queries per AI session}
+\label{tab:context-queries}
+\begin{tabularx}{\textwidth}{lXr}
+\toprule
+\textbf{Source Table} & \textbf{Aggregation Logic} & \textbf{Max Rows} \\
+\midrule
+profiles & Full profile record & 1 \\
+cycle\_stats & Last 6 cycles, ordered by start date & 6 \\
+mood\_entries & Last 30 entries, ordered by date & 30 \\
+symptom\_entries & Last 30 entries, ordered by date & 30 \\
+pregnancies & Active pregnancy (if any) & 1 \\
+period\_logs & Last 14 flow records & 14 \\
+\midrule
+\textbf{Total} & All queries filtered by RLS (auth.uid() = user\_id) & \textbf{82} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Context Payload Structure}
+
+The aggregated data is serialized into a JSON structure injected into the system prompt:
+
+\begin{itemize}
+  \item \texttt{profile}: \{name, avgCycleLength, avgPeriodLength\}
+  \item \texttt{recentCycles}: [\{startDate, endDate, length\}, ...]
+  \item \texttt{moodHistory}: [\{date, type, intensity\}, ...]
+  \item \texttt{symptomHistory}: [\{date, type, severity\}, ...]
+  \item \texttt{pregnancyStatus}: \{isActive, dueDate, currentWeek, trimester\} | null
+  \item \texttt{periodLogs}: [\{date, flowIntensity\}, ...]
+\end{itemize}
 
 \section{Authentication Architecture}
 
 The authentication system supports two methods:
+
 \begin{itemize}
-  \item \textbf{Email/Password:} Traditional registration with email verification
-  \item \textbf{Google OAuth 2.0:} Single sign-on via Google accounts
+  \item \textbf{Email/Password:} Traditional registration with email verification via Supabase Auth.
+  \item \textbf{Google OAuth 2.0:} Single sign-on via Google accounts.
 \end{itemize}
 
-Session management uses \gls{jwt} tokens stored in HTTP-only cookies, automatically refreshed by the Next.js middleware on each request.
+Session management uses JWT tokens in HTTP-only cookies, automatically refreshed by Next.js middleware. The JWT \texttt{sub} claim maps directly to \texttt{auth.uid()} in RLS policies, ensuring seamless integration between the authentication layer and data isolation layer.
 
-\section{Dual-Platform Strategy}
+\section{Indexing Strategy}
+
+Performance indexes are optimized for the high-frequency context aggregation queries:
 
 \begin{table}[H]
 \centering
-\caption{Platform comparison: Web vs. Mobile}
-\label{tab:platform}
-\begin{tabularx}{\textwidth}{>{\bfseries}lXX}
+\caption{Database indexing strategy}
+\label{tab:indexes}
+\begin{tabularx}{\textwidth}{lXl}
 \toprule
-\textbf{Aspect} & \textbf{Web (Next.js)} & \textbf{Mobile (React Native)} \\
+\textbf{Table} & \textbf{Index} & \textbf{Purpose} \\
 \midrule
-Rendering & Server Components + CSR & Native rendering \\
-State Mgmt & React hooks + Supabase & Redux store \\
-Navigation & File-based App Router & React Navigation stack \\
-AI Features & Full streaming chat + insights & Offline AI insights \\
-Auth & Supabase SSR cookies & Supabase async storage \\
-Styling & Tailwind CSS & StyleSheet API + theme \\
-Data Sync & Real-time via Supabase & On-demand API calls \\
+period\_logs & (user\_id, date DESC) & Chronological log retrieval \\
+mood\_entries & (user\_id, date DESC) & Mood history aggregation \\
+symptom\_entries & (user\_id, date DESC) & Symptom history aggregation \\
+cycle\_stats & (user\_id, cycle\_start DESC) & Cycle statistics retrieval \\
+chat\_messages & (user\_id, created\_at DESC) & Conversation history loading \\
+ai\_insights & (user\_id, is\_read, created\_at DESC) & Unread insights filtering \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Both platforms connect to the same Supabase backend, ensuring data consistency across devices. The mobile application includes an onboarding flow for initial user setup and provides a pregnancy-focused interface optimized for quick, on-the-go interactions.
-
-\section{Deployment Architecture}
-
 \section{Conclusion}
 
-This chapter has presented the comprehensive system design for Nabda, covering the three-layer architecture, technology stack with detailed justifications, database schema with 15 tables and \gls{rls} policies, the novel \gls{ai} context injection pattern with streaming and fallback mechanisms, the authentication flow, dual-platform strategy, and deployment architecture. The next chapter details the implementation of this design.
+This chapter has detailed the secure data modeling layer: a 15-table schema with 7 custom enumeration types, RLS policies on all tables enforcing strict per-user isolation, and a context aggregation engine transforming health records into prompt-ready JSON. The next chapter presents the experimental evaluation, including verification of the RLS security guarantees under RQ3 and A/B testing of context-injected versus zero-shot AI responses under RQ1 and RQ2.

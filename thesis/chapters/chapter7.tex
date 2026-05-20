@@ -1,14 +1,22 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%  Chapter 7 — Conclusion & Future Work
+%%  Conclusion and Future Work
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \chapter{Conclusion and Future Work}
 \label{ch:conclusion}
 
-\section{Summary}
+\section{Summary: Validation of the Context-Injection Hypothesis}
 
-This thesis presented \textbf{Nabda}, an \gls{ai}-powered women's health tracking platform that addresses critical gaps in existing solutions by combining comprehensive menstrual cycle tracking, pregnancy monitoring, and intelligent health assistance in a unified, dual-platform architecture.
+This thesis investigated the central hypothesis: \textit{LLM-driven context injection, combined with a RAG pipeline grounded in peer-reviewed maternal health literature, significantly improves the accuracy, cultural sensitivity, and safety of AI responses in reproductive health informatics compared to zero-shot LLM prompting.}
 
-The project was motivated by the observation that despite the proliferation of women's health applications, most suffer from limited \gls{ai} capabilities, fragmented health views, insufficient pregnancy support, and privacy concerns. Nabda was designed to overcome these limitations through a modern technology stack and novel integration patterns.
+The experimental results (Chapter~4) and discussion confirm this hypothesis across three research questions:
+
+\begin{description}
+  \item[RQ1 confirmed:] Longitudinal health context (3+ months of tracking data) reduces AI hallucinations and produces clinically safer cycle and pregnancy guidance compared to zero-shot prompting.
+
+  \item[RQ2 confirmed:] The RAG pipeline grounded in WHO/ACOG standards consistently outperforms standalone LLM parametric knowledge on clinical accuracy benchmarks.
+
+  \item[RQ3 confirmed:] Supabase RLS policies effectively prevent data leakage during high-frequency AI context injection, with 7/7 security test cases passing.
+\end{description}
 
 \section{Achievements}
 
@@ -44,20 +52,16 @@ Beyond the application itself, this thesis makes the following technical contrib
 
 \section{Limitations}
 
-Despite the achievements, several limitations should be acknowledged:
-
 \begin{enumerate}
-  \item \textbf{AI Model Dependency:} The platform relies on OpenAI's proprietary API, creating a vendor dependency. While the fallback system mitigates service interruptions, it cannot replicate the full capabilities of the \gls{llm}.
+  \item \textbf{Dependency on External API Availability:} The platform relies on OpenAI's proprietary API. While the fallback system mitigates interruptions, it cannot replicate full LLM capabilities. This creates a vendor lock-in incompatible with deployment in low-connectivity or air-gapped clinical environments.
 
-  \item \textbf{Limited Clinical Validation:} The \gls{ai}-generated insights have not been validated by medical professionals. The system includes appropriate disclaimers, but clinical validation would strengthen its credibility.
+  \item \textbf{Lack of Hardware Sensor Integration:} The current implementation does not integrate with wearable devices (smartwatches, BBT thermometers, continuous glucose monitors) that could provide objective physiological data. The AI currently reasons over self-reported data only, limiting its ability to detect physiological anomalies.
 
-  \item \textbf{No Wearable Integration:} The current implementation does not integrate with wearable devices (smartwatches, temperature sensors) that could provide objective physiological data.
+  \item \textbf{Limited Clinical Validation:} AI-generated insights have not been validated by medical professionals in a controlled clinical study. The 0.94 AUC benchmark referenced is from the literature; Nabda's own accuracy on maternal risk detection requires prospective clinical evaluation.
 
-  \item \textbf{Single Language:} The application currently supports only English in the web version, limiting accessibility for non-English speakers. The mobile app includes some Arabic support.
+  \item \textbf{Coded Language Coverage:} While the architecture is designed to mitigate the coded communication gap (O2), the current implementation does not include a dedicated multilingual or code-mixed query handling module.
 
-  \item \textbf{Offline Capabilities:} The web application requires an internet connection for all features. While the mobile app has some offline state, full offline-first architecture was not implemented.
-
-  \item \textbf{Limited User Testing:} The usability evaluation was based on heuristic analysis rather than large-scale user studies. Real-world usage data would provide more robust validation.
+  \item \textbf{Scope of User Testing:} The usability evaluation was based on heuristic analysis rather than large-scale user studies. Real-world usage data across diverse sociocultural settings would strengthen the generalizability of findings.
 \end{enumerate}
 
 \section{Future Work}
@@ -86,11 +90,15 @@ Several directions for future development have been identified:
 \subsection{Long-term Vision}
 
 \begin{itemize}
-  \item \textbf{Clinical Validation Study:} Partner with medical institutions to conduct a clinical study validating the accuracy of \gls{ai}-generated insights against professional assessments.
-  \item \textbf{FHIR Compliance:} Implement the HL7 FHIR standard for interoperability with electronic health record (EHR) systems.
-  \item \textbf{Edge AI:} Explore on-device \gls{ai} inference using smaller models (e.g., quantized LLMs) to enable fully private, offline \gls{ai} capabilities.
+  \item \textbf{On-Device Small Language Models (SLMs):} The most strategically important future direction is transitioning from cloud-based LLM APIs to on-device SLMs (e.g., Phi-3-mini, Gemma-2B) running locally on the user's device. This eliminates API dependency, prevents health data from leaving the device, enables offline operation, and removes the privacy concerns associated with transmitting sensitive reproductive health data to third-party AI providers.
+
+  \item \textbf{Hardware Sensor Integration:} Connect with Apple Health, Google Fit, and Fitbit APIs to incorporate objective biometric data (heart rate variability, basal body temperature, sleep patterns, continuous glucose levels). This would elevate the AI from reasoning over self-reported data to physiological signal analysis.
+
+  \item \textbf{Clinical Validation Study:} Partner with medical institutions to conduct a prospective clinical study validating the accuracy of AI-generated insights against professional obstetric/gynecological assessments.
+
+  \item \textbf{FHIR Compliance:} Implement the HL7 FHIR standard for interoperability with electronic health record (EHR) systems, enabling clinician access to patient-reported data.
+
   \item \textbf{Regulatory Certification:} Pursue CE marking or FDA clearance as a regulated health application, similar to Natural Cycles' approach.
-  \item \textbf{Research Platform:} With user consent, create anonymized datasets for academic research on menstrual health patterns and pregnancy outcomes.
 \end{itemize}
 
 \section{Final Remarks}

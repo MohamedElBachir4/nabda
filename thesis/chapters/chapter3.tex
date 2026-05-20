@@ -1,47 +1,22 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%  Chapter 3 — Analysis & Specification
+%%  Chapter 2 — Proposed Architecture: The Nabda Engine
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\chapter{Analysis and Specification}
-\label{ch:analysis}
+\chapter{Proposed Architecture: The Nabda Engine}
+\label{ch:architecture}
 
 \section{Introduction}
 
-This chapter presents the detailed requirements analysis and system specification for the Nabda platform. We employ established software engineering methodologies including stakeholder analysis, functional and non-functional requirements elicitation, use case modeling with UML diagrams, and user interface specification. The analysis serves as the foundation for the architectural design presented in \cref{ch:design}.
+This chapter presents the complete architecture of the Nabda platform---a unified Web/Mobile testbed designed to evaluate the efficacy of LLM-driven context injection and RAG-based grounding for personalized reproductive health informatics. The architecture is driven by the four research objectives defined in the General Introduction and is grounded in the gaps identified in Chapter~1.
 
-\section{Stakeholder Analysis}
-
-The Nabda platform serves multiple stakeholder groups, each with distinct needs and expectations:
-
-\begin{table}[H]
-\centering
-\caption{Stakeholder analysis}
-\label{tab:stakeholders}
-\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3cm}X}
-\toprule
-\textbf{Stakeholder} & \textbf{Needs and Expectations} \\
-\midrule
-Primary Users (Women) & Accurate cycle tracking, pregnancy monitoring, personalized insights, intuitive interface, data privacy, multi-platform access \\
-\addlinespace
-Healthcare Providers & Reliable patient-reported data, standardized health records, appointment management integration \\
-\addlinespace
-System Administrators & System monitoring, user management, security compliance, performance metrics \\
-\addlinespace
-AI Service Providers & Clear API contracts, responsible usage, rate limiting compliance \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\section{Requirements Analysis}
+\section{System Requirements}
 
 \subsection{Functional Requirements}
 
-The functional requirements are organized by module and prioritized using the MoSCoW method (Must have, Should have, Could have, Won't have).
-
-\subsubsection{FR1: User Authentication and Profile Management}
+\subsubsection{FR1: Authentication and Profile Management}
 
 \begin{table}[H]
 \centering
-\caption{Authentication and profile management requirements}
+\caption{Authentication and profile requirements}
 \label{tab:fr-auth}
 \small
 \begin{tabularx}{\textwidth}{>{\ttfamily}lXc}
@@ -52,54 +27,32 @@ FR1.1 & Users shall register using email and password & Must \\
 FR1.2 & Users shall authenticate via Google OAuth 2.0 & Must \\
 FR1.3 & Users shall manage profile (name, cycle length, period length) & Must \\
 FR1.4 & The system shall maintain authenticated sessions with JWT & Must \\
-FR1.5 & Users shall sign out from any device & Must \\
-FR1.6 & Mobile users shall complete onboarding (name, LMP, health info) & Should \\
+FR1.5 & Mobile users shall complete onboarding (name, LMP, health info) & Should \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsubsection{FR2: Menstrual Cycle Tracking}
+\subsubsection{FR2: Health Tracking}
 
 \begin{table}[H]
 \centering
-\caption{Menstrual cycle tracking requirements}
-\label{tab:fr-cycle}
+\caption{Health tracking requirements}
+\label{tab:fr-tracking}
 \small
 \begin{tabularx}{\textwidth}{>{\ttfamily}lXc}
 \toprule
 \textbf{ID} & \textbf{Description} & \textbf{Priority} \\
 \midrule
-FR2.1 & Users shall log period start and end dates & Must \\
-FR2.2 & Users shall record daily flow intensity (spotting, light, medium, heavy) & Must \\
-FR2.3 & The system shall calculate cycle length automatically & Must \\
-FR2.4 & Users shall view cycle history and statistics & Must \\
-FR2.5 & The system shall predict the next period based on historical data & Should \\
-FR2.6 & Users shall add notes to period logs & Could \\
+FR2.1 & Users shall log period start/end dates and flow intensity & Must \\
+FR2.2 & Users shall log mood (8 types) with intensity 1--5 & Must \\
+FR2.3 & Users shall log symptoms (12+ types) with severity 1--5 & Must \\
+FR2.4 & The system shall calculate cycle statistics automatically & Must \\
+FR2.5 & The system shall predict the next period from historical data & Should \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsubsection{FR3: Mood and Symptom Logging}
-
-\begin{table}[H]
-\centering
-\caption{Mood and symptom logging requirements}
-\label{tab:fr-mood}
-\small
-\begin{tabularx}{\textwidth}{>{\ttfamily}lXc}
-\toprule
-\textbf{ID} & \textbf{Description} & \textbf{Priority} \\
-\midrule
-FR3.1 & Users shall log mood (8 types: happy, sad, anxious, irritable, energetic, tired, calm, stressed) & Must \\
-FR3.2 & Users shall rate mood intensity on a 1--5 scale & Must \\
-FR3.3 & Users shall log symptoms (12+ types with severity 1--5) & Must \\
-FR3.4 & Users shall view mood and symptom trends over time & Should \\
-FR3.5 & The system shall correlate mood/symptoms with cycle phases & Could \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\subsubsection{FR4: Pregnancy Tracking}
+\subsubsection{FR3: Pregnancy Tracking}
 
 \begin{table}[H]
 \centering
@@ -110,19 +63,17 @@ FR3.5 & The system shall correlate mood/symptoms with cycle phases & Could \\
 \toprule
 \textbf{ID} & \textbf{Description} & \textbf{Priority} \\
 \midrule
-FR4.1 & Users shall initiate pregnancy mode with due date & Must \\
-FR4.2 & The system shall display week-by-week fetal development & Must \\
-FR4.3 & The system shall show size comparisons and milestones & Must \\
-FR4.4 & Users shall track contractions (start, end, intensity 1--10) & Must \\
-FR4.5 & Users shall count fetal kicks with time-to-10 measurement & Must \\
-FR4.6 & Users shall record weight progression by week & Should \\
-FR4.7 & Users shall manage appointments (date, type, doctor, location) & Should \\
-FR4.8 & The system shall display trimester-specific insights & Should \\
+FR3.1 & Users shall initiate pregnancy mode with due date or LMP & Must \\
+FR3.2 & The system shall display week-by-week fetal development & Must \\
+FR3.3 & Users shall track contractions (start, end, intensity 1--10) & Must \\
+FR3.4 & Users shall count fetal kicks with time-to-10 measurement & Must \\
+FR3.5 & Users shall record weight progression by week & Should \\
+FR3.6 & Users shall manage appointments with doctor and location & Should \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsubsection{FR5: AI-Powered Features}
+\subsubsection{FR4: AI-Powered Features}
 
 \begin{table}[H]
 \centering
@@ -133,34 +84,12 @@ FR4.8 & The system shall display trimester-specific insights & Should \\
 \toprule
 \textbf{ID} & \textbf{Description} & \textbf{Priority} \\
 \midrule
-FR5.1 & Users shall converse with an AI health assistant via natural language & Must \\
-FR5.2 & The AI shall receive user health context for personalization & Must \\
-FR5.3 & Chat responses shall stream in real-time & Must \\
-FR5.4 & The system shall generate pattern-based insights & Should \\
-FR5.5 & The system shall provide predictive cycle forecasting & Should \\
-FR5.6 & The system shall offer pregnancy-specific AI guidance & Should \\
-FR5.7 & The system shall provide fallback insights when AI is unavailable & Must \\
-FR5.8 & Conversation history shall persist across sessions & Should \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\subsubsection{FR6: Analytics and Visualization}
-
-\begin{table}[H]
-\centering
-\caption{Analytics and visualization requirements}
-\label{tab:fr-analytics}
-\small
-\begin{tabularx}{\textwidth}{>{\ttfamily}lXc}
-\toprule
-\textbf{ID} & \textbf{Description} & \textbf{Priority} \\
-\midrule
-FR6.1 & Users shall view cycle length trends in chart form & Must \\
-FR6.2 & Users shall view mood distribution charts & Should \\
-FR6.3 & Users shall view symptom frequency analysis & Should \\
-FR6.4 & Users shall view a health calendar combining all data & Must \\
-FR6.5 & Analytics shall support 30-day and 90-day views & Could \\
+FR4.1 & Users shall converse with an AI health assistant via natural language & Must \\
+FR4.2 & The AI shall receive user health context per query (context injection) & Must \\
+FR4.3 & Chat responses shall stream in real-time & Must \\
+FR4.4 & The RAG pipeline shall retrieve relevant medical guidelines per query & Must \\
+FR4.5 & The system shall provide fallback insights when AI is unavailable & Must \\
+FR4.6 & The system shall generate proactive pattern-based insights & Should \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -179,153 +108,140 @@ FR6.5 & Analytics shall support 30-day and 90-day views & Could \\
 NFR1 & Page load time shall not exceed 3 seconds on broadband & Must \\
 NFR2 & AI chat responses shall begin streaming within 2 seconds & Must \\
 NFR3 & All data shall be encrypted in transit using TLS 1.3 & Must \\
-NFR4 & Row-Level Security shall enforce strict data isolation & Must \\
-NFR5 & The UI shall be responsive (320px to 2560px) & Must \\
-NFR6 & The system shall support concurrent users without degradation & Should \\
-NFR7 & The application shall be accessible (WCAG 2.1 Level AA) & Should \\
-NFR8 & The system shall maintain 99.9\% uptime & Should \\
-NFR9 & The codebase shall use TypeScript for type safety & Must \\
+NFR4 & Row-Level Security shall enforce strict per-user data isolation & Must \\
+NFR5 & The UI shall be responsive across all device sizes & Must \\
+NFR6 & The system shall maintain 99.9\% uptime & Should \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\section{Use Case Modeling}
+\section{Technology Stack}
 
-\subsection{Actor Identification}
+\begin{table}[H]
+\centering
+\caption{Technology stack and justification}
+\label{tab:techstack}
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{2.5cm}p{3.2cm}X}
+\toprule
+\textbf{Layer} & \textbf{Technology} & \textbf{Justification} \\
+\midrule
+Web Framework & Next.js 16.1.6 & Server Components, Server Actions, App Router, native streaming \\
+UI Library & React 19.2.3 & Concurrent rendering, Suspense, Server Components \\
+Styling & Tailwind CSS 4 & Utility-first, zero runtime CSS, responsive design \\
+Components & shadcn/ui + Radix UI & Accessible, WAI-ARIA compliant primitives \\
+Mobile & React Native + Expo & Cross-platform native apps, managed workflow, OTA updates \\
+State (Mobile) & Redux & Predictable state management, DevTools integration \\
+Database & Supabase (PostgreSQL) & Open-source BaaS, RLS, real-time subscriptions, built-in auth \\
+Authentication & Supabase Auth & JWT sessions, OAuth providers, MFA support \\
+AI Model & GPT-4o-mini & Cost-effective, 128K context window, strong reasoning \\
+AI SDK & Vercel AI SDK 6.0 & Unified provider interface, React hooks, streaming utilities \\
+Vector Store & pgvector (Supabase) & In-database embedding search for RAG pipeline \\
+Language & TypeScript 5 & Static typing, compile-time error detection \\
+Deployment & Vercel & Serverless functions, edge network, automatic HTTPS, CI/CD \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-The system interacts with the following actors:
+\section{Overall System Architecture}
+
+Nabda follows a client-server architecture with a Backend-as-a-Service (BaaS) pattern. The architecture consists of three layers:
+
+\begin{enumerate}
+  \item \textbf{Presentation Layer:} Next.js web application and React Native mobile app.
+  \item \textbf{Application Layer:} Next.js Server Actions handling business logic, context assembly, and AI orchestration.
+  \item \textbf{Data Layer:} Supabase PostgreSQL with 15 tables, RLS policies, and pgvector for semantic search.
+\end{enumerate}
+
+\section{AI Context Injection Architecture}
+
+\subsection{Design Philosophy}
+
+The core research contribution is the \textbf{context injection pattern}: user health data is assembled into a structured context payload and prepended to every LLM conversation before each API call. This enables personalized, data-aware responses without fine-tuning the model, directly addressing RQ1 (longitudinal context vs.\ zero-shot) and RQ2 (RAG vs.\ general LLM knowledge).
+
+\subsection{Context Building Strategy}
+
+The Context Builder aggregates the following user data:
+
+\begin{enumerate}
+  \item \textbf{Profile Data:} Name, average cycle length, average period length
+  \item \textbf{Recent Cycles:} Last 6 cycles with start dates, lengths, and end dates
+  \item \textbf{Mood History:} Last 30 mood entries with types, intensities, and dates
+  \item \textbf{Symptom History:} Last 30 symptom entries with types, severities, and dates
+  \item \textbf{Pregnancy Status:} Active pregnancy details (due date, current week, trimester)
+  \item \textbf{Period Logs:} Recent flow intensity records
+\end{enumerate}
+
+This context is formatted as a structured system-level instruction injected at the start of every conversation.
+
+\subsection{Streaming Architecture}
+
+The chat system uses HTTP streaming via the \texttt{ReadableStream} API. The Vercel AI SDK manages streaming, token buffering, and React state updates, ensuring responses begin appearing within 2 seconds (NFR2).
+
+\subsection{Fallback Strategy}
+
+When the AI service is unavailable, a pattern-based fallback activates:
+
+\begin{enumerate}
+  \item \textbf{Cycle Predictions:} Calculate next period date using the user's average cycle length.
+  \item \textbf{Symptom Suggestions:} Provide evidence-based management tips for logged symptoms.
+  \item \textbf{Mood Support:} Offer supportive messages based on logged mood patterns.
+  \item \textbf{Pregnancy Information:} Display pre-loaded fetal milestone data for the current week.
+  \item \textbf{General Guidance:} Return curated health messages from a local content library.
+\end{enumerate}
+
+\section{RAG Pipeline}
+
+The RAG pipeline grounds AI responses in verified medical literature, directly addressing RQ2.
+
+\subsection{Indexing Stage}
+
+\begin{enumerate}
+  \item Peer-reviewed maternal health guidelines (WHO standards, ACOG protocols) are chunked into passages of $\sim$512 tokens.
+  \item Each passage is embedded using OpenAI's \texttt{text-embedding-3-small} model.
+  \item Embeddings are stored in the Supabase \texttt{pgvector} extension alongside the original text and source metadata.
+\end{enumerate}
+
+\subsection{Retrieval Stage}
+
+At query time, the user's question is embedded using the same model. A cosine similarity search over the vector store retrieves the top-$k$ ($k=3$) most relevant passages.
+
+\subsection{Augmentation Stage}
+
+Retrieved passages are prepended to the context payload as a ``Medical Reference'' section. The LLM is instructed to prioritize retrieved evidence over parametric knowledge when answering clinical questions. This two-stage enrichment (user context + medical literature) constitutes the full prompt.
+
+\section{Dual-Platform Strategy}
+
+\begin{table}[H]
+\centering
+\caption{Platform comparison: Web vs.\ Mobile}
+\label{tab:platform}
+\begin{tabularx}{\textwidth}{>{\bfseries}lXX}
+\toprule
+\textbf{Aspect} & \textbf{Web (Next.js)} & \textbf{Mobile (React Native)} \\
+\midrule
+Rendering & Server Components + CSR & Native rendering \\
+State Mgmt & React hooks + Supabase & Redux store \\
+Navigation & File-based App Router & React Navigation stack \\
+AI Features & Full streaming chat + RAG + insights & Offline AI insights + fallback \\
+Auth & Supabase SSR cookies & Supabase async storage \\
+Styling & Tailwind CSS & StyleSheet API + theme \\
+Data Sync & Real-time via Supabase & On-demand API calls \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Both platforms share the same Supabase backend, ensuring data consistency across devices.
+
+\section{Deployment Architecture}
 
 \begin{itemize}
-  \item \textbf{User (Primary Actor):} A woman using the platform for health tracking.
-  \item \textbf{AI Service (Secondary Actor):} The OpenAI API providing intelligent responses.
-  \item \textbf{Authentication Service (Secondary Actor):} Supabase Auth handling identity management.
-  \item \textbf{Database (Secondary Actor):} Supabase PostgreSQL storing all application data.
+  \item \textbf{Web App:} Serverless Next.js deployment with edge middleware for session validation.
+  \item \textbf{API Routes:} Serverless functions handling AI context injection, RAG retrieval, and streaming.
+  \item \textbf{Database:} Supabase managed PostgreSQL with PgBouncer connection pooling and automatic backups.
+  \item \textbf{CI/CD:} Automatic preview deployments per pull request; production promotion on merge to main.
 \end{itemize}
-
-\subsection{Use Case Diagram}
-
-\subsection{Detailed Use Cases}
-
-\subsubsection{Use Case: Track Period}
-
-\begin{table}[H]
-\centering
-\caption{Detailed use case: Track Period}
-\label{tab:uc-period}
-\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.5cm}X}
-\toprule
-Use Case ID & UC-03 \\
-\midrule
-Name & Track Period \\
-Actor & User \\
-Precondition & User is authenticated \\
-\midrule
-Main Flow &
-\begin{enumerate}
-  \item User navigates to the tracking page
-  \item User selects the ``Period'' tab
-  \item User selects a date for logging
-  \item User chooses flow intensity (spotting/light/medium/heavy)
-  \item User optionally adds notes
-  \item User submits the log entry
-  \item System validates and stores the entry
-  \item System updates the cycle calculations
-  \item System displays a success confirmation
-\end{enumerate} \\
-\midrule
-Alternative Flow &
-\begin{itemize}
-  \item[3a.] If a log exists for the selected date, the system pre-fills the form for editing
-  \item[7a.] If validation fails, display error message
-\end{itemize} \\
-\midrule
-Postcondition & Period log is stored; cycle statistics are updated \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\subsubsection{Use Case: Chat with AI}
-
-\begin{table}[H]
-\centering
-\caption{Detailed use case: Chat with AI}
-\label{tab:uc-chat}
-\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.5cm}X}
-\toprule
-Use Case ID & UC-06 \\
-\midrule
-Name & Chat with AI \\
-Actor & User, AI Service \\
-Precondition & User is authenticated \\
-\midrule
-Main Flow &
-\begin{enumerate}
-  \item User navigates to the chat page
-  \item System loads conversation history (last 20 messages)
-  \item User types a health question and sends it
-  \item System stores the user message in the database
-  \item System constructs a context payload with user health data (recent cycles, moods, symptoms, pregnancy status)
-  \item System sends the context and message to OpenAI API
-  \item AI generates a streaming response
-  \item System streams the response to the user in real-time
-  \item System stores the complete AI response in the database
-\end{enumerate} \\
-\midrule
-Alternative Flow &
-\begin{itemize}
-  \item[6a.] If the AI service is unavailable, the system generates a fallback response using pattern-based logic
-  \item[7a.] If streaming fails mid-response, display partial response with error notice
-\end{itemize} \\
-\midrule
-Postcondition & Conversation is persisted; user receives personalized health response \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\subsubsection{Use Case: Track Pregnancy}
-
-\begin{table}[H]
-\centering
-\caption{Detailed use case: Track Pregnancy}
-\label{tab:uc-pregnancy}
-\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.5cm}X}
-\toprule
-Use Case ID & UC-05 \\
-\midrule
-Name & Track Pregnancy \\
-Actor & User \\
-Precondition & User is authenticated; pregnancy mode is active \\
-\midrule
-Main Flow &
-\begin{enumerate}
-  \item User navigates to the pregnancy dashboard
-  \item System calculates current week and trimester from due date
-  \item System displays fetal development info (size, weight, milestones)
-  \item User accesses sub-features:
-  \begin{itemize}
-    \item \textbf{Contractions:} Start/stop timer, record intensity (1--10)
-    \item \textbf{Kick Counter:} Count kicks, measure time-to-10
-    \item \textbf{Weight:} Log current weight by week
-    \item \textbf{Appointments:} Schedule with doctor, type, location
-  \end{itemize}
-  \item System stores all entries with pregnancy reference
-\end{enumerate} \\
-\midrule
-Postcondition & Pregnancy data is recorded and associated with the active pregnancy \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\section{Activity Diagrams}
-
-\subsection{AI Chat Interaction Flow}
-
-\section{Sequence Diagrams}
-
-\subsection{AI Chat Sequence}
-
-\section{Class Diagram (Conceptual Data Model)}
 
 \section{Conclusion}
 
-This chapter has established the comprehensive requirements specification for the Nabda platform through stakeholder analysis, functional and non-functional requirements with MoSCoW prioritization, UML use case modeling, activity and sequence diagrams, and a conceptual data model. A total of 30 functional requirements across 6 modules and 9 non-functional requirements have been identified. The next chapter translates these specifications into a detailed system design and architecture.
+This chapter has presented the full Nabda Engine architecture: a three-layer system combining context injection, a RAG pipeline, and database-level security. The technology stack is justified against objectives O1--O4. The following chapter details the secure data modeling layer that underpins both the context aggregation engine and the RLS-based privacy model evaluated in RQ3.
