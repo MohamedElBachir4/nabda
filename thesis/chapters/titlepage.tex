@@ -4,62 +4,57 @@
 \begin{titlepage}
 \begin{center}
 
-\vspace*{0.5cm}
+%% ── Header: logo + institution ──────────────────────────────────
+\includegraphics[height=2.4cm]{figures/univ-logo.png}
 
-% University logo
-\includegraphics[height=3cm]{figures/univ-logo.png}
+\vspace{0.35cm}
+{\large \textsc{\universityname}}\\[0.15cm]
+{\normalsize \textsc{\facultyname}}\\[0.1cm]
+{\normalsize \textsc{\departmentname}}
 
-\vspace{0.8cm}
+\vspace{0.3cm}
+\noindent\rule{\textwidth}{1.2pt}
+\vspace{0.15cm}
 
-{\Large \textsc{\universityname}}\\[0.3cm]
-{\large \textsc{\facultyname}}\\[0.2cm]
-{\large \textsc{\departmentname}}\\[0.2cm]
+{\small \textbf{Thesis submitted in partial fulfillment of the requirements for the degree of}}\\[0.2cm]
+{\large \textbf{Master 2 in Computer Science}}\\[0.05cm]
+{\normalsize \textit{Specialization: Computer Science Fundamentals}}
+
+\vspace{0.15cm}
+\noindent\rule{\textwidth}{0.5pt}
+\vspace{0.3cm}
+
+%% ── Thesis title ─────────────────────────────────────────────────
+{\Large \bfseries\thesistitle}
+
+\vspace{0.3cm}
+\noindent\rule{\textwidth}{1.2pt}
+\vspace{0.4cm}
+
+%% ── Author / Supervisor ──────────────────────────────────────────
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l}
+\textbf{Presented by:} & \textbf{Supervised by:} \\[0.2cm]
+\large\authorname & \large\supervisorname \\
+\end{tabular*}
 
 \vspace{0.5cm}
-\noindent\rule{0.8\textwidth}{0.4pt}
-\vspace{0.5cm}
 
-{\large \textbf{Thesis submitted in partial fulfillment of the requirements\\
-for the degree of}}\\[0.3cm]
-{\Large \textbf{Master 2 in Computer Science}}\\[0.15cm]
-{\large \textit{Specialization: Computer Science Fundamentals}}
-
-\vspace{0.8cm}
-\noindent\rule{0.8\textwidth}{0.4pt}
-\vspace{0.5cm}
-
-% Title
-{\LARGE \textbf{\thesistitle}}
-
-\vspace{0.5cm}
-\noindent\rule{0.8\textwidth}{0.4pt}
-
-\vspace{1cm}
-
-% Author and supervisor table
-\begin{tabular}{p{0.45\textwidth}p{0.45\textwidth}}
-\textbf{Presented by:} & \textbf{Supervised by:} \\
-\authorname & \supervisorname \\
-\end{tabular}
-
-\vspace{1cm}
-
-% Jury table
-\textbf{Board of Examiners:}\\[0.3cm]
-\begin{tabular}{lll}
+%% ── Jury ─────────────────────────────────────────────────────────
+\textbf{Board of Examiners:}\\[0.25cm]
+\begin{tabular}{llll}
 \toprule
-\textbf{Name} & \textbf{Role} & \textbf{Affiliation} \\
+\textbf{Name} & \textbf{Grade} & \textbf{Role} & \textbf{Institution} \\
 \midrule
-{[Jury President Name]} & President & \universityname \\
-\supervisorname & Supervisor & \universityname \\
-{[Examiner 1 Name]} & Examiner & \universityname \\
-{[Examiner 2 Name]} & Examiner & \universityname \\
+{[President Name]} & MCB & President & \universityname \\
+\supervisorname & MCB & Supervisor & \universityname \\
+{[Examiner 1 Name]} & MCB & Examiner & \universityname \\
 \bottomrule
 \end{tabular}
 
 \vfill
 
-{\large Academic Year \academicyear}
+\noindent\rule{\textwidth}{0.5pt}\\[0.2cm]
+{\normalsize Academic Year \academicyear}
 
 \end{center}
 \end{titlepage}
