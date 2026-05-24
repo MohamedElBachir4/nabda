@@ -11,4 +11,4 @@ from .logging import logger, setup_logging
 __version__ = "0.1.0"
 __author__ = "Thesis Author"
 
-__all__ = ["Settings", "get_settings", "logger", "setup_logging", "__version__"]
+__all__ = ["Settings", "__version__", "get_settings", "logger", "setup_logging"]

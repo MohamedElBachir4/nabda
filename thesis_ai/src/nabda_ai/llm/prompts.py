@@ -1,36 +1,37 @@
-"""
-Prompt Templates
+"""Prompt Templates.
+
 Templates for context injection and health-related queries.
 """
 
-from typing import Dict, List
+from __future__ import annotations
+
+from typing import Any
 
 
 class PromptTemplate:
     """Base class for prompt templates."""
-    
-    def format(self, **kwargs) -> str:
+
+    def format(self, *args: Any, **kwargs: Any) -> str:
         """Format the template with provided variables."""
         raise NotImplementedError
 
 
 class HealthPromptTemplate(PromptTemplate):
     """Prompt template for health informatics queries."""
-    
+
     def format(
         self,
         question: str,
-        user_context: Dict,
-        retrieved_docs: List[Dict],
+        user_context: dict,
+        retrieved_docs: list[dict],
     ) -> str:
-        """
-        Format a health query with context and retrieved documents.
-        
+        """Format a health query with context and retrieved documents.
+
         Args:
             question: User's question
             user_context: User profile and health data
             retrieved_docs: Retrieved medical documents
-            
+
         Returns:
             Formatted prompt string
         """
@@ -38,7 +39,7 @@ class HealthPromptTemplate(PromptTemplate):
             "You are a helpful AI assistant for women's health and pregnancy tracking.",
             "Provide accurate, empathetic, and medically-informed responses.",
         ]
-        
+
         # Add user context
         if user_context:
             prompt_parts.append("\nUser Context:")
@@ -48,23 +49,23 @@ class HealthPromptTemplate(PromptTemplate):
                 prompt_parts.append(f"- Expected due date: {user_context['edd']}")
             if user_context.get("symptoms"):
                 prompt_parts.append(f"- Current symptoms: {', '.join(user_context['symptoms'])}")
-        
+
         # Add retrieved documents
         if retrieved_docs:
             prompt_parts.append("\nRelevant Medical Information:")
             for i, doc in enumerate(retrieved_docs, 1):
                 prompt_parts.append(f"{i}. {doc['content'][:300]}...")
-        
+
         # Add user question
         prompt_parts.append(f"\nUser Question: {question}")
         prompt_parts.append("\nPlease provide a helpful response based on the context above.")
-        
+
         return "\n".join(prompt_parts)
 
 
 class ZeroShotTemplate(PromptTemplate):
     """Template for zero-shot prompting without context."""
-    
+
     def format(self, question: str) -> str:
         """Format a zero-shot prompt."""
         return f"""You are a helpful AI assistant for women's health and pregnancy tracking.

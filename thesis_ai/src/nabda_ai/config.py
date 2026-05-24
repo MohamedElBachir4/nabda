@@ -40,7 +40,8 @@ class DatabaseSettings(BaseSettings):
     supabase_url: str = Field(default="", validation_alias="SUPABASE_URL")
     supabase_key: SecretStr = Field(default=SecretStr(""), validation_alias="SUPABASE_KEY")
     supabase_service_role_key: SecretStr | None = Field(
-        default=None, validation_alias="SUPABASE_SERVICE_ROLE_KEY"
+        default=None,
+        validation_alias="SUPABASE_SERVICE_ROLE_KEY",
     )
 
 

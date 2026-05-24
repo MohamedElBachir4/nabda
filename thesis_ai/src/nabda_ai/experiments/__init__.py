@@ -1,5 +1,4 @@
-"""
-Research Experiments
+"""Research Experiments
 Implementation of experiments for thesis research questions (RQ1, RQ2, RQ3).
 """
 

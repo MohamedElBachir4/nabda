@@ -1,76 +1,71 @@
-"""
-Research Question 2: RAG vs Zero-Shot Comparison
+"""Research Question 2: RAG vs Zero-Shot Comparison
 Compares RAG framework performance against zero-shot prompting.
 """
 
-from typing import Dict, List
-import pandas as pd
-from ..rag.pipeline import RAGPipeline
-from ..llm.prompts import ZeroShotTemplate
-from ..evaluation.metrics import calculate_auc, calculate_consensus
+from nabda_ai.evaluation.metrics import calculate_auc, calculate_consensus
+from nabda_ai.llm.prompts import ZeroShotTemplate
+from nabda_ai.rag.pipeline import RAGPipeline
 
 
 def experiment_rq2(
-    queries: List[str],
-    user_contexts: List[Dict],
-    ground_truth_labels: List[int],
-    expert_responses: List[str],
-) -> Dict:
-    """
-    Experiment for RQ2: RAG vs zero-shot comparison.
-    
+    queries: list[str],
+    user_contexts: list[dict],
+    ground_truth_labels: list[int],
+    expert_responses: list[str],
+) -> dict:
+    """Experiment for RQ2: RAG vs zero-shot comparison.
+
     Args:
         queries: List of user queries
         user_contexts: List of user contexts
         ground_truth_labels: Binary labels for classification (0/1)
         expert_responses: Expert-provided responses
-        
+
     Returns:
         Dictionary with comparison results
     """
-    results = {
-        "rag_responses": [],
-        "zero_shot_responses": [],
-        "rag_predictions": [],
-        "zero_shot_predictions": [],
-    }
-    
+    rag_responses: list[str] = []
+    zero_shot_responses: list[str] = []
+    rag_predictions: list[int] = []
+    zero_shot_predictions: list[int] = []
+
     # Initialize models
     rag_pipeline = RAGPipeline()
     zero_shot_template = ZeroShotTemplate()
-    
+
     # RAG responses
-    for query, context in zip(queries, user_contexts):
-        response = rag_pipeline.query(
+    for query, context in zip(queries, user_contexts, strict=False):
+        rag_result = rag_pipeline.query(
             user_id=context.get("user_id", "test"),
             question=query,
             use_context=True,
         )
-        results["rag_responses"].append(response["response"])
-        # Simulate prediction (in real implementation, use classifier)
-        results["rag_predictions"].append(1 if "yes" in response["response"].lower() else 0)
-    
+        rag_text = str(rag_result["response"])
+        rag_responses.append(rag_text)
+        rag_predictions.append(1 if "yes" in rag_text.lower() else 0)
+
     # Zero-shot responses
     for query in queries:
         prompt = zero_shot_template.format(question=query)
-        response = rag_pipeline.llm.generate(question=prompt, context="")
-        results["zero_shot_responses"].append(response)
-        results["zero_shot_predictions"].append(1 if "yes" in response.lower() else 0)
-    
+        zs_text = rag_pipeline.llm.generate(question=prompt, context="")
+        zero_shot_responses.append(zs_text)
+        zero_shot_predictions.append(1 if "yes" in zs_text.lower() else 0)
+
     # Calculate metrics
-    rag_auc = calculate_auc(results["rag_predictions"], ground_truth_labels)
-    zero_shot_auc = calculate_auc(results["zero_shot_predictions"], ground_truth_labels)
-    
-    rag_consensus, _ = calculate_consensus(results["rag_responses"], expert_responses)
-    zero_shot_consensus, _ = calculate_consensus(results["zero_shot_responses"], expert_responses)
-    
+    rag_auc = calculate_auc(rag_predictions, ground_truth_labels)
+    zero_shot_auc = calculate_auc(zero_shot_predictions, ground_truth_labels)
+
+    rag_consensus, _ = calculate_consensus(rag_responses, expert_responses)
+    zero_shot_consensus, _ = calculate_consensus(zero_shot_responses, expert_responses)
+
     return {
         "rag_auc": rag_auc,
         "zero_shot_auc": zero_shot_auc,
         "rag_consensus": rag_consensus,
         "zero_shot_consensus": zero_shot_consensus,
         "auc_improvement": ((rag_auc - zero_shot_auc) / zero_shot_auc) * 100,
-        "consensus_improvement": ((rag_consensus - zero_shot_consensus) / zero_shot_consensus) * 100,
+        "consensus_improvement": ((rag_consensus - zero_shot_consensus) / zero_shot_consensus)
+        * 100,
     }
 
 
@@ -89,6 +84,6 @@ if __name__ == "__main__":
         "Mild cramping is usually normal, but contact your doctor if it's severe...",
         "Exercise is generally safe and recommended during pregnancy...",
     ]
-    
+
     results = experiment_rq2(queries, contexts, labels, expert_responses)
     print("RQ2 Results:", results)
