@@ -1,0 +1,42 @@
+# Configuration for Thesis AI Project
+
+# Model Configuration
+models:
+  embedding:
+    model_name: "all-MiniLM-L6-v2"
+    embedding_dim: 384
+    batch_size: 32
+  
+  llm:
+    provider: "openai"  # openai, anthropic
+    model: "gpt-4"
+    temperature: 0.7
+    max_tokens: 1024
+
+# RAG Configuration
+rag:
+  top_k: 5
+  similarity_threshold: 0.7
+  use_context: true
+
+# Database Configuration
+database:
+  supabase_url: ${SUPABASE_URL}
+  supabase_key: ${SUPABASE_KEY}
+
+# Evaluation Configuration
+evaluation:
+  consensus_threshold: 0.7
+  auc_target: 0.94
+  consensus_target: 0.57
+
+# Experiment Configuration
+experiments:
+  rq1:
+    sample_size: 100
+    iterations: 5
+  rq2:
+    sample_size: 100
+    iterations: 5
+  rq3:
+    user_sample_size: 50

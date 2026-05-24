@@ -1,0 +1,58 @@
+site_name: Nabda AI Documentation
+site_description: LLM-Driven Context Injection & RAG for Reproductive Health Informatics
+site_author: Thesis Author
+repo_url: https://github.com/oussama-mehiri/beat
+repo_name: oussama-mehiri/beat
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: pink
+      accent: deep purple
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: pink
+      accent: deep purple
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            docstring_style: google
+            show_source: true
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - footnotes
+
+nav:
+  - Home: index.md
+  - Getting Started: getting-started.md
+  - Architecture: architecture.md
+  - Experiments:
+      - RQ1 Context Injection: experiments/rq1.md
+      - RQ2 RAG vs Zero-Shot: experiments/rq2.md
+      - RQ3 RLS Security: experiments/rq3.md
+  - API Reference: api.md
