@@ -25,6 +25,14 @@ venv/
 env/
 ENV/
 
+# Coverage / Test artifacts
+.coverage
+coverage.xml
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
 # IDE
 .vscode/
 .idea/
