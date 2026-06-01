@@ -23,6 +23,8 @@ The testing approach follows a multi-layered strategy encompassing:
 
 \section{Functional Test Cases}
 
+Functional testing validates that each feature of the Nabda platform operates according to the requirements specified in Chapter~2. This section presents test cases organized by module, covering authentication, period tracking, mood and symptom logging, pregnancy features, and AI capabilities. Each test case includes the expected behavior and the actual result, with all 42 tests passing successfully.
+
 \subsection{Authentication Module}
 
 \begin{table}[H]
@@ -135,7 +137,11 @@ TC-35 & Quick suggestions display & Context-aware suggestions shown & Pass \\
 
 \section{Security Testing}
 
+Security testing focuses on validating the Row-Level Security (RLS) policies that prevent data leakage between users during AI context injection. This section presents the security test cases that attempt various cross-user data access scenarios, demonstrating that the database-level security model effectively isolates user data regardless of application-level implementation.
+
 \subsection{Row-Level Security Validation}
+
+The Row-Level Security validation tests systematically attempt to bypass data isolation mechanisms through various attack vectors. These test cases include querying another user's data, attempting to insert/update/delete records with forged user IDs, accessing APIs without authentication, and verifying that service role keys are not exposed to client-side code. All tests are designed to verify that database-level RLS policies enforce the `auth.uid() = user_id` constraint regardless of application-level implementation, ensuring that cross-user data access is impossible even if the application layer is compromised.
 
 \begin{table}[H]
 \centering
@@ -162,6 +168,8 @@ SEC-07 & Service role key not exposed to client & Key only in server environment
 The \gls{rls} policies were validated by attempting cross-user data access with different authentication tokens. In all cases, the database correctly enforced the \texttt{auth.uid() = user\_id} constraint, returning empty result sets for unauthorized queries rather than error messages---preventing information leakage about data existence.
 
 \section{Usability Evaluation}
+
+Usability evaluation assesses the user experience quality of the Nabda platform using established heuristics and task completion metrics. This section presents a heuristic evaluation based on Nielsen's 10 Usability Heuristics, along with task completion analysis measuring the efficiency of key user workflows. The results indicate a strong user experience with room for minor improvements.
 
 \subsection{Heuristic Evaluation}
 
@@ -225,6 +233,8 @@ View analytics dashboard & 1 & $<$ 5s & 100\% \\
 \end{table}
 
 \section{Performance Evaluation}
+
+Performance evaluation measures the Nabda platform against the non-functional requirements defined in Chapter~2, focusing on response times, scalability considerations, and bundle size analysis. This section presents benchmark results for critical operations, discusses the architecture's scalability characteristics, and analyzes the JavaScript bundle sizes to ensure efficient loading. The evaluation targets include page load times under 3 seconds, AI response initiation under 2 seconds, and sub-second response times for data entry operations. Results demonstrate that the platform meets all performance targets with comfortable margins, indicating a responsive and efficient user experience.
 
 \subsection{Response Time Analysis}
 

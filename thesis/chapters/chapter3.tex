@@ -10,9 +10,13 @@ This chapter presents the complete architecture of the Nabda platform---a unifie
 
 \section{System Requirements}
 
+This section defines the functional and non-functional requirements that guide the Nabda platform development. Functional requirements specify what the system must do to meet user needs, while non-functional requirements establish quality attributes such as performance, security, and usability. These requirements are derived from the research objectives and the identified gaps in existing women's health applications.
+
 \subsection{Functional Requirements}
 
 \subsubsection{FR1: Authentication and Profile Management}
+
+Authentication and profile management are foundational to the Nabda platform, ensuring secure access to user health data and enabling personalized experiences. This requirement set covers user registration via email/password and Google OAuth 2.0, profile management for cycle parameters, and session maintenance using JWT tokens. Mobile users must complete an onboarding flow capturing essential health information including last menstrual period (LMP) and personal health details. These requirements ensure that only authorized users can access their data while providing a seamless entry experience across web and mobile platforms.
 
 \begin{table}[H]
 \centering
@@ -34,6 +38,8 @@ FR1.5 & Mobile users shall complete onboarding (name, LMP, health info) & Should
 
 \subsubsection{FR2: Health Tracking}
 
+Health tracking forms the core data collection mechanism of the Nabda platform, enabling users to log menstrual cycles, mood patterns, and physical symptoms over time. This requirement set includes period logging with start/end dates and flow intensity, mood tracking across 8 distinct types with intensity levels, and symptom logging for 12+ symptom types with severity assessment. The system must automatically calculate cycle statistics from historical data and predict the next period date. These longitudinal data entries serve as the foundation for AI context injection and pattern-based insights.
+
 \begin{table}[H]
 \centering
 \caption{Health tracking requirements}
@@ -53,6 +59,8 @@ FR2.5 & The system shall predict the next period from historical data & Should \
 \end{table}
 
 \subsubsection{FR3: Pregnancy Tracking}
+
+Pregnancy tracking provides expectant mothers with comprehensive monitoring tools throughout gestation. This requirement set includes pregnancy mode initiation via due date or last menstrual period (LMP), week-by-week fetal development display, contraction timing with intensity tracking, fetal kick counting with time-to-10 measurement, weight progression logging, and appointment management. These features enable users to monitor pregnancy progression, prepare for labor through contraction tracking, and maintain medical appointment records. The fetal development data provides educational context aligned with the current gestational week.
 
 \begin{table}[H]
 \centering
@@ -75,6 +83,8 @@ FR3.6 & Users shall manage appointments with doctor and location & Should \\
 
 \subsubsection{FR4: AI-Powered Features}
 
+AI-powered features distinguish the Nabda platform from traditional health tracking applications by providing intelligent, personalized health guidance. This requirement set includes natural language conversation with an AI health assistant, context injection that aggregates user health data per query, real-time streaming responses, RAG-based retrieval of relevant medical guidelines, fallback responses when AI services are unavailable, and proactive pattern-based insights. These features enable users to receive personalized health advice grounded in their own longitudinal data while maintaining clinical safety through RAG-grounded responses.
+
 \begin{table}[H]
 \centering
 \caption{AI feature requirements}
@@ -96,6 +106,8 @@ FR4.6 & The system shall generate proactive pattern-based insights & Should \\
 
 \subsection{Non-Functional Requirements}
 
+Non-functional requirements establish quality attributes that the Nabda platform must achieve to ensure production readiness and user satisfaction. These requirements cover performance metrics (page load time, AI response latency), security standards (TLS encryption, Row-Level Security), usability (responsive design), and reliability (uptime targets). Meeting these requirements ensures that the platform delivers a performant, secure, and reliable user experience across all supported devices and network conditions.
+
 \begin{table}[H]
 \centering
 \caption{Non-functional requirements}
@@ -116,6 +128,8 @@ NFR6 & The system shall maintain 99.9\% uptime & Should \\
 \end{table}
 
 \section{Technology Stack}
+
+The technology stack selection balances modern development practices with the specific needs of a health-focused application requiring real-time AI integration, robust security, and cross-platform accessibility. This section presents the chosen technologies and their justification against the system requirements.
 
 \begin{table}[H]
 \centering
@@ -153,7 +167,78 @@ Nabda follows a client-server architecture with a Backend-as-a-Service (BaaS) pa
   \item \textbf{Data Layer:} Supabase PostgreSQL with 15 tables, RLS policies, and pgvector for semantic search.
 \end{enumerate}
 
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  >=stealth,
+  layerbox/.style={
+    rectangle,
+    draw=#1!60!black,
+    fill=#1!8,
+    very thick,
+    rounded corners=8pt,
+    minimum width=13cm,
+    minimum height=2.6cm,
+    drop shadow
+  },
+  layertitle/.style={
+    font=\bfseries\large,
+    text=#1!50!black,
+    anchor=north west
+  },
+  component/.style={
+    rectangle,
+    draw=#1!70!black,
+    fill=white,
+    thick,
+    rounded corners=4pt,
+    minimum width=2.8cm,
+    minimum height=1.2cm,
+    align=center,
+    font=\small\bfseries,
+    text=black
+  },
+  flow/.style={
+    ->,
+    line width=1.2pt,
+    draw=gray!60!black
+  }
+]
+  % ===== PRESENTATION LAYER =====
+  \node[layerbox=blue] (pres) at (0,0) {};
+  \node[layertitle=blue] at (pres.north west) [xshift=10pt, yshift=-8pt] {Presentation Layer};
+  \node[component=blue] (web) at ([xshift=-3cm, yshift=-0.3cm]pres.center) {Next.js\\Web App};
+  \node[component=blue] (mobile) at ([xshift=3cm, yshift=-0.3cm]pres.center) {React Native\\Mobile};
+  
+  % ===== APPLICATION LAYER =====
+  \node[layerbox=green, below=1.5cm of pres] (app) {};
+  \node[layertitle=green] at (app.north west) [xshift=10pt, yshift=-8pt] {Application Layer};
+  \node[component=green] (server) at ([xshift=-4cm, yshift=-0.3cm]app.center) {Server\\Actions};
+  \node[component=green] (context) at ([xshift=0cm, yshift=-0.3cm]app.center) {Context\\Builder};
+  \node[component=green] (ai) at ([xshift=4cm, yshift=-0.3cm]app.center) {AI\\Orchestration};
+  
+  % ===== DATA LAYER =====
+  \node[layerbox=orange, below=1.5cm of app] (data) {};
+  \node[layertitle=orange] at (data.north west) [xshift=10pt, yshift=-8pt] {Data Layer};
+  \node[component=orange] (postgres) at ([xshift=-2.5cm, yshift=-0.3cm]data.center) {PostgreSQL};
+  \node[component=orange] (pgvector) at ([xshift=2.5cm, yshift=-0.3cm]data.center) {pgvector};
+  
+  % ===== ARROWS =====
+  \draw[flow] (web.south) -- ++(0,-0.5) -| (server.north);
+  \draw[flow] (mobile.south) -- ++(0,-0.5) -| (ai.north);
+  \draw[flow] (server.south) -- ++(0,-0.5) -| (postgres.north);
+  \draw[flow] (ai.south) -- ++(0,-0.5) -| (pgvector.north);
+  \draw[flow, dashed, gray!50] (server) -- (context);
+  \draw[flow, dashed, gray!50] (context) -- (ai);
+  \draw[flow, dashed, gray!50] (postgres) -- (pgvector);
+\end{tikzpicture}
+\caption{Nabda three-layer system architecture}
+\label{fig:architecture}
+\end{figure}
+
 \section{AI Context Injection Architecture}
+
+The AI Context Injection Architecture represents the core research contribution of this thesis. This section details how user health data is systematically aggregated, formatted, and injected into LLM prompts to enable personalized, context-aware responses. The architecture addresses the fundamental limitation of zero-shot prompting by providing the AI with longitudinal health history.
 
 \subsection{Design Philosophy}
 
@@ -173,6 +258,96 @@ The Context Builder aggregates the following user data:
 \end{enumerate}
 
 This context is formatted as a structured system-level instruction injected at the start of every conversation.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  >=stealth,
+  node distance=1.5cm,
+  box/.style={
+    rectangle,
+    draw=blue!60!black,
+    fill=blue!8,
+    very thick,
+    rounded corners=5pt,
+    minimum width=4cm,
+    minimum height=1cm,
+    align=center,
+    font=\small\bfseries,
+    drop shadow
+  },
+  source/.style={
+    rectangle,
+    draw=orange!60!black,
+    fill=orange!8,
+    thick,
+    rounded corners=3pt,
+    minimum width=2cm,
+    minimum height=0.7cm,
+    align=center,
+    font=\footnotesize,
+    drop shadow
+  },
+  llmbox/.style={
+    rectangle,
+    draw=red!60!black,
+    fill=red!8,
+    very thick,
+    rounded corners=5pt,
+    minimum width=4cm,
+    minimum height=1cm,
+    align=center,
+    font=\small\bfseries,
+    drop shadow
+  },
+  flow/.style={->, line width=1.2pt, draw=gray!60!black}
+]
+  % Top: User Query
+  \node[box] (user) at (0,0) {User Query};
+  
+  % Data Sources Row (left side, separate column)
+  \node[source] (profile) at (-6,-2) {Profile};
+  \node[source] (cycles) at (-6,-2.9) {Cycles};
+  \node[source] (mood) at (-6,-3.8) {Mood};
+  \node[source] (symptoms) at (-6,-4.7) {Symptoms};
+  \node[source] (pregnancy) at (-6,-5.6) {Pregnancy};
+  
+  % Center: Context Builder
+  \node[box, fill=green!8, draw=green!60!black] (builder) at (0,-3.8) {Context Builder};
+  
+  % Context Payload
+  \node[box, fill=teal!8, draw=teal!60!black] (payload) at (0,-5.5) {Context Payload (JSON)};
+  
+  % LLM
+  \node[llmbox] (llm) at (0,-7) {GPT-4o-mini};
+  
+  % Response
+  \node[box, fill=purple!8, draw=purple!60!black] (response) at (0,-8.5) {Personalized Response};
+  
+  % Arrows from sources to builder
+  \draw[flow] (profile.east) -- (builder.west);
+  \draw[flow] (cycles.east) -- (builder.west);
+  \draw[flow] (mood.east) -- (builder.west);
+  \draw[flow] (symptoms.east) -- (builder.west);
+  \draw[flow] (pregnancy.east) -- (builder.west);
+  
+  % Vertical flow
+  \draw[flow] (user) -- (builder);
+  \draw[flow] (builder) -- (payload);
+  \draw[flow] (payload) -- (llm);
+  \draw[flow] (llm) -- (response);
+  
+  % Annotations on the right
+  \node[font=\scriptsize\itshape, text=gray!70, anchor=west] at (2.5,-3.8) {82 rows aggregated};
+  \node[font=\scriptsize\itshape, text=gray!70, anchor=west] at (2.5,-5.5) {Structured JSON};
+  \node[font=\scriptsize\itshape, text=gray!70, anchor=west] at (2.5,-7) {Streaming API};
+  
+  % Group label for sources
+  \node[font=\scriptsize\bfseries, text=orange!60!black] at (-6,-1.3) {Data Sources};
+\end{tikzpicture}
+\caption{AI Context Injection flow}
+\label{fig:context-injection}
+\end{figure}
 
 \subsection{Streaming Architecture}
 
@@ -210,7 +385,83 @@ At query time, the user's question is embedded using the same model. A cosine si
 
 Retrieved passages are prepended to the context payload as a ``Medical Reference'' section. The LLM is instructed to prioritize retrieved evidence over parametric knowledge when answering clinical questions. This two-stage enrichment (user context + medical literature) constitutes the full prompt.
 
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  >=stealth,
+  stagebox/.style={
+    rectangle,
+    draw=#1!60!black,
+    fill=#1!8,
+    very thick,
+    rounded corners=8pt,
+    minimum width=14cm,
+    minimum height=2.4cm,
+    drop shadow
+  },
+  stagetitle/.style={
+    font=\bfseries,
+    text=#1!50!black,
+    anchor=north west
+  },
+  ragstep/.style={
+    rectangle,
+    draw=gray!60!black,
+    fill=white,
+    thick,
+    rounded corners=4pt,
+    minimum width=2.5cm,
+    minimum height=1cm,
+    align=center,
+    font=\footnotesize\bfseries,
+    drop shadow
+  },
+  flow/.style={->, line width=1.2pt, draw=gray!60!black}
+]
+  % ===== INDEXING STAGE =====
+  \node[stagebox=purple] (idx) at (0,0) {};
+  \node[stagetitle=purple] at (idx.north west) [xshift=10pt, yshift=-8pt] {1. Indexing Stage (Offline)};
+  \node[ragstep] (docs) at ([xshift=-5cm, yshift=-0.4cm]idx.center) {Documents};
+  \node[ragstep] (chunk) at ([xshift=-1.7cm, yshift=-0.4cm]idx.center) {Chunking};
+  \node[ragstep] (embed) at ([xshift=1.7cm, yshift=-0.4cm]idx.center) {Embedding};
+  \node[ragstep] (vector) at ([xshift=5cm, yshift=-0.4cm]idx.center) {pgvector};
+  \draw[flow] (docs) -- (chunk);
+  \draw[flow] (chunk) -- (embed);
+  \draw[flow] (embed) -- (vector);
+  
+  % ===== RETRIEVAL STAGE =====
+  \node[stagebox=blue, below=0.8cm of idx] (ret) {};
+  \node[stagetitle=blue] at (ret.north west) [xshift=10pt, yshift=-8pt] {2. Retrieval Stage (Query-time)};
+  \node[ragstep] (query) at ([xshift=-5cm, yshift=-0.4cm]ret.center) {User Query};
+  \node[ragstep] (qembed) at ([xshift=-1.7cm, yshift=-0.4cm]ret.center) {Query\\Embedding};
+  \node[ragstep] (search) at ([xshift=1.7cm, yshift=-0.4cm]ret.center) {Cosine\\Search};
+  \node[ragstep] (topk) at ([xshift=5cm, yshift=-0.4cm]ret.center) {Top-k Results};
+  \draw[flow] (query) -- (qembed);
+  \draw[flow] (qembed) -- (search);
+  \draw[flow] (search) -- (topk);
+  
+  % ===== AUGMENTATION STAGE =====
+  \node[stagebox=teal, below=0.8cm of ret] (aug) {};
+  \node[stagetitle=teal] at (aug.north west) [xshift=10pt, yshift=-8pt] {3. Augmentation Stage};
+  \node[ragstep] (passages) at ([xshift=-5cm, yshift=-0.4cm]aug.center) {Retrieved\\Passages};
+  \node[ragstep] (prepend) at ([xshift=-1.7cm, yshift=-0.4cm]aug.center) {Prepend to\\Prompt};
+  \node[ragstep] (context) at ([xshift=1.7cm, yshift=-0.4cm]aug.center) {Full Context};
+  \node[ragstep, fill=red!8, draw=red!60!black] (llm) at ([xshift=5cm, yshift=-0.4cm]aug.center) {GPT-4o-mini};
+  \draw[flow] (passages) -- (prepend);
+  \draw[flow] (prepend) -- (context);
+  \draw[flow] (context) -- (llm);
+  
+  % Inter-stage arrows (vertical)
+  \draw[flow, dashed, gray!60] (vector.south) -- ++(0,-0.4) -| (search.north);
+  \draw[flow, dashed, gray!60] (topk.south) -- ++(0,-0.4) -| (passages.north);
+\end{tikzpicture}
+\caption{RAG Pipeline three-stage process}
+\label{fig:rag-pipeline}
+\end{figure}
+
 \section{Dual-Platform Strategy}
+
+Nabda adopts a dual-platform approach to maximize accessibility and user convenience. The web application provides full-featured access with optimal performance, while the mobile application offers on-the-go tracking capabilities. This section compares the two platforms and explains how they share a common backend while optimizing for their respective environments.
 
 \begin{table}[H]
 \centering
@@ -241,6 +492,66 @@ Both platforms share the same Supabase backend, ensuring data consistency across
   \item \textbf{Database:} Supabase managed PostgreSQL with PgBouncer connection pooling and automatic backups.
   \item \textbf{CI/CD:} Automatic preview deployments per pull request; production promotion on merge to main.
 \end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  >=stealth,
+  cloud/.style={
+    rectangle,
+    draw=blue!60!black,
+    fill=blue!8,
+    very thick,
+    rounded corners=6pt,
+    minimum width=4cm,
+    minimum height=1.5cm,
+    align=center,
+    font=\small\bfseries,
+    drop shadow
+  },
+  service/.style={
+    rectangle,
+    draw=#1!60!black,
+    fill=#1!8,
+    thick,
+    rounded corners=4pt,
+    minimum width=2.5cm,
+    minimum height=0.8cm,
+    align=center,
+    font=\scriptsize\ttfamily
+  },
+  arrow/.style={
+    -{Stealth[length=3mm]},
+    line width=1pt,
+    draw=gray!60!black
+  }
+]
+  % Vercel Cloud
+  \node[cloud=blue] (vercel) at (0,3) {Vercel Cloud};
+  \node[service=green] at ([xshift=-1.5cm, yshift=-0.4cm]vercel.center) {Next.js App};
+  \node[service=green] at ([xshift=1.5cm, yshift=-0.4cm]vercel.center) {Server Actions};
+  
+  % Supabase Cloud
+  \node[cloud=orange] (supabase) at (0,0) {Supabase Cloud};
+  \node[service=red] at ([xshift=-1.2cm, yshift=-0.4cm]supabase.center) {PostgreSQL};
+  \node[service=red] at ([xshift=1.2cm, yshift=-0.4cm]supabase.center) {pgvector};
+  
+  % OpenAI (external)
+  \node[cloud=purple] (openai) at (0,-3) {OpenAI API};
+  \node[service=purple] at ([yshift=-0.4cm]openai.center) {GPT-4o-mini};
+  
+  % Connections
+  \draw[arrow] (vercel) -- (supabase);
+  \draw[arrow] (supabase) -- (openai);
+  
+  % Labels
+  \node[font=\scriptsize\itshape, text=gray!60!black] at (0,1.5) {Serverless};
+  \node[font=\scriptsize\itshape, text=gray!60!black] at (0,-1.5) {Managed};
+  \node[font=\scriptsize\itshape, text=gray!60!black] at (3,0) {External};
+\end{tikzpicture}
+\caption{Deployment architecture across cloud providers}
+\label{fig:deployment-architecture}
+\end{figure}
 
 \section{Conclusion}
 

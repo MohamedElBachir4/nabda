@@ -1,26 +1,28 @@
 \babel@toc {english}{}\relax 
 \addvspace {10\p@ }
 \addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Evolution of women's health tracking applications}}{5}{figure.caption.11}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces General use case diagram of the Nabda platform}}{17}{figure.caption.20}%
-\contentsline {figure}{\numberline {3.2}{\ignorespaces Activity diagram: AI chat interaction flow}}{21}{figure.caption.24}%
-\contentsline {figure}{\numberline {3.3}{\ignorespaces Sequence diagram: AI chat interaction}}{22}{figure.caption.25}%
-\contentsline {figure}{\numberline {3.4}{\ignorespaces Simplified class diagram of the Nabda data model}}{23}{figure.caption.26}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Nabda three-layer system architecture}}{14}{figure.caption.20}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces AI Context Injection flow}}{15}{figure.caption.21}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces RAG Pipeline three-stage process}}{16}{figure.caption.22}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Deployment architecture across cloud providers}}{17}{figure.caption.24}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces High-level system architecture of Nabda}}{25}{figure.caption.27}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Entity-Relationship diagram of the Nabda database}}{30}{figure.caption.29}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces AI integration architecture with context injection and fallback}}{31}{figure.caption.30}%
-\contentsline {figure}{\numberline {4.4}{\ignorespaces Authentication and authorization flow}}{33}{figure.caption.31}%
-\contentsline {figure}{\numberline {4.5}{\ignorespaces Cloud deployment architecture}}{34}{figure.caption.33}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Database schema overview with three logical domains}}{20}{figure.caption.26}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Context aggregation process from tables to JSON}}{23}{figure.caption.29}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Authentication and RLS integration flow}}{23}{figure.caption.30}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {5.1}{\ignorespaces Nabda landing page with hero section, feature highlights, and call-to-action buttons}}{50}{figure.caption.34}%
-\contentsline {figure}{\numberline {5.2}{\ignorespaces User dashboard with health overview, cycle statistics, and quick action cards}}{50}{figure.caption.35}%
-\contentsline {figure}{\numberline {5.3}{\ignorespaces Period tracking interface with date selection, flow intensity picker, and recent log history}}{51}{figure.caption.36}%
-\contentsline {figure}{\numberline {5.4}{\ignorespaces AI chatbot interface showing streaming responses with personalized health context}}{51}{figure.caption.37}%
-\contentsline {figure}{\numberline {5.5}{\ignorespaces Pregnancy tracking dashboard with fetal development, body changes, and quick action buttons}}{52}{figure.caption.38}%
-\contentsline {figure}{\numberline {5.6}{\ignorespaces Analytics dashboard with cycle trends, mood distribution, symptom frequency, and summary statistics}}{52}{figure.caption.39}%
-\contentsline {figure}{\numberline {5.7}{\ignorespaces Mobile application interface (React Native) showing the pregnancy dashboard}}{53}{figure.caption.40}%
-\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Full application component architecture}}{25}{figure.caption.32}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces API architecture with Server Actions and external integrations}}{26}{figure.caption.33}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Data flow architecture from input to AI response}}{26}{figure.caption.34}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Frontend-backend integration architecture}}{27}{figure.caption.35}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces Nabda landing page with authentication options}}{30}{figure.caption.36}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces Main dashboard showing cycle overview and quick actions}}{30}{figure.caption.37}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces Period tracking interface with flow intensity logging}}{31}{figure.caption.38}%
+\contentsline {figure}{\numberline {5.8}{\ignorespaces AI chat interface with streaming responses and context awareness}}{31}{figure.caption.39}%
+\contentsline {figure}{\numberline {5.9}{\ignorespaces Pregnancy dashboard with fetal milestones and tracking tools}}{32}{figure.caption.40}%
+\contentsline {figure}{\numberline {5.10}{\ignorespaces Analytics dashboard showing cycle statistics and trends}}{32}{figure.caption.41}%
+\contentsline {figure}{\numberline {5.11}{\ignorespaces React Native mobile application interface}}{33}{figure.caption.42}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }

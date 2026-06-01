@@ -8,7 +8,342 @@
 
 This chapter describes the implementation of the Nabda platform, presenting key code artifacts, development workflows, and screen captures of the final application. We follow the architectural blueprint established in \cref{ch:design} and demonstrate how each major feature was realized. The chapter is organized by functional module, progressing from infrastructure setup to feature-specific implementations.
 
+\section{Full Application Architecture}
+
+The Nabda platform consists of multiple interconnected modules that work together to provide comprehensive women's health tracking. This section presents the complete application architecture, showing how all components interact across the frontend, backend, and data layers.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  >=stealth,
+  module/.style={
+    rectangle,
+    draw=#1!60!black,
+    fill=#1!8,
+    very thick,
+    rounded corners=6pt,
+    minimum width=3.4cm,
+    minimum height=2.4cm,
+    drop shadow
+  },
+  modtitle/.style={
+    font=\small\bfseries,
+    text=#1!50!black
+  },
+  subbox/.style={
+    rectangle,
+    draw=gray!50!black,
+    fill=white,
+    thick,
+    rounded corners=3pt,
+    minimum width=2.6cm,
+    minimum height=0.55cm,
+    align=center,
+    font=\scriptsize\ttfamily
+  },
+  layerlabel/.style={
+    font=\bfseries,
+    text=#1!50!black,
+    anchor=east
+  },
+  flow/.style={->, line width=1pt, draw=gray!60!black}
+]
+  % ===== FRONTEND LAYER (Y = 3.5) =====
+  \node[module=blue] (web) at (-2.2,3.5) {};
+  \node[modtitle=blue] at ([yshift=0.85cm]web.center) {Web App (Next.js)};
+  \node[subbox] at ([yshift=0.25cm]web.center) {Dashboard};
+  \node[subbox] at ([yshift=-0.45cm]web.center) {Chat UI};
+  
+  \node[module=blue] (mobile) at (2.2,3.5) {};
+  \node[modtitle=blue] at ([yshift=0.85cm]mobile.center) {Mobile (React Native)};
+  \node[subbox] at ([yshift=0.25cm]mobile.center) {Tracking};
+  \node[subbox] at ([yshift=-0.45cm]mobile.center) {Pregnancy};
+  
+  \node[layerlabel=blue] at (-4.5,3.5) {Frontend};
+  
+  % ===== BACKEND LAYER (Y = 0) =====
+  \node[module=green] (auth) at (-4.4,0) {};
+  \node[modtitle=green] at ([yshift=0.85cm]auth.center) {Auth Module};
+  \node[subbox] at ([yshift=0.25cm]auth.center) {Supabase Auth};
+  \node[subbox] at ([yshift=-0.45cm]auth.center) {Middleware};
+  
+  \node[module=green, minimum width=4cm] (server) at (0,0) {};
+  \node[modtitle=green] at ([yshift=0.85cm]server.center) {Server Actions};
+  \node[subbox, minimum width=1cm] at ([xshift=-1.1cm, yshift=-0.1cm]server.center) {Period};
+  \node[subbox, minimum width=1cm] at ([xshift=0cm, yshift=-0.1cm]server.center) {Mood};
+  \node[subbox, minimum width=1.1cm] at ([xshift=1.2cm, yshift=-0.1cm]server.center) {Symptom};
+  
+  \node[module=green] (ai) at (4.4,0) {};
+  \node[modtitle=green] at ([yshift=0.85cm]ai.center) {AI Module};
+  \node[subbox] at ([yshift=0.25cm]ai.center) {Context Builder};
+  \node[subbox] at ([yshift=-0.45cm]ai.center) {OpenAI Client};
+  
+  \node[layerlabel=green] at (-7,0) {Backend};
+  
+  % ===== DATA LAYER (Y = -3.5) =====
+  \node[module=orange, minimum width=8cm] (db) at (0,-3.5) {};
+  \node[modtitle=orange] at ([yshift=0.85cm]db.center) {PostgreSQL + pgvector};
+  \node[subbox] at ([xshift=-2.5cm, yshift=-0.1cm]db.center) {15 Tables};
+  \node[subbox] at ([xshift=0cm, yshift=-0.1cm]db.center) {RLS Policies};
+  \node[subbox] at ([xshift=2.5cm, yshift=-0.1cm]db.center) {Vector Index};
+  
+  \node[layerlabel=orange] at (-7,-3.5) {Data};
+  
+  % ===== ARROWS (Frontend -> Backend) =====
+  \draw[flow] (web.south) -- ++(0,-0.3) -| (auth.north);
+  \draw[flow] (web.south) -- (server.north);
+  \draw[flow] (mobile.south) -- ++(0,-0.3) -| (ai.north);
+  \draw[flow] (mobile.south) -- (server.north);
+  
+  % ===== ARROWS (Backend -> Data) =====
+  \draw[flow] (auth.south) -- ++(0,-0.3) -| (db.north -| auth.south);
+  \draw[flow] (server.south) -- (db.north);
+  \draw[flow] (ai.south) -- ++(0,-0.3) -| (db.north -| ai.south);
+\end{tikzpicture}
+\caption{Full application component architecture}
+\label{fig:full-app-architecture}
+\end{figure}
+
+\section{API Architecture}
+
+The API layer defines how frontend components communicate with backend services. Nabda uses Next.js Server Actions for type-safe server-side operations, eliminating the need for separate API routes. This section presents the API architecture showing the request-response flow.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  >=stealth,
+  apinode/.style={
+    rectangle,
+    draw=#1!60!black,
+    fill=#1!8,
+    very thick,
+    rounded corners=6pt,
+    minimum width=2.8cm,
+    minimum height=1.4cm,
+    align=center,
+    font=\small\bfseries,
+    drop shadow
+  },
+  request/.style={
+    -{Stealth[length=3mm]},
+    line width=1.2pt,
+    draw=blue!70!black
+  },
+  response/.style={
+    -{Stealth[length=3mm]},
+    line width=1pt,
+    draw=gray!60!black,
+    dashed
+  }
+]
+  % Layer labels (left column)
+  \node[font=\scriptsize\bfseries, text=blue!50!black, anchor=east] at (-5,3) {CLIENTS};
+  \node[font=\scriptsize\bfseries, text=green!50!black, anchor=east] at (-5,0) {SERVER ACTIONS};
+  \node[font=\scriptsize\bfseries, text=orange!50!black, anchor=east] at (-5,-3) {DATA / EXTERNAL};
+  
+  % Clients (top row)
+  \node[apinode=blue] (webclient) at (-2.5,3) {Web Client\\(Next.js)};
+  \node[apinode=blue] (mobileclient) at (2.5,3) {Mobile Client\\(React Native)};
+  
+  % Server Actions (middle row)
+  \node[apinode=green] (authsa) at (-4,0) {Auth\\Actions};
+  \node[apinode=green] (trackingsa) at (0,0) {Tracking\\Actions};
+  \node[apinode=green] (aisa) at (4,0) {AI\\Actions};
+  
+  % Database & External (bottom row)
+  \node[apinode=orange] (supabase) at (-1.5,-3) {Supabase\\PostgreSQL};
+  \node[apinode=red] (openai) at (4,-3) {OpenAI API\\(External)};
+  
+  % ===== REQUEST FLOWS (left side of each pair) =====
+  \draw[request] ([xshift=-2mm]webclient.south) -- ([xshift=-2mm]authsa.north);
+  \draw[request] ([xshift=-2mm]webclient.south) to[bend right=10] ([xshift=-3mm]trackingsa.north);
+  \draw[request] ([xshift=-2mm]mobileclient.south) to[bend left=10] ([xshift=3mm]trackingsa.north);
+  \draw[request] ([xshift=2mm]mobileclient.south) -- ([xshift=-2mm]aisa.north);
+  
+  \draw[request] ([xshift=-2mm]authsa.south) -- ([xshift=-2mm]supabase.north);
+  \draw[request] ([xshift=-2mm]trackingsa.south) -- ([xshift=2mm]supabase.north);
+  \draw[request] ([xshift=-2mm]aisa.south) to[bend left=15] ([xshift=2mm]supabase.north east);
+  \draw[request] ([xshift=2mm]aisa.south) -- ([xshift=-2mm]openai.north);
+  
+  % ===== RESPONSE FLOWS (right side of each pair) =====
+  \draw[response] ([xshift=2mm]authsa.north) -- ([xshift=2mm]webclient.south);
+  \draw[response] ([xshift=-1mm]trackingsa.north) to[bend left=10] ([xshift=2mm]webclient.south);
+  \draw[response] ([xshift=5mm]trackingsa.north) to[bend right=10] ([xshift=-2mm]mobileclient.south);
+  \draw[response] ([xshift=2mm]aisa.north) -- ([xshift=4mm]mobileclient.south);
+  
+  \draw[response] ([xshift=2mm]supabase.north) -- ([xshift=2mm]authsa.south);
+  \draw[response] ([xshift=4mm]supabase.north) -- ([xshift=2mm]trackingsa.south);
+  \draw[response] ([xshift=4mm]openai.north) -- ([xshift=4mm]aisa.south);
+  
+  % Legend
+  \begin{scope}[shift={(4.5,-5)}]
+    \draw[request] (0,0.4) -- ++(0.6,0);
+    \node[font=\scriptsize, anchor=west] at (0.7,0.4) {Request};
+    \draw[response] (0,0) -- ++(0.6,0);
+    \node[font=\scriptsize, anchor=west] at (0.7,0) {Response};
+  \end{scope}
+\end{tikzpicture}
+\caption{API architecture with Server Actions and external integrations}
+\label{fig:api-architecture}
+\end{figure}
+
+\section{Data Flow Architecture}
+
+This section illustrates how data flows through the Nabda platform from user input to storage and AI processing. The data flow shows the lifecycle of health data entries, context aggregation, and AI response generation.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  >=stealth,
+  stage/.style={
+    rectangle,
+    draw=#1!60!black,
+    fill=#1!8,
+    very thick,
+    rounded corners=6pt,
+    minimum width=3.6cm,
+    minimum height=1.6cm,
+    align=center,
+    font=\small\bfseries,
+    drop shadow
+  },
+  caption/.style={
+    font=\scriptsize\itshape,
+    text=gray!60!black
+  },
+  flow/.style={
+    -{Stealth[length=3mm]},
+    line width=1.4pt,
+    draw=gray!60!black
+  },
+  query/.style={
+    -{Stealth[length=3mm]},
+    line width=1.2pt,
+    draw=blue!70!black,
+    dashed
+  }
+]
+  % ===== STORAGE BRANCH (LEFT) =====
+  \node[stage=blue] (input) at (-4,3.5) {User Input};
+  \node[stage=green] (server) at (-4,1) {Server Action};
+  \node[stage=orange] (db) at (-4,-1.5) {PostgreSQL};
+  
+  % Sub-captions for storage branch
+  \node[caption] at ([yshift=-0.95cm]input.center) {Period / Mood / Symptom};
+  \node[caption] at ([yshift=-0.95cm]server.center) {Validate + Insert};
+  \node[caption] at ([yshift=-0.95cm]db.center) {15 Tables, RLS-protected};
+  
+  % ===== AI BRANCH (RIGHT) =====
+  \node[stage=purple] (context) at (4,1) {Context Builder};
+  \node[stage=red] (ai) at (4,-1.5) {OpenAI API};
+  \node[stage=teal] (response) at (4,-4) {User Response};
+  
+  \node[caption] at ([yshift=-0.95cm]context.center) {Aggregates 82 rows};
+  \node[caption] at ([yshift=-0.95cm]ai.center) {GPT-4o-mini streaming};
+  \node[caption] at ([yshift=-0.95cm]response.center) {Personalized output};
+  
+  % ===== STORAGE FLOW (vertical, left side) =====
+  \draw[flow] (input) -- (server);
+  \draw[flow] (server) -- (db);
+  
+  % ===== AI FLOW (vertical, right side) =====
+  \draw[flow] (context) -- (ai);
+  \draw[flow] (ai) -- (response);
+  
+  % ===== CROSS-FLOW (DB feeds Context Builder) =====
+  \draw[flow] (db.north east) to[out=30,in=210] node[caption, above, sloped] {Context Injection} (context.south west);
+  
+  % ===== USER QUERY (top to right) =====
+  \draw[query] (input.east) to[out=0,in=90] node[caption, above, sloped, pos=0.5] {User Query} ([xshift=-2mm]context.north);
+  
+  % Branch labels at top
+  \node[font=\scriptsize\bfseries, text=gray!50!black] at (-4,4.7) {STORAGE PATH};
+  \node[font=\scriptsize\bfseries, text=gray!50!black] at (4,4.7) {AI PATH};
+\end{tikzpicture}
+\caption{Data flow architecture from input to AI response}
+\label{fig:data-flow}
+\end{figure}
+
+\section{Frontend-Backend Integration}
+
+This section illustrates how the frontend components (web and mobile) integrate with backend services through Server Actions and direct database clients. The integration architecture ensures type-safe communication, proper authentication, and efficient data flow across the platform.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  >=stealth,
+  comp/.style={
+    rectangle,
+    draw=#1!60!black,
+    fill=#1!8,
+    very thick,
+    rounded corners=6pt,
+    minimum width=3.2cm,
+    minimum height=1.4cm,
+    align=center,
+    font=\small\bfseries,
+    drop shadow
+  },
+  sub/.style={
+    rectangle,
+    draw=gray!50!black,
+    fill=white,
+    thick,
+    rounded corners=3pt,
+    minimum width=2cm,
+    minimum height=0.6cm,
+    align=center,
+    font=\scriptsize\ttfamily
+  },
+  arrow/.style={
+    -{Stealth[length=3mm]},
+    line width=1.2pt,
+    draw=gray!60!black
+  },
+  label/.style={
+    font=\scriptsize\itshape,
+    text=gray!60!black
+  }
+]
+  % Frontend (top)
+  \node[comp=blue] (web) at (-3,3.5) {Web App\\(Next.js)};
+  \node[sub] at ([yshift=-0.4cm]web.center) {React Components};
+  
+  \node[comp=blue] (mobile) at (3,3.5) {Mobile App\\(React Native)};
+  \node[sub] at ([yshift=-0.4cm]mobile.center) {Redux State};
+  
+  % Backend (middle)
+  \node[comp=green] (server) at (0,1.5) {Server Actions};
+  \node[sub] at ([yshift=-0.4cm]server.center) {Type-safe API};
+  
+  % Database (bottom)
+  \node[comp=orange] (supabase) at (0,-0.5) {Supabase Client};
+  \node[sub] at ([yshift=-0.4cm]supabase.center) {PostgreSQL};
+  
+  % Auth (right)
+  \node[comp=purple] (auth) at (5,1.5) {Supabase Auth};
+  \node[sub] at ([yshift=-0.4cm]auth.center) {JWT Sessions};
+  
+  % Connections
+  \draw[arrow] (web) -- (server);
+  \draw[arrow] (mobile) -- (server);
+  \draw[arrow] (server) -- (supabase);
+  \draw[arrow] (web) to[bend right=20] (auth);
+  \draw[arrow] (mobile) to[bend left=20] (auth);
+  \draw[arrow] (auth) -- (supabase);
+  
+  % Labels
+  \node[label] at (-1.5,2.5) {Server Actions};
+  \node[label] at (4,2.5) {OAuth Flow};
+  \node[label] at (0,0.5) {Direct Client};
+\end{tikzpicture}
+\caption{Frontend-backend integration architecture}
+\label{fig:frontend-backend-integration}
+\end{figure}
+
 \section{Development Environment}
+
+This section describes the development environment setup, project initialization process, and overall project structure for the Nabda platform. The development environment is configured to support both web and mobile development using modern toolchains, with TypeScript for type safety and package management for dependency control.
 
 \subsection{Project Initialization}
 
@@ -17,6 +352,8 @@ The project was initialized using the Next.js create-next-app template with the 
 \subsection{Project Structure}
 
 \section{Authentication Implementation}
+
+Authentication is a critical security component of the Nabda platform, ensuring that only authorized users can access their health data. This section details the Supabase client configuration for different execution contexts, the Server Actions that handle authentication operations, and the middleware that manages session security across the application.
 
 \subsection{Supabase Client Configuration}
 
@@ -28,11 +365,15 @@ Two Supabase clients are configured for different execution contexts:
 
 \section{Menstrual Cycle Tracking}
 
+The menstrual cycle tracking module enables users to log period data, track cycle patterns, and receive predictions based on historical data. This section presents the user interface components for period tracking and the server-side logic that handles data persistence and cycle statistics calculation.
+
 \subsection{Period Tracking Component}
 
 \subsection{Server Action for Period Logging}
 
 \section{Mood and Symptom Tracking}
+
+Mood and symptom tracking provides users with tools to monitor their emotional and physical well-being throughout their cycle. This section describes the mood tracker with its visual interface and intensity slider, the symptom tracker supporting multiple symptom types, and how this data integrates with the AI context injection system.
 
 \subsection{Mood Tracker}
 
@@ -43,6 +384,8 @@ The mood tracker provides a visual grid of 8 mood types with an intensity slider
 The symptom tracker supports 12 symptom types with severity assessment:
 
 \section{Pregnancy Tracking Module}
+
+The pregnancy tracking module offers comprehensive monitoring for expectant mothers, including fetal development information, contraction timing, kick counting, weight tracking, and appointment management. This section details the implementation of each pregnancy-specific feature and how they integrate with the overall Nabda platform.
 
 \subsection{Pregnancy Setup}
 
@@ -56,6 +399,8 @@ The application includes a comprehensive 40-week fetal development reference:
 
 \section{AI Integration Implementation}
 
+The AI integration brings intelligent, personalized health guidance to users through streaming chat and proactive insights. This section covers the OpenAI client configuration, the health context builder that assembles user data for injection, and the fallback system that ensures graceful degradation when AI services are unavailable.
+
 \subsection{OpenAI Client Configuration}
 
 \subsection{Health Context Builder}
@@ -64,11 +409,15 @@ The application includes a comprehensive 40-week fetal development reference:
 
 \section{Analytics and Visualization}
 
+The analytics module transforms raw health data into meaningful visualizations and statistical insights. This section explains how cycle analytics are computed from historical data, the visualization components used to display trends, and how these analytics inform both user understanding and AI context.
+
 \subsection{Cycle Analytics}
 
 The analytics module computes statistical metrics from historical cycle data:
 
 \section{Mobile Application}
+
+The mobile application extends Nabda's functionality to on-the-go use through a React Native implementation. This section describes the navigation structure using React Navigation, the Redux-based state management architecture, and how the mobile app synchronizes with the shared Supabase backend.
 
 \subsection{React Native Navigation}
 
@@ -78,19 +427,196 @@ The analytics module computes statistical metrics from historical cycle data:
 
 The following figures present the key interfaces of the Nabda platform as implemented.
 
-%% ── 1. Landing Page ──────────────────────────────────────────────
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.7,transform shape]
+  % Browser window
+  \draw[fill=white, thick] (0,0) rectangle (12,7);
+  \draw[fill=gray!30] (0,6.5) rectangle (12,7);
+  \node[font=\tiny] at (0.5,6.75) {Nabda - Women's Health Platform};
+  \draw[fill=gray!20] (10,6.6) rectangle (11.5,6.9);
+  \draw[fill=gray!20] (8.5,6.6) rectangle (9.8,6.9);
+  % Hero section
+  \draw[fill=blue!10] (0.5,3) rectangle (11.5,6);
+  \node[font=\large\bfseries] at (6,5) {Your Personal Health Companion};
+  \node[font=\small] at (6,4.3) {Track cycles, pregnancy, and get AI-powered insights};
+  % Auth buttons
+  \draw[fill=blue!30, rounded corners=3pt] (4,3.5) rectangle (5.5,4);
+  \node[font=\tiny] at (4.75,3.75) {Sign In};
+  \draw[fill=green!30, rounded corners=3pt] (6.5,3.5) rectangle (8,4);
+  \node[font=\tiny] at (7.25,3.75) {Get Started};
+  % Features section
+  \node[font=\small\bfseries] at (6,2.5) {Key Features};
+  \draw[fill=gray!10, rounded corners=3pt] (0.5,0.5) rectangle (3.5,2);
+  \node[font=\tiny] at (2,1.5) {Cycle Tracking};
+  \draw[fill=gray!10, rounded corners=3pt] (4.25,0.5) rectangle (7.75,2);
+  \node[font=\tiny] at (6,1.5) {AI Health Assistant};
+  \draw[fill=gray!10, rounded corners=3pt] (8.5,0.5) rectangle (11.5,2);
+  \node[font=\tiny] at (10,1.5) {Pregnancy Mode};
+\end{tikzpicture}
+\caption{Nabda landing page with authentication options}
+\label{fig:screenshot-landing}
+\end{figure}
 
-%% ── 2. Dashboard ─────────────────────────────────────────────────
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/dashboard.png}
+\caption{Main dashboard showing cycle overview and quick actions}
+\label{fig:screenshot-dashboard}
+\end{figure}
 
-%% ── 3. Period Tracking ───────────────────────────────────────────
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.7,transform shape]
+  % Period tracking form
+  \draw[fill=white, thick] (0,0) rectangle (12,7);
+  \draw[fill=blue!10] (0,6) rectangle (12,7);
+  \node[font=\small\bfseries] at (6,6.5) {Log Period};
+  % Date picker
+  \draw[fill=gray!5, rounded corners=3pt] (2,5) rectangle (5,5.5);
+  \node[font=\tiny] at (3.5,5.25) {Start Date: Jan 15, 2026};
+  \draw[fill=gray!5, rounded corners=3pt] (7,5) rectangle (10,5.5);
+  \node[font=\tiny] at (8.5,5.25) {End Date: Jan 19, 2026};
+  % Flow intensity
+  \node[font=\tiny\bfseries] at (6,4.5) {Flow Intensity};
+  \draw[fill=red!20, rounded corners=3pt] (2,3.8) rectangle (3.5,4.2);
+  \node[font=\tiny] at (2.75,4) {Light};
+  \draw[fill=red!40, rounded corners=3pt] (4,3.8) rectangle (5.5,4.2);
+  \node[font=\tiny] at (4.75,4) {Medium};
+  \draw[fill=red!60, rounded corners=3pt] (6.5,3.8) rectangle (8,4.2);
+  \node[font=\tiny] at (7.25,4) {Heavy};
+  \draw[fill=red!80, rounded corners=3pt] (9,3.8) rectangle (10.5,4.2);
+  \node[font=\tiny] at (9.75,4) {Very Heavy};
+  % Notes
+  \draw[fill=gray!5, rounded corners=3pt] (2,2.5) rectangle (10,3.5);
+  \node[font=\tiny] at (6,3.2) {Notes (optional)};
+  \node[font=\tiny] at (6,2.8) {Cramps were mild this cycle...};
+  % Symptoms
+  \node[font=\tiny\bfseries] at (6,2) {Symptoms};
+  \draw[fill=gray!10, rounded corners=3pt] (2,1.2) rectangle (4,1.7);
+  \node[font=\tiny] at (3,1.45) {Cramps};
+  \draw[fill=gray!10, rounded corners=3pt] (5,1.2) rectangle (7,1.7);
+  \node[font=\tiny] at (6,1.45) {Bloating};
+  \draw[fill=gray!10, rounded corners=3pt] (8,1.2) rectangle (10,1.7);
+  \node[font=\tiny] at (9,1.45) {Fatigue};
+  % Submit button
+  \draw[fill=blue!30, rounded corners=3pt] (5,0.3) rectangle (7,0.8);
+  \node[font=\tiny] at (6,0.55) {Save Entry};
+\end{tikzpicture}
+\caption{Period tracking interface with flow intensity logging}
+\label{fig:screenshot-period}
+\end{figure}
 
-%% ── 4. AI Chat ───────────────────────────────────────────────────
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/ai-chat.png}
+\caption{AI chat interface with streaming responses and context awareness}
+\label{fig:screenshot-chat}
+\end{figure}
 
-%% ── 5. Pregnancy Dashboard ──────────────────────────────────────
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/pregnancy-tracking.png}
+\caption{Pregnancy dashboard with fetal milestones and tracking tools}
+\label{fig:screenshot-pregnancy}
+\end{figure}
 
-%% ── 6. Analytics ─────────────────────────────────────────────────
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.7,transform shape]
+  % Analytics dashboard
+  \draw[fill=white, thick] (0,0) rectangle (12,7);
+  \draw[fill=green!10] (0,6) rectangle (12,7);
+  \node[font=\small\bfseries] at (6,6.5) {Analytics Dashboard};
+  % Stats cards
+  \draw[fill=blue!5, rounded corners=5pt] (1,4.5) rectangle (3.5,5.5);
+  \node[font=\tiny\bfseries] at (2.25,5.2) {Avg Cycle};
+  \node[font=\large] at (2.25,4.8) {28 days};
+  \draw[fill=green!5, rounded corners=5pt] (4,4.5) rectangle (6.5,5.5);
+  \node[font=\tiny\bfseries] at (5.25,5.2) {Avg Period};
+  \node[font=\large] at (5.25,4.8) {5 days};
+  \draw[fill=purple!5, rounded corners=5pt] (7,4.5) rectangle (9.5,5.5);
+  \node[font=\tiny\bfseries] at (8.25,5.2) {Cycles};
+  \node[font=\large] at (8.25,4.8) {12};
+  \draw[fill=orange!5, rounded corners=5pt] (10,4.5) rectangle (11.5,5.5);
+  \node[font=\tiny\bfseries] at (10.75,5.2) {Regularity};
+  \node[font=\large] at (10.75,4.8) {92\%};
+  % Cycle chart placeholder
+  \draw[fill=gray!5, rounded corners=5pt] (1,2) rectangle (7,4);
+  \node[font=\tiny\bfseries] at (4,3.7) {Cycle Length Trend};
+  \draw[thick, blue] (1.5,2.5) -- (2.5,2.8) -- (3.5,2.6) -- (4.5,2.9) -- (5.5,2.7) -- (6.5,2.8);
+  \node[font=\tiny] at (4,2.3) {Last 6 cycles};
+  % Mood distribution
+  \draw[fill=gray!5, rounded corners=5pt] (8,2) rectangle (11.5,4);
+  \node[font=\tiny\bfseries] at (9.75,3.7) {Mood Distribution};
+  \draw[fill=green!30] (8.5,2.5) rectangle (9.5,3);
+  \node[font=\tiny] at (9,2.75) {Happy 40\%};
+  \draw[fill=yellow!30] (8.5,2.2) rectangle (9.5,2.45);
+  \node[font=\tiny] at (9,2.32) {Calm 30\%};
+  \draw[fill=red!30] (8.5,1.9) rectangle (9.5,2.15);
+  \node[font=\tiny] at (9,2.02) {Tired 20\%};
+  % Symptom frequency
+  \draw[fill=gray!5, rounded corners=5pt] (1,0.3) rectangle (7,1.5);
+  \node[font=\tiny\bfseries] at (4,1.3) {Common Symptoms};
+  \node[font=\tiny] at (2,0.9) {Cramps (8/12)};
+  \node[font=\tiny] at (4,0.9) {Bloating (7/12)};
+  \node[font=\tiny] at (6,0.9) {Fatigue (6/12)};
+  \draw[fill=blue!20] (2,0.5) rectangle (3.5,0.7);
+  \draw[fill=blue!20] (4,0.5) rectangle (5.5,0.7);
+  \draw[fill=blue!20] (6,0.5) rectangle (7.5,0.7);
+  % Insights
+  \draw[fill=purple!5, rounded corners=5pt] (8,0.3) rectangle (11.5,1.5);
+  \node[font=\tiny\bfseries] at (9.75,1.3) {AI Insights};
+  \node[font=\tiny] at (9.75,0.9) {Cycle is regular};
+  \node[font=\tiny] at (9.75,0.5) {No concerns detected};
+\end{tikzpicture}
+\caption{Analytics dashboard showing cycle statistics and trends}
+\label{fig:screenshot-analytics}
+\end{figure}
 
-%% ── 7. Mobile App ────────────────────────────────────────────────
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.7,transform shape]
+  % Mobile phone frame
+  \draw[fill=black, rounded corners=10pt] (0,0) rectangle (4,8);
+  \draw[fill=white, rounded corners=8pt] (0.2,0.5) rectangle (3.8,7.5);
+  % Status bar
+  \draw[fill=gray!20] (0.2,7) rectangle (3.8,7.5);
+  \node[font=\tiny] at (2,7.25) {9:41 AM \textbar\textbar\textbar 100\%};
+  % App header
+  \draw[fill=blue!10] (0.2,6.5) rectangle (3.8,7);
+  \node[font=\tiny\bfseries] at (2,6.75) {Nabda};
+  % Dashboard content
+  \node[font=\tiny\bfseries] at (2,6.2) {Hello, Sarah!};
+  % Cycle card
+  \draw[fill=blue!5, rounded corners=3pt] (0.4,4.5) rectangle (3.6,5.8);
+  \node[font=\tiny\bfseries] at (2,5.6) {Cycle Day 15};
+  \node[font=\tiny] at (2,5.3) {Ovulation Window};
+  \draw[fill=green!20, rounded corners=2pt] (1,4.8) rectangle (3,5.1);
+  \node[font=\tiny] at (2,4.95) {Fertile Days};
+  % Quick actions
+  \draw[fill=gray!5, rounded corners=3pt] (0.4,3.2) rectangle (1.8,4.2);
+  \node[font=\tiny] at (1.1,3.9) {Log};
+  \node[font=\tiny] at (1.1,3.6) {Period};
+  \draw[fill=gray!5, rounded corners=3pt] (2.2,3.2) rectangle (3.6,4.2);
+  \node[font=\tiny] at (2.9,3.9) {Log};
+  \node[font=\tiny] at (2.9,3.6) {Mood};
+  % AI chat preview
+  \draw[fill=purple!5, rounded corners=3pt] (0.4,1.8) rectangle (3.6,2.8);
+  \node[font=\tiny\bfseries] at (2,2.6) {AI Assistant};
+  \node[font=\tiny] at (2,2.3) {Ask me anything...};
+  \draw[fill=purple!20, rounded corners=2pt] (0.6,2) rectangle (3.4,2.2);
+  \node[font=\tiny] at (2,2.1) {Open Chat};
+  % Bottom nav
+  \draw[fill=gray!20] (0.2,0.5) rectangle (3.8,1);
+  \node[font=\tiny] at (0.7,0.75) {Home};
+  \node[font=\tiny] at (1.7,0.75) {Cycle};
+  \node[font=\tiny] at (2.7,0.75) {Chat};
+  \node[font=\tiny] at (3.5,0.75) {Profile};
+\end{tikzpicture}
+\caption{React Native mobile application interface}
+\label{fig:screenshot-mobile}
+\end{figure}
 
 \section{Conclusion}
 

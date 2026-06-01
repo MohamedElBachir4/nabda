@@ -19,130 +19,541 @@
 
 \refsection{0}
   \datalist[entry]{nyt/global//global/global/global}
-    \entry{clue2024}{misc}{}{}
-      \name{author}{1}{}{%
-        {{hash=2be8248240509b613c08345d06153e75}{%
-           family={{BioWink GmbH}},
-           familyi={B\bibinitperiod}}}%
+    \entry{Adhikary2025Menstrual}{article}{}{}
+      \name{author}{7}{}{%
+        {{hash=1d9f1e556514c52019256d67dd2a0113}{%
+           family={Adhikary},
+           familyi={A\bibinitperiod},
+           given={P.\bibnamedelimi K.},
+           giveni={P\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=484796718ea30d1ba2cc2a2a1c9e24c3}{%
+           family={Motiyani},
+           familyi={M\bibinitperiod},
+           given={I.},
+           giveni={I\bibinitperiod}}}%
+        {{hash=ca1a7ba2ec08248ddad1ef20ba236343}{%
+           family={Oke},
+           familyi={O\bibinitperiod},
+           given={G.},
+           giveni={G\bibinitperiod}}}%
+        {{hash=ed78a08363723daaf7b3f2e701c21d50}{%
+           family={Joshi},
+           familyi={J\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=0ae3045fad0e65ec97e8f4b79f4bbcb7}{%
+           family={Pathak},
+           familyi={P\bibinitperiod},
+           given={K.},
+           giveni={K\bibinitperiod}}}%
+        {{hash=a469116e614d4a30620e0be16fa8fefd}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={Salam\bibnamedelima Michael},
+           giveni={S\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=12ef4925945d218592da34e0e46c4eb4}{%
+           family={Chakraborty},
+           familyi={C\bibinitperiod},
+           given={Tanmoy},
+           giveni={T\bibinitperiod}}}%
       }
-      \strng{namehash}{2be8248240509b613c08345d06153e75}
-      \strng{fullhash}{2be8248240509b613c08345d06153e75}
-      \strng{fullhashraw}{2be8248240509b613c08345d06153e75}
-      \strng{bibnamehash}{2be8248240509b613c08345d06153e75}
-      \strng{authorbibnamehash}{2be8248240509b613c08345d06153e75}
-      \strng{authornamehash}{2be8248240509b613c08345d06153e75}
-      \strng{authorfullhash}{2be8248240509b613c08345d06153e75}
-      \strng{authorfullhashraw}{2be8248240509b613c08345d06153e75}
-      \field{sortinit}{B}
-      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \strng{namehash}{f2fe29ad9d45b9319140f1b82e21796f}
+      \strng{fullhash}{2e24d5e97f2a8fda7c69ac036368a260}
+      \strng{fullhashraw}{2e24d5e97f2a8fda7c69ac036368a260}
+      \strng{bibnamehash}{2e24d5e97f2a8fda7c69ac036368a260}
+      \strng{authorbibnamehash}{2e24d5e97f2a8fda7c69ac036368a260}
+      \strng{authornamehash}{f2fe29ad9d45b9319140f1b82e21796f}
+      \strng{authorfullhash}{2e24d5e97f2a8fda7c69ac036368a260}
+      \strng{authorfullhashraw}{2e24d5e97f2a8fda7c69ac036368a260}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\url{https://helloclue.com}}
-      \field{note}{Accessed: 2025-12-01}
-      \field{title}{Clue --- Period \& Cycle Tracker}
+      \field{journaltitle}{Journal of Medical Internet Research}
+      \field{title}{Menstrual Health Education Using a Specialized Large Language Model in India: Development and Evaluation Study of MenstLLaMA}
+      \field{volume}{27}
       \field{year}{2025}
-    \endentry
-    \entry{bull2019real}{article}{}{}
-      \name{author}{6}{}{%
-        {{hash=71dc6ff13f17f6092a0674974074746b}{%
-           family={Bull},
-           familyi={B\bibinitperiod},
-           given={Jonathan\bibnamedelima R},
-           giveni={J\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
-        {{hash=2bed8a9f74b4a2ede6ad30099482e11c}{%
-           family={Rowland},
-           familyi={R\bibinitperiod},
-           given={Simon\bibnamedelima P},
-           giveni={S\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
-        {{hash=2898dd932d73c0a0ed095ff6d36d7d18}{%
-           family={Scherwitzl},
-           familyi={S\bibinitperiod},
-           given={Elina\bibnamedelima Berglund},
-           giveni={E\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
-        {{hash=8ee12cc64268b6ee11d9fe688e498bc2}{%
-           family={Scherwitzl},
-           familyi={S\bibinitperiod},
-           given={Raoul},
-           giveni={R\bibinitperiod}}}%
-        {{hash=57bd61da3a75883f7b3795705de12083}{%
-           family={Danielsson},
-           familyi={D\bibinitperiod},
-           given={Kristina\bibnamedelima Gemzell},
-           giveni={K\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
-        {{hash=f37f92d10396f8e7db183dd83f133080}{%
-           family={Harper},
-           familyi={H\bibinitperiod},
-           given={Joyce},
-           giveni={J\bibinitperiod}}}%
-      }
-      \list{publisher}{1}{%
-        {Nature Publishing Group}%
-      }
-      \strng{namehash}{88f38a90942acb794740777d97cda176}
-      \strng{fullhash}{af0b9f531edbb3db86df32a908d2452d}
-      \strng{fullhashraw}{af0b9f531edbb3db86df32a908d2452d}
-      \strng{bibnamehash}{af0b9f531edbb3db86df32a908d2452d}
-      \strng{authorbibnamehash}{af0b9f531edbb3db86df32a908d2452d}
-      \strng{authornamehash}{88f38a90942acb794740777d97cda176}
-      \strng{authorfullhash}{af0b9f531edbb3db86df32a908d2452d}
-      \strng{authorfullhashraw}{af0b9f531edbb3db86df32a908d2452d}
-      \field{sortinit}{B}
-      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{npj Digital Medicine}
-      \field{number}{1}
-      \field{title}{Real-world menstrual cycle characteristics of more than 600,000 menstrual cycles}
-      \field{volume}{2}
-      \field{year}{2019}
-      \field{pages}{1\bibrangedash 8}
-      \range{pages}{8}
       \verb{doi}
-      \verb 10.1038/s41746-019-0152-7
+      \verb 10.2196/71977
       \endverb
     \endentry
-    \entry{char2018implementing}{article}{}{}
-      \name{author}{3}{}{%
-        {{hash=f8204bb106ccb85368754762f93c386f}{%
-           family={Char},
+    \entry{AlSaad2025Multimodal}{article}{}{}
+      \name{author}{8}{}{%
+        {{hash=2761125a56157d9bc6a34534f4fd970a}{%
+           family={AlSaad},
+           familyi={A\bibinitperiod},
+           given={Rawan},
+           giveni={R\bibinitperiod}}}%
+        {{hash=f9a5870caeb1118323bfa9863c8b765f}{%
+           family={Youssef},
+           familyi={Y\bibinitperiod},
+           given={Alaa},
+           giveni={A\bibinitperiod}}}%
+        {{hash=382f3701564d05aaa7fc93d4dda9ec46}{%
+           family={Kashani},
+           familyi={K\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=335e34bc954ab1e80a034310c829cc09}{%
+           family={Alabdulla},
+           familyi={A\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=1904a77ed0ac78b57c3693fffbddbd45}{%
+           family={Abd-Alrazaq},
+           familyi={A\bibinithyphendelim A\bibinitperiod},
+           given={Alaa},
+           giveni={A\bibinitperiod}}}%
+        {{hash=d7b09aafd3dd10918114bf5d00b84ba6}{%
+           family={Khaled},
+           familyi={K\bibinitperiod},
+           given={Salma\bibnamedelima M.},
+           giveni={S\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=6fad6c948bf7c13cdfe41fd6f5a8e23d}{%
+           family={Ahmed},
+           familyi={A\bibinitperiod},
+           given={Arfan},
+           giveni={A\bibinitperiod}}}%
+        {{hash=17942ec2502801340664e08dc3cb24fd}{%
+           family={Sheikh},
+           familyi={S\bibinitperiod},
+           given={Javaid},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{b63749b7ae2b61212fae101ff4f57df0}
+      \strng{fullhash}{f5d73ffd6fe0298c6119857eba04add0}
+      \strng{fullhashraw}{f5d73ffd6fe0298c6119857eba04add0}
+      \strng{bibnamehash}{f5d73ffd6fe0298c6119857eba04add0}
+      \strng{authorbibnamehash}{f5d73ffd6fe0298c6119857eba04add0}
+      \strng{authornamehash}{b63749b7ae2b61212fae101ff4f57df0}
+      \strng{authorfullhash}{f5d73ffd6fe0298c6119857eba04add0}
+      \strng{authorfullhashraw}{f5d73ffd6fe0298c6119857eba04add0}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Archives of Women's Mental Health}
+      \field{title}{Multimodal large language models for women's reproductive mental health}
+      \field{volume}{28}
+      \field{year}{2025}
+      \field{pages}{1369\bibrangedash 1384}
+      \range{pages}{16}
+      \verb{doi}
+      \verb 10.1007/s00737-025-01633-7
+      \endverb
+    \endentry
+    \entry{Aydin2024Large}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=7ea11ad9d697ce1ea85072a2b8e8858c}{%
+           family={Aydin},
+           familyi={A\bibinitperiod},
+           given={Serhat},
+           giveni={S\bibinitperiod}}}%
+        {{hash=c5de051c4192ad7dc31b5aecfc1ba04c}{%
+           family={Karabacak},
+           familyi={K\bibinitperiod},
+           given={Mert},
+           giveni={M\bibinitperiod}}}%
+        {{hash=596fe2dd1696594e81dcd841a96b18a1}{%
+           family={Vlachos},
+           familyi={V\bibinitperiod},
+           given={Victoria},
+           giveni={V\bibinitperiod}}}%
+        {{hash=8511fd808ded158e81ccb9f933260681}{%
+           family={Margetis},
+           familyi={M\bibinitperiod},
+           given={K.},
+           giveni={K\bibinitperiod}}}%
+      }
+      \strng{namehash}{acc86a3e356fbd7e6a5b6d932f64ef1f}
+      \strng{fullhash}{f20233a581729328d2ae5c7b46f80087}
+      \strng{fullhashraw}{f20233a581729328d2ae5c7b46f80087}
+      \strng{bibnamehash}{f20233a581729328d2ae5c7b46f80087}
+      \strng{authorbibnamehash}{f20233a581729328d2ae5c7b46f80087}
+      \strng{authornamehash}{acc86a3e356fbd7e6a5b6d932f64ef1f}
+      \strng{authorfullhash}{f20233a581729328d2ae5c7b46f80087}
+      \strng{authorfullhashraw}{f20233a581729328d2ae5c7b46f80087}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Frontiers in Medicine}
+      \field{title}{Large language models in patient education: a scoping review of applications in medicine}
+      \field{volume}{11}
+      \field{year}{2024}
+      \verb{doi}
+      \verb 10.3389/fmed.2024.1477898
+      \endverb
+    \endentry
+    \entry{Bedi2024Testing}{article}{}{}
+      \name{author}{19}{}{%
+        {{hash=0a97b96dc9b669a9e48fc081a2d4a82d}{%
+           family={Bedi},
+           familyi={B\bibinitperiod},
+           given={Suhana},
+           giveni={S\bibinitperiod}}}%
+        {{hash=58d57ebf3b4490728f11e384407dac78}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Yutong},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=e811e67d0382daa3aedddb335c4c4627}{%
+           family={Orr-Ewing},
+           familyi={O\bibinithyphendelim E\bibinitperiod},
+           given={Lucy},
+           giveni={L\bibinitperiod}}}%
+        {{hash=95da1f70e24f59bec469e03aacdf6833}{%
+           family={Dash},
+           familyi={D\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+        {{hash=f54c36f6a12344c77fdc9680b4927f0f}{%
+           family={Koyejo},
+           familyi={K\bibinitperiod},
+           given={Sanmi},
+           giveni={S\bibinitperiod}}}%
+        {{hash=b28f7a9449cfacadabd800dac0e74a26}{%
+           family={Callahan},
            familyi={C\bibinitperiod},
-           given={Danton\bibnamedelima S},
-           giveni={D\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+           given={Alison},
+           giveni={A\bibinitperiod}}}%
+        {{hash=789840ad07736b6666da11e2b4848553}{%
+           family={Fries},
+           familyi={F\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=cf724374d30ef3d05cc10a59c53a7421}{%
+           family={Wornow},
+           familyi={W\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod}}}%
+        {{hash=74b9dc2918eb51e7e2a58eb831af25c7}{%
+           family={Swaminathan},
+           familyi={S\bibinitperiod},
+           given={Akshay},
+           giveni={A\bibinitperiod}}}%
+        {{hash=0470c6b9a553892396a99b0b8ba502ef}{%
+           family={Lehmann},
+           familyi={L\bibinitperiod},
+           given={L.\bibnamedelimi S.},
+           giveni={L\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=04505e84ddcbba610edacaf281b28eb8}{%
+           family={Hong},
+           familyi={H\bibinitperiod},
+           given={Hyo\bibnamedelima Jung},
+           giveni={H\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=213f9494dab22a5272011b4227ba25a8}{%
+           family={Kashyap},
+           familyi={K\bibinitperiod},
+           given={Mehr},
+           giveni={M\bibinitperiod}}}%
+        {{hash=06ab77c9acc2c1e07a32099834c9f5bc}{%
+           family={Chaurasia},
+           familyi={C\bibinitperiod},
+           given={Akash},
+           giveni={A\bibinitperiod}}}%
+        {{hash=f0d2b8006d784cdb39e07589055eaac7}{%
+           family={Shah},
+           familyi={S\bibinitperiod},
+           given={Nirav\bibnamedelima R.},
+           giveni={N\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=8e07592a5f5fdb34217b34868fd78968}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={Karandeep},
+           giveni={K\bibinitperiod}}}%
+        {{hash=d60846e4d1dab0430057f6b8aaa83ccb}{%
+           family={Tazbaz},
+           familyi={T\bibinitperiod},
+           given={Troy},
+           giveni={T\bibinitperiod}}}%
+        {{hash=010d912475951441683259a3ae033ad7}{%
+           family={Milstein},
+           familyi={M\bibinitperiod},
+           given={Arnold},
+           giveni={A\bibinitperiod}}}%
+        {{hash=eae45bd283ba61d5f00f9bbccd52e86e}{%
+           family={Pfeffer},
+           familyi={P\bibinitperiod},
+           given={Michael\bibnamedelima A.},
+           giveni={M\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
         {{hash=081581b9a4dc52a848c247c6b5944e70}{%
            family={Shah},
            familyi={S\bibinitperiod},
-           given={Nigam\bibnamedelima H},
+           given={Nigam\bibnamedelima H.},
            giveni={N\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
-        {{hash=6eff63860550c2ffe4d82cde6ed6a700}{%
-           family={Magnus},
-           familyi={M\bibinitperiod},
-           given={David},
-           giveni={D\bibinitperiod}}}%
       }
-      \list{publisher}{1}{%
-        {Mass Medical Soc}%
-      }
-      \strng{namehash}{9288aab55a6483275c576b7b3f6e57c7}
-      \strng{fullhash}{979e8c71c4eda2876f9a8afeefaecfec}
-      \strng{fullhashraw}{979e8c71c4eda2876f9a8afeefaecfec}
-      \strng{bibnamehash}{979e8c71c4eda2876f9a8afeefaecfec}
-      \strng{authorbibnamehash}{979e8c71c4eda2876f9a8afeefaecfec}
-      \strng{authornamehash}{9288aab55a6483275c576b7b3f6e57c7}
-      \strng{authorfullhash}{979e8c71c4eda2876f9a8afeefaecfec}
-      \strng{authorfullhashraw}{979e8c71c4eda2876f9a8afeefaecfec}
-      \field{sortinit}{C}
-      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \strng{namehash}{425434289f058b03c8395dae9bd398c0}
+      \strng{fullhash}{85a83ec1d82031ad3117845640c386ad}
+      \strng{fullhashraw}{85a83ec1d82031ad3117845640c386ad}
+      \strng{bibnamehash}{85a83ec1d82031ad3117845640c386ad}
+      \strng{authorbibnamehash}{85a83ec1d82031ad3117845640c386ad}
+      \strng{authornamehash}{425434289f058b03c8395dae9bd398c0}
+      \strng{authorfullhash}{85a83ec1d82031ad3117845640c386ad}
+      \strng{authorfullhashraw}{85a83ec1d82031ad3117845640c386ad}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{New England Journal of Medicine}
-      \field{number}{11}
-      \field{title}{Implementing machine learning in health care---addressing ethical challenges}
-      \field{volume}{378}
-      \field{year}{2018}
-      \field{pages}{981\bibrangedash 983}
-      \range{pages}{3}
+      \field{journaltitle}{JAMA}
+      \field{title}{Testing and Evaluation of Health Care Applications of Large Language Models: A Systematic Review}
+      \field{year}{2024}
       \verb{doi}
-      \verb 10.1056/NEJMp1714229
+      \verb 10.1001/jama.2024.21700
+      \endverb
+    \endentry
+    \entry{Bhiwgade2025Integrating}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=c8136c809b0fcee3e3f7ad693b94da56}{%
+           family={Bhiwgade},
+           familyi={B\bibinitperiod},
+           given={Akash\bibnamedelima Wamanrao},
+           giveni={A\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+        {{hash=c575e28354972be034c34e3b7ac03981}{%
+           family={Nagrale},
+           familyi={N\bibinitperiod},
+           given={Nilesh},
+           giveni={N\bibinitperiod}}}%
+        {{hash=9dffaa3e2438ad2ce762117df7bfb9f8}{%
+           family={Bedekar},
+           familyi={B\bibinitperiod},
+           given={Pragati\bibnamedelima Patil},
+           giveni={P\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=bb1faab718222c0250395fa9bda3ec4d}{%
+           family={Sheikh},
+           familyi={S\bibinitperiod},
+           given={Sayara\bibnamedelima Bano},
+           giveni={S\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+      }
+      \strng{namehash}{c149420c3e97c88c5973926060bd39c4}
+      \strng{fullhash}{7546e772cd894ea9220babfe2a4eff1f}
+      \strng{fullhashraw}{7546e772cd894ea9220babfe2a4eff1f}
+      \strng{bibnamehash}{7546e772cd894ea9220babfe2a4eff1f}
+      \strng{authorbibnamehash}{7546e772cd894ea9220babfe2a4eff1f}
+      \strng{authornamehash}{c149420c3e97c88c5973926060bd39c4}
+      \strng{authorfullhash}{7546e772cd894ea9220babfe2a4eff1f}
+      \strng{authorfullhashraw}{7546e772cd894ea9220babfe2a4eff1f}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{2025 IEEE International Students' Conference on Electrical, Electronics and Computer Science (SCEECS)}
+      \field{title}{Integrating Open-Source LLMs with Retrieval-Augmented Generation for Obstetrics and Gynecology Domain}
+      \field{year}{2025}
+      \field{pages}{1\bibrangedash 5}
+      \range{pages}{5}
+      \verb{doi}
+      \verb 10.1109/sceecs64059.2025.10940324
+      \endverb
+    \endentry
+    \entry{Busch2025Current}{article}{}{}
+      \name{author}{14}{}{%
+        {{hash=ba50c6b803b9adb1d0658c6fa2565397}{%
+           family={Busch},
+           familyi={B\bibinitperiod},
+           given={Felix},
+           giveni={F\bibinitperiod}}}%
+        {{hash=4c2d14a6ee7b4731b82ee33ac929d40a}{%
+           family={Hoffmann},
+           familyi={H\bibinitperiod},
+           given={Lena},
+           giveni={L\bibinitperiod}}}%
+        {{hash=82699ef6e1186aa0d4f4e8adff821201}{%
+           family={Rueger},
+           familyi={R\bibinitperiod},
+           given={Christopher},
+           giveni={C\bibinitperiod}}}%
+        {{hash=a7bc2790999ea5a1b71bb256f85a937b}{%
+           family={Dijk},
+           familyi={D\bibinitperiod},
+           given={E.\bibnamedelimi V.},
+           giveni={E\bibinitperiod\bibinitdelim V\bibinitperiod},
+           prefix={van},
+           prefixi={v\bibinitperiod}}}%
+        {{hash=67fa7eb1f45d804a4cfb32c01e6e3d17}{%
+           family={Kader},
+           familyi={K\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod}}}%
+        {{hash=d64f3916827bb4baca178e423012ab80}{%
+           family={Ortiz-Prado},
+           familyi={O\bibinithyphendelim P\bibinitperiod},
+           given={E.},
+           giveni={E\bibinitperiod}}}%
+        {{hash=73e212c3e684534dda78f17f2de85659}{%
+           family={Makowski},
+           familyi={M\bibinitperiod},
+           given={Marcus\bibnamedelima R.},
+           giveni={M\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=faabe62c10ccd4a4bddcc0617f510654}{%
+           family={Saba},
+           familyi={S\bibinitperiod},
+           given={Luca},
+           giveni={L\bibinitperiod}}}%
+        {{hash=054357ceefa54e0c5b350106046b5337}{%
+           family={Hadamitzky},
+           familyi={H\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=0b501eabdc6ce9142073aca4b95f0557}{%
+           family={Kather},
+           familyi={K\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=1a03e8df2d36be618e4a8f7215baaf7e}{%
+           family={Truhn},
+           familyi={T\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+        {{hash=f7a3c53755f3212df244f46fb54fdf4f}{%
+           family={Cuocolo},
+           familyi={C\bibinitperiod},
+           given={Renato},
+           giveni={R\bibinitperiod}}}%
+        {{hash=786ff2375fed2a82c2d3024d5828cc11}{%
+           family={Adams},
+           familyi={A\bibinitperiod},
+           given={L.},
+           giveni={L\bibinitperiod}}}%
+        {{hash=1feffcbb178396f0c756e335c040b658}{%
+           family={Bressem},
+           familyi={B\bibinitperiod},
+           given={K.},
+           giveni={K\bibinitperiod}}}%
+      }
+      \strng{namehash}{ed49fd5be8255ae87bcd43826c2fdc4f}
+      \strng{fullhash}{afb974bdff3cdb37530625ee741cf785}
+      \strng{fullhashraw}{afb974bdff3cdb37530625ee741cf785}
+      \strng{bibnamehash}{afb974bdff3cdb37530625ee741cf785}
+      \strng{authorbibnamehash}{afb974bdff3cdb37530625ee741cf785}
+      \strng{authornamehash}{ed49fd5be8255ae87bcd43826c2fdc4f}
+      \strng{authorfullhash}{afb974bdff3cdb37530625ee741cf785}
+      \strng{authorfullhashraw}{afb974bdff3cdb37530625ee741cf785}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Communications Medicine}
+      \field{title}{Current applications and challenges in large language models for patient care: a systematic review}
+      \field{volume}{5}
+      \field{year}{2025}
+      \verb{doi}
+      \verb 10.1038/s43856-024-00717-2
+      \endverb
+    \endentry
+    \entry{Deva2025Kya}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=a06702572485e6ef9b4adc079d29080b}{%
+           family={Deva},
+           familyi={D\bibinitperiod},
+           given={Roshini},
+           giveni={R\bibinitperiod}}}%
+        {{hash=da53c7d3c09afafd9647f8bde1fa03d5}{%
+           family={Ramani},
+           familyi={R\bibinitperiod},
+           given={Dhruv},
+           giveni={D\bibinitperiod}}}%
+        {{hash=e0628713b4038ae6330534d6a33ac66e}{%
+           family={Divate},
+           familyi={D\bibinitperiod},
+           given={Tanvi},
+           giveni={T\bibinitperiod}}}%
+        {{hash=9eb83213dddd018bae1c9504052066ee}{%
+           family={Jalota},
+           familyi={J\bibinitperiod},
+           given={Suhani},
+           giveni={S\bibinitperiod}}}%
+        {{hash=b6c0e0b709be4a4cea469efc53791cd7}{%
+           family={Ismail},
+           familyi={I\bibinitperiod},
+           given={Azra},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{3e251acd43990690d722664a26e24d2c}
+      \strng{fullhash}{a53f7a2b279b4bb0e7ec4cb2a4b911ac}
+      \strng{fullhashraw}{a53f7a2b279b4bb0e7ec4cb2a4b911ac}
+      \strng{bibnamehash}{a53f7a2b279b4bb0e7ec4cb2a4b911ac}
+      \strng{authorbibnamehash}{a53f7a2b279b4bb0e7ec4cb2a4b911ac}
+      \strng{authornamehash}{3e251acd43990690d722664a26e24d2c}
+      \strng{authorfullhash}{a53f7a2b279b4bb0e7ec4cb2a4b911ac}
+      \strng{authorfullhashraw}{a53f7a2b279b4bb0e7ec4cb2a4b911ac}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems}
+      \field{title}{{``Kya family planning after marriage hoti hai?''}: Integrating Cultural Sensitivity in an LLM Chatbot for Reproductive Health}
+      \field{year}{2025}
+      \verb{doi}
+      \verb 10.1145/3706598.3713362
+      \endverb
+    \endentry
+    \entry{Dey2025Understanding}{article}{}{}
+      \name{author}{9}{}{%
+        {{hash=527ae0f72bb112c390bc4f96ddf5c829}{%
+           family={Dey},
+           familyi={D\bibinitperiod},
+           given={Sumon\bibnamedelima Kanti},
+           giveni={S\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=4e0d4f6ce30646f5a3f3e2a7422c1c5a}{%
+           family={S},
+           familyi={S\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=8cf6d9bf9795a228d4c15574372fd8ef}{%
+           family={Thapa},
+           familyi={T\bibinitperiod},
+           given={Aradhana},
+           giveni={A\bibinitperiod}}}%
+        {{hash=89f642dee5fc32319e78684da518125a}{%
+           family={Shah},
+           familyi={S\bibinitperiod},
+           given={Meet},
+           giveni={M\bibinitperiod}}}%
+        {{hash=50cdb21c7269dce6e88c92053dbf5c6c}{%
+           family={Mehta},
+           familyi={M\bibinitperiod},
+           given={Zeel},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=e961007d77e2ddd08dee347b21380127}{%
+           family={Kapile},
+           familyi={K\bibinitperiod},
+           given={Shraddha\bibnamedelima Kale},
+           giveni={S\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=e0628713b4038ae6330534d6a33ac66e}{%
+           family={Divate},
+           familyi={D\bibinitperiod},
+           given={Tanvi},
+           giveni={T\bibinitperiod}}}%
+        {{hash=9eb83213dddd018bae1c9504052066ee}{%
+           family={Jalota},
+           familyi={J\bibinitperiod},
+           given={Suhani},
+           giveni={S\bibinitperiod}}}%
+        {{hash=b6c0e0b709be4a4cea469efc53791cd7}{%
+           family={Ismail},
+           familyi={I\bibinitperiod},
+           given={Azra},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{2529fa81acd4e34c78fbd981a4a253d4}
+      \strng{fullhash}{6bf42e3107281fe6396034c6df093a71}
+      \strng{fullhashraw}{6bf42e3107281fe6396034c6df093a71}
+      \strng{bibnamehash}{6bf42e3107281fe6396034c6df093a71}
+      \strng{authorbibnamehash}{6bf42e3107281fe6396034c6df093a71}
+      \strng{authornamehash}{2529fa81acd4e34c78fbd981a4a253d4}
+      \strng{authorfullhash}{6bf42e3107281fe6396034c6df093a71}
+      \strng{authorfullhashraw}{6bf42e3107281fe6396034c6df093a71}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Medical Internet Research}
+      \field{title}{Understanding User Intent in Code-Mixed Sexual and Reproductive Health Queries in Urban India: Hierarchical Classification Approach Using Large Language Models}
+      \field{volume}{28}
+      \field{year}{2025}
+      \verb{doi}
+      \verb 10.2196/86545
       \endverb
     \endentry
     \entry{epstein2017examining}{article}{}{}
@@ -217,132 +628,654 @@
       \verb 10.1145/3025453.3025635
       \endverb
     \endentry
-    \entry{flo2024}{misc}{}{}
-      \name{author}{1}{}{%
-        {{hash=7b4d563dcb9d1af971969fda82841e11}{%
-           family={{Flo Health Inc.}},
-           familyi={F\bibinitperiod}}}%
-      }
-      \strng{namehash}{7b4d563dcb9d1af971969fda82841e11}
-      \strng{fullhash}{7b4d563dcb9d1af971969fda82841e11}
-      \strng{fullhashraw}{7b4d563dcb9d1af971969fda82841e11}
-      \strng{bibnamehash}{7b4d563dcb9d1af971969fda82841e11}
-      \strng{authorbibnamehash}{7b4d563dcb9d1af971969fda82841e11}
-      \strng{authornamehash}{7b4d563dcb9d1af971969fda82841e11}
-      \strng{authorfullhash}{7b4d563dcb9d1af971969fda82841e11}
-      \strng{authorfullhashraw}{7b4d563dcb9d1af971969fda82841e11}
-      \field{sortinit}{F}
-      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{howpublished}{\url{https://flo.health}}
-      \field{note}{Accessed: 2025-12-01}
-      \field{title}{Flo Health --- Period Tracker \& Calendar}
-      \field{year}{2025}
-    \endentry
-    \entry{fowler2022period}{article}{}{}
-      \name{author}{1}{}{%
-        {{hash=e0ffe82a6c13e39c3f55f917d4f2f7ad}{%
-           family={Fowler},
-           familyi={F\bibinitperiod},
-           given={Geoffrey\bibnamedelima A},
-           giveni={G\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
-      }
-      \strng{namehash}{e0ffe82a6c13e39c3f55f917d4f2f7ad}
-      \strng{fullhash}{e0ffe82a6c13e39c3f55f917d4f2f7ad}
-      \strng{fullhashraw}{e0ffe82a6c13e39c3f55f917d4f2f7ad}
-      \strng{bibnamehash}{e0ffe82a6c13e39c3f55f917d4f2f7ad}
-      \strng{authorbibnamehash}{e0ffe82a6c13e39c3f55f917d4f2f7ad}
-      \strng{authornamehash}{e0ffe82a6c13e39c3f55f917d4f2f7ad}
-      \strng{authorfullhash}{e0ffe82a6c13e39c3f55f917d4f2f7ad}
-      \strng{authorfullhashraw}{e0ffe82a6c13e39c3f55f917d4f2f7ad}
-      \field{sortinit}{F}
-      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{The Washington Post}
-      \field{note}{Accessed: 2025-12-01}
-      \field{title}{Period-tracking apps could pose a threat to privacy}
-      \field{year}{2022}
-    \endentry
-    \entry{li2020deep}{article}{}{}
+    \entry{Hua2025A}{article}{}{}
       \name{author}{7}{}{%
-        {{hash=f69c8e9efbe0efb7bd86fc5439749dc0}{%
+        {{hash=d7bbe81989d249fd0cfa7ebd36929c03}{%
+           family={Hua},
+           familyi={H\bibinitperiod},
+           given={Yining},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=2ce1ca3ec24f2fbc56f07016d9ff343a}{%
+           family={Na},
+           familyi={N\bibinitperiod},
+           given={Hongbin},
+           giveni={H\bibinitperiod}}}%
+        {{hash=7246d27c9fd9a874245ede3cb8cfc00d}{%
            family={Li},
            familyi={L\bibinitperiod},
-           given={Kathy},
-           giveni={K\bibinitperiod}}}%
-        {{hash=33cf10872aea67f35e49e99ce90bd4b8}{%
-           family={Urteaga},
-           familyi={U\bibinitperiod},
-           given={Iñigo},
-           giveni={I\bibinitperiod}}}%
-        {{hash=980b52dba2d3fe678c17e23ac9d48f9b}{%
-           family={Wiggins},
-           familyi={W\bibinitperiod},
-           given={Chris\bibnamedelima H},
-           giveni={C\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
-        {{hash=fe833f5e21da4f06f1b86f8679296226}{%
-           family={Druet},
-           familyi={D\bibinitperiod},
-           given={Anna},
-           giveni={A\bibinitperiod}}}%
-        {{hash=3568c29cf039d85f8b811c1f92d91088}{%
-           family={Shea},
-           familyi={S\bibinitperiod},
-           given={Amanda},
-           giveni={A\bibinitperiod}}}%
-        {{hash=e283ece8e125faeab23911064c257062}{%
-           family={Vitzthum},
-           familyi={V\bibinitperiod},
-           given={Virginia\bibnamedelima J},
-           giveni={V\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
-        {{hash=bbc7b6837078687856ee53a548b6a300}{%
-           family={Elhadad},
-           familyi={E\bibinitperiod},
-           given={Noémie},
-           giveni={N\bibinitperiod}}}%
+           given={Zehan},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=9ec9abacdbf29d322710928113fded86}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Fenglin},
+           giveni={F\bibinitperiod}}}%
+        {{hash=a62d273a7329e7640aceb70d2ddc5c8b}{%
+           family={Fang},
+           familyi={F\bibinitperiod},
+           given={Xiao},
+           giveni={X\bibinitperiod}}}%
+        {{hash=0ea7b2f1855c817c98b1794afbea2156}{%
+           family={Clifton},
+           familyi={C\bibinitperiod},
+           given={David\bibnamedelima A.},
+           giveni={D\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=813cd46fdeed4c1530a113bf706eac91}{%
+           family={Torous},
+           familyi={T\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
       }
-      \strng{namehash}{8fb4a8f12dac3108827bc63fdc44ec91}
-      \strng{fullhash}{8f3db004634f88d74ad2bf550e9c4251}
-      \strng{fullhashraw}{8f3db004634f88d74ad2bf550e9c4251}
-      \strng{bibnamehash}{8f3db004634f88d74ad2bf550e9c4251}
-      \strng{authorbibnamehash}{8f3db004634f88d74ad2bf550e9c4251}
-      \strng{authornamehash}{8fb4a8f12dac3108827bc63fdc44ec91}
-      \strng{authorfullhash}{8f3db004634f88d74ad2bf550e9c4251}
-      \strng{authorfullhashraw}{8f3db004634f88d74ad2bf550e9c4251}
+      \strng{namehash}{e62cab37ec017ec4e8184be59bf68816}
+      \strng{fullhash}{9fea71f5c574ffb202b3cfe3df1bc047}
+      \strng{fullhashraw}{9fea71f5c574ffb202b3cfe3df1bc047}
+      \strng{bibnamehash}{9fea71f5c574ffb202b3cfe3df1bc047}
+      \strng{authorbibnamehash}{9fea71f5c574ffb202b3cfe3df1bc047}
+      \strng{authornamehash}{e62cab37ec017ec4e8184be59bf68816}
+      \strng{authorfullhash}{9fea71f5c574ffb202b3cfe3df1bc047}
+      \strng{authorfullhashraw}{9fea71f5c574ffb202b3cfe3df1bc047}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{NPJ Digital Medicine}
+      \field{title}{A scoping review of large language models for generative tasks in mental health care}
+      \field{volume}{8}
+      \field{year}{2025}
+      \verb{doi}
+      \verb 10.1038/s41746-025-01611-4
+      \endverb
+    \endentry
+    \entry{Humayun2025Between}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=40b1d17af50b325fa82b1f884a2e1203}{%
+           family={Humayun},
+           familyi={H\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=bb916a23b9dcfce1961a5f8bc7d8f387}{%
+           family={Zubair},
+           familyi={Z\bibinitperiod},
+           given={Bushra},
+           giveni={B\bibinitperiod}}}%
+        {{hash=cf2c92da8f4640ba03e3883f4cdca628}{%
+           family={Mustafa},
+           familyi={M\bibinitperiod},
+           given={Maryam},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{4d47e39fb0d8c43eb9a8d2b6f58459e0}
+      \strng{fullhash}{414afb5c065a30d441358295852fa471}
+      \strng{fullhashraw}{414afb5c065a30d441358295852fa471}
+      \strng{bibnamehash}{414afb5c065a30d441358295852fa471}
+      \strng{authorbibnamehash}{414afb5c065a30d441358295852fa471}
+      \strng{authornamehash}{4d47e39fb0d8c43eb9a8d2b6f58459e0}
+      \strng{authorfullhash}{414afb5c065a30d441358295852fa471}
+      \strng{authorfullhashraw}{414afb5c065a30d441358295852fa471}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{ArXiv}
+      \field{title}{Between Myths and Metaphors: Rethinking LLMs for SRH in Conservative Contexts}
+      \field{volume}{abs/2511.01907}
+      \field{year}{2025}
+      \verb{doi}
+      \verb 10.48550/arxiv.2511.01907
+      \endverb
+    \endentry
+    \entry{Huo2025Large}{article}{}{}
+      \name{author}{13}{}{%
+        {{hash=cbd7ccb141d7c506801a8e12a9b693b9}{%
+           family={Huo},
+           familyi={H\bibinitperiod},
+           given={Bright},
+           giveni={B\bibinitperiod}}}%
+        {{hash=2e2988f1b2f67b7cd9e92bf35cf6f429}{%
+           family={Boyle},
+           familyi={B\bibinitperiod},
+           given={Amy},
+           giveni={A\bibinitperiod}}}%
+        {{hash=3d53dd7ae5c1bf41e01df21e455ff41b}{%
+           family={Marfo},
+           familyi={M\bibinitperiod},
+           given={N.},
+           giveni={N\bibinitperiod}}}%
+        {{hash=4e893263b83d1c3eff92fd5d76b1b606}{%
+           family={Tangamornsuksan},
+           familyi={T\bibinitperiod},
+           given={W.},
+           giveni={W\bibinitperiod}}}%
+        {{hash=98b28e1131f875b2c1cd735d19c963f2}{%
+           family={Steen},
+           familyi={S\bibinitperiod},
+           given={Jeremy\bibnamedelima P},
+           giveni={J\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=a7b3ae0e41815b3995e2e70ad0eac261}{%
+           family={McKechnie},
+           familyi={M\bibinitperiod},
+           given={T.},
+           giveni={T\bibinitperiod}}}%
+        {{hash=92e429381740dda33e1d4e171eef4b83}{%
+           family={Lee},
+           familyi={L\bibinitperiod},
+           given={Yung},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=f3bad5dd8c8b3cca04cdb9b48a6be38e}{%
+           family={Mayol},
+           familyi={M\bibinitperiod},
+           given={Julio},
+           giveni={J\bibinitperiod}}}%
+        {{hash=9be1bb8f525cdafd2074e13323a1cc77}{%
+           family={Antoniou},
+           familyi={A\bibinitperiod},
+           given={Stavros\bibnamedelima A.},
+           giveni={S\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=0a5c202d310686bd66f6f44523327530}{%
+           family={Thirunavukarasu},
+           familyi={T\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=9561d86f5c75c77dd8a49c0167058ff7}{%
+           family={Sanger},
+           familyi={S\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=efb58e81133cdb0f88f9ba91627f9c9c}{%
+           family={Ramji},
+           familyi={R\bibinitperiod},
+           given={K.},
+           giveni={K\bibinitperiod}}}%
+        {{hash=3b6b4f97c37683012769746da03f1a09}{%
+           family={Guyatt},
+           familyi={G\bibinitperiod},
+           given={G.},
+           giveni={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{f601376d99f9bb9518bdab9c4d930c03}
+      \strng{fullhash}{ccf41e9dc9a17d06ada44bcf84606986}
+      \strng{fullhashraw}{ccf41e9dc9a17d06ada44bcf84606986}
+      \strng{bibnamehash}{ccf41e9dc9a17d06ada44bcf84606986}
+      \strng{authorbibnamehash}{ccf41e9dc9a17d06ada44bcf84606986}
+      \strng{authornamehash}{f601376d99f9bb9518bdab9c4d930c03}
+      \strng{authorfullhash}{ccf41e9dc9a17d06ada44bcf84606986}
+      \strng{authorfullhashraw}{ccf41e9dc9a17d06ada44bcf84606986}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{JAMA Network Open}
+      \field{title}{Large Language Models for Chatbot Health Advice Studies}
+      \field{volume}{8}
+      \field{year}{2025}
+      \verb{doi}
+      \verb 10.1001/jamanetworkopen.2024.57879
+      \endverb
+    \endentry
+    \entry{Ji2024Mitigating}{article}{}{}
+      \name{author}{9}{}{%
+        {{hash=040d55dd2acd40147f92c0b4e0972085}{%
+           family={Ji},
+           familyi={J\bibinitperiod},
+           given={Yuelyu},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=6530b7e4f208aa6428bd8308c8b5a578}{%
+           family={Ma},
+           familyi={M\bibinitperiod},
+           given={Wenhe},
+           giveni={W\bibinitperiod}}}%
+        {{hash=9d9d55d94001e0750099b4108bc40be9}{%
+           family={Sivarajkumar},
+           familyi={S\bibinitperiod},
+           given={Sonish},
+           giveni={S\bibinitperiod}}}%
+        {{hash=df428416bb33b1ea50cc8131fd7dd043}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Hang},
+           giveni={H\bibinitperiod}}}%
+        {{hash=ab8f19e08adb5aa19c858d1d86e15fd8}{%
+           family={Sadhu},
+           familyi={S\bibinitperiod},
+           given={E.},
+           giveni={E\bibinitperiod}}}%
+        {{hash=0849a9285b3cfc9438fa475d516c42cd}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Zhuochun},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=8273d884002f84815070c1150cbb6955}{%
+           family={Wu},
+           familyi={W\bibinitperiod},
+           given={Xizhi},
+           giveni={X\bibinitperiod}}}%
+        {{hash=039552d1a26da0c11fec71189a7e414c}{%
+           family={Visweswaran},
+           familyi={V\bibinitperiod},
+           given={Shyam},
+           giveni={S\bibinitperiod}}}%
+        {{hash=7ecb4dc1a633b09683dad224a34702fe}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Yanshan},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{13dc68d4ff7d7bfe23bc6c8491ddc7a1}
+      \strng{fullhash}{813e9bd3e3bbcd5cba526a03840559fc}
+      \strng{fullhashraw}{813e9bd3e3bbcd5cba526a03840559fc}
+      \strng{bibnamehash}{813e9bd3e3bbcd5cba526a03840559fc}
+      \strng{authorbibnamehash}{813e9bd3e3bbcd5cba526a03840559fc}
+      \strng{authornamehash}{13dc68d4ff7d7bfe23bc6c8491ddc7a1}
+      \strng{authorfullhash}{813e9bd3e3bbcd5cba526a03840559fc}
+      \strng{authorfullhashraw}{813e9bd3e3bbcd5cba526a03840559fc}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{NPJ Digital Medicine}
+      \field{title}{Mitigating the risk of health inequity exacerbated by large language models}
+      \field{volume}{8}
+      \field{year}{2024}
+      \verb{doi}
+      \verb 10.1038/s41746-025-01576-4
+      \endverb
+    \endentry
+    \entry{Kim2024HealthLLM}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=03f38c879ca0bc9f1dcbada69ea0519a}{%
+           family={Kim},
+           familyi={K\bibinitperiod},
+           given={Y.},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=5be6d0ab3191e4f23b85299fcf0d4e5e}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Xuhai},
+           giveni={X\bibinitperiod}}}%
+        {{hash=657bdcc62ab6910171c6fd1007e55394}{%
+           family={McDuff},
+           familyi={M\bibinitperiod},
+           given={Daniel},
+           giveni={D\bibinitperiod}}}%
+        {{hash=0f25a052aa72f2937979757db07fe015}{%
+           family={Breazeal},
+           familyi={B\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=83d008169eb36f3af62c69da9789343e}{%
+           family={Park},
+           familyi={P\bibinitperiod},
+           given={Hae\bibnamedelima Won},
+           giveni={H\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+      }
+      \strng{namehash}{499440a1d8b77c6b87db7df8e9934128}
+      \strng{fullhash}{30455df2668444edfc3bef464598dbc5}
+      \strng{fullhashraw}{30455df2668444edfc3bef464598dbc5}
+      \strng{bibnamehash}{30455df2668444edfc3bef464598dbc5}
+      \strng{authorbibnamehash}{30455df2668444edfc3bef464598dbc5}
+      \strng{authornamehash}{499440a1d8b77c6b87db7df8e9934128}
+      \strng{authorfullhash}{30455df2668444edfc3bef464598dbc5}
+      \strng{authorfullhashraw}{30455df2668444edfc3bef464598dbc5}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{ArXiv}
+      \field{title}{Health-LLM: Large Language Models for Health Prediction via Wearable Sensor Data}
+      \field{volume}{abs/2401.06866}
+      \field{year}{2024}
+      \verb{doi}
+      \verb 10.48550/arxiv.2401.06866
+      \endverb
+    \endentry
+    \entry{Kirk2024The}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=178edd1e6c53267595cc6d85c6775c11}{%
+           family={Kirk},
+           familyi={K\bibinitperiod},
+           given={Hannah\bibnamedelima Rose},
+           giveni={H\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=f222672b3000aa481f5001af76af08d7}{%
+           family={Vidgen},
+           familyi={V\bibinitperiod},
+           given={Bertie},
+           giveni={B\bibinitperiod}}}%
+        {{hash=ac25e0d7adb3ef6ecaa7e0e8e689f480}{%
+           family={Röttger},
+           familyi={R\bibinitperiod},
+           given={Paul},
+           giveni={P\bibinitperiod}}}%
+        {{hash=394c0113a3c84fb3103188844ca8e644}{%
+           family={Hale},
+           familyi={H\bibinitperiod},
+           given={Scott\bibnamedelima A.},
+           giveni={S\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+      }
+      \strng{namehash}{7dfcbff2e40370bb0bee52221f0bcd6d}
+      \strng{fullhash}{03a13f3e3e8ed7393464cd30fc1fd420}
+      \strng{fullhashraw}{03a13f3e3e8ed7393464cd30fc1fd420}
+      \strng{bibnamehash}{03a13f3e3e8ed7393464cd30fc1fd420}
+      \strng{authorbibnamehash}{03a13f3e3e8ed7393464cd30fc1fd420}
+      \strng{authornamehash}{7dfcbff2e40370bb0bee52221f0bcd6d}
+      \strng{authorfullhash}{03a13f3e3e8ed7393464cd30fc1fd420}
+      \strng{authorfullhashraw}{03a13f3e3e8ed7393464cd30fc1fd420}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Nature Machine Intelligence}
+      \field{title}{The benefits, risks and bounds of personalizing the alignment of large language models to individuals}
+      \field{volume}{6}
+      \field{year}{2024}
+      \field{pages}{383\bibrangedash 392}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1038/s42256-024-00820-y
+      \endverb
+    \endentry
+    \entry{Lammert2024Large}{article}{}{}
+      \name{author}{19}{}{%
+        {{hash=dd4d102da3fab3982d9f50cbca7d6b3e}{%
+           family={Lammert},
+           familyi={L\bibinitperiod},
+           given={Jacqueline},
+           giveni={J\bibinitperiod}}}%
+        {{hash=e7ada603f8b8821201643af83ffac67b}{%
+           family={Pfarr},
+           familyi={P\bibinitperiod},
+           given={N.},
+           giveni={N\bibinitperiod}}}%
+        {{hash=63b3722577eb95a70a6520032085806c}{%
+           family={Kuligin},
+           familyi={K\bibinitperiod},
+           given={Leonid},
+           giveni={L\bibinitperiod}}}%
+        {{hash=0126ba89a0dfcc8ad56965c25cac6401}{%
+           family={Mathes},
+           familyi={M\bibinitperiod},
+           given={Sonja},
+           giveni={S\bibinitperiod}}}%
+        {{hash=a3a26375b8e8d5e7d0cf43d51828505d}{%
+           family={Dreyer},
+           familyi={D\bibinitperiod},
+           given={Tobias},
+           giveni={T\bibinitperiod}}}%
+        {{hash=716207ede2a307df08057ffc5376dbc5}{%
+           family={Modersohn},
+           familyi={M\bibinitperiod},
+           given={Luise},
+           giveni={L\bibinitperiod}}}%
+        {{hash=15914588a49254c39dbc8ca2ecf63dd4}{%
+           family={Metzger},
+           familyi={M\bibinitperiod},
+           given={Patrick},
+           giveni={P\bibinitperiod}}}%
+        {{hash=db7a82e510382a06ab51b5cbdc36a337}{%
+           family={Ferber},
+           familyi={F\bibinitperiod},
+           given={Dyke},
+           giveni={D\bibinitperiod}}}%
+        {{hash=0b501eabdc6ce9142073aca4b95f0557}{%
+           family={Kather},
+           familyi={K\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=1a03e8df2d36be618e4a8f7215baaf7e}{%
+           family={Truhn},
+           familyi={T\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+        {{hash=786ff2375fed2a82c2d3024d5828cc11}{%
+           family={Adams},
+           familyi={A\bibinitperiod},
+           given={L.},
+           giveni={L\bibinitperiod}}}%
+        {{hash=1feffcbb178396f0c756e335c040b658}{%
+           family={Bressem},
+           familyi={B\bibinitperiod},
+           given={K.},
+           giveni={K\bibinitperiod}}}%
+        {{hash=e209d1a24d103c34aceb3c0d8ace2249}{%
+           family={Lange},
+           familyi={L\bibinitperiod},
+           given={Sebastian},
+           giveni={S\bibinitperiod}}}%
+        {{hash=4d4f06ba01c7381df1f0497358d1ece1}{%
+           family={Schwamborn},
+           familyi={S\bibinitperiod},
+           given={Kristina},
+           giveni={K\bibinitperiod}}}%
+        {{hash=2778226d33321ebeb2ed6dc145ba3b37}{%
+           family={Boeker},
+           familyi={B\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=12a38c20c1e2a285717263c423a0dcb1}{%
+           family={Kiechle},
+           familyi={K\bibinitperiod},
+           given={Marion},
+           giveni={M\bibinitperiod}}}%
+        {{hash=2650711fa256a11bd2e008becb1a8a58}{%
+           family={Schatz},
+           familyi={S\bibinitperiod},
+           given={Ulrich\bibnamedelima A.},
+           giveni={U\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=a2df2f81bd17c473814fca54a4969a7d}{%
+           family={Bronger},
+           familyi={B\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod}}}%
+        {{hash=b4ac9a3f69c4df9c2dc737338cecbdc0}{%
+           family={Tschochohei},
+           familyi={T\bibinitperiod},
+           given={Maximilian},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{a33ee098f85151006872260484e07f0a}
+      \strng{fullhash}{d40ef776ab83b3a0f5a3ca462e5a6b5d}
+      \strng{fullhashraw}{d40ef776ab83b3a0f5a3ca462e5a6b5d}
+      \strng{bibnamehash}{d40ef776ab83b3a0f5a3ca462e5a6b5d}
+      \strng{authorbibnamehash}{d40ef776ab83b3a0f5a3ca462e5a6b5d}
+      \strng{authornamehash}{a33ee098f85151006872260484e07f0a}
+      \strng{authorfullhash}{d40ef776ab83b3a0f5a3ca462e5a6b5d}
+      \strng{authorfullhashraw}{d40ef776ab83b3a0f5a3ca462e5a6b5d}
       \field{sortinit}{L}
       \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{Proceedings of Machine Learning for Healthcare}
-      \field{title}{A deep learning approach to predict the length of the menstrual cycle from period tracking data}
-      \field{year}{2020}
-      \field{pages}{1\bibrangedash 22}
-      \range{pages}{22}
+      \field{journaltitle}{NPJ Digital Medicine}
+      \field{title}{Large language models-enabled digital twins for precision medicine in rare gynecological tumors}
+      \field{volume}{8}
+      \field{year}{2024}
+      \verb{doi}
+      \verb 10.1038/s41746-025-01810-z
+      \endverb
     \endentry
-    \entry{reactnative2024}{misc}{}{}
-      \name{author}{1}{}{%
-        {{hash=8be4bc579e714ed92aa654e9ef52d376}{%
-           family={{Meta Platforms Inc.}},
-           familyi={M\bibinitperiod}}}%
+    \entry{Meng2024The}{article}{}{}
+      \name{author}{25}{}{%
+        {{hash=5fe0e5190c59b18f35fd25f37c5d7218}{%
+           family={Meng},
+           familyi={M\bibinitperiod},
+           given={Xiangbin},
+           giveni={X\bibinitperiod}}}%
+        {{hash=dc2e229ddf7cafc55266ee58e4b46e7a}{%
+           family={Yan},
+           familyi={Y\bibinitperiod},
+           given={Xiangyu},
+           giveni={X\bibinitperiod}}}%
+        {{hash=9d4c0cad9377e1417819d159f17abc25}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Kuo},
+           giveni={K\bibinitperiod}}}%
+        {{hash=3d0d6e8be8e67f13b3e24e1c3d46c113}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Da},
+           giveni={D\bibinitperiod}}}%
+        {{hash=792c0e4ac522a923798c8083b974ea12}{%
+           family={Cui},
+           familyi={C\bibinitperiod},
+           given={X.},
+           giveni={X\bibinitperiod}}}%
+        {{hash=616d3b0b19e3536f5c65dfab2a48a659}{%
+           family={Yang},
+           familyi={Y\bibinitperiod},
+           given={Yaodong},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=4a4ea3ed05d6f715ee421625d118278d}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Muhan},
+           giveni={M\bibinitperiod}}}%
+        {{hash=d97ed280b95463850ca13a5aebc0020c}{%
+           family={Cao},
+           familyi={C\bibinitperiod},
+           given={Chunxia},
+           giveni={C\bibinitperiod}}}%
+        {{hash=a5bb194db1bc816346f29af8ad000fb5}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Jingjia},
+           giveni={J\bibinitperiod}}}%
+        {{hash=1d5eac467883304c027e34bedec7d9c8}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Xuliang},
+           giveni={X\bibinitperiod}}}%
+        {{hash=9a3433149c20baec10f299b1558363b5}{%
+           family={Gao},
+           familyi={G\bibinitperiod},
+           given={Jun},
+           giveni={J\bibinitperiod}}}%
+        {{hash=074cb31826a884a26af2d2f63481e773}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Yuangengshuo},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=f08383385e5e86d608bf053e10579e54}{%
+           family={Ji},
+           familyi={J\bibinitperiod},
+           given={Jiaming},
+           giveni={J\bibinitperiod}}}%
+        {{hash=be90ee7ed4febb45f5a394d533008240}{%
+           family={Qiu},
+           familyi={Q\bibinitperiod},
+           given={Zifeng},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=a3965fce7c870e3f204046eae44a6997}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Muzi},
+           giveni={M\bibinitperiod}}}%
+        {{hash=238adad93bc6193e0fbfdf7ef488cfca}{%
+           family={Qian},
+           familyi={Q\bibinitperiod},
+           given={Cheng},
+           giveni={C\bibinitperiod}}}%
+        {{hash=591d649c1423491c21650265f4eb0f27}{%
+           family={Guo},
+           familyi={G\bibinitperiod},
+           given={Tianze},
+           giveni={T\bibinitperiod}}}%
+        {{hash=7d0cf29e879c2786639686cd147221ed}{%
+           family={Ma},
+           familyi={M\bibinitperiod},
+           given={Shuang},
+           giveni={S\bibinitperiod}}}%
+        {{hash=cf382b3ffbd1863de5b833072142acec}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Zeying},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=1667dc452593153e5296876d4180caa7}{%
+           family={Guo},
+           familyi={G\bibinitperiod},
+           given={Zexuan},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=766c12ce689503cde19ffc00608eec71}{%
+           family={Lei},
+           familyi={L\bibinitperiod},
+           given={You-Lan},
+           giveni={Y\bibinithyphendelim L\bibinitperiod}}}%
+        {{hash=78588f38b1ebe86939f22f78e2927afe}{%
+           family={Shao},
+           familyi={S\bibinitperiod},
+           given={Chunli},
+           giveni={C\bibinitperiod}}}%
+        {{hash=587ee1ebcd9a03118146aa9849503d5d}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Wen-yao},
+           giveni={W\bibinithyphendelim y\bibinitperiod}}}%
+        {{hash=d61041472c2399731826c4ede085a716}{%
+           family={Fan},
+           familyi={F\bibinitperiod},
+           given={Haojun},
+           giveni={H\bibinitperiod}}}%
+        {{hash=e8022ec9971f5ea238511a374a6e1e11}{%
+           family={Tang},
+           familyi={T\bibinitperiod},
+           given={Yifang},
+           giveni={Y\bibinitperiod}}}%
       }
-      \strng{namehash}{8be4bc579e714ed92aa654e9ef52d376}
-      \strng{fullhash}{8be4bc579e714ed92aa654e9ef52d376}
-      \strng{fullhashraw}{8be4bc579e714ed92aa654e9ef52d376}
-      \strng{bibnamehash}{8be4bc579e714ed92aa654e9ef52d376}
-      \strng{authorbibnamehash}{8be4bc579e714ed92aa654e9ef52d376}
-      \strng{authornamehash}{8be4bc579e714ed92aa654e9ef52d376}
-      \strng{authorfullhash}{8be4bc579e714ed92aa654e9ef52d376}
-      \strng{authorfullhashraw}{8be4bc579e714ed92aa654e9ef52d376}
+      \strng{namehash}{67f05ede059067bd81fc8d929ca6ff8e}
+      \strng{fullhash}{95649f7f921264cf80f670855592d2ed}
+      \strng{fullhashraw}{95649f7f921264cf80f670855592d2ed}
+      \strng{bibnamehash}{95649f7f921264cf80f670855592d2ed}
+      \strng{authorbibnamehash}{95649f7f921264cf80f670855592d2ed}
+      \strng{authornamehash}{67f05ede059067bd81fc8d929ca6ff8e}
+      \strng{authorfullhash}{95649f7f921264cf80f670855592d2ed}
+      \strng{authorfullhashraw}{95649f7f921264cf80f670855592d2ed}
       \field{sortinit}{M}
       \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\url{https://reactnative.dev}}
-      \field{note}{Accessed: 2025-12-01}
-      \field{title}{React Native Documentation}
-      \field{year}{2025}
+      \field{journaltitle}{iScience}
+      \field{title}{The application of large language models in medicine: A scoping review}
+      \field{volume}{27}
+      \field{year}{2024}
+      \verb{doi}
+      \verb 10.1016/j.isci.2024.109713
+      \endverb
+    \endentry
+    \entry{Mirzaei2024Clinician}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=2103f664db52875e524a88095fd697a5}{%
+           family={Mirzaei},
+           familyi={M\bibinitperiod},
+           given={Tala},
+           giveni={T\bibinitperiod}}}%
+        {{hash=5bcc18c086049db9908e8026cb71a97a}{%
+           family={Amini},
+           familyi={A\bibinitperiod},
+           given={Leila},
+           giveni={L\bibinitperiod}}}%
+        {{hash=f67d256ea56a4cf8ba5ef253f8e224b7}{%
+           family={Esmaeilzadeh},
+           familyi={E\bibinitperiod},
+           given={Pouyan},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{a1925606e8a53cc97f60644578c353a7}
+      \strng{fullhash}{97039f259c4b51aadd538046c7029636}
+      \strng{fullhashraw}{97039f259c4b51aadd538046c7029636}
+      \strng{bibnamehash}{97039f259c4b51aadd538046c7029636}
+      \strng{authorbibnamehash}{97039f259c4b51aadd538046c7029636}
+      \strng{authornamehash}{a1925606e8a53cc97f60644578c353a7}
+      \strng{authorfullhash}{97039f259c4b51aadd538046c7029636}
+      \strng{authorfullhashraw}{97039f259c4b51aadd538046c7029636}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{BMC Medical Informatics and Decision Making}
+      \field{title}{Clinician voices on ethics of LLM integration in healthcare: a thematic analysis of ethical concerns and implications}
+      \field{volume}{24}
+      \field{year}{2024}
+      \verb{doi}
+      \verb 10.1186/s12911-024-02656-3
+      \endverb
     \endentry
     \entry{moglia2016evaluation}{article}{}{}
       \name{author}{5}{}{%
@@ -398,28 +1331,65 @@
       \verb 10.1097/AOG.0000000000001444
       \endverb
     \endentry
-    \entry{naturalcycles2024}{misc}{}{}
-      \name{author}{1}{}{%
-        {{hash=056e3b309bcaba54399e6fe1f0a707ab}{%
-           family={{Natural Cycles}},
-           familyi={N\bibinitperiod}}}%
+    \entry{Neupane2024MedInsight}{article}{}{}
+      \name{author}{7}{}{%
+        {{hash=83725bea44e890a778df3665ee6a4350}{%
+           family={Neupane},
+           familyi={N\bibinitperiod},
+           given={Subash},
+           giveni={S\bibinitperiod}}}%
+        {{hash=0eca8acf3286aa1d772ff37faf29b2bd}{%
+           family={Mitra},
+           familyi={M\bibinitperiod},
+           given={Shaswata},
+           giveni={S\bibinitperiod}}}%
+        {{hash=202bba025078d2ce2af69f258c398ba2}{%
+           family={Mittal},
+           familyi={M\bibinitperiod},
+           given={Sudip},
+           giveni={S\bibinitperiod}}}%
+        {{hash=a3421ca28796f78f4e29cffa185f4558}{%
+           family={Gaur},
+           familyi={G\bibinitperiod},
+           given={Manas},
+           giveni={M\bibinitperiod}}}%
+        {{hash=caeeda69e3e4e092be5fafc17a76431a}{%
+           family={Golilarz},
+           familyi={G\bibinitperiod},
+           given={Noorbakhsh\bibnamedelima Amiri},
+           giveni={N\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=0c3680a32b61830a51ea7973b6a7d554}{%
+           family={Rahimi},
+           familyi={R\bibinitperiod},
+           given={Shahram},
+           giveni={S\bibinitperiod}}}%
+        {{hash=0552b1dc72c0ad59c2c0a59f0a156d25}{%
+           family={Amirlatifi},
+           familyi={A\bibinitperiod},
+           given={Amin},
+           giveni={A\bibinitperiod}}}%
       }
-      \strng{namehash}{056e3b309bcaba54399e6fe1f0a707ab}
-      \strng{fullhash}{056e3b309bcaba54399e6fe1f0a707ab}
-      \strng{fullhashraw}{056e3b309bcaba54399e6fe1f0a707ab}
-      \strng{bibnamehash}{056e3b309bcaba54399e6fe1f0a707ab}
-      \strng{authorbibnamehash}{056e3b309bcaba54399e6fe1f0a707ab}
-      \strng{authornamehash}{056e3b309bcaba54399e6fe1f0a707ab}
-      \strng{authorfullhash}{056e3b309bcaba54399e6fe1f0a707ab}
-      \strng{authorfullhashraw}{056e3b309bcaba54399e6fe1f0a707ab}
+      \strng{namehash}{0a88e858972eb328d54b2803238f1e6b}
+      \strng{fullhash}{5f1f25e1545678cae9fb3dc7d8cdaca9}
+      \strng{fullhashraw}{5f1f25e1545678cae9fb3dc7d8cdaca9}
+      \strng{bibnamehash}{5f1f25e1545678cae9fb3dc7d8cdaca9}
+      \strng{authorbibnamehash}{5f1f25e1545678cae9fb3dc7d8cdaca9}
+      \strng{authornamehash}{0a88e858972eb328d54b2803238f1e6b}
+      \strng{authorfullhash}{5f1f25e1545678cae9fb3dc7d8cdaca9}
+      \strng{authorfullhashraw}{5f1f25e1545678cae9fb3dc7d8cdaca9}
       \field{sortinit}{N}
       \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\url{https://www.naturalcycles.com}}
-      \field{note}{Accessed: 2025-12-01}
-      \field{title}{Natural Cycles --- The Birth Control App}
-      \field{year}{2025}
+      \field{journaltitle}{ACM Transactions on Computing for Healthcare}
+      \field{title}{MedInsight: A Multi-Source Context Augmentation Framework for Generating Patient-Centric Medical Responses Using Large Language Models}
+      \field{volume}{6}
+      \field{year}{2024}
+      \field{pages}{1\bibrangedash 19}
+      \range{pages}{19}
+      \verb{doi}
+      \verb 10.1145/3709365
+      \endverb
     \endentry
     \entry{nielsen1994usability}{book}{}{}
       \name{author}{1}{}{%
@@ -448,86 +1418,281 @@
       \field{title}{Usability Engineering}
       \field{year}{1994}
     \endentry
-    \entry{ovia2024}{misc}{}{}
-      \name{author}{1}{}{%
-        {{hash=23915353a29d9329aca63e3c1e46c208}{%
-           family={{Ovia Health}},
-           familyi={O\bibinitperiod}}}%
+    \entry{Raiaan2024A}{article}{}{}
+      \name{author}{9}{}{%
+        {{hash=dfaf0cecd5bf0613784a3f7458d909f6}{%
+           family={Raiaan},
+           familyi={R\bibinitperiod},
+           given={Mohaimenul\bibnamedelimb Azam\bibnamedelima Khan},
+           giveni={M\bibinitperiod\bibinitdelim A\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=58ea9cb19aede4601d98713425c7521b}{%
+           family={Mukta},
+           familyi={M\bibinitperiod},
+           given={Md.\bibnamedelimi Saddam\bibnamedelima Hossain},
+           giveni={M\bibinitperiod\bibinitdelim S\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=70251fe94286c87a29267785658aed0a}{%
+           family={Fatema},
+           familyi={F\bibinitperiod},
+           given={Kaniz},
+           giveni={K\bibinitperiod}}}%
+        {{hash=8245b55032f6b27751d0bf5864716956}{%
+           family={Fahad},
+           familyi={F\bibinitperiod},
+           given={Nur\bibnamedelima Mohammad},
+           giveni={N\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=730ce68b5a63ba105d2e3b4c3230d14d}{%
+           family={Sakib},
+           familyi={S\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=e86c32908be6349ace52dac4504c8439}{%
+           family={Mim},
+           familyi={M\bibinitperiod},
+           given={Most.\bibnamedelimi Marufatul\bibnamedelima Jannat},
+           giveni={M\bibinitperiod\bibinitdelim M\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=a9bab40362801e33c17c869431b4f277}{%
+           family={Ahmad},
+           familyi={A\bibinitperiod},
+           given={Jubaer},
+           giveni={J\bibinitperiod}}}%
+        {{hash=fc0bb1c571cb544586f7cc7250d7edb6}{%
+           family={Ali},
+           familyi={A\bibinitperiod},
+           given={Mohammed\bibnamedelima Eunus},
+           giveni={M\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=e2e678e1acd865627a4e553d29a61be3}{%
+           family={Azam},
+           familyi={A\bibinitperiod},
+           given={Sami},
+           giveni={S\bibinitperiod}}}%
       }
-      \strng{namehash}{23915353a29d9329aca63e3c1e46c208}
-      \strng{fullhash}{23915353a29d9329aca63e3c1e46c208}
-      \strng{fullhashraw}{23915353a29d9329aca63e3c1e46c208}
-      \strng{bibnamehash}{23915353a29d9329aca63e3c1e46c208}
-      \strng{authorbibnamehash}{23915353a29d9329aca63e3c1e46c208}
-      \strng{authornamehash}{23915353a29d9329aca63e3c1e46c208}
-      \strng{authorfullhash}{23915353a29d9329aca63e3c1e46c208}
-      \strng{authorfullhashraw}{23915353a29d9329aca63e3c1e46c208}
-      \field{sortinit}{O}
-      \field{sortinithash}{2cd7140a07aea5341f9e2771efe90aae}
+      \strng{namehash}{7126a6b95a5ba9d60e1b4bca1b667853}
+      \strng{fullhash}{ae364ffc7af01813739fdc8a2f04e6dc}
+      \strng{fullhashraw}{ae364ffc7af01813739fdc8a2f04e6dc}
+      \strng{bibnamehash}{ae364ffc7af01813739fdc8a2f04e6dc}
+      \strng{authorbibnamehash}{ae364ffc7af01813739fdc8a2f04e6dc}
+      \strng{authornamehash}{7126a6b95a5ba9d60e1b4bca1b667853}
+      \strng{authorfullhash}{ae364ffc7af01813739fdc8a2f04e6dc}
+      \strng{authorfullhashraw}{ae364ffc7af01813739fdc8a2f04e6dc}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\url{https://www.oviahealth.com}}
-      \field{note}{Accessed: 2025-12-01}
-      \field{title}{Ovia Health}
-      \field{year}{2025}
+      \field{journaltitle}{IEEE Access}
+      \field{title}{A Review on Large Language Models: Architectures, Applications, Taxonomies, Open Issues and Challenges}
+      \field{volume}{12}
+      \field{year}{2024}
+      \field{pages}{26839\bibrangedash 26874}
+      \range{pages}{36}
+      \verb{doi}
+      \verb 10.1109/access.2024.3365742
+      \endverb
     \endentry
-    \entry{shadcn2024}{misc}{}{}
-      \name{author}{1}{}{%
-        {{hash=63651b303126a9017bbdab177f35182b}{%
-           family={shadcn},
-           familyi={s\bibinitperiod}}}%
+    \entry{Rasoli2026Designing}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=4f64c2763e5923e04f5f5a250cd27a1d}{%
+           family={Rasoli},
+           familyi={R\bibinitperiod},
+           given={Robab},
+           giveni={R\bibinitperiod}}}%
+        {{hash=039664c82d456530be1d26af464ce450}{%
+           family={Ebrahimisadrabadi},
+           familyi={E\bibinitperiod},
+           given={Fahimeh},
+           giveni={F\bibinitperiod}}}%
+        {{hash=0238fd6d790fb96facd8fa3f9011d715}{%
+           family={Khedri},
+           familyi={K\bibinitperiod},
+           given={Zahra},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=bdf08e5a729e1a46eae44f385c8f79a2}{%
+           family={Sohrabei},
+           familyi={S\bibinitperiod},
+           given={Solmaz},
+           giveni={S\bibinitperiod}}}%
       }
-      \strng{namehash}{63651b303126a9017bbdab177f35182b}
-      \strng{fullhash}{63651b303126a9017bbdab177f35182b}
-      \strng{fullhashraw}{63651b303126a9017bbdab177f35182b}
-      \strng{bibnamehash}{63651b303126a9017bbdab177f35182b}
-      \strng{authorbibnamehash}{63651b303126a9017bbdab177f35182b}
-      \strng{authornamehash}{63651b303126a9017bbdab177f35182b}
-      \strng{authorfullhash}{63651b303126a9017bbdab177f35182b}
-      \strng{authorfullhashraw}{63651b303126a9017bbdab177f35182b}
-      \field{sortinit}{s}
-      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \strng{namehash}{9c6bde12dbf1f3291a3d064d24b8f2a9}
+      \strng{fullhash}{5f6a2fa700aaad173c5084392a6bb6ae}
+      \strng{fullhashraw}{5f6a2fa700aaad173c5084392a6bb6ae}
+      \strng{bibnamehash}{5f6a2fa700aaad173c5084392a6bb6ae}
+      \strng{authorbibnamehash}{5f6a2fa700aaad173c5084392a6bb6ae}
+      \strng{authornamehash}{9c6bde12dbf1f3291a3d064d24b8f2a9}
+      \strng{authorfullhash}{5f6a2fa700aaad173c5084392a6bb6ae}
+      \strng{authorfullhashraw}{5f6a2fa700aaad173c5084392a6bb6ae}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\url{https://ui.shadcn.com}}
-      \field{note}{Accessed: 2025-12-01}
-      \field{title}{shadcn/ui: Beautifully designed components}
-      \field{year}{2025}
+      \field{journaltitle}{Oxford Open Digital Health}
+      \field{title}{Designing conversational intelligence: effect of large language models (GPT-driven) platforms for precision maternal and newborn health engagement: a systematic review}
+      \field{volume}{4}
+      \field{year}{2026}
+      \verb{doi}
+      \verb 10.1093/oodh/oqag001
+      \endverb
     \endentry
-    \entry{supabase2024}{misc}{}{}
-      \name{author}{1}{}{%
-        {{hash=1e970d5115956a1d1b5f767ff88d6a54}{%
-           family={{Supabase Inc.}},
-           familyi={S\bibinitperiod}}}%
+    \entry{Recker2025Large}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=d8f333a914506f8a7afe246d1b54f36c}{%
+           family={Recker},
+           familyi={R\bibinitperiod},
+           given={F.},
+           giveni={F\bibinitperiod}}}%
+        {{hash=1cbe6dff0ae4fdbe9a9764efa4bd9350}{%
+           family={Neubauer},
+           familyi={N\bibinitperiod},
+           given={Ricarda},
+           giveni={R\bibinitperiod}}}%
+        {{hash=8a05d2366c28c764ca1b1e55f2f88a55}{%
+           family={Wittek},
+           familyi={W\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=e19dd5b035e3e2b501435b318954cf99}{%
+           family={Scholten},
+           familyi={S\bibinitperiod},
+           given={N.},
+           giveni={N\bibinitperiod}}}%
       }
-      \strng{namehash}{1e970d5115956a1d1b5f767ff88d6a54}
-      \strng{fullhash}{1e970d5115956a1d1b5f767ff88d6a54}
-      \strng{fullhashraw}{1e970d5115956a1d1b5f767ff88d6a54}
-      \strng{bibnamehash}{1e970d5115956a1d1b5f767ff88d6a54}
-      \strng{authorbibnamehash}{1e970d5115956a1d1b5f767ff88d6a54}
-      \strng{authornamehash}{1e970d5115956a1d1b5f767ff88d6a54}
-      \strng{authorfullhash}{1e970d5115956a1d1b5f767ff88d6a54}
-      \strng{authorfullhashraw}{1e970d5115956a1d1b5f767ff88d6a54}
+      \strng{namehash}{27a5c812630e0454e1ae120c1863b16d}
+      \strng{fullhash}{d71205b106156f18843591560cea8dea}
+      \strng{fullhashraw}{d71205b106156f18843591560cea8dea}
+      \strng{bibnamehash}{d71205b106156f18843591560cea8dea}
+      \strng{authorbibnamehash}{d71205b106156f18843591560cea8dea}
+      \strng{authornamehash}{27a5c812630e0454e1ae120c1863b16d}
+      \strng{authorfullhash}{d71205b106156f18843591560cea8dea}
+      \strng{authorfullhashraw}{d71205b106156f18843591560cea8dea}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Archives of Gynecology and Obstetrics}
+      \field{title}{Large language models and women's health: a digital companion for informed decision-making}
+      \field{volume}{312}
+      \field{year}{2025}
+      \field{pages}{663\bibrangedash 670}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1007/s00404-025-08065-9
+      \endverb
+    \endentry
+    \entry{Shi2024From}{article}{}{}
+      \name{author}{6}{}{%
+        {{hash=882d49eaf7249f2cecbbfb1ce02513f3}{%
+           family={Shi},
+           familyi={S\bibinitperiod},
+           given={Ruize},
+           giveni={R\bibinitperiod}}}%
+        {{hash=2fd7317b32366552b9c933df82238785}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Hong},
+           giveni={H\bibinitperiod}}}%
+        {{hash=c7905d3683e86c148202145e4b6e5b7c}{%
+           family={Zhou},
+           familyi={Z\bibinitperiod},
+           given={Wei},
+           giveni={W\bibinitperiod}}}%
+        {{hash=b6283c36109bfaf5e385d62c54aea163}{%
+           family={Yin},
+           familyi={Y\bibinitperiod},
+           given={Kehan},
+           giveni={K\bibinitperiod}}}%
+        {{hash=60239264692b316068a484d7fd45baeb}{%
+           family={Zhao},
+           familyi={Z\bibinitperiod},
+           given={Kai},
+           giveni={K\bibinitperiod}}}%
+        {{hash=dd151adb3c48be4898120a9350584206}{%
+           family={Zhao},
+           familyi={Z\bibinitperiod},
+           given={Yun},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{c1ac4cb4a77a7ccb31a9c907ebc06c2d}
+      \strng{fullhash}{e232e0f02e47f5ad40aa8ff704438548}
+      \strng{fullhashraw}{e232e0f02e47f5ad40aa8ff704438548}
+      \strng{bibnamehash}{e232e0f02e47f5ad40aa8ff704438548}
+      \strng{authorbibnamehash}{e232e0f02e47f5ad40aa8ff704438548}
+      \strng{authornamehash}{c1ac4cb4a77a7ccb31a9c907ebc06c2d}
+      \strng{authorfullhash}{e232e0f02e47f5ad40aa8ff704438548}
+      \strng{authorfullhashraw}{e232e0f02e47f5ad40aa8ff704438548}
       \field{sortinit}{S}
       \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\url{https://supabase.com/docs}}
-      \field{note}{Accessed: 2025-12-01}
-      \field{title}{Supabase Documentation}
-      \field{year}{2025}
+      \field{journaltitle}{ArXiv}
+      \field{title}{From General to Specific: Tailoring Large Language Models for Personalized Healthcare}
+      \field{volume}{abs/2412.15957}
+      \field{year}{2024}
+      \verb{doi}
+      \verb 10.48550/arxiv.2412.15957
+      \endverb
     \endentry
-    \entry{thirunavukarasu2023large}{article}{}{}
+    \entry{Shool2025A}{article}{}{}
       \name{author}{6}{}{%
-        {{hash=2c80e070ed257bea4ce509ae363dd8da}{%
+        {{hash=fefcae62fee96e6f3bec0115a26a6eed}{%
+           family={Shool},
+           familyi={S\bibinitperiod},
+           given={Sina},
+           giveni={S\bibinitperiod}}}%
+        {{hash=8c25bb164e72e61b7e1d0c460151bdf3}{%
+           family={Adimi},
+           familyi={A\bibinitperiod},
+           given={Sara},
+           giveni={S\bibinitperiod}}}%
+        {{hash=2dce61251255a0ba90dda3df0338a990}{%
+           family={Amleshi},
+           familyi={A\bibinitperiod},
+           given={Reza\bibnamedelima Saboori},
+           giveni={R\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=6873b0f70a9f2fca6791902fbe680ad9}{%
+           family={Bitaraf},
+           familyi={B\bibinitperiod},
+           given={E.},
+           giveni={E\bibinitperiod}}}%
+        {{hash=58130b4e767c06356645e1ff36237ca0}{%
+           family={Golpira},
+           familyi={G\bibinitperiod},
+           given={Reza},
+           giveni={R\bibinitperiod}}}%
+        {{hash=51fc2f7d35000f298c9026e5d283daa6}{%
+           family={Tara},
+           familyi={T\bibinitperiod},
+           given={Mahmood},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{d4bc315c99c1c5d32cbc2f9fd4c364cd}
+      \strng{fullhash}{ac364942cbf4adb0a1a7c2e171a42790}
+      \strng{fullhashraw}{ac364942cbf4adb0a1a7c2e171a42790}
+      \strng{bibnamehash}{ac364942cbf4adb0a1a7c2e171a42790}
+      \strng{authorbibnamehash}{ac364942cbf4adb0a1a7c2e171a42790}
+      \strng{authornamehash}{d4bc315c99c1c5d32cbc2f9fd4c364cd}
+      \strng{authorfullhash}{ac364942cbf4adb0a1a7c2e171a42790}
+      \strng{authorfullhashraw}{ac364942cbf4adb0a1a7c2e171a42790}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{BMC Medical Informatics and Decision Making}
+      \field{title}{A systematic review of large language model (LLM) evaluations in clinical medicine}
+      \field{volume}{25}
+      \field{year}{2025}
+      \verb{doi}
+      \verb 10.1186/s12911-025-02954-4
+      \endverb
+    \endentry
+    \entry{Thirunavukarasu2023Large}{article}{}{}
+      \name{author}{6}{}{%
+        {{hash=0a5c202d310686bd66f6f44523327530}{%
            family={Thirunavukarasu},
            familyi={T\bibinitperiod},
-           given={Arun\bibnamedelima James},
-           giveni={A\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
-        {{hash=7e401526a65e411f636e0f46454fe49f}{%
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=8e9fef04e3688dacba154094840ad6ce}{%
            family={Ting},
            familyi={T\bibinitperiod},
-           given={Darren\bibnamedelimb Shu\bibnamedelima Jeng},
+           given={Darren\bibnamedelimb S.\bibnamedelimi J.},
            giveni={D\bibinitperiod\bibinitdelim S\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
         {{hash=fb671396fcb7a0f33c81f3ca4128e74c}{%
            family={Elangovan},
@@ -544,29 +1709,25 @@
            familyi={T\bibinitperiod},
            given={Ting\bibnamedelima Fang},
            giveni={T\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
-        {{hash=470fe7700f12e73d38724d226ff18adb}{%
+        {{hash=8aa68f9d7424dc66a9c07cbb99ba41c9}{%
            family={Ting},
            familyi={T\bibinitperiod},
-           given={Daniel\bibnamedelimb Shu\bibnamedelima Wei},
-           giveni={D\bibinitperiod\bibinitdelim S\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+           given={D.},
+           giveni={D\bibinitperiod}}}%
       }
-      \list{publisher}{1}{%
-        {Nature Publishing Group}%
-      }
-      \strng{namehash}{71e3258f053252aa42534373022f19bc}
-      \strng{fullhash}{7cea8a7c735ad56056889022f8676760}
-      \strng{fullhashraw}{7cea8a7c735ad56056889022f8676760}
-      \strng{bibnamehash}{7cea8a7c735ad56056889022f8676760}
-      \strng{authorbibnamehash}{7cea8a7c735ad56056889022f8676760}
-      \strng{authornamehash}{71e3258f053252aa42534373022f19bc}
-      \strng{authorfullhash}{7cea8a7c735ad56056889022f8676760}
-      \strng{authorfullhashraw}{7cea8a7c735ad56056889022f8676760}
+      \strng{namehash}{19406705ee5b9da112bf53f9f3783ca1}
+      \strng{fullhash}{45feffd5d8e757427eebfebfed78b8d5}
+      \strng{fullhashraw}{45feffd5d8e757427eebfebfed78b8d5}
+      \strng{bibnamehash}{45feffd5d8e757427eebfebfed78b8d5}
+      \strng{authorbibnamehash}{45feffd5d8e757427eebfebfed78b8d5}
+      \strng{authornamehash}{19406705ee5b9da112bf53f9f3783ca1}
+      \strng{authorfullhash}{45feffd5d8e757427eebfebfed78b8d5}
+      \strng{authorfullhashraw}{45feffd5d8e757427eebfebfed78b8d5}
       \field{sortinit}{T}
       \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{Nature Medicine}
-      \field{number}{8}
       \field{title}{Large language models in medicine}
       \field{volume}{29}
       \field{year}{2023}
@@ -576,53 +1737,148 @@
       \verb 10.1038/s41591-023-02448-8
       \endverb
     \endentry
-    \entry{nextjs2024}{misc}{}{}
-      \name{author}{1}{}{%
-        {{hash=a5ffd881cacb3404ccac7e94415ab626}{%
-           family={{Vercel Inc.}},
-           familyi={V\bibinitperiod}}}%
+    \entry{Wang2025A}{article}{}{}
+      \name{author}{17}{}{%
+        {{hash=5305db1dfd127efb3eb09c039837c18f}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Chong},
+           giveni={C\bibinitperiod}}}%
+        {{hash=d386dd3b11a0788d85924053b5ead5be}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Mengyao},
+           giveni={M\bibinitperiod}}}%
+        {{hash=fb4f15a1b19a8dbe2a49e540e7c5f612}{%
+           family={He},
+           familyi={H\bibinitperiod},
+           given={Junjun},
+           giveni={J\bibinitperiod}}}%
+        {{hash=b2951d985dd68c3076299e0b64cfbf1d}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Zhongruo},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=7b8d8fca2d900f58ad8d27b414c6fe1c}{%
+           family={Darzi},
+           familyi={D\bibinitperiod},
+           given={Erfan},
+           giveni={E\bibinitperiod}}}%
+        {{hash=e852d918f34226f5e4fe2f5a0f471770}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Zan},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=4e8d61d822a8d1496e92aba37d3786eb}{%
+           family={Ye},
+           familyi={Y\bibinitperiod},
+           given={Jin},
+           giveni={J\bibinitperiod}}}%
+        {{hash=8710664018ab00c6f13f826fc6c66b3e}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Tian-Xin},
+           giveni={T\bibinithyphendelim X\bibinitperiod}}}%
+        {{hash=0183d9dd09c3b44ef839008730baaa3c}{%
+           family={Su},
+           familyi={S\bibinitperiod},
+           given={Yan-Cheng},
+           giveni={Y\bibinithyphendelim C\bibinitperiod}}}%
+        {{hash=3ba0fa82595b77c6164a8516173062a7}{%
+           family={Ke},
+           familyi={K\bibinitperiod},
+           given={Jing},
+           giveni={J\bibinitperiod}}}%
+        {{hash=a31da485af5764f0a020a750342302e5}{%
+           family={Qu},
+           familyi={Q\bibinitperiod},
+           given={Kaili},
+           giveni={K\bibinitperiod}}}%
+        {{hash=261aa116319f3fef65c34ae6989474a2}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Shuxin},
+           giveni={S\bibinitperiod}}}%
+        {{hash=916378086e2e03d46164f07e1684afe6}{%
+           family={Yu},
+           familyi={Y\bibinitperiod},
+           given={Yi},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=b1dc447055a5e64105a2984bf8306851}{%
+           family={Liò},
+           familyi={L\bibinitperiod},
+           given={Pietro},
+           giveni={P\bibinitperiod}}}%
+        {{hash=198c2382292c0b3442463e3e5ebeee8c}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Tianyun},
+           giveni={T\bibinitperiod}}}%
+        {{hash=2aca40420857dc311ad421c0de6e1443}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Yu\bibnamedelima Guang},
+           giveni={Y\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+        {{hash=aea988e5eafa40be9ce63732f84d876d}{%
+           family={Shen},
+           familyi={S\bibinitperiod},
+           given={Yiqing},
+           giveni={Y\bibinitperiod}}}%
       }
-      \strng{namehash}{a5ffd881cacb3404ccac7e94415ab626}
-      \strng{fullhash}{a5ffd881cacb3404ccac7e94415ab626}
-      \strng{fullhashraw}{a5ffd881cacb3404ccac7e94415ab626}
-      \strng{bibnamehash}{a5ffd881cacb3404ccac7e94415ab626}
-      \strng{authorbibnamehash}{a5ffd881cacb3404ccac7e94415ab626}
-      \strng{authornamehash}{a5ffd881cacb3404ccac7e94415ab626}
-      \strng{authorfullhash}{a5ffd881cacb3404ccac7e94415ab626}
-      \strng{authorfullhashraw}{a5ffd881cacb3404ccac7e94415ab626}
-      \field{extraname}{1}
-      \field{sortinit}{V}
-      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
+      \strng{namehash}{1f1e296a28df736ce3656c469b1c4721}
+      \strng{fullhash}{70fbc20371e030699bcd7dc5bac5d387}
+      \strng{fullhashraw}{70fbc20371e030699bcd7dc5bac5d387}
+      \strng{bibnamehash}{70fbc20371e030699bcd7dc5bac5d387}
+      \strng{authorbibnamehash}{70fbc20371e030699bcd7dc5bac5d387}
+      \strng{authornamehash}{1f1e296a28df736ce3656c469b1c4721}
+      \strng{authorfullhash}{70fbc20371e030699bcd7dc5bac5d387}
+      \strng{authorfullhashraw}{70fbc20371e030699bcd7dc5bac5d387}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\url{https://nextjs.org/docs}}
-      \field{note}{Accessed: 2025-12-01}
-      \field{title}{Next.js Documentation}
+      \field{journaltitle}{Artificial intelligence in medicine}
+      \field{title}{A survey for large language models in biomedicine}
+      \field{volume}{170}
       \field{year}{2025}
+      \field{pages}{103268}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.artmed.2025.103268
+      \endverb
     \endentry
-    \entry{vercelai2024}{misc}{}{}
-      \name{author}{1}{}{%
-        {{hash=a5ffd881cacb3404ccac7e94415ab626}{%
-           family={{Vercel Inc.}},
-           familyi={V\bibinitperiod}}}%
+    \entry{Wang2024Large}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=df1f91cbc9e76ddf631279c4882a1b3d}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Dandan},
+           giveni={D\bibinitperiod}}}%
+        {{hash=188f3979c2f78929bb244305ef2d995d}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Shiqing},
+           giveni={S\bibinitperiod}}}%
       }
-      \strng{namehash}{a5ffd881cacb3404ccac7e94415ab626}
-      \strng{fullhash}{a5ffd881cacb3404ccac7e94415ab626}
-      \strng{fullhashraw}{a5ffd881cacb3404ccac7e94415ab626}
-      \strng{bibnamehash}{a5ffd881cacb3404ccac7e94415ab626}
-      \strng{authorbibnamehash}{a5ffd881cacb3404ccac7e94415ab626}
-      \strng{authornamehash}{a5ffd881cacb3404ccac7e94415ab626}
-      \strng{authorfullhash}{a5ffd881cacb3404ccac7e94415ab626}
-      \strng{authorfullhashraw}{a5ffd881cacb3404ccac7e94415ab626}
-      \field{extraname}{2}
-      \field{sortinit}{V}
-      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
+      \strng{namehash}{6cb91f57f1b835c1e2d69b7902c318e4}
+      \strng{fullhash}{6cb91f57f1b835c1e2d69b7902c318e4}
+      \strng{fullhashraw}{6cb91f57f1b835c1e2d69b7902c318e4}
+      \strng{bibnamehash}{6cb91f57f1b835c1e2d69b7902c318e4}
+      \strng{authorbibnamehash}{6cb91f57f1b835c1e2d69b7902c318e4}
+      \strng{authornamehash}{6cb91f57f1b835c1e2d69b7902c318e4}
+      \strng{authorfullhash}{6cb91f57f1b835c1e2d69b7902c318e4}
+      \strng{authorfullhashraw}{6cb91f57f1b835c1e2d69b7902c318e4}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{howpublished}{\url{https://sdk.vercel.ai/docs}}
-      \field{note}{Accessed: 2025-12-01}
-      \field{title}{Vercel {AI SDK} Documentation}
-      \field{year}{2025}
+      \field{journaltitle}{Artificial Intelligence Review}
+      \field{title}{Large language models in medical and healthcare fields: applications, advances, and challenges}
+      \field{volume}{57}
+      \field{year}{2024}
+      \verb{doi}
+      \verb 10.1007/s10462-024-10921-0
+      \endverb
     \endentry
     \entry{who2022}{misc}{}{}
       \name{author}{1}{}{%
@@ -646,6 +1902,234 @@
       \field{note}{Accessed: 2025-12-01}
       \field{title}{Menstrual Health}
       \field{year}{2022}
+    \endentry
+    \entry{Wu2024PMCLLaMA}{article}{}{}
+      \name{author}{6}{}{%
+        {{hash=ea1e821fc31b5e2b94176991502f7078}{%
+           family={Wu},
+           familyi={W\bibinitperiod},
+           given={Chaoyi},
+           giveni={C\bibinitperiod}}}%
+        {{hash=e9e6853848cc43a3ed308107ba20df22}{%
+           family={Lin},
+           familyi={L\bibinitperiod},
+           given={Weixiong},
+           giveni={W\bibinitperiod}}}%
+        {{hash=1b22b7eaccd5d3f487a2899402e49387}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Xiaoman},
+           giveni={X\bibinitperiod}}}%
+        {{hash=84b4956e7b931fa40210c38847c21748}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Ya},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=38add60e8614b3c49139092b7c0c622b}{%
+           family={Xie},
+           familyi={X\bibinitperiod},
+           given={Weidi},
+           giveni={W\bibinitperiod}}}%
+        {{hash=b5b3a5c892da0161ccfb138059007bb8}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Yanfeng},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{af666bc1f4e68318f94bf03a7c643a69}
+      \strng{fullhash}{3b5db0e7727bafdbd2f8dbf9ca385ab5}
+      \strng{fullhashraw}{3b5db0e7727bafdbd2f8dbf9ca385ab5}
+      \strng{bibnamehash}{3b5db0e7727bafdbd2f8dbf9ca385ab5}
+      \strng{authorbibnamehash}{3b5db0e7727bafdbd2f8dbf9ca385ab5}
+      \strng{authornamehash}{af666bc1f4e68318f94bf03a7c643a69}
+      \strng{authorfullhash}{3b5db0e7727bafdbd2f8dbf9ca385ab5}
+      \strng{authorfullhashraw}{3b5db0e7727bafdbd2f8dbf9ca385ab5}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of the American Medical Informatics Association : JAMIA}
+      \field{title}{PMC-LLaMA: toward building open-source language models for medicine}
+      \field{year}{2024}
+      \verb{doi}
+      \verb 10.1093/jamia/ocae045
+      \endverb
+    \endentry
+    \entry{Yu2024Large}{article}{}{}
+      \name{author}{11}{}{%
+        {{hash=b5bf53b4040a7f2466fcbad915ffee43}{%
+           family={Yu},
+           familyi={Y\bibinitperiod},
+           given={Huizi},
+           giveni={H\bibinitperiod}}}%
+        {{hash=c9c27781959e4accc8269c089a440717}{%
+           family={Fan},
+           familyi={F\bibinitperiod},
+           given={Lizhou},
+           giveni={L\bibinitperiod}}}%
+        {{hash=6007aa62f57d83caa3ce33a02c4e8947}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Lingyao},
+           giveni={L\bibinitperiod}}}%
+        {{hash=a518da67a91354663799de39a416c2a7}{%
+           family={Zhou},
+           familyi={Z\bibinitperiod},
+           given={Jiayan},
+           giveni={J\bibinitperiod}}}%
+        {{hash=e0d7fb71522c5514cd8caa0be8082691}{%
+           family={Ma},
+           familyi={M\bibinitperiod},
+           given={Zihui},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=12699150506751419db7eb0c0cc63f10}{%
+           family={Xian},
+           familyi={X\bibinitperiod},
+           given={Lu},
+           giveni={L\bibinitperiod}}}%
+        {{hash=f26690ed8fd721420ebdddd66b228a46}{%
+           family={Hua},
+           familyi={H\bibinitperiod},
+           given={Wenyue},
+           giveni={W\bibinitperiod}}}%
+        {{hash=3f3249ca58b1da3c46927a064dcc7d22}{%
+           family={He},
+           familyi={H\bibinitperiod},
+           given={Sijia},
+           giveni={S\bibinitperiod}}}%
+        {{hash=fd8216a36735a9f3107aef444551ecb2}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Yongfeng},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=aca2974478770bae20002f9ca1a94602}{%
+           family={Gandhi},
+           familyi={G\bibinitperiod},
+           given={Ashvin},
+           giveni={A\bibinitperiod}}}%
+        {{hash=05a29da82f542676c561ef683d8e2ce8}{%
+           family={Ma},
+           familyi={M\bibinitperiod},
+           given={Xin},
+           giveni={X\bibinitperiod}}}%
+      }
+      \strng{namehash}{30af86b720ae564b843c0db7e414c3a5}
+      \strng{fullhash}{441c7fba7dc404896670c7819a8110c1}
+      \strng{fullhashraw}{441c7fba7dc404896670c7819a8110c1}
+      \strng{bibnamehash}{441c7fba7dc404896670c7819a8110c1}
+      \strng{authorbibnamehash}{441c7fba7dc404896670c7819a8110c1}
+      \strng{authornamehash}{30af86b720ae564b843c0db7e414c3a5}
+      \strng{authorfullhash}{441c7fba7dc404896670c7819a8110c1}
+      \strng{authorfullhashraw}{441c7fba7dc404896670c7819a8110c1}
+      \field{sortinit}{Y}
+      \field{sortinithash}{fd67ad5a9ef0f7456bdd9aab10fe1495}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Healthcare Informatics Research}
+      \field{title}{Large Language Models in Biomedical and Health Informatics: A Review with Bibliometric Analysis}
+      \field{volume}{8}
+      \field{year}{2024}
+      \field{pages}{658\bibrangedash 711}
+      \range{pages}{54}
+      \verb{doi}
+      \verb 10.1007/s41666-024-00171-8
+      \endverb
+    \endentry
+    \entry{Zaghir2024Prompt}{article}{}{}
+      \name{author}{6}{}{%
+        {{hash=baf13f1ea0453ff353b76860c7875f3e}{%
+           family={Zaghir},
+           familyi={Z\bibinitperiod},
+           given={Jamil},
+           giveni={J\bibinitperiod}}}%
+        {{hash=19acad05ab25cc082069a0080e09c9ce}{%
+           family={Naguib},
+           familyi={N\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=fab5faa670e1ab571eedd2798da60c3e}{%
+           family={Bjelogrlic},
+           familyi={B\bibinitperiod},
+           given={Mina},
+           giveni={M\bibinitperiod}}}%
+        {{hash=f30fe869d0450ee445dcf72124fce610}{%
+           family={Névéol},
+           familyi={N\bibinitperiod},
+           given={Aurélie},
+           giveni={A\bibinitperiod}}}%
+        {{hash=7610665c421663c53179571c4b6ddc22}{%
+           family={Tannier},
+           familyi={T\bibinitperiod},
+           given={Xavier},
+           giveni={X\bibinitperiod}}}%
+        {{hash=58e4f4f98154c7427a00779219745518}{%
+           family={Lovis},
+           familyi={L\bibinitperiod},
+           given={Christian},
+           giveni={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{c0f06d05c43f59088ec4ce4777b786ae}
+      \strng{fullhash}{c981ecd81382651e2fe949e0d6cf8647}
+      \strng{fullhashraw}{c981ecd81382651e2fe949e0d6cf8647}
+      \strng{bibnamehash}{c981ecd81382651e2fe949e0d6cf8647}
+      \strng{authorbibnamehash}{c981ecd81382651e2fe949e0d6cf8647}
+      \strng{authornamehash}{c0f06d05c43f59088ec4ce4777b786ae}
+      \strng{authorfullhash}{c981ecd81382651e2fe949e0d6cf8647}
+      \strng{authorfullhashraw}{c981ecd81382651e2fe949e0d6cf8647}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Medical Internet Research}
+      \field{title}{Prompt Engineering Paradigms for Medical Applications: Scoping Review}
+      \field{volume}{26}
+      \field{year}{2024}
+      \verb{doi}
+      \verb 10.2196/60501
+      \endverb
+    \endentry
+    \entry{Zhang2024Personalized}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=accfaf086a407bfb746d7875478d9130}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Kai},
+           giveni={K\bibinitperiod}}}%
+        {{hash=366c5d041ed90cc1a6d859f1c63cbcfb}{%
+           family={Qing},
+           familyi={Q\bibinitperiod},
+           given={Lizhi},
+           giveni={L\bibinitperiod}}}%
+        {{hash=9b7bdbbf7ae2a8083bb9fe86b9a788f9}{%
+           family={Kang},
+           familyi={K\bibinitperiod},
+           given={Yangyang},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=6a1e32f4c6d97dcd0d20f99aeebeda47}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Xiaozhong},
+           giveni={X\bibinitperiod}}}%
+      }
+      \strng{namehash}{f84f8a717f92d391f50ada63543df446}
+      \strng{fullhash}{8c91a9e3319adccd5e625195919fdc0a}
+      \strng{fullhashraw}{8c91a9e3319adccd5e625195919fdc0a}
+      \strng{bibnamehash}{8c91a9e3319adccd5e625195919fdc0a}
+      \strng{authorbibnamehash}{8c91a9e3319adccd5e625195919fdc0a}
+      \strng{authornamehash}{f84f8a717f92d391f50ada63543df446}
+      \strng{authorfullhash}{8c91a9e3319adccd5e625195919fdc0a}
+      \strng{authorfullhashraw}{8c91a9e3319adccd5e625195919fdc0a}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{ArXiv}
+      \field{title}{Personalized LLM Response Generation with Parameterized Memory Injection}
+      \field{volume}{abs/2404.03565}
+      \field{year}{2024}
+      \verb{doi}
+      \verb 10.48550/arxiv.2404.03565
+      \endverb
     \endentry
   \enddatalist
 \endrefsection

@@ -13,7 +13,7 @@
 \usepackage{microtype}
 
 % Page geometry
-\usepackage[top=2.5cm,bottom=2.5cm,left=3cm,right=2.5cm]{geometry}
+\usepackage[top=1.8cm,bottom=1.8cm,left=2.2cm,right=1.8cm]{geometry}
 
 % Graphics & floats
 \usepackage{graphicx}
@@ -60,8 +60,13 @@
 \usepackage{titlesec}
 \titleformat{\chapter}[display]
   {\normalfont\huge\bfseries}
-  {\chaptertitlename\ \thechapter}{20pt}{\Huge}
-\titlespacing*{\chapter}{0pt}{-20pt}{40pt}
+  {\chaptertitlename\ \thechapter}{15pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-10pt}{20pt}
+
+% Section and subsection spacing
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
 
 % Line spacing
 \usepackage{setspace}
@@ -72,7 +77,7 @@
 
 % TikZ for diagrams
 \usepackage{tikz}
-\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,calc,backgrounds}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,calc,backgrounds,shadows}
 
 % Algorithms
 \usepackage[ruled,vlined,linesnumbered]{algorithm2e}
@@ -211,7 +216,8 @@
 \input{chapters/chapter2}  % Chapter 1: State of the Art
 \input{chapters/chapter3}  % Chapter 2: Proposed Architecture
 \input{chapters/chapter4}  % Chapter 3: Secure Data Modeling
-\input{chapters/chapter6}  % Chapter 4: Experiments and Evaluation
+\input{chapters/chapter5}  % Chapter 4: Implementation
+\input{chapters/chapter6}  % Chapter 5: Experiments and Evaluation
 \input{chapters/chapter_results}  % Results and Discussion
 \input{chapters/chapter7}  % Conclusion and Future Work
 
@@ -223,7 +229,6 @@
 
 %% Appendices
 \begin{appendices}
-\input{chapters/appendix}
 \input{chapters/appendix_llm_review}
 \end{appendices}
 

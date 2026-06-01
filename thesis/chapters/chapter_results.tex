@@ -10,6 +10,8 @@ This chapter synthesizes the experimental findings from Chapter~4 and interprets
 
 \section{RQ1: Longitudinal Context vs.\ Zero-Shot Prompting}
 
+This research question investigates whether providing longitudinal health context to the LLM reduces hallucinations and improves response quality compared to zero-shot prompting. The section presents findings from an A/B experimental evaluation comparing context-injected responses against baseline zero-shot responses across multiple functional test scenarios.
+
 \subsection{Findings}
 
 The A/B experimental evaluation compared two conditions across 49 functional test scenarios:
@@ -50,6 +52,8 @@ This confirms RQ1: longitudinal tracking data meaningfully reduces AI hallucinat
 
 \section{RQ2: RAG Pipeline vs.\ General LLM Knowledge}
 
+This research question evaluates whether a Retrieval-Augmented Generation pipeline grounded in peer-reviewed maternal health literature improves clinical accuracy compared to standalone LLM parametric knowledge. The section presents comparative accuracy results on maternal health questions drawn from WHO guidelines and ACOG protocols.
+
 \subsection{Findings}
 
 The RAG pipeline was evaluated on clinical accuracy for 12 maternal health questions drawn from WHO guidelines and ACOG protocols.
@@ -78,6 +82,8 @@ The RAG pipeline consistently grounded responses in authoritative guidelines tha
 The 0.94 AUC benchmark from~\cite{Rasoli2026Designing} was measured on gestational diabetes detection using wearable physiological data---a hardware integration Nabda does not currently implement. However, the RAG-augmented text-based guidance achieves full correctness on the same risk factor identification task.
 
 \section{RQ3: RLS Security Under Context Injection}
+
+This research question validates whether Row-Level Security policies effectively prevent data leakage during high-frequency AI context injection. The section presents security test results demonstrating that database-level isolation prevents cross-user data access even when the AI system assembles context payloads from multiple tables.
 
 \subsection{Findings}
 
@@ -111,6 +117,8 @@ The 7/7 pass rate confirms that Supabase RLS provides effective data isolation u
 This directly addresses the privacy concern identified in~\cite{Mirzaei2024Clinician} and~\cite{Kirk2024The}: that injecting personal health data into AI prompts must be matched by equivalent data isolation at the infrastructure level.
 
 \section{Comparison with Recent Literature}
+
+This section benchmarks Nabda's performance against established targets from recent literature in reproductive health informatics. The comparison includes user acceptability thresholds, clinical accuracy benchmarks, and consensus findings on context injection efficacy, providing context for interpreting the experimental results.
 
 \begin{table}[H]
 \centering

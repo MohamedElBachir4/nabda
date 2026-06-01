@@ -10,6 +10,8 @@ This chapter surveys the existing body of knowledge relevant to this research. W
 
 \section{Women's Health Tracking Applications}
 
+Women's health tracking applications have become increasingly prevalent in recent years, offering digital tools for monitoring menstrual cycles, fertility windows, pregnancy progression, and overall reproductive wellness. These applications range from simple calendar-based period trackers to sophisticated platforms integrating artificial intelligence and wearable device data. This section examines the historical evolution of these applications, analyzes current market solutions, and identifies persistent gaps that motivate the research presented in this thesis.
+
 \subsection{Evolution of Digital Health Tracking}
 
 Digital women's health tracking has evolved through three generations:
@@ -21,6 +23,67 @@ Digital women's health tracking has evolved through three generations:
 
   \item \textbf{AI-Integrated Apps (2020--present):} Integration of ML models and LLMs for pattern recognition and conversational guidance. Still predominantly passive tracking with limited context injection.
 \end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  >=stealth,
+  era/.style={
+    rectangle,
+    draw=#1!60!black,
+    fill=#1!8,
+    very thick,
+    rounded corners=6pt,
+    minimum width=4cm,
+    minimum height=2cm,
+    align=center,
+    font=\small\bfseries,
+    drop shadow
+  },
+  feature/.style={
+    rectangle,
+    draw=gray!50!black,
+    fill=white,
+    thick,
+    rounded corners=3pt,
+    minimum width=3.5cm,
+    minimum height=0.5cm,
+    align=center,
+    font=\scriptsize\ttfamily
+  },
+  arrow/.style={
+    -{Stealth[length=3mm]},
+    line width=1.5pt,
+    draw=gray!60!black
+  }
+]
+  % Era 1: Calendar Apps
+  \node[era=blue] (era1) at (-5,0) {Calendar Apps\\(2010--2015)};
+  \node[feature] at ([yshift=0.4cm]era1.center) {Fixed-window averages};
+  \node[feature] at ([yshift=-0.3cm]era1.center) {No personalization};
+  
+  % Era 2: Sensor-Integrated
+  \node[era=green] (era2) at (0,0) {Sensor-Integrated\\(2015--2020)};
+  \node[feature] at ([yshift=0.4cm]era2.center) {Wearable integration};
+  \node[feature] at ([yshift=-0.3cm]era2.center) {BBT, LH test strips};
+  
+  % Era 3: AI-Integrated
+  \node[era=orange] (era3) at (5,0) {AI-Integrated\\(2020--present)};
+  \node[feature] at ([yshift=0.4cm]era3.center) {ML/LLM integration};
+  \node[feature] at ([yshift=-0.3cm]era3.center) {Pattern recognition};
+  
+  % Arrows between eras
+  \draw[arrow] (era1) -- (era2);
+  \draw[arrow] (era2) -- (era3);
+  
+  % Era labels at bottom
+  \node[font=\scriptsize\bfseries, text=gray!50!black] at (-5,-1.5) {Generation 1};
+  \node[font=\scriptsize\bfseries, text=gray!50!black] at (0,-1.5) {Generation 2};
+  \node[font=\scriptsize\bfseries, text=gray!50!black] at (5,-1.5) {Generation 3};
+\end{tikzpicture}
+\caption{Evolution of women's health tracking applications}
+\label{fig:app-evolution}
+\end{figure}
 
 \subsection{Analysis of Existing Solutions}
 
@@ -55,6 +118,8 @@ Recent meta-analyses of women's health apps identify three persistent deficienci
 
 \section{AI in Maternal and Reproductive Health}
 
+This section examines the application of artificial intelligence, particularly Large Language Models (LLMs), to maternal and reproductive health contexts. It reviews recent advances in context injection and fine-tuning approaches, the role of Retrieval-Augmented Generation (RAG) in clinical safety, longitudinal risk stratification capabilities, and user acceptability metrics. The section also categorizes clinical applications of AI in maternal care and discusses ethical considerations including bias amplification, privacy under context injection, and hallucination risks. The evidence presented is grounded in a systematic review of 50 papers detailed in Appendix~\ref{app:llm-review}.
+
 \subsection{Large Language Models in Reproductive Health}
 
 The application of LLMs to maternal and reproductive health has accelerated since 2023. The systematic review in Appendix~\ref{app:llm-review} (covering 50 papers) identifies a 57\% consensus on the efficacy of context-injection and fine-tuning approaches. Key findings:
@@ -70,6 +135,8 @@ The application of LLMs to maternal and reproductive health has accelerated sinc
 \end{itemize}
 
 \subsection{AI in Maternal Care: Clinical Applications}
+
+AI applications in maternal care have demonstrated significant potential across multiple clinical domains. This section categorizes these applications into four key areas: risk detection, psychoeducation, information delivery, and cultural adaptation. Each category is supported by empirical evidence from recent studies, with performance metrics and acceptability rates where available. The evidence levels indicate the strength of validation for each application type, ranging from experimental to established clinical practice.
 
 \begin{table}[H]
 \centering
