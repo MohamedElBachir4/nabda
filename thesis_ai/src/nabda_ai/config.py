@@ -50,7 +50,6 @@ class EvaluationSettings(BaseSettings):
 
     consensus_threshold: float = 0.7
     auc_target: float = 0.94
-    consensus_target: float = 0.57
 
 
 class Settings(BaseSettings):

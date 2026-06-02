@@ -32,23 +32,96 @@ class SupabaseClient:
         self.client: Client = create_client(self.url, self.key)
 
     def get_profile(self, user_id: str) -> dict[str, Any] | None:
-        """Get user profile with RLS applied."""
+        """Get user profile from the 'profiles' table with RLS applied."""
         response = (
-            self.client.table("user_profiles").select("*").eq("user_id", user_id).execute()
+            self.client.table("profiles").select("*").eq("id", user_id).execute()
+        )
+        if not response.data:
+            # Fallback to legacy user_profiles if needed
+            try:
+                response = (
+                    self.client.table("user_profiles")
+                    .select("*")
+                    .eq("user_id", user_id)
+                    .execute()
+                )
+            except Exception:
+                pass
+        if not response.data:
+            return None
+        return cast("dict[str, Any]", response.data[0])
+
+    def get_recent_cycles(self, user_id: str) -> list[dict[str, Any]]:
+        """Get last 6 cycles from cycle_stats table ordered by start date."""
+        response = (
+            self.client.table("cycle_stats")
+            .select("*")
+            .eq("user_id", user_id)
+            .order("cycle_start", desc=True)
+            .limit(6)
+            .execute()
+        )
+        return cast("list[dict[str, Any]]", response.data or [])
+
+    def get_mood_history(self, user_id: str) -> list[dict[str, Any]]:
+        """Get last 30 mood entries from mood_entries table."""
+        response = (
+            self.client.table("mood_entries")
+            .select("*")
+            .eq("user_id", user_id)
+            .order("date", desc=True)
+            .limit(30)
+            .execute()
+        )
+        return cast("list[dict[str, Any]]", response.data or [])
+
+    def get_symptom_history(self, user_id: str) -> list[dict[str, Any]]:
+        """Get last 30 symptom entries from symptom_entries table."""
+        response = (
+            self.client.table("symptom_entries")
+            .select("*")
+            .eq("user_id", user_id)
+            .order("date", desc=True)
+            .limit(30)
+            .execute()
+        )
+        return cast("list[dict[str, Any]]", response.data or [])
+
+    def get_active_pregnancy(self, user_id: str) -> dict[str, Any] | None:
+        """Get active pregnancy from pregnancies table."""
+        response = (
+            self.client.table("pregnancies")
+            .select("*")
+            .eq("user_id", user_id)
+            .eq("is_active", True)
+            .limit(1)
+            .execute()
         )
         if not response.data:
             return None
         return cast("dict[str, Any]", response.data[0])
 
+    def get_period_logs(self, user_id: str) -> list[dict[str, Any]]:
+        """Get last 14 flow records from period_logs table."""
+        response = (
+            self.client.table("period_logs")
+            .select("*")
+            .eq("user_id", user_id)
+            .order("date", desc=True)
+            .limit(14)
+            .execute()
+        )
+        return cast("list[dict[str, Any]]", response.data or [])
+
     def get_medical_records(self, user_id: str) -> list[dict[str, Any]]:
-        """Get medical records for a user with RLS applied."""
+        """Legacy helper for medical records."""
         response = (
             self.client.table("medical_records").select("*").eq("user_id", user_id).execute()
         )
         return cast("list[dict[str, Any]]", response.data or [])
 
     def get_current_symptoms(self, user_id: str) -> list[str]:
-        """Get current symptoms for a user."""
+        """Legacy helper for current symptoms."""
         response = self.client.table("symptoms").select("name").eq("user_id", user_id).execute()
         records = cast("list[dict[str, Any]]", response.data or [])
         return [str(record["name"]) for record in records]
@@ -56,6 +129,6 @@ class SupabaseClient:
     def update_profile(self, user_id: str, data: dict[str, Any]) -> bool:
         """Update user profile with RLS validation."""
         response = (
-            self.client.table("user_profiles").update(data).eq("user_id", user_id).execute()
+            self.client.table("profiles").update(data).eq("id", user_id).execute()
         )
         return bool(response.data)

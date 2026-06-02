@@ -40,62 +40,57 @@ Pregnancy & pregnancies, contractions, kick\_counts, weight\_entries, appointmen
   domainbox/.style={
     rectangle,
     draw=#1!60!black,
-    fill=#1!8,
-    very thick,
-    rounded corners=8pt,
-    minimum width=4.5cm,
-    minimum height=6cm,
-    drop shadow
-  },
-  domaintitle/.style={
-    font=\bfseries\large,
-    text=#1!50!black,
-    anchor=north
+    fill=#1!5,
+    dashed,
+    thick,
+    rounded corners=6pt,
+    inner sep=10pt
   },
   tbl/.style={
     rectangle,
-    draw=gray!60!black,
+    draw=gray!80!black,
     fill=white,
     thick,
     rounded corners=3pt,
-    minimum width=3.8cm,
-    minimum height=0.55cm,
-    align=center,
-    font=\scriptsize\ttfamily,
-    drop shadow
+    minimum width=3.4cm,
+    minimum height=0.6cm,
+    align=left,
+    font=\scriptsize\ttfamily
   },
-  link/.style={->, line width=1.2pt, draw=gray!60!black}
+  link/.style={->, line width=0.8pt, draw=gray!70!black}
 ]
   % ===== CORE TRACKING DOMAIN =====
-  \node[domainbox=blue] (core) at (0,0) {};
-  \node[domaintitle=blue] at (core.north) [yshift=-8pt] {Core Tracking};
-  \node[tbl] (profiles) at ([yshift=-1.2cm]core.north) {profiles};
-  \node[tbl] (period) at ([yshift=-1.85cm]core.north) {period\_logs};
-  \node[tbl] (mood) at ([yshift=-2.5cm]core.north) {mood\_entries};
-  \node[tbl] (symptoms) at ([yshift=-3.15cm]core.north) {symptom\_entries};
-  \node[tbl] (cycle) at ([yshift=-3.8cm]core.north) {cycle\_stats};
+  \node[tbl] (profiles) at (0, 2.4) {\textbf{profiles} (PK: id)};
+  \node[tbl] (period) at (0, 1.6) {period\_logs};
+  \node[tbl] (mood) at (0, 0.8) {mood\_entries};
+  \node[tbl] (symptoms) at (0, 0) {symptom\_entries};
+  \node[tbl] (cycle) at (0, -0.8) {cycle\_stats};
   
   % ===== AI/CHAT DOMAIN =====
-  \node[domainbox=green, right=1cm of core] (ai) {};
-  \node[domaintitle=green] at (ai.north) [yshift=-8pt] {AI / Chat};
-  \node[tbl] (chat) at ([yshift=-1.2cm]ai.north) {chat\_messages};
-  \node[tbl] (insights) at ([yshift=-1.85cm]ai.north) {ai\_insights};
-  \node[tbl] (cache) at ([yshift=-2.5cm]ai.north) {context\_cache};
+  \node[tbl] (chat) at (4.5, 2.4) {chat\_messages};
+  \node[tbl] (insights) at (4.5, 1.6) {ai\_insights};
+  \node[tbl] (cache) at (4.5, 0.8) {context\_cache};
   
   % ===== PREGNANCY DOMAIN =====
-  \node[domainbox=orange, right=1cm of ai, minimum height=6cm] (preg) {};
-  \node[domaintitle=orange] at (preg.north) [yshift=-8pt] {Pregnancy};
-  \node[tbl] (pregnancies) at ([yshift=-1.2cm]preg.north) {pregnancies};
-  \node[tbl] (contractions) at ([yshift=-1.85cm]preg.north) {contractions};
-  \node[tbl] (kicks) at ([yshift=-2.5cm]preg.north) {kick\_counts};
-  \node[tbl] (weight) at ([yshift=-3.15cm]preg.north) {weight\_entries};
-  \node[tbl] (appoint) at ([yshift=-3.8cm]preg.north) {appointments};
-  \node[tbl] (fetal) at ([yshift=-4.45cm]preg.north) {fetal\_milestones};
-  \node[tbl] (names) at ([yshift=-5.1cm]preg.north) {baby\_names};
-  
-  % ===== INTER-DOMAIN ARROWS =====
+  \node[tbl] (pregnancies) at (9.0, 2.4) {\textbf{pregnancies} (PK: id)};
+  \node[tbl] (contractions) at (9.0, 1.6) {contractions};
+  \node[tbl] (kicks) at (9.0, 0.8) {kick\_counts};
+  \node[tbl] (weight) at (9.0, 0) {weight\_entries};
+  \node[tbl] (appoint) at (9.0, -0.8) {appointments};
+  \node[tbl] (fetal) at (9.0, -1.6) {fetal\_milestones};
+  \node[tbl] (names) at (9.0, -2.4) {baby\_names};
+
+  % Domain groups using fit
+  \begin{scope}[on background layer]
+    \node[domainbox=blue, fit=(profiles) (cycle), label={[font=\small\bfseries\color{blue!80!black}]above:Core Tracking Domain}] (core_group) {};
+    \node[domainbox=green, fit=(chat) (cache), label={[font=\small\bfseries\color{green!80!black}]above:AI / Chat Domain}] (ai_group) {};
+    \node[domainbox=orange, fit=(pregnancies) (names), label={[font=\small\bfseries\color{orange!80!black}]above:Pregnancy Domain}] (preg_group) {};
+  \end{scope}
+
+  % Relationships
   \draw[link] (profiles.east) -- (chat.west);
-  \draw[link] (profiles.east) to[out=0,in=180] (pregnancies.west);
+  \draw[link] (profiles.east) to[out=15, in=165] (pregnancies.west);
+
 \end{tikzpicture}
 \caption{Database schema overview with three logical domains}
 \label{fig:database-schema}
@@ -173,7 +168,7 @@ During context injection, the Context Builder executes database queries as the a
   \item Next.js Server Actions ensure the context payload is assembled server-side and never exposed in client-side JavaScript bundles.
 \end{itemize}
 
-These properties are experimentally verified in Chapter~4 through 7 dedicated security test cases.
+These properties are experimentally verified in \cref{ch:experiments} through 7 dedicated security test cases.
 
 \section{Context Aggregation Engine}
 
@@ -204,8 +199,7 @@ period\_logs & Last 14 flow records & 14 \\
 \subsection{Context Payload Structure}
 
 The aggregated data is serialized into a JSON structure injected into the system prompt:
-
-\begin{itemize}
+\begin{itemize}[nosep]
   \item \texttt{profile}: \{name, avgCycleLength, avgPeriodLength\}
   \item \texttt{recentCycles}: [\{startDate, endDate, length\}, ...]
   \item \texttt{moodHistory}: [\{date, type, intensity\}, ...]
@@ -378,9 +372,9 @@ Session management uses JWT tokens in HTTP-only cookies, automatically refreshed
   \draw[flow] (middleware) -- (rlsfilter);
   \draw[flow] (rlsfilter) -- (data);
   
-  % Annotations below
-  \node[font=\scriptsize\itshape, text=gray!70] at (7,-1.2) {Email / Google OAuth};
-  \node[font=\scriptsize\itshape, text=gray!70] at (3.5,-3.7) {auth.uid() = user\_id};
+  % Annotations
+  \node[font=\footnotesize\bfseries\color{orange!80!black}] at (5.25,0.7) {Email / Google OAuth};
+  \node[font=\footnotesize\bfseries\color{purple!80!black}] at (1.75,-3.2) {auth.uid() = user\_id};
 \end{tikzpicture}
 \caption{Authentication and RLS integration flow}
 \label{fig:auth-flow}
@@ -410,4 +404,4 @@ ai\_insights & (user\_id, is\_read, created\_at DESC) & Unread insights filterin
 
 \section{Conclusion}
 
-This chapter has detailed the secure data modeling layer: a 15-table schema with 7 custom enumeration types, RLS policies on all tables enforcing strict per-user isolation, and a context aggregation engine transforming health records into prompt-ready JSON. The next chapter presents the experimental evaluation, including verification of the RLS security guarantees under RQ3 and A/B testing of context-injected versus zero-shot AI responses under RQ1 and RQ2.
+This chapter has detailed the secure data modeling layer: a 15-table schema with 7 custom enumeration types, RLS policies on all tables enforcing strict per-user isolation, and a context aggregation engine transforming health records into prompt-ready JSON. \Cref{ch:experiments} presents the experimental evaluation, including verification of the RLS security guarantees under RQ3 and A/B testing of context-injected versus zero-shot AI responses under RQ1 and RQ2.

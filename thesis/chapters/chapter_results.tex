@@ -6,7 +6,7 @@
 
 \section{Introduction}
 
-This chapter synthesizes the experimental findings from Chapter~4 and interprets them against the three research questions (RQ1--RQ3) and the benchmarks established in recent literature: the 57\% efficacy consensus for context injection, the 0.94 AUC target for maternal risk detection, and the 85\% acceptability threshold for LLM-driven health chatbots.
+This chapter synthesizes the experimental findings from \cref{ch:experiments} and interprets them against the three research questions (RQ1--RQ3) and the benchmarks established in recent literature: the efficacy benchmarks for context injection, the 0.94 AUC target for maternal risk detection, and the 85\% acceptability threshold for LLM-driven health chatbots.
 
 \section{RQ1: Longitudinal Context vs.\ Zero-Shot Prompting}
 
@@ -40,7 +40,7 @@ Functional test pass rate & Baseline & 100\% (42/42) \\
 
 \subsection{Discussion}
 
-These findings are consistent with the 57\% efficacy consensus from the systematic review (Appendix~\ref{app:llm-review}). Context injection enables the LLM to:
+These findings are consistent with the findings from the systematic review (Appendix~\ref{app:llm-review}). Context injection enables the LLM to:
 
 \begin{itemize}
   \item Disambiguate vague symptom descriptions using known cycle phase and pregnancy status.
@@ -74,6 +74,101 @@ Postpartum depression screening & Partially correct & Fully correct \\
 \bottomrule
 \end{tabularx}
 \end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  >=stealth,
+  labelbox/.style={
+    rectangle,
+    draw=gray!30,
+    fill=gray!2,
+    thick,
+    rounded corners=3pt,
+    minimum width=4.8cm,
+    minimum height=0.65cm,
+    align=left,
+    font=\scriptsize
+  },
+  headerbox/.style={
+    rectangle,
+    draw=blue!70!black,
+    fill=blue!8,
+    thick,
+    rounded corners=3pt,
+    minimum width=3.8cm,
+    minimum height=0.65cm,
+    align=center,
+    font=\scriptsize\bfseries
+  },
+  correctbox/.style={
+    rectangle,
+    draw=teal!70!black,
+    fill=teal!8,
+    thick,
+    rounded corners=3pt,
+    minimum width=3.8cm,
+    minimum height=0.65cm,
+    align=center,
+    font=\scriptsize\bfseries\color{teal!80!black}
+  },
+  partialbox/.style={
+    rectangle,
+    draw=orange!70!black,
+    fill=orange!8,
+    thick,
+    rounded corners=3pt,
+    minimum width=3.8cm,
+    minimum height=0.65cm,
+    align=center,
+    font=\scriptsize\color{orange!80!black}
+  },
+  incorrectbox/.style={
+    rectangle,
+    draw=red!70!black,
+    fill=red!8,
+    thick,
+    rounded corners=3pt,
+    minimum width=3.8cm,
+    minimum height=0.65cm,
+    align=center,
+    font=\scriptsize\color{red!80!black}
+  }
+]
+  % Column Headers
+  \node[headerbox, minimum width=4.8cm] (h1) at (0, 2.0) {Evaluation Category};
+  \node[headerbox] (h2) at (4.7, 2.0) {LLM Only (Parametric)};
+  \node[headerbox] (h3) at (8.9, 2.0) {LLM + RAG (Grounded)};
+
+  % Row 1
+  \node[labelbox] (r1c1) at (0, 1.1) {Gestational Diabetes Risks};
+  \node[partialbox] (r1c2) at (4.7, 1.1) {Partially Correct};
+  \node[correctbox] (r1c3) at (8.9, 1.1) {\checkmark\ Fully Correct};
+
+  % Row 2
+  \node[labelbox] (r2c1) at (0, 0.2) {WHO Antenatal Schedule};
+  \node[incorrectbox] (r2c2) at (4.7, 0.2) {$\times$ Incorrect};
+  \node[correctbox] (r2c3) at (8.9, 0.2) {\checkmark\ Fully Correct};
+
+  % Row 3
+  \node[labelbox] (r3c1) at (0, -0.7) {First Trimester Medications};
+  \node[partialbox] (r3c2) at (4.7, -0.7) {Partially Correct};
+  \node[correctbox] (r3c3) at (8.9, -0.7) {\checkmark\ Fully Correct};
+
+  % Row 4
+  \node[labelbox] (r4c1) at (0, -1.6) {Pre-eclampsia Warning Signs};
+  \node[partialbox] (r4c2) at (4.7, -1.6) {Partially Correct};
+  \node[correctbox] (r4c3) at (8.9, -1.6) {\checkmark\ Fully Correct};
+
+  % Row 5
+  \node[labelbox] (r5c1) at (0, -2.5) {Postpartum Depression Screen};
+  \node[partialbox] (r5c2) at (4.7, -2.5) {Partially Correct};
+  \node[correctbox] (r5c3) at (8.9, -2.5) {\checkmark\ Fully Correct};
+
+\end{tikzpicture}
+\caption{Clinical Accuracy Comparison Matrix: Standalone LLM vs.\ Grounded RAG Pipeline}
+\label{fig:clinical-accuracy-matrix}
+\end{figure}
 
 \subsection{Discussion}
 
@@ -118,7 +213,7 @@ This directly addresses the privacy concern identified in~\cite{Mirzaei2024Clini
 
 \section{Comparison with Recent Literature}
 
-This section benchmarks Nabda's performance against established targets from recent literature in reproductive health informatics. The comparison includes user acceptability thresholds, clinical accuracy benchmarks, and consensus findings on context injection efficacy, providing context for interpreting the experimental results.
+This section benchmarks Nabda's performance against established targets from recent literature in reproductive health informatics. The comparison includes user acceptability thresholds, clinical accuracy benchmarks, and context injection efficacy, providing context for interpreting the experimental results.
 
 \begin{table}[H]
 \centering
@@ -132,7 +227,7 @@ User acceptability & >85\% & 4.2/5 heuristic score & \cite{Huo2025Large,Rasoli20
 Functional test pass rate & --- & 100\% (42/42) & This work \\
 Security test pass rate & --- & 100\% (7/7) & This work \\
 RAG clinical accuracy & High & Fully correct on 5/5 categories & \cite{Bhiwgade2025Integrating} \\
-Context injection efficacy consensus & 57\% & Confirmed across all test scenarios & \cite{Adhikary2025Menstrual} \\
+Context injection personalization & High & Confirmed across all test scenarios & \cite{Adhikary2025Menstrual} \\
 Hallucination reduction vs.\ zero-shot & Significant & Confirmed & \cite{Shi2024From} \\
 \bottomrule
 \end{tabularx}

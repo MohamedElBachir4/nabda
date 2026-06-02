@@ -52,7 +52,6 @@ def config() -> None:
     table.add_row("RAG Top-K", str(settings.rag.top_k))
     table.add_row("Similarity Threshold", str(settings.rag.similarity_threshold))
     table.add_row("AUC Target", str(settings.evaluation.auc_target))
-    table.add_row("Consensus Target", str(settings.evaluation.consensus_target))
 
     console.print(table)
 

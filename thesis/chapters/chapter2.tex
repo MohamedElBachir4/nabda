@@ -6,7 +6,7 @@
 
 \section{Introduction}
 
-This chapter surveys the existing body of knowledge relevant to this research. We examine the evolution of women's health tracking applications, the application of AI and LLMs in maternal and reproductive health, and the specific limitations of general-purpose language models when operating in culturally sensitive or linguistically indirect health communication contexts. This review motivates the design choices made in Chapters~2 and~3.
+This chapter surveys the existing body of knowledge relevant to this research. We examine the evolution of women's health tracking applications, the application of AI and LLMs in maternal and reproductive health, and the specific limitations of general-purpose language models when operating in culturally sensitive or linguistically indirect health communication contexts. This review motivates the design choices made in \cref{ch:architecture} and \cref{ch:datamodel}.
 
 \section{Women's Health Tracking Applications}
 
@@ -122,7 +122,7 @@ This section examines the application of artificial intelligence, particularly L
 
 \subsection{Large Language Models in Reproductive Health}
 
-The application of LLMs to maternal and reproductive health has accelerated since 2023. The systematic review in Appendix~\ref{app:llm-review} (covering 50 papers) identifies a 57\% consensus on the efficacy of context-injection and fine-tuning approaches. Key findings:
+The application of LLMs to maternal and reproductive health has accelerated since 2023. The systematic review in Appendix~\ref{app:llm-review} (covering 50 papers) validates the efficacy of context-injection and fine-tuning approaches. Key findings:
 
 \begin{itemize}
   \item \textbf{Specialized models outperform general ones:} MenstLLaMA, fine-tuned on menstrual health corpora, outperformed GPT-4 on domain-specific accuracy and cultural sensitivity~\cite{Adhikary2025Menstrual}.
@@ -198,7 +198,7 @@ RAG has emerged as the leading technique for grounding LLM outputs in verified m
   \item The LLM generates responses grounded in retrieved evidence, reducing hallucination rates.
 \end{itemize}
 
-This architecture is implemented in the Nabda engine described in Chapter~2.
+This architecture is implemented in the Nabda engine described in \cref{ch:architecture}.
 
 \section{Conclusion}
 

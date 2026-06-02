@@ -54,6 +54,83 @@ The investigation is guided by three focused research questions:
   \item[RQ3:] Can a database-level security model (RLS) effectively prevent data leakage during high-frequency AI context injection?
 \end{description}
 
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  >=stealth,
+  centerbox/.style={
+    rectangle,
+    draw=black!70,
+    fill=white,
+    thick,
+    rounded corners=3pt,
+    minimum width=6.5cm,
+    minimum height=0.9cm,
+    align=center,
+    font=\scriptsize
+  },
+  obox/.style={
+    rectangle,
+    draw=black!70,
+    fill=white,
+    thick,
+    rounded corners=3pt,
+    minimum width=3.3cm,
+    minimum height=0.9cm,
+    align=center,
+    font=\scriptsize
+  },
+  rqbox/.style={
+    rectangle,
+    draw=black!70,
+    fill=white,
+    thick,
+    rounded corners=3pt,
+    minimum width=3.6cm,
+    minimum height=0.9cm,
+    align=center,
+    font=\scriptsize
+  },
+  flow/.style={->, line width=0.8pt, draw=black!70}
+]
+  % Nodes
+  \node[centerbox] (gap) at (0, 3.6) {\textbf{Problem Statement}\\Tracking-to-Intelligence Gap};
+  
+  \node[obox] (o1) at (-5.7, 1.8) {\textbf{O1 (Scientific)}\\Quantify RAG Accuracy};
+  \node[obox] (o2) at (-1.9, 1.8) {\textbf{O2 (Linguistic)}\\Interpret Euphemisms};
+  \node[obox] (o3) at (1.9, 1.8) {\textbf{O3 (Architectural)}\\Secure Context Engine};
+  \node[obox] (o4) at (5.7, 1.8) {\textbf{O4 (Ethical)}\\Audit AI Bias};
+  
+  \node[rqbox] (rq1) at (-4.2, 0) {\textbf{RQ1}\\Longitudinal Context\\vs. Zero-Shot};
+  \node[rqbox] (rq2) at (0, 0) {\textbf{RQ2}\\RAG Pipeline vs.\\Parametric LLM};
+  \node[rqbox] (rq3) at (4.2, 0) {\textbf{RQ3}\\RLS Security under\\Context Injection};
+  
+  \node[centerbox] (nabda) at (0, -1.8) {\textbf{Nabda Testbed Validation}\\Web/Mobile Platform Implementation};
+  
+  \node[centerbox] (eval) at (0, -3.6) {\textbf{Evaluation Outcomes}\\42 Functional Tests | 7 Security Tests};
+
+  % Flows
+  \draw[flow] (gap.south) -- (0, 2.7) -| (o1.north);
+  \draw[flow] (gap.south) -- (0, 2.7) -| (o2.north);
+  \draw[flow] (gap.south) -- (0, 2.7) -| (o3.north);
+  \draw[flow] (gap.south) -- (0, 2.7) -| (o4.north);
+  
+  \draw[flow] (o1.south) -- ++(0,-0.4) -| (rq1.north);
+  \draw[flow] (o2.south) -- ++(0,-0.4) -| (rq1.north);
+  \draw[flow] (o2.south) -- ++(0,-0.4) -| (rq2.north);
+  \draw[flow] (o3.south) -- ++(0,-0.4) -| (rq3.north);
+  \draw[flow] (o4.south) -- ++(0,-0.4) -| (rq2.north);
+  
+  \draw[flow] (rq1.south) -| (nabda.north);
+  \draw[flow] (rq2.south) -| (nabda.north);
+  \draw[flow] (rq3.south) -| (nabda.north);
+  
+  \draw[flow] (nabda.south) -- (eval.north);
+\end{tikzpicture}
+\caption{Thesis Research Methodology and Conceptual Framework}
+\label{fig:methodology-framework}
+\end{figure}
+
 \section{Contributions}
 
 The main contributions of this thesis are:
@@ -75,15 +152,15 @@ The main contributions of this thesis are:
 This thesis is organized as follows:
 
 \begin{description}
-  \item[Chapter~1] reviews the state of the art in AI-assisted reproductive health, identifying limitations of general-purpose LLMs in coded and culturally sensitive communication.
+  \item[\Cref{ch:literature}] reviews the state of the art in AI-assisted reproductive health, identifying limitations of general-purpose LLMs in coded and culturally sensitive communication.
 
-  \item[Chapter~2] presents the proposed architecture of the Nabda Engine, covering the technology stack, context injection design, RAG pipeline, and dual-platform strategy.
+  \item[\Cref{ch:architecture}] presents the proposed architecture of the Nabda Engine, covering the technology stack, context injection design, RAG pipeline, and dual-platform strategy.
 
-  \item[Chapter~3] details the secure data modeling layer, including the 15-table schema, \gls{rls} policies, and the context aggregation engine that feeds the AI.
+  \item[\Cref{ch:datamodel}] details the secure data modeling layer, including the 15-table schema, \gls{rls} policies, and the context aggregation engine that feeds the AI.
 
-  \item[Chapter~4] describes the experimental design and evaluation, presenting results of 42 functional tests and 7 security tests.
+  \item[\Cref{ch:experiments}] describes the experimental design and evaluation, presenting results of 42 functional tests and 7 security tests.
 
-  \item[Results and Discussion] interprets findings against RQ1--RQ3 and benchmarks performance against the 85\% acceptability and 0.94 AUC targets in recent literature.
+  \item[\Cref{ch:results}] interprets findings against RQ1--RQ3 and benchmarks performance against the 85\% acceptability and 0.94 AUC targets in recent literature.
 
-  \item[Conclusion] validates the context-injection hypothesis, acknowledges limitations (API dependency, hardware sensor gap), and outlines future directions toward on-device Small Language Models (SLMs).
+  \item[\Cref{ch:conclusion}] validates the context-injection hypothesis, acknowledges limitations (API dependency, hardware sensor gap), and outlines future directions toward on-device Small Language Models (SLMs).
 \end{description}

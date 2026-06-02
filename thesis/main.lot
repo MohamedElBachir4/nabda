@@ -1,38 +1,41 @@
 \babel@toc {english}{}\relax 
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {2.1}{\ignorespaces Comparative analysis of leading women's health applications}}{6}{table.caption.12}%
-\contentsline {table}{\numberline {2.2}{\ignorespaces AI applications in maternal care}}{7}{table.caption.13}%
+\contentsline {table}{\numberline {2.1}{\ignorespaces Comparative analysis of leading women's health applications}}{7}{table.caption.13}%
+\contentsline {table}{\numberline {2.2}{\ignorespaces AI applications in maternal care}}{8}{table.caption.14}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces Authentication and profile requirements}}{10}{table.caption.14}%
-\contentsline {table}{\numberline {3.2}{\ignorespaces Health tracking requirements}}{11}{table.caption.15}%
-\contentsline {table}{\numberline {3.3}{\ignorespaces Pregnancy tracking requirements}}{11}{table.caption.16}%
-\contentsline {table}{\numberline {3.4}{\ignorespaces AI feature requirements}}{12}{table.caption.17}%
-\contentsline {table}{\numberline {3.5}{\ignorespaces Non-functional requirements}}{12}{table.caption.18}%
-\contentsline {table}{\numberline {3.6}{\ignorespaces Technology stack and justification}}{13}{table.caption.19}%
-\contentsline {table}{\numberline {3.7}{\ignorespaces Platform comparison: Web vs.\ Mobile}}{17}{table.caption.23}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Authentication and profile requirements}}{11}{table.caption.15}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Health tracking requirements}}{12}{table.caption.16}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Pregnancy tracking requirements}}{12}{table.caption.17}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces AI feature requirements}}{13}{table.caption.18}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Non-functional requirements}}{13}{table.caption.19}%
+\contentsline {table}{\numberline {3.6}{\ignorespaces Technology stack and justification}}{14}{table.caption.20}%
+\contentsline {table}{\numberline {3.7}{\ignorespaces Platform comparison: Web vs.\ Mobile}}{18}{table.caption.24}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4.1}{\ignorespaces Database schema domains and tables}}{19}{table.caption.25}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces Custom PostgreSQL enumeration types}}{20}{table.caption.27}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces Context aggregation queries per AI session}}{22}{table.caption.28}%
-\contentsline {table}{\numberline {4.4}{\ignorespaces Database indexing strategy}}{24}{table.caption.31}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Database schema domains and tables}}{19}{table.caption.26}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Custom PostgreSQL enumeration types}}{20}{table.caption.28}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Context aggregation queries per AI session}}{22}{table.caption.29}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Database indexing strategy}}{23}{table.caption.32}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Authentication test cases}}{25}{table.caption.34}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Period tracking test cases}}{25}{table.caption.35}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Mood and symptom tracking test cases}}{25}{table.caption.36}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Pregnancy tracking test cases}}{26}{table.caption.37}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces AI feature test cases}}{26}{table.caption.38}%
+\contentsline {table}{\numberline {5.6}{\ignorespaces Security test cases}}{27}{table.caption.39}%
+\contentsline {table}{\numberline {5.7}{\ignorespaces Heuristic evaluation results}}{28}{table.caption.40}%
+\contentsline {table}{\numberline {5.8}{\ignorespaces Task completion metrics}}{28}{table.caption.41}%
+\contentsline {table}{\numberline {5.9}{\ignorespaces Response time benchmarks}}{29}{table.caption.42}%
+\contentsline {table}{\numberline {5.10}{\ignorespaces Application bundle analysis}}{29}{table.caption.43}%
+\contentsline {table}{\numberline {5.11}{\ignorespaces Overall test coverage summary}}{30}{table.caption.44}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {6.1}{\ignorespaces Context injection vs.\ zero-shot: comparative results}}{31}{table.caption.45}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces RAG-augmented vs.\ parametric LLM: clinical accuracy}}{32}{table.caption.46}%
+\contentsline {table}{\numberline {6.3}{\ignorespaces RLS security test results}}{33}{table.caption.48}%
+\contentsline {table}{\numberline {6.4}{\ignorespaces Nabda performance vs.\ literature benchmarks}}{34}{table.caption.49}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {6.1}{\ignorespaces Authentication test cases}}{35}{table.caption.43}%
-\contentsline {table}{\numberline {6.2}{\ignorespaces Period tracking test cases}}{35}{table.caption.44}%
-\contentsline {table}{\numberline {6.3}{\ignorespaces Mood and symptom tracking test cases}}{35}{table.caption.45}%
-\contentsline {table}{\numberline {6.4}{\ignorespaces Pregnancy tracking test cases}}{36}{table.caption.46}%
-\contentsline {table}{\numberline {6.5}{\ignorespaces AI feature test cases}}{36}{table.caption.47}%
-\contentsline {table}{\numberline {6.6}{\ignorespaces Security test cases}}{37}{table.caption.48}%
-\contentsline {table}{\numberline {6.7}{\ignorespaces Heuristic evaluation results}}{38}{table.caption.49}%
-\contentsline {table}{\numberline {6.8}{\ignorespaces Task completion metrics}}{38}{table.caption.50}%
-\contentsline {table}{\numberline {6.9}{\ignorespaces Response time benchmarks}}{39}{table.caption.51}%
-\contentsline {table}{\numberline {6.10}{\ignorespaces Application bundle analysis}}{39}{table.caption.52}%
-\contentsline {table}{\numberline {6.11}{\ignorespaces Overall test coverage summary}}{40}{table.caption.53}%
-\addvspace {10\p@ }
-\contentsline {table}{\numberline {7.1}{\ignorespaces Context injection vs.\ zero-shot: comparative results}}{41}{table.caption.54}%
-\contentsline {table}{\numberline {7.2}{\ignorespaces RAG-augmented vs.\ parametric LLM: clinical accuracy}}{42}{table.caption.55}%
-\contentsline {table}{\numberline {7.3}{\ignorespaces RLS security test results}}{43}{table.caption.56}%
-\contentsline {table}{\numberline {7.4}{\ignorespaces Nabda performance vs.\ literature benchmarks}}{44}{table.caption.57}%
-\addvspace {10\p@ }
-\addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{\ignorespaces Systematic literature screening and selection pipeline}}{45}{table.caption.52}%
+\contentsline {table}{\numberline {A.2}{\ignorespaces Synthesis of claims, evidence strength, and clinical reasoning}}{47}{table.caption.53}%
+\contentsline {table}{\numberline {A.3}{\ignorespaces Informatics research gaps in reproductive health applications}}{48}{table.caption.54}%
+\contentsline {table}{\numberline {A.4}{\ignorespaces Key unresolved research questions and their significance}}{48}{table.caption.55}%

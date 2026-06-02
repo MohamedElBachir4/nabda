@@ -28,7 +28,6 @@ database:
 evaluation:
   consensus_threshold: 0.7
   auc_target: 0.94
-  consensus_target: 0.57
 
 # Experiment Configuration
 experiments:

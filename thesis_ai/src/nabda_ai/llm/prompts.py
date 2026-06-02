@@ -43,12 +43,64 @@ class HealthPromptTemplate(PromptTemplate):
         # Add user context
         if user_context:
             prompt_parts.append("\nUser Context:")
-            if user_context.get("current_week"):
-                prompt_parts.append(f"- Pregnancy week: {user_context['current_week']}")
-            if user_context.get("edd"):
-                prompt_parts.append(f"- Expected due date: {user_context['edd']}")
-            if user_context.get("symptoms"):
+
+            # 1. Profile
+            profile = user_context.get("profile")
+            if profile:
+                if profile.get("name"):
+                    prompt_parts.append(f"- User Name: {profile['name']}")
+                if profile.get("avgCycleLength"):
+                    prompt_parts.append(f"- Average Cycle Length: {profile['avgCycleLength']} days")
+                if profile.get("avgPeriodLength"):
+                    prompt_parts.append(
+                        f"- Average Period Length: {profile['avgPeriodLength']} days"
+                    )
+            elif user_context.get("name"):
+                prompt_parts.append(f"- User Name: {user_context['name']}")
+
+            # 2. Pregnancy Status
+            preg = user_context.get("pregnancyStatus")
+            if preg:
+                if preg.get("isActive"):
+                    prompt_parts.append("- Pregnancy Status: Active")
+                if preg.get("currentWeek"):
+                    prompt_parts.append(f"- Current Week of Pregnancy: {preg['currentWeek']}")
+                if preg.get("trimester"):
+                    prompt_parts.append(f"- Trimester: {preg['trimester']}")
+                if preg.get("dueDate"):
+                    prompt_parts.append(f"- Expected Due Date: {preg['dueDate']}")
+            else:
+                if user_context.get("current_week"):
+                    prompt_parts.append(f"- Pregnancy week: {user_context['current_week']}")
+                if user_context.get("edd"):
+                    prompt_parts.append(f"- Expected due date: {user_context['edd']}")
+
+            # 3. Symptoms
+            symptom_hist = user_context.get("symptomHistory")
+            if symptom_hist:
+                symptom_str_list = [
+                    f"{s['type']} (severity: {s['severity']}) on {s['date']}" for s in symptom_hist
+                ]
+                prompt_parts.append(f"- Recent Symptoms: {', '.join(symptom_str_list)}")
+            elif user_context.get("symptoms"):
                 prompt_parts.append(f"- Current symptoms: {', '.join(user_context['symptoms'])}")
+
+            # 4. Mood History
+            mood_hist = user_context.get("moodHistory")
+            if mood_hist:
+                mood_str_list = [
+                    f"{m['type']} (intensity: {m['intensity']}) on {m['date']}" for m in mood_hist
+                ]
+                prompt_parts.append(f"- Recent Mood History: {', '.join(mood_str_list)}")
+
+            # 5. Cycle History
+            cycle_hist = user_context.get("recentCycles")
+            if cycle_hist:
+                cycle_str_list = [
+                    f"Start: {c['startDate']} to End: {c['endDate']} ({c['length']} days)"
+                    for c in cycle_hist
+                ]
+                prompt_parts.append(f"- Recent Cycles: {', '.join(cycle_str_list)}")
 
         # Add retrieved documents
         if retrieved_docs:

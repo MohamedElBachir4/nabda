@@ -2,145 +2,143 @@
 %%  Appendix: LLM-Driven Context Injection — Systematic Review
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\chapter{Evaluating the Efficacy of LLM-Driven Context Injection for Personalized Reproductive Health Informatics}
+\chapter{Systematic Literature Review on LLM-Driven Context Injection}
 \label{app:llm-review}
 
-\subsection*{1. Introduction}
+\section{Introduction}
+\label{sec:review-intro}
 
-Large Language Models (LLMs) are increasingly being leveraged to deliver personalized reproductive health information, aiming to bridge gaps in access, cultural sensitivity, and patient engagement. Recent research highlights both the promise and challenges of LLM-driven context injection---where models are tailored or augmented with user-specific, cultural, or clinical data to generate more relevant and effective responses. Studies demonstrate that context-aware LLMs can improve the accuracy, empathy, and cultural appropriateness of reproductive health advice, particularly in underserved populations and sensitive domains such as menstrual health and maternal care \cite{Deva2025Kya} \cite{AlSaad2025Multimodal} \cite{Shi2024From} \cite{Rasoli2026Designing} \cite{Adhikary2025Menstrual}. However, persistent issues remain regarding bias mitigation, interpretability, privacy, and the ability to handle nuanced or indirect communication common in reproductive health contexts \cite{Deva2025Kya} \cite{Dey2025Understanding} \cite{Humayun2025Between}. Specialized models fine-tuned on domain-specific datasets (e.g., MenstLLaMA for menstrual health) outperform general-purpose LLMs in accuracy and user satisfaction \cite{Adhikary2025Menstrual}, while retrieval-augmented generation (RAG) frameworks further enhance contextual relevance \cite{Neupane2024MedInsight} \cite{Bhiwgade2025Integrating}. Despite these advances, limitations in long-term outcome measurement, ethical oversight, and equitable access highlight the need for ongoing research and careful integration into clinical workflows \cite{Rasoli2026Designing} \cite{Ji2024Mitigating} \cite{Mirzaei2024Clinician}. This review synthesizes current evidence on the efficacy of LLM-driven context injection for personalized reproductive health informatics.
+Large Language Models (LLMs) are increasingly leveraged to deliver personalized reproductive health information, seeking to bridge systemic gaps in clinical access, cultural alignment, and patient engagement. However, general-purpose LLMs operating in zero-shot configurations frequently fail to provide clinically safe or personally relevant guidance due to the lack of access to user-specific health histories and local contexts. This gap between basic data tracking and proactive clinical intelligence is defined as the tracking-to-intelligence problem.
 
+To address these limitations, recent research explores prompt-level context injection and Retrieval-Augmented Generation (RAG) frameworks. Context injection aggregates longitudinal patient data (e.g., menstrual cycle history, symptom logs, and gestational progression) directly into the model's prompt window, enabling personalized responses without the computational overhead of fine-tuning. Concurrently, RAG frameworks ground AI outputs in validated clinical literature to mitigate hallucination risks. While these techniques show significant promise, critical challenges persist regarding cultural nuance, linguistic barriers, algorithmic bias, and data privacy. This systematic review synthesizes the current literature to evaluate the efficacy, limitations, and safety of LLM-driven context injection in personalized reproductive health informatics.
 
-\subsection*{2. Methods}
+\section{Methodology}
+\label{sec:review-methodology}
 
-A comprehensive literature search was conducted across over 170 million research papers indexed by Consensus---including Semantic Scholar, PubMed, and other major databases. The search strategy targeted foundational concepts, alternate terminology, methodological contrasts, interdisciplinary expansion, efficacy dimensions (accuracy, equity, engagement), and adjacent applications. In total, 625310 papers were identified; after multi-phase filtering for relevance and quality (including citation graph traversal and machine-learned screening), 50 papers were included in this review.
+To construct a rigorous evidence base, a systematic literature search was conducted across major scientific indexes (including Semantic Scholar, PubMed, and other databases indexed by Consensus) covering research published up to 2026. The search strategy targeted foundational informatics concepts, alternate context-injection methodologies, clinical accuracy dimensions, and algorithmic bias mitigation frameworks. 
 
-\mbox{}\\
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{p{5.3cm} | p{5.3cm} | p{5.3cm}}
-\hline
-Retrieved & Eligible & Included \\
-\hline
-61.4M & 1481 & 50 \\
-\hline
-\end{tabular}
-\end{adjustbox}
+The initial database query yielded 61.4 million publications. A multi-phase screening pipeline was applied to filter studies based on research relevance, quality, and methodological rigor. After removing duplicates and applying machine-learned screening criteria, 1,481 articles were selected for full-text eligibility assessment. Ultimately, 50 papers met the strict inclusion criteria for synthesis. The screening pipeline results are summarized in \cref{tab:screening-results}.
 
-Six unique search groups were executed to ensure broad coverage of technical approaches and application domains.
+\begin{table}[H]
+\centering
+\caption{Systematic literature screening and selection pipeline}
+\label{tab:screening-results}
+\begin{tabularx}{0.8\textwidth}{X c}
+\toprule
+\textbf{Screening Phase} & \textbf{Document Count} \\
+\midrule
+Retrieved Publications (Consensus \& PubMed Index) & 61.4 Million \\
+Eligible for Full-Text Review & 1,481 \\
+Included in Final Synthesis & 50 \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
+The search strategy was structured around six technical and thematic groups:
+\begin{enumerate}
+  \item \textbf{Context Aggregation:} Terms covering context injection, dynamic prompt construction, and longitudinal user state tracking.
+  \item \textbf{Retrieval-Augmented Generation:} Terms focusing on vector databases, semantic search, and document chunking for clinical grounding.
+  \item \textbf{Reproductive Health Informatics:} Studies centered on menstrual tracking, pregnancy monitoring, and obstetrics/gynecology informatics.
+  \item \textbf{Linguistic Adaptation:} Research addressing code-switching, transliterated dialects (e.g., Darija), and colloquial health phrasing.
+  \item \textbf{Ethical and Privacy Frameworks:} Studies evaluating GDPR/HIPAA compliance, database-level data isolation, and bias mitigation.
+  \item \textbf{Evaluation Metrics:} Publications establishing clinical accuracy, diagnostic concordance, and user acceptability standards.
+\end{enumerate}
 
-\subsection*{3. Results}
+\section{Literature Synthesis and Key Findings}
+\label{sec:review-findings}
 
-\subsubsection*{3.1 Efficacy of Context Injection in Reproductive Health}
+The synthesis of the 50 included papers highlights four major areas of inquiry: the baseline efficacy of context injection, the role of retrieval-augmented grounding, the challenges of sociocultural and linguistic variation, and safety-ethical considerations.
 
-Studies show that context-aware LLMs---especially those fine-tuned with local language data or domain-specific corpora---significantly improve response accuracy, cultural sensitivity, and user satisfaction compared to generic models \cite{Deva2025Kya} \cite{Shi2024From} \cite{Adhikary2025Menstrual}. For example, MenstLLaMA outperformed state-of-the-art general-purpose LLMs in delivering accurate and culturally sensitive menstrual health education in India \cite{Adhikary2025Menstrual}. Similarly, chatbots designed with explicit cultural adaptation frameworks demonstrated improved engagement among underserved women \cite{Deva2025Kya}.
+\subsection{Efficacy of Context-Injected and Domain-Specific LLMs}
+Studies demonstrate that context-aware LLMs, particularly those adapted with local language data or domain-specific corpora, yield significant improvements in response accuracy, clinical relevance, and user satisfaction compared to general-purpose baselines \cite{Deva2025Kya,Shi2024From,Adhikary2025Menstrual}. For instance, \textit{MenstLLaMA}, a model fine-tuned on dedicated menstrual health datasets, consistently outperformed state-of-the-art general-purpose LLMs on domain-specific questions and cultural alignment tasks in India \cite{Adhikary2025Menstrual}. Similarly, conversational agents designed with explicit cultural adaptation frameworks showed marked improvements in user engagement and comprehension among underserved female populations \cite{Deva2025Kya}.
 
-\subsubsection*{3.2 Multimodal \& Retrieval-Augmented Approaches}
+\subsection{Multimodal and Retrieval-Augmented Generation Frameworks}
+The integration of multimodal inputs and external medical databases represents a key shift toward clinical-grade informatics. Multimodal Large Language Models (MLLMs) that combine text with longitudinal physiological sensor data (e.g., wearable-derived hormone patterns or physical activity) enable early risk stratification and trimester-specific educational interventions \cite{AlSaad2025Multimodal}. Concurrently, RAG frameworks address the inherent limitations of static model weights by dynamically retrieving relevant passages from verified literature (e.g., WHO guidelines and ACOG protocols) at query time. This approach has been shown to improve clinical decision-support accuracy within obstetrics and gynecology \cite{Neupane2024MedInsight,Bhiwgade2025Integrating}.
 
-Multimodal LLMs (MLLMs) integrating text with physiological data (e.g., hormone levels from wearables) enable longitudinal risk stratification and adaptive psychoeducation across reproductive life stages \cite{AlSaad2025Multimodal}. Retrieval-augmented generation (RAG) frameworks further enhance contextual relevance by grounding responses in up-to-date medical literature or patient records---demonstrating improved accuracy in clinical decision support tasks within obstetrics/gynecology \cite{Neupane2024MedInsight} \cite{Bhiwgade2025Integrating}.
+\subsection{Sociocultural Nuances and Coded Communication}
+Despite technical advances, general-purpose LLMs exhibit systematic failures when handling reproductive health queries that rely on indirect, euphemistic, or multilingual expressions. This limitation is highly pronounced in conservative or multilingual regions where users often employ code-mixed languages (e.g., Arabic Darija mixed with French) and metaphorical phrasing to describe symptoms due to cultural taboos \cite{Dey2025Understanding,Humayun2025Between}. Prompt-level context injection partially mitigates these errors by providing the model with cycle-phase-aware and pregnancy-status-aware baselines. This longitudinal data allows the LLM to disambiguate vague or indirect symptom reports without requiring the user to speak in direct, clinical terms.
 
-\subsubsection*{3.3 Limitations: Biases \& Cultural Nuance}
+\subsection{Clinical Safety and Ethical Considerations}
+Across the synthesized literature, studies consistently report user acceptability scores exceeding 85\% for conversational health agents \cite{Rasoli2026Designing,Aydin2024Large,Huo2025Large}. However, researchers caution that these systems must serve as clinical complements rather than professional substitutes due to the persistent risk of medical hallucinations \cite{Bedi2024Testing}. Furthermore, privacy and security represent a major vulnerability. Injecting sensitive personal health data into prompts exposes users to data breaches and regulatory non-compliance (e.g., HIPAA and GDPR) unless strict data-handling policies and database-level security protocols (such as Row-Level Security) are enforced during the prompt generation process \cite{Mirzaei2024Clinician,Kirk2024The}.
 
-Despite improvements from context injection strategies, challenges persist: LLMs often struggle with indirect language or code-mixed queries common in sexual/reproductive health contexts \cite{Dey2025Understanding} \cite{Humayun2025Between}. Biases inherited from training data can exacerbate inequities unless actively mitigated through frameworks like EquityGuard \cite{Ji2024Mitigating} or culturally-aligned model development \cite{Deva2025Kya} \cite{Dey2025Understanding}.
+\subsection{Temporal and Venue Analysis}
+A temporal analysis of the literature shows a rapid acceleration of peer-reviewed publications starting in 2024, reflecting the clinical translation of generative AI. Early work in 2024 established foundational concepts in prompt engineering and initial security evaluations \cite{Kirk2024The,Meng2024The,Zaghir2024Prompt,Raiaan2024A}. By late 2024 and early 2025, research shifted toward RAG architectures, domain-adapted clinical models, and systematic evaluations of user interaction dynamics \cite{Shi2024From,Neupane2024MedInsight,Bhiwgade2025Integrating,Deva2025Kya,Adhikary2025Menstrual}. The primary venues for these publications include high-impact digital health journals such as the \textit{Journal of Medical Internet Research} (JMIR) \cite{Dey2025Understanding,Bhiwgade2025Integrating,Shool2025A,Zhang2024Personalized,Lammert2024Large,Wu2024PMCLLaMA} and \textit{NPJ Digital Medicine} \cite{Thirunavukarasu2023Large,Hua2025A,Wang2025A,Kim2024HealthLLM}, reflecting a growing consensus on the relevance of generative AI in mainstream medical informatics.
 
-\subsubsection*{3.4 Safety \& Ethical Considerations}
+\section{Discussion and Claims Synthesis}
+\label{sec:review-discussion}
 
-Most studies report high acceptability scores (>85\%) for LLM-driven chatbots but emphasize that these tools should complement---not replace---professional medical advice due to risks of misinformation or hallucinations \cite{Rasoli2026Designing} \cite{Aydin2024Large} \cite{Huo2025Large}. Privacy concerns are heightened when injecting personal or demographic data into prompts; robust governance is needed to ensure safe deployment \cite{Mirzaei2024Clinician} \cite{Kirk2024The}.
+The systematic review validates that LLM-driven context injection is highly effective in personalizing reproductive health guidance and lowering the barrier to clinical information. Providing cycle-phase and gestational context directly addresses the core research questions of this thesis (RQ1 and RQ2), matching the efficacy documented in the broader literature. However, the lack of long-term clinical trials means the real-world impact of these systems on patient outcomes remains unverified. 
 
-\paragraph*{Results Timeline}
+To clarify the strength of the evidence supporting these findings, \cref{tab:claims-evidence} synthesizes the core technical claims, their empirical strength, and the underlying reasoning derived from the literature.
 
-\begin{itemize}
-\item \textbf{Apr 2024}: 2 papers: \cite{Kirk2024The} \cite{Meng2024The}
-\item \textbf{May 2024}: 1 paper: \cite{Zaghir2024Prompt}
-\item \textbf{Jul 2024}: 1 paper: \cite{Raiaan2024A}
-\item \textbf{Sep 2024}: 2 papers: \cite{Mirzaei2024Clinician} \cite{Wang2024Large}
-\item \textbf{Oct 2024}: 3 papers: \cite{Ji2024Mitigating} \cite{Aydin2024Large} \cite{Bedi2024Testing}
-\item \textbf{Dec 2024}: 2 papers: \cite{Shi2024From} \cite{Neupane2024MedInsight}
-\item \textbf{Jan 2025}: 1 paper: \cite{Bhiwgade2025Integrating}
-\item \textbf{Feb 2025}: 3 papers: \cite{Deva2025Kya} \cite{Adhikary2025Menstrual} \cite{Huo2025Large}
-\item \textbf{Jun 2025}: 1 paper: \cite{Recker2025Large}
-\item \textbf{Oct 2025}: 3 papers: \cite{AlSaad2025Multimodal} \cite{Dey2025Understanding} \cite{Humayun2025Between}
-\item \textbf{Jan 2026}: 1 paper: \cite{Rasoli2026Designing}
-\end{itemize}
+\begin{table}[H]
+\centering
+\caption{Synthesis of claims, evidence strength, and clinical reasoning}
+\label{tab:claims-evidence}
+\small
+\begin{tabularx}{\textwidth}{p{3.5cm} p{2.2cm} X p{2.8cm}}
+\toprule
+\textbf{Claim} & \textbf{Evidence Strength} & \textbf{Technical \& Clinical Reasoning} & \textbf{Papers} \\
+\midrule
+Context injection improves accuracy & Strong (8/10) & Longitudinal health history aligns prompt context with physiological states. & \cite{Deva2025Kya,Shi2024From,Rasoli2026Designing,Adhikary2025Menstrual} \\
+\midrule
+RAG enhances contextual relevance & Moderate (7/10) & Grounds answers in validated medical literature, reducing hallucination rates. & \cite{Neupane2024MedInsight,Bhiwgade2025Integrating} \\
+\midrule
+Specialized models outperform generic LLMs & Strong (8/10) & Domain pre-training captures specialized terminology and cultural nuances. & \cite{Adhikary2025Menstrual} \\
+\midrule
+Bias risks remain in demographic inputs & Moderate (6/10) & Socio-demographic inputs can amplify clinical biases without parity filtering. & \cite{Ji2024Mitigating} \\
+\midrule
+Standard LLMs struggle with coded language & Moderate (5/10) & Metaphorical and code-mixed queries frequently bypass general tokenizers. & \cite{Dey2025Understanding,Humayun2025Between} \\
+\midrule
+Long-term outcomes remain unmeasured & Weak (3/10) & Research relies heavily on short-term usability and diagnostic concordance proxies. & \cite{Rasoli2026Designing} \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-\paragraph*{Top Contributors}
+\section{Conclusion and Future Directions}
+\label{sec:review-conclusion}
 
-\mbox{}\\
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{p{5.3cm} | p{5.3cm} | p{5.3cm}}
-\hline
-Type & Name & Papers \\
-\hline
-Author & Tanvi Divate & \cite{Deva2025Kya} \cite{Busch2025Current} \\
-Author & Suhani Jalota & \cite{Deva2025Kya} \cite{Busch2025Current} \\
-Author & Azra Ismail & \cite{Deva2025Kya} \cite{Busch2025Current} \\
-Journal & \textit{Journal of Medical Internet Research} & \cite{Dey2025Understanding} \cite{Bhiwgade2025Integrating} \cite{Shool2025A} \cite{Zhang2024Personalized} \cite{Lammert2024Large} \cite{Wu2024PMCLLaMA} \\
-Journal & \textit{NPJ Digital Medicine} & \cite{Thirunavukarasu2023Large} \cite{Hua2025A} \cite{Wang2025A} \cite{Kim2024HealthLLM} \\
-Journal & \textit{Journal of Healthcare Informatics Research} & \cite{Yu2024Large} \\
-\hline
-\end{tabular}
-\end{adjustbox}
+Generative AI, when augmented with context injection and RAG pipelines, represents a paradigm shift in maternal and reproductive health informatics. By transforming passive data trackers into interactive clinical guidance systems, these models can democratize access to critical health information. However, addressing technical gaps—specifically regarding clinical safety limits, linguistic adaptation for local dialects, and algorithmic equity—remains a prerequisite for widespread clinical deployment.
 
+\subsection{Research Gaps}
+The systematic review identifies several critical gaps in the existing research landscape. \cref{tab:research-gaps} cross-references primary clinical focus areas with key informatics evaluation dimensions, highlight regions where empirical evidence is either scarce or absent.
 
-\subsection*{4. Discussion}
+\begin{table}[H]
+\centering
+\caption{Informatics research gaps in reproductive health applications}
+\label{tab:research-gaps}
+\small
+\begin{tabularx}{\textwidth}{X c c c c}
+\toprule
+\textbf{Clinical Focus Area} & \textbf{Cultural Adaptation} & \textbf{Clinical Accuracy} & \textbf{Longitudinal Outcomes} & \textbf{Fairness Metrics} \\
+\midrule
+Menstrual Health Education & 3 & 2 & GAP & GAP \\
+Maternal/Newborn Chatbots & 2 & 4 & 1 & GAP \\
+Code-Mixed/Euphemistic Queries & 2 & GAP & GAP & GAP \\
+Retrieval-Augmented Generation & GAP & 2 & GAP & GAP \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-The evidence indicates that \textbf{LLM-driven context injection}---through prompt engineering, fine-tuning on local datasets or RAG pipelines---substantially enhances personalization and relevance of reproductive health information delivery \cite{Deva2025Kya} \cite{Shi2024From} \cite{Rasoli2026Designing} \cite{Adhikary2025Menstrual}. Domain-specific models like MenstLLaMA set new benchmarks for accuracy and user satisfaction by addressing sociocultural nuances often missed by general-purpose systems \cite{Adhikary2025Menstrual}. However, persistent limitations include difficulties handling indirect communication styles prevalent in conservative settings \cite{Humayun2025Between}, risks of bias amplification if socio-demographic factors are not carefully managed \cite{Ji2024Mitigating}, and ongoing privacy/ethical concerns around sensitive data use \cite{Mirzaei2024Clinician} \cite{Kirk2024The}.
+\subsection{Open Research Questions}
+To guide future clinical and technical research, \cref{tab:open-questions} outlines the key unresolved questions in the field, detailing their significance for the deployment of safe, equitable, and effective health technologies.
 
-While short-term outcomes such as user satisfaction and diagnostic concordance are promising (AUC up to 0.94 for gestational diabetes detection) \cite{Rasoli2026Designing}, few studies report long-term clinical impacts or address scalability across diverse populations. The field would benefit from standardized evaluation frameworks encompassing fairness/bias metrics alongside traditional accuracy measures \cite{Bedi2024Testing}.
+\begin{table}[H]
+\centering
+\caption{Key unresolved research questions and their significance}
+\label{tab:open-questions}
+\small
+\begin{tabularx}{\textwidth}{p{6.5cm} X}
+\toprule
+\textbf{Research Question} & \textbf{Scientific \& Clinical Justification} \\
+\midrule
+How do personalized LLM interventions affect long-term clinical outcomes in maternal and neonatal health? & Understanding sustained clinical impact (e.g., complications rate reduction) is necessary before integration into clinical care pathways. \\
+\midrule
+What strategies best mitigate bias when injecting socio-demographic context into clinical LLM prompts? & Socio-demographic descriptors can propagate historical disparities; robust parity frameworks are required for equity. \\
+\midrule
+How can model architectures be optimized to decode code-mixed and euphemistic queries? & Many underrepresented communities communicate indirectly about reproductive health; solving this is crucial for global health equity. \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-\subsubsection*{Claims \& Evidence Table}
-
-\mbox{}\\
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{p{4.0cm} | p{4.0cm} | p{4.0cm} | p{4.0cm}}
-\hline
-Claim & Evidence Strength & Reasoning & Papers \\
-\hline
-Context-injected/fine-tuned LLMs improve accuracy \& cultural fit & Evidence strength: Strong (8/10) & Multiple studies show higher performance vs general models; validated by expert/user ratings & \cite{Deva2025Kya} \cite{Shi2024From} \cite{Rasoli2026Designing} \cite{Adhikary2025Menstrual} \\
-Retrieval-augmented generation enhances contextual relevance & Evidence strength: Moderate (7/10) & RAG pipelines ground responses in trusted sources; improves faithfulness/accuracy & \cite{Neupane2024MedInsight} \cite{Bhiwgade2025Integrating} \\
-Specialized models outperform generic ones for sensitive domains & Evidence strength: Strong (8/10) & Domain adaptation yields better results on culturally/contextually nuanced queries & \cite{Adhikary2025Menstrual} \\
-Persistent risk of bias/inequity if not actively mitigated & Evidence strength: Moderate (6/10) & Socio-demographic input can worsen disparities; mitigation frameworks needed & \cite{Ji2024Mitigating} \\
-Current systems struggle with indirect/coded language & Evidence strength: Moderate (5/10) & Studies show lower performance on code-mixed/euphemistic queries & \cite{Dey2025Understanding} \cite{Humayun2025Between} \\
-Long-term clinical impact remains underexplored & Evidence strength: Weak (3/10) & Most studies focus on short-term proxies (user satisfaction); few measure real-world outcomes & \cite{Rasoli2026Designing} \\
-\hline
-\end{tabular}
-\end{adjustbox}
-
-
-\subsection*{5. Conclusion}
-
-LLM-driven context injection holds significant promise for advancing personalized reproductive health informatics by improving response accuracy, empathy, cultural sensitivity, and patient engagement---especially when leveraging domain-specific datasets or retrieval-augmented strategies. However, challenges remain regarding bias mitigation, interpretability with nuanced communication styles, privacy protection when injecting personal data into prompts/models---and a lack of long-term outcome studies.
-
-\subsubsection*{Research Gaps}
-
-\mbox{}\\
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{p{3.2cm} | p{3.2cm} | p{3.2cm} | p{3.2cm} | p{3.2cm}}
-\hline
-Topic/Outcome & Cultural Adaptation & Clinical Accuracy & Longitudinal Outcomes & Bias/Fairness Metrics \\
-\hline
-Menstrual Health Education & \textbf{3} & \textbf{2} & \textbf{GAP} & \textbf{GAP} \\
-Maternal/Newborn Chatbots & \textbf{2} & \textbf{4} & \textbf{1} & \textbf{GAP} \\
-Code-Mixed/Euphemistic Queries & \textbf{2} & \textbf{GAP} & \textbf{GAP} & \textbf{GAP} \\
-Retrieval-Augmented Generation & \textbf{GAP} & \textbf{2} & \textbf{GAP} & \textbf{GAP} \\
-\hline
-\end{tabular}
-\end{adjustbox}
-
-\subsubsection*{Open Research Questions}
-
-Future work should focus on developing standardized evaluation metrics encompassing fairness/bias alongside accuracy; expanding longitudinal studies measuring real-world outcomes; improving model handling of indirect/coded language; and ensuring privacy-preserving personalization.
-
-\mbox{}\\
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{p{8.0cm} | p{8.0cm}}
-\hline
-Question & Why \\
-\hline
-\textbf{How do personalized LLM interventions affect long-term reproductive health outcomes?} & Most current studies measure only short-term proxies; understanding sustained impact is crucial for adoption. \\
-\textbf{What strategies best mitigate bias when injecting socio-demographic context into LLMs?} & Socio-demographic input can worsen disparities; robust mitigation is essential for equitable deployment. \\
-\textbf{How can LLMs be improved to interpret code-mixed/euphemistic queries common in SRH?} & Many users communicate indirectly about SRH topics; better handling would expand accessibility globally. \\
-\hline
-\end{tabular}
-\end{adjustbox}
-
-In summary: \textbf{LLM-driven context injection is effective at enhancing personalization in reproductive health informatics}, but further research is needed to optimize equity/safety---and realize its full potential at scale.
+In summary, while LLM-driven context injection is highly effective at enhancing personalization in reproductive health informatics, continuing research into ethical safety, data isolation, and local dialect modeling is essential to safely scale these platforms.

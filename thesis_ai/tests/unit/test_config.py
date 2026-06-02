@@ -29,4 +29,3 @@ def test_evaluation_targets() -> None:
     """Evaluation targets should match thesis hypotheses."""
     settings = Settings()
     assert settings.evaluation.auc_target == 0.94
-    assert settings.evaluation.consensus_target == 0.57

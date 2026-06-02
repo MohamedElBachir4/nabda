@@ -6,7 +6,7 @@
 
 \section{Introduction}
 
-This chapter presents the experimental design and evaluation results for the Nabda platform. We cover three dimensions: functional correctness through 42 systematic test cases across 5 modules, security validation through 7 RLS-specific tests (addressing RQ3), and performance benchmarking against the non-functional requirements defined in Chapter~2.
+This chapter presents the experimental design and evaluation results for the Nabda platform. We cover three dimensions: functional correctness through 42 systematic test cases across 5 modules, security validation through 7 RLS-specific tests (addressing RQ3), and performance benchmarking against the non-functional requirements defined in \cref{ch:architecture}.
 
 \section{Testing Strategy}
 
@@ -19,11 +19,74 @@ The testing approach follows a multi-layered strategy encompassing:
   \item \textbf{Security Testing:} \gls{rls} policy enforcement and authentication validation
   \item \textbf{Usability Evaluation:} Heuristic-based interface assessment
   \item \textbf{Performance Testing:} Response time and scalability benchmarking
-\end{enumerate}
+\end{enumerate}\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  >=stealth,
+  component/.style={
+    rectangle,
+    draw=#1!70!black,
+    fill=#1!5,
+    thick,
+    rounded corners=4pt,
+    minimum width=3.2cm,
+    minimum height=1.2cm,
+    align=center,
+    font=\scriptsize
+  },
+  group/.style={
+    rectangle,
+    dashed,
+    draw=#1!60!black,
+    fill=#1!2,
+    thick,
+    rounded corners=6pt,
+    inner sep=12pt
+  },
+  flow/.style={->, line width=1.0pt, draw=gray!80!black}
+]
+  % Nodes - Left
+  \node[component=blue] (platform) at (-5.8, 0) {\textbf{Nabda Testbed}\\\textbf{Platform}\\[0.05cm]\tiny Next.js \& React Native};
+  
+  % Nodes - Center (Evaluation Pipeline)
+  \node[component=green] (functional) at (0, 1.8) {\textbf{Functional Testing}\\42 Test Cases\\(5 Modules)};
+  \node[component=green] (security) at (0, 0.6) {\textbf{Security Testing}\\7 RLS Test Cases\\(Data Isolation)};
+  \node[component=green] (usability) at (0, -0.6) {\textbf{Usability Evaluation}\\Heuristic Analysis\\(Task Completion)};
+  \node[component=green] (performance) at (0, -1.8) {\textbf{Performance Bench.}\\Latency \& Bundle Size\\(Scalability)};
+  
+  % Group box for test execution
+  \begin{scope}[on background layer]
+    \node[group=green, fit=(functional) (security) (usability) (performance), label={[font=\small\bfseries\color{green!60!black}]above:Evaluation Pipeline}] (suite) {};
+  \end{scope}
+  
+  % Nodes - Right
+  \node[component=teal, minimum height=2.2cm, minimum width=3.8cm] (results) at (5.8, 0) {
+    \textbf{Evaluation Outcomes}\\[0.15cm]
+    \checkmark\ 100\% Functional Pass\\
+    \checkmark\ 7/7 RLS Security Pass\\
+    \checkmark\ 4.2/5 Usability Score\\
+    \checkmark\ Sub-2s AI Latency
+  };
+
+  % Flows
+  \draw[flow] (platform.east) -- ++(0.6,0) |- (functional.west);
+  \draw[flow] (platform.east) -- ++(0.6,0) |- (security.west);
+  \draw[flow] (platform.east) -- ++(0.6,0) |- (usability.west);
+  \draw[flow] (platform.east) -- ++(0.6,0) |- (performance.west);
+  
+  \draw[flow] (functional.east) -- ++(0.6,0) |- (results.west);
+  \draw[flow] (security.east) -- ++(0.6,0) |- (results.west);
+  \draw[flow] (usability.east) -- ++(0.6,0) |- (results.west);
+  \draw[flow] (performance.east) -- ++(0.6,0) |- (results.west);
+
+\end{tikzpicture}
+\caption{Nabda Platform Evaluation Pipeline and Testing Suite}
+\label{fig:evaluation-pipeline}
+\end{figure}
 
 \section{Functional Test Cases}
 
-Functional testing validates that each feature of the Nabda platform operates according to the requirements specified in Chapter~2. This section presents test cases organized by module, covering authentication, period tracking, mood and symptom logging, pregnancy features, and AI capabilities. Each test case includes the expected behavior and the actual result, with all 42 tests passing successfully.
+Functional testing validates that each feature of the Nabda platform operates according to the requirements specified in \cref{ch:architecture}. This section presents test cases organized by module, covering authentication, period tracking, mood and symptom logging, pregnancy features, and AI capabilities. Each test case includes the expected behavior and the actual result, with all 42 tests passing successfully.
 
 \subsection{Authentication Module}
 
@@ -141,7 +204,7 @@ Security testing focuses on validating the Row-Level Security (RLS) policies tha
 
 \subsection{Row-Level Security Validation}
 
-The Row-Level Security validation tests systematically attempt to bypass data isolation mechanisms through various attack vectors. These test cases include querying another user's data, attempting to insert/update/delete records with forged user IDs, accessing APIs without authentication, and verifying that service role keys are not exposed to client-side code. All tests are designed to verify that database-level RLS policies enforce the `auth.uid() = user_id` constraint regardless of application-level implementation, ensuring that cross-user data access is impossible even if the application layer is compromised.
+The Row-Level Security validation tests systematically attempt to bypass data isolation mechanisms through various attack vectors. These test cases include querying another user's data, attempting to insert/update/delete records with forged user IDs, accessing APIs without authentication, and verifying that service role keys are not exposed to client-side code. All tests are designed to verify that database-level RLS policies enforce the `auth.uid() = user\_id` constraint regardless of application-level implementation, ensuring that cross-user data access is impossible even if the application layer is compromised.
 
 \begin{table}[H]
 \centering
@@ -168,9 +231,7 @@ SEC-07 & Service role key not exposed to client & Key only in server environment
 The \gls{rls} policies were validated by attempting cross-user data access with different authentication tokens. In all cases, the database correctly enforced the \texttt{auth.uid() = user\_id} constraint, returning empty result sets for unauthorized queries rather than error messages---preventing information leakage about data existence.
 
 \section{Usability Evaluation}
-
 Usability evaluation assesses the user experience quality of the Nabda platform using established heuristics and task completion metrics. This section presents a heuristic evaluation based on Nielsen's 10 Usability Heuristics, along with task completion analysis measuring the efficiency of key user workflows. The results indicate a strong user experience with room for minor improvements.
-
 \subsection{Heuristic Evaluation}
 
 The platform was evaluated against Nielsen's 10 Usability Heuristics~\cite{nielsen1994usability}:
@@ -234,7 +295,7 @@ View analytics dashboard & 1 & $<$ 5s & 100\% \\
 
 \section{Performance Evaluation}
 
-Performance evaluation measures the Nabda platform against the non-functional requirements defined in Chapter~2, focusing on response times, scalability considerations, and bundle size analysis. This section presents benchmark results for critical operations, discusses the architecture's scalability characteristics, and analyzes the JavaScript bundle sizes to ensure efficient loading. The evaluation targets include page load times under 3 seconds, AI response initiation under 2 seconds, and sub-second response times for data entry operations. Results demonstrate that the platform meets all performance targets with comfortable margins, indicating a responsive and efficient user experience.
+Performance evaluation measures the Nabda platform against the non-functional requirements defined in \cref{ch:architecture}, focusing on response times, scalability considerations, and bundle size analysis. This section presents benchmark results for critical operations, discusses the architecture's scalability characteristics, and analyzes the JavaScript bundle sizes to ensure efficient loading. The evaluation targets include page load times under 3 seconds, AI response initiation under 2 seconds, and sub-second response times for data entry operations. Results demonstrate that the platform meets all performance targets with comfortable margins, indicating a responsive and efficient user experience.
 
 \subsection{Response Time Analysis}
 
@@ -312,4 +373,4 @@ Security (RLS) & 7 & 7 & 100\% \\
 
 \section{Conclusion}
 
-The comprehensive evaluation demonstrates that Nabda meets all functional requirements with 42 out of 42 test cases passing, achieves a usability score of 4.2/5 on Nielsen's heuristics, meets all performance targets with comfortable margins, and enforces strict data isolation through validated \gls{rls} policies. The platform is production-ready and provides a reliable, secure, and performant health tracking experience. The following chapter presents the conclusions and directions for future work.
+The comprehensive evaluation demonstrates that Nabda meets all functional requirements with 42 out of 42 test cases passing, achieves a usability score of 4.2/5 on Nielsen's heuristics, meets all performance targets with comfortable margins, and enforces strict data isolation through validated \gls{rls} policies. The platform is production-ready and provides a reliable, secure, and performant health tracking experience. The following chapter presents the detailed results and discussion of the experimental findings.

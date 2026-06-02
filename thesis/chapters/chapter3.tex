@@ -6,7 +6,7 @@
 
 \section{Introduction}
 
-This chapter presents the complete architecture of the Nabda platform---a unified Web/Mobile testbed designed to evaluate the efficacy of LLM-driven context injection and RAG-based grounding for personalized reproductive health informatics. The architecture is driven by the four research objectives defined in the General Introduction and is grounded in the gaps identified in Chapter~1.
+This chapter presents the complete architecture of the Nabda platform---a unified Web/Mobile testbed designed to evaluate the efficacy of LLM-driven context injection and RAG-based grounding for personalized reproductive health informatics. The architecture is driven by the four research objectives defined in the General Introduction and is grounded in the gaps identified in \cref{ch:literature}.
 
 \section{System Requirements}
 
@@ -162,6 +162,8 @@ Deployment & Vercel & Serverless functions, edge network, automatic HTTPS, CI/CD
 Nabda follows a client-server architecture with a Backend-as-a-Service (BaaS) pattern. The architecture consists of three layers:
 
 \begin{enumerate}
+  \setlength{\itemsep}{2pt}
+  \setlength{\parsep}{0pt}
   \item \textbf{Presentation Layer:} Next.js web application and React Native mobile app.
   \item \textbf{Application Layer:} Next.js Server Actions handling business logic, context assembly, and AI orchestration.
   \item \textbf{Data Layer:} Supabase PostgreSQL with 15 tables, RLS policies, and pgvector for semantic search.
@@ -176,13 +178,13 @@ Nabda follows a client-server architecture with a Backend-as-a-Service (BaaS) pa
     draw=#1!60!black,
     fill=#1!8,
     very thick,
-    rounded corners=8pt,
-    minimum width=13cm,
-    minimum height=2.6cm,
+    rounded corners=6pt,
+    minimum width=12cm,
+    minimum height=2.0cm,
     drop shadow
   },
   layertitle/.style={
-    font=\bfseries\large,
+    font=\bfseries,
     text=#1!50!black,
     anchor=north west
   },
@@ -191,43 +193,43 @@ Nabda follows a client-server architecture with a Backend-as-a-Service (BaaS) pa
     draw=#1!70!black,
     fill=white,
     thick,
-    rounded corners=4pt,
-    minimum width=2.8cm,
-    minimum height=1.2cm,
+    rounded corners=3pt,
+    minimum width=2.6cm,
+    minimum height=0.9cm,
     align=center,
-    font=\small\bfseries,
+    font=\scriptsize\bfseries,
     text=black
   },
   flow/.style={
     ->,
-    line width=1.2pt,
+    line width=1.0pt,
     draw=gray!60!black
   }
 ]
   % ===== PRESENTATION LAYER =====
   \node[layerbox=blue] (pres) at (0,0) {};
-  \node[layertitle=blue] at (pres.north west) [xshift=10pt, yshift=-8pt] {Presentation Layer};
-  \node[component=blue] (web) at ([xshift=-3cm, yshift=-0.3cm]pres.center) {Next.js\\Web App};
-  \node[component=blue] (mobile) at ([xshift=3cm, yshift=-0.3cm]pres.center) {React Native\\Mobile};
+  \node[layertitle=blue] at (pres.north west) [xshift=8pt, yshift=-4pt] {Presentation Layer};
+  \node[component=blue] (web) at ([xshift=-2.8cm, yshift=-0.2cm]pres.center) {Next.js\\Web App};
+  \node[component=blue] (mobile) at ([xshift=2.8cm, yshift=-0.2cm]pres.center) {React Native\\Mobile};
   
   % ===== APPLICATION LAYER =====
-  \node[layerbox=green, below=1.5cm of pres] (app) {};
-  \node[layertitle=green] at (app.north west) [xshift=10pt, yshift=-8pt] {Application Layer};
-  \node[component=green] (server) at ([xshift=-4cm, yshift=-0.3cm]app.center) {Server\\Actions};
-  \node[component=green] (context) at ([xshift=0cm, yshift=-0.3cm]app.center) {Context\\Builder};
-  \node[component=green] (ai) at ([xshift=4cm, yshift=-0.3cm]app.center) {AI\\Orchestration};
+  \node[layerbox=green, below=0.8cm of pres] (app) {};
+  \node[layertitle=green] at (app.north west) [xshift=8pt, yshift=-4pt] {Application Layer};
+  \node[component=green] (server) at ([xshift=-3.6cm, yshift=-0.2cm]app.center) {Server\\Actions};
+  \node[component=green] (context) at ([xshift=0cm, yshift=-0.2cm]app.center) {Context\\Builder};
+  \node[component=green] (ai) at ([xshift=3.6cm, yshift=-0.2cm]app.center) {AI\\Orchestration};
   
   % ===== DATA LAYER =====
-  \node[layerbox=orange, below=1.5cm of app] (data) {};
-  \node[layertitle=orange] at (data.north west) [xshift=10pt, yshift=-8pt] {Data Layer};
-  \node[component=orange] (postgres) at ([xshift=-2.5cm, yshift=-0.3cm]data.center) {PostgreSQL};
-  \node[component=orange] (pgvector) at ([xshift=2.5cm, yshift=-0.3cm]data.center) {pgvector};
+  \node[layerbox=orange, below=0.8cm of app] (data) {};
+  \node[layertitle=orange] at (data.north west) [xshift=8pt, yshift=-4pt] {Data Layer};
+  \node[component=orange] (postgres) at ([xshift=-2.2cm, yshift=-0.2cm]data.center) {PostgreSQL};
+  \node[component=orange] (pgvector) at ([xshift=2.2cm, yshift=-0.2cm]data.center) {pgvector};
   
   % ===== ARROWS =====
-  \draw[flow] (web.south) -- ++(0,-0.5) -| (server.north);
-  \draw[flow] (mobile.south) -- ++(0,-0.5) -| (ai.north);
-  \draw[flow] (server.south) -- ++(0,-0.5) -| (postgres.north);
-  \draw[flow] (ai.south) -- ++(0,-0.5) -| (pgvector.north);
+  \draw[flow] (web.south) -- ++(0,-0.75) -| (server.north);
+  \draw[flow] (mobile.south) -- ++(0,-0.75) -| (ai.north);
+  \draw[flow] (server.south) -- ++(0,-0.75) -| (postgres.north);
+  \draw[flow] (ai.south) -- ++(0,-0.75) -| (pgvector.north);
   \draw[flow, dashed, gray!50] (server) -- (context);
   \draw[flow, dashed, gray!50] (context) -- (ai);
   \draw[flow, dashed, gray!50] (postgres) -- (pgvector);
@@ -497,57 +499,55 @@ Both platforms share the same Supabase backend, ensuring data consistency across
 \centering
 \begin{tikzpicture}[
   >=stealth,
-  cloud/.style={
+  cloudbox/.style={
     rectangle,
-    draw=blue!60!black,
-    fill=blue!8,
-    very thick,
+    draw=#1!60!black,
+    fill=#1!5,
+    dashed,
+    thick,
     rounded corners=6pt,
-    minimum width=4cm,
-    minimum height=1.5cm,
-    align=center,
-    font=\small\bfseries,
-    drop shadow
+    inner sep=12pt
   },
   service/.style={
     rectangle,
-    draw=#1!60!black,
-    fill=#1!8,
+    draw=#1!70!black,
+    fill=white,
     thick,
     rounded corners=4pt,
-    minimum width=2.5cm,
-    minimum height=0.8cm,
+    minimum width=3.5cm,
+    minimum height=1.0cm,
     align=center,
-    font=\scriptsize\ttfamily
+    font=\small\bfseries
   },
   arrow/.style={
     -{Stealth[length=3mm]},
-    line width=1pt,
-    draw=gray!60!black
+    line width=1.2pt,
+    draw=gray!80!black
   }
 ]
-  % Vercel Cloud
-  \node[cloud=blue] (vercel) at (0,3) {Vercel Cloud};
-  \node[service=green] at ([xshift=-1.5cm, yshift=-0.4cm]vercel.center) {Next.js App};
-  \node[service=green] at ([xshift=1.5cm, yshift=-0.4cm]vercel.center) {Server Actions};
+  % Nodes - Vercel Cloud
+  \node[service=blue] (web) at (-2.2, 2.5) {Next.js\\Web Application};
+  \node[service=blue] (server) at (2.2, 2.5) {Next.js\\Server Actions};
   
-  % Supabase Cloud
-  \node[cloud=orange] (supabase) at (0,0) {Supabase Cloud};
-  \node[service=red] at ([xshift=-1.2cm, yshift=-0.4cm]supabase.center) {PostgreSQL};
-  \node[service=red] at ([xshift=1.2cm, yshift=-0.4cm]supabase.center) {pgvector};
+  % Nodes - Supabase Cloud
+  \node[service=orange] (postgres) at (-2.2, 0) {Supabase\\PostgreSQL DB};
+  \node[service=orange] (pgvector) at (2.2, 0) {pgvector\\Vector Store};
   
-  % OpenAI (external)
-  \node[cloud=purple] (openai) at (0,-3) {OpenAI API};
-  \node[service=purple] at ([yshift=-0.4cm]openai.center) {GPT-4o-mini};
-  
+  % Nodes - OpenAI API
+  \node[service=purple] (openai) at (0, -2.5) {OpenAI API\\(GPT-4o-mini)};
+
+  % Group boxes
+  \begin{scope}[on background layer]
+    \node[cloudbox=blue, fit=(web) (server), label={[font=\small\bfseries\color{blue!80!black}, align=right, xshift=-6pt]left:Vercel Cloud\\(Serverless Presentation\\\& App Layer)}] (vercel_group) {};
+    \node[cloudbox=orange, fit=(postgres) (pgvector), label={[font=\small\bfseries\color{orange!80!black}, align=right, xshift=-6pt]left:Supabase Cloud\\(Managed Data Layer)}] (supabase_group) {};
+  \end{scope}
+
   % Connections
-  \draw[arrow] (vercel) -- (supabase);
-  \draw[arrow] (supabase) -- (openai);
-  
-  % Labels
-  \node[font=\scriptsize\itshape, text=gray!60!black] at (0,1.5) {Serverless};
-  \node[font=\scriptsize\itshape, text=gray!60!black] at (0,-1.5) {Managed};
-  \node[font=\scriptsize\itshape, text=gray!60!black] at (3,0) {External};
+  \draw[arrow] (web.south) -- (postgres.north);
+  \draw[arrow] (server.south) -- (pgvector.north);
+  \draw[arrow] (server.south) -- ++(0,-0.6) -| (openai.north);
+  \draw[arrow] (pgvector.south) -- ++(0,-0.6) -| (openai.north);
+
 \end{tikzpicture}
 \caption{Deployment architecture across cloud providers}
 \label{fig:deployment-architecture}

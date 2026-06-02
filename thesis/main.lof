@@ -1,29 +1,20 @@
 \babel@toc {english}{}\relax 
 \addvspace {10\p@ }
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Thesis Research Methodology and Conceptual Framework}}{4}{figure.caption.11}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {2.1}{\ignorespaces Evolution of women's health tracking applications}}{5}{figure.caption.11}%
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Evolution of women's health tracking applications}}{6}{figure.caption.12}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Nabda three-layer system architecture}}{14}{figure.caption.20}%
-\contentsline {figure}{\numberline {3.2}{\ignorespaces AI Context Injection flow}}{15}{figure.caption.21}%
-\contentsline {figure}{\numberline {3.3}{\ignorespaces RAG Pipeline three-stage process}}{16}{figure.caption.22}%
-\contentsline {figure}{\numberline {3.4}{\ignorespaces Deployment architecture across cloud providers}}{17}{figure.caption.24}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Nabda three-layer system architecture}}{15}{figure.caption.21}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces AI Context Injection flow}}{16}{figure.caption.22}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces RAG Pipeline three-stage process}}{17}{figure.caption.23}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Deployment architecture across cloud providers}}{18}{figure.caption.25}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Database schema overview with three logical domains}}{20}{figure.caption.26}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Context aggregation process from tables to JSON}}{23}{figure.caption.29}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces Authentication and RLS integration flow}}{23}{figure.caption.30}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Database schema overview with three logical domains}}{20}{figure.caption.27}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Context aggregation process from tables to JSON}}{22}{figure.caption.30}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Authentication and RLS integration flow}}{23}{figure.caption.31}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {5.1}{\ignorespaces Full application component architecture}}{25}{figure.caption.32}%
-\contentsline {figure}{\numberline {5.2}{\ignorespaces API architecture with Server Actions and external integrations}}{26}{figure.caption.33}%
-\contentsline {figure}{\numberline {5.3}{\ignorespaces Data flow architecture from input to AI response}}{26}{figure.caption.34}%
-\contentsline {figure}{\numberline {5.4}{\ignorespaces Frontend-backend integration architecture}}{27}{figure.caption.35}%
-\contentsline {figure}{\numberline {5.5}{\ignorespaces Nabda landing page with authentication options}}{30}{figure.caption.36}%
-\contentsline {figure}{\numberline {5.6}{\ignorespaces Main dashboard showing cycle overview and quick actions}}{30}{figure.caption.37}%
-\contentsline {figure}{\numberline {5.7}{\ignorespaces Period tracking interface with flow intensity logging}}{31}{figure.caption.38}%
-\contentsline {figure}{\numberline {5.8}{\ignorespaces AI chat interface with streaming responses and context awareness}}{31}{figure.caption.39}%
-\contentsline {figure}{\numberline {5.9}{\ignorespaces Pregnancy dashboard with fetal milestones and tracking tools}}{32}{figure.caption.40}%
-\contentsline {figure}{\numberline {5.10}{\ignorespaces Analytics dashboard showing cycle statistics and trends}}{32}{figure.caption.41}%
-\contentsline {figure}{\numberline {5.11}{\ignorespaces React Native mobile application interface}}{33}{figure.caption.42}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Nabda Platform Evaluation Pipeline and Testing Suite}}{24}{figure.caption.33}%
 \addvspace {10\p@ }
-\addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Clinical Accuracy Comparison Matrix: Standalone LLM vs.\ Grounded RAG Pipeline}}{32}{figure.caption.47}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
