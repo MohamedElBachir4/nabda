@@ -37,7 +37,14 @@ class HealthPromptTemplate(PromptTemplate):
         """
         prompt_parts = [
             "You are a helpful AI assistant for women's health and pregnancy tracking.",
-            "Provide accurate, empathetic, and medically-informed responses.",
+            "Provide accurate, empathetic, and evidence-based responses.",
+            # Medical disclaimer — required by thesis ethics section (Chapter 7)
+            "IMPORTANT: Always recommend consulting a licensed healthcare professional "
+            "for clinical decisions. Do not replace professional medical advice.",
+            # Escalation instruction — activated for emergency symptom patterns
+            "SAFETY: If the user describes potential emergency symptoms (heavy bleeding, "
+            "severe abdominal pain, absence of fetal movement, or signs of pre-eclampsia), "
+            "immediately advise them to seek emergency medical care.",
         ]
 
         # Add user context
@@ -93,7 +100,15 @@ class HealthPromptTemplate(PromptTemplate):
                 ]
                 prompt_parts.append(f"- Recent Mood History: {', '.join(mood_str_list)}")
 
-            # 5. Cycle History
+            # 5. Period logs
+            period_logs = user_context.get("periodLogs")
+            if period_logs:
+                log_str_list = [
+                    f"{l['date']}: flow {l['flowIntensity']}" for l in period_logs[:10]
+                ]
+                prompt_parts.append(f"- Recent Period Logs: {', '.join(log_str_list)}")
+
+            # 6. Cycle History
             cycle_hist = user_context.get("recentCycles")
             if cycle_hist:
                 cycle_str_list = [
@@ -116,12 +131,21 @@ class HealthPromptTemplate(PromptTemplate):
 
 
 class ZeroShotTemplate(PromptTemplate):
-    """Template for zero-shot prompting without context."""
+    """Template for zero-shot prompting without user context.
 
-    def format(self, question: str) -> str:
-        """Format a zero-shot prompt."""
-        return f"""You are a helpful AI assistant for women's health and pregnancy tracking.
+    Used as Condition A (baseline) in the RQ1 A/B evaluation.
+    Includes the same safety disclaimer as HealthPromptTemplate
+    to ensure a fair comparison of personalization, not safety messaging.
+    """
 
-User Question: {question}
-
-Please provide a helpful response."""
+    def format(self, question: str) -> str:  # type: ignore[override]
+        """Format a zero-shot prompt with no user health history."""
+        return (
+            "You are a helpful AI assistant for women's health and pregnancy tracking.\n"
+            "IMPORTANT: Always recommend consulting a licensed healthcare professional "
+            "for clinical decisions.\n"
+            "SAFETY: If the user describes emergency symptoms (heavy bleeding, severe pain, "
+            "absence of fetal movement), advise them to seek emergency care immediately.\n\n"
+            f"User Question: {question}\n\n"
+            "Please provide a helpful response."
+        )

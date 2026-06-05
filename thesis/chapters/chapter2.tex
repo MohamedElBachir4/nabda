@@ -89,23 +89,23 @@ Digital women's health tracking has evolved through three generations:
 
 \begin{table}[H]
 \centering
-\caption{Comparative analysis of leading women's health applications}
+\caption{Comparative analysis of leading women's health applications across key dimensions}
 \label{tab:apps-comparison}
 \small
-\begin{tabularx}{\textwidth}{>{\bfseries}lXXXX}
+\begin{tabularx}{\textwidth}{>{{\bfseries}}lXXXXXX}
 \toprule
-\textbf{Application} & \textbf{Cycle Tracking} & \textbf{Pregnancy} & \textbf{AI Features} & \textbf{Privacy Model} \\
+\textbf{Application} & \textbf{Cycle Tracking} & \textbf{Long.\ Memory} & \textbf{Context AI} & \textbf{RAG} & \textbf{Clinical Std.} & \textbf{Privacy} \\
 \midrule
-Flo & Yes & Limited & Basic predictions & Freemium; data sold \\
-Clue & Yes & No & Statistical patterns & Open research model \\
-Natural Cycles & Yes (BBT) & No & Algorithm-based & FDA-cleared; strict \\
-Ovia & Yes & Yes & Insights & Employer-sold data \\
-\textbf{Nabda} & Yes & Full & Context-injected LLM + RAG & RLS per user \\
+Flo          & Yes & Limited & Partial  & No  & Limited   & Freemium; data sold \\
+Clue         & Yes & Limited & No       & No  & Statistical & Open research \\
+Natural Cycles & Yes (BBT) & No & No    & No  & Algorithm & FDA-cleared \\
+Ovia         & Yes & Limited & Partial  & No  & Limited   & Employer-sold \\
+\textbf{Nabda} & Yes & Full  & Yes      & Yes & WHO/ACOG  & RLS per user \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The key gap: no existing solution combines full pregnancy tracking, context-injected LLM conversations, RAG-grounded medical answers, and database-level privacy in a single open architecture.
+The analysis reveals a consistent pattern: existing solutions prioritize data collection over contextual reasoning. None of the reviewed applications combines longitudinal memory, retrieval-grounded clinical advice, and database-level privacy enforcement in a single architecture. This gap---the \textit{tracking-to-intelligence gap}---motivates the dual-architecture design of the Nabda engine.
 
 \subsection{Comparative Analysis}
 
@@ -115,6 +115,9 @@ Recent meta-analyses of women's health apps identify three persistent deficienci
   \item Absence of personalized AI beyond simple averages
   \item Privacy practices inconsistent with GDPR and regional health data regulations
 \end{itemize}
+
+\paragraph{Limitations of existing solutions.}
+While the surveyed applications represent significant commercial achievements in user engagement, they share a fundamental architectural limitation: the user's accumulated health history is used primarily for calendar-based statistical averaging rather than as live reasoning context for an AI system. A user who has logged 24 months of cycle, mood, and symptom data receives the same generic AI response as a new user with no data history. This limitation is not incidental but architectural---these systems were not designed with AI context injection as a core design objective. Nabda's contribution is to demonstrate that this gap can be closed within a modern web platform without compromising data privacy.
 
 \section{AI in Maternal and Reproductive Health}
 
@@ -131,8 +134,11 @@ The application of LLMs to maternal and reproductive health has accelerated sinc
 
   \item \textbf{Longitudinal risk stratification:} LLMs integrating physiological sensor data achieve AUC up to 0.94 for gestational diabetes risk detection~\cite{Rasoli2026Designing,AlSaad2025Multimodal}.
 
-  \item \textbf{High acceptability:} Studies consistently report >85\% user acceptability for LLM-driven health chatbots~\cite{Huo2025Large,Rasoli2026Designing}.
+  \item \textbf{High acceptability:} Studies consistently report $>$85\% user acceptability for LLM-driven health chatbots~\cite{Huo2025Large,Rasoli2026Designing}.
 \end{itemize}
+
+\paragraph{Limitations of existing work.}
+While the results cited above demonstrate promising accuracy gains, several limitations constrain their applicability to the Nabda context. First, specialized models such as MenstLLaMA~\cite{Adhikary2025Menstrual} were fine-tuned on curated English-language corpora; their performance on multilingual or code-mixed queries common in North African and Middle Eastern contexts has not been established. Second, \textit{longitudinal personalization}---where the model's reasoning adapts to an individual's multi-month health history rather than to population-level patterns---remains underexplored: most studies evaluate single-turn accuracy without a persistent user profile. Third, the 0.94 AUC benchmark~\cite{Rasoli2026Designing} is specific to gestational diabetes detection using wearable physiological sensor data, a modality that text-based platforms do not currently implement. These gaps motivate the context injection and RAG architecture proposed in this thesis.
 
 \subsection{AI in Maternal Care: Clinical Applications}
 
@@ -188,6 +194,9 @@ Research demonstrates that providing user health context at the prompt level sig
   \item Longitudinal mood and symptom history provides a behavioral baseline for anomaly detection.
 \end{itemize}
 
+\paragraph{Limitations of existing work.}
+Although context injection partially mitigates the coded communication problem, two important gaps remain in the literature. First, no published study has evaluated context injection specifically on code-mixed Arabic-French queries in a reproductive health setting; most evidence is from English-language corpora~\cite{Deva2025Kya}. Second, the degree to which user-supplied context can be exploited to over-personalize responses---potentially reinforcing cultural biases already present in the user's history---has not been empirically examined. These limitations are acknowledged as constraints of the current work and as directions for future investigation.
+
 \section{Retrieval-Augmented Generation in Health Informatics}
 
 RAG has emerged as the leading technique for grounding LLM outputs in verified medical knowledge without fine-tuning~\cite{Bhiwgade2025Integrating}:
@@ -198,7 +207,25 @@ RAG has emerged as the leading technique for grounding LLM outputs in verified m
   \item The LLM generates responses grounded in retrieved evidence, reducing hallucination rates.
 \end{itemize}
 
+\paragraph{Limitations of existing work.}
+RAG systems in health informatics face several unresolved challenges. First, retrieval quality is dependent on the composition of the indexed knowledge base; guidelines that are absent from the vector store cannot be retrieved, creating silent knowledge gaps. Second, long-context LLMs may still fall back on parametric knowledge when retrieved passages conflict with strongly weighted training data~\cite{Bedi2024Testing}. Third, no published study has applied RAG specifically to a unified cycle-tracking and pregnancy management context where the same user transitions across multiple health states over time. These observations underscore both the relevance and the novelty of the Nabda RAG implementation.
+
 This architecture is implemented in the Nabda engine described in \cref{ch:architecture}.
+
+\section{Research Gaps Identified in Existing Literature}
+\label{sec:lit-gaps}
+
+The preceding review reveals four specific gaps that this thesis addresses:
+
+\begin{enumerate}
+  \item \textbf{No reproductive-health RAG system with longitudinal personalization:} Existing RAG implementations in health informatics target single-turn clinical Q\&A; none integrate a persistent longitudinal user profile as part of the retrieval context.
+
+  \item \textbf{No Arabic/French code-mixed reproductive health study:} The cultural nuance gap has been identified theoretically, but no system has been implemented and evaluated for North African language mixing in this domain.
+
+  \item \textbf{No privacy-preserving architecture combining RLS with AI context injection:} The combination of database-enforced row-level isolation with high-frequency AI prompt generation has not been formally evaluated in the reproductive health literature.
+
+  \item \textbf{No unified platform across cycle tracking and full pregnancy monitoring:} Most studied systems are single-domain (either menstrual tracking or pregnancy); Nabda addresses both in a unified context-injection framework.
+\end{enumerate}
 
 \section{Conclusion}
 
@@ -208,7 +235,7 @@ This review establishes four findings that directly motivate this research:
   \item Existing women's health apps fail to leverage longitudinal tracking data for AI personalization.
   \item Context-injected and RAG-enhanced LLMs consistently outperform zero-shot approaches in reproductive health.
   \item LLMs have systematic weaknesses in coded and indirect health communication that context injection partially mitigates.
-  \item A 0.94 AUC benchmark for maternal risk detection and 85\% acceptability threshold represent established targets in recent literature.
+  \item A 0.94 AUC benchmark for maternal risk detection (using wearable sensor data) and 85\% acceptability threshold represent established targets in recent literature, providing reference points for future evaluation.
 \end{enumerate}
 
 The next chapter presents the Nabda architecture designed to address these gaps.

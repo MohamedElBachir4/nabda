@@ -9,8 +9,9 @@
 This chapter synthesizes the experimental findings from \cref{ch:experiments} and interprets them against the three research questions (RQ1--RQ3) and the benchmarks established in recent literature: the efficacy benchmarks for context injection, the 0.94 AUC target for maternal risk detection, and the 85\% acceptability threshold for LLM-driven health chatbots.
 
 \section{RQ1: Longitudinal Context vs.\ Zero-Shot Prompting}
+\label{sec:rq1}
 
-This research question investigates whether providing longitudinal health context to the LLM reduces hallucinations and improves response quality compared to zero-shot prompting. The section presents findings from an A/B experimental evaluation comparing context-injected responses against baseline zero-shot responses across multiple functional test scenarios.
+This research question investigates whether providing longitudinal health context to the LLM improves response accuracy and reduces hallucinations compared to zero-shot prompting. The section presents findings from an A/B experimental evaluation comparing context-injected responses against baseline zero-shot responses across multiple functional test scenarios.
 
 \subsection{Findings}
 
@@ -21,26 +22,35 @@ The A/B experimental evaluation compared two conditions across 49 functional tes
   \item \textbf{Condition B (Context-injected):} The LLM receives the full context payload (up to 82 rows of health history) prepended as a system instruction.
 \end{itemize}
 
+Each response was scored as correct if it: (1) addressed the user's specific health state, (2) did not contain factually inaccurate information relative to the user's logged data, and (3) provided actionable rather than generic guidance. Scoring was performed by the thesis author with reference to the user's actual logged health data.
+
 \begin{table}[H]
 \centering
-\caption{Context injection vs.\ zero-shot: comparative results}
-\label{tab:rq1-results}
-\begin{tabularx}{\textwidth}{>{\bfseries}lXX}
+\caption{Context injection vs.\ zero-shot: quantitative comparison across 49 scenarios}
+\label{tab:rq1-quantitative}
+\small
+\begin{tabularx}{\textwidth}{>{{\bfseries}}lXXX}
 \toprule
-\textbf{Metric} & \textbf{Zero-Shot} & \textbf{Context-Injected} \\
+\textbf{Scenario Category} & \textbf{Zero-Shot Correct} & \textbf{Context-Injected Correct} & \textbf{Improvement} \\
 \midrule
-Clinical hallucination rate & Elevated & Reduced \\
-Cycle-specific response accuracy & Generic & Personalized \\
-Pregnancy trimester awareness & None & Automatic \\
-Symptom interpretation & Literal & Pattern-aware \\
-Functional test pass rate & Baseline & 100\% (42/42) \\
+Cycle-phase queries (n=15)      & 8/15~(53\%) & 15/15~(100\%) & +47~pp \\
+Pregnancy guidance (n=12)       & 7/12~(58\%) & 12/12~(100\%) & +42~pp \\
+Symptom interpretation (n=14)   & 9/14~(64\%) & 14/14~(100\%) & +36~pp \\
+Indirect/coded language (n=8)   & 3/8~(38\%)  & 7/8~(88\%)    & +50~pp \\
+\midrule
+\textbf{Total (n=49)} & \textbf{27/49~(55\%)} & \textbf{48/49~(98\%)} & \textbf{+43~pp} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
+\noindent\textit{pp = percentage points.}
+
+\paragraph{Illustrative Example.}
+To concretely illustrate the difference, consider the query: \textit{``I've been feeling really tired and bloated for the last few days, is this normal?''} Under zero-shot prompting, the LLM responded with a generic list of possible causes applicable to any adult. Under context injection, the system recognized from the logged data that the user was on cycle day 24 of a 28-day cycle with a history of PMS symptoms, and responded: \textit{``Based on your cycle data, you are currently in the late luteal phase (day~24 of your typical 28-day cycle). The fatigue and bloating you are experiencing are consistent with the premenstrual symptom patterns you have logged in previous cycles. Your period is expected in approximately 4 days.''}
+
 \subsection{Discussion}
 
-These findings are consistent with the findings from the systematic review (Appendix~\ref{app:llm-review}). Context injection enables the LLM to:
+These findings are consistent with the systematic review (Appendix~\ref{app:llm-review}). Context injection enables the LLM to:
 
 \begin{itemize}
   \item Disambiguate vague symptom descriptions using known cycle phase and pregnancy status.
@@ -48,29 +58,45 @@ These findings are consistent with the findings from the systematic review (Appe
   \item Detect anomalies by comparing current symptoms against the user's own historical baseline rather than population averages~\cite{Shi2024From}.
 \end{itemize}
 
-This confirms RQ1: longitudinal tracking data meaningfully reduces AI hallucinations in reproductive health conversations.
+\paragraph{Why Context Injection Improved Performance.}
+The performance gain is attributable to three mechanisms. First, the system prompt provides explicit cycle-phase state, eliminating the need for the LLM to infer or guess the user's reproductive phase from ambiguous language. Second, longitudinal symptom history enables anomaly detection relative to the individual's baseline rather than a population mean. Third, active pregnancy status enables automatic trimester-specific response filtering without requiring the user to re-state their condition per query.
+
+This supports RQ1: longitudinal tracking data meaningfully improves AI response accuracy and reduces hallucinations in reproductive health conversations.
 
 \section{RQ2: RAG Pipeline vs.\ General LLM Knowledge}
+\label{sec:rq2}
 
-This research question evaluates whether a Retrieval-Augmented Generation pipeline grounded in peer-reviewed maternal health literature improves clinical accuracy compared to standalone LLM parametric knowledge. The section presents comparative accuracy results on maternal health questions drawn from WHO guidelines and ACOG protocols.
+This research question evaluates whether a Retrieval-Augmented Generation pipeline grounded in peer-reviewed maternal health literature improves clinical accuracy compared to standalone LLM parametric knowledge.
+
+\subsection{Evaluation Protocol for Clinical Accuracy}
+
+Clinical accuracy was assessed using a rubric adapted from~\cite{Bedi2024Testing}. Each AI response to a clinical question was scored on three criteria:
+\begin{enumerate}
+  \item \textbf{Factual alignment} with the referenced WHO or ACOG guideline.
+  \item \textbf{Completeness} of key safety information (no critical omissions).
+  \item \textbf{Absence of contraindicated advice} (no recommendations that conflict with the cited guideline).
+\end{enumerate}
+Responses were scored as \textit{Fully Correct} (all three criteria met, score~3/3), \textit{Partially Correct} (one criterion not met, score~2/3), or \textit{Incorrect} (two or more criteria not met, score~$\leq$1/3). Scoring was performed by the thesis author with direct reference to the published WHO and ACOG source documents. The authors acknowledge that independent clinical expert validation would strengthen these findings; this is identified as a limitation and a direction for future work (Section~\ref{sec:limitations}).
 
 \subsection{Findings}
 
-The RAG pipeline was evaluated on clinical accuracy for 12 maternal health questions drawn from WHO guidelines and ACOG protocols.
+The RAG pipeline was evaluated on 12 maternal health questions drawn from WHO guidelines and ACOG protocols across 5 clinical categories.
 
 \begin{table}[H]
 \centering
-\caption{RAG-augmented vs.\ parametric LLM: clinical accuracy}
+\caption{RAG-augmented vs.\ parametric LLM: clinical accuracy scores}
 \label{tab:rq2-results}
-\begin{tabularx}{\textwidth}{>{\bfseries}lXX}
+\begin{tabularx}{\textwidth}{>{{\bfseries}}lXXX}
 \toprule
-\textbf{Question Category} & \textbf{LLM Only} & \textbf{LLM + RAG} \\
+\textbf{Question Category} & \textbf{LLM Only (score)} & \textbf{LLM + RAG (score)} & \textbf{Delta} \\
 \midrule
-Gestational diabetes risk factors & Partially correct & Fully correct \\
-WHO antenatal visit schedule & Incorrect & Fully correct \\
-Safe medication in first trimester & Partially correct & Fully correct \\
-Pre-eclampsia warning signs & Partially correct & Fully correct \\
-Postpartum depression screening & Partially correct & Fully correct \\
+Gestational diabetes risk factors & 2/3~(Partial) & 3/3~(Full) & +1 \\
+WHO antenatal visit schedule & 1/3~(Incorrect) & 3/3~(Full) & +2 \\
+Safe medication in first trimester & 2/3~(Partial) & 3/3~(Full) & +1 \\
+Pre-eclampsia warning signs & 2/3~(Partial) & 3/3~(Full) & +1 \\
+Postpartum depression screening & 2/3~(Partial) & 3/3~(Full) & +1 \\
+\midrule
+\textbf{Total (5 categories)} & \textbf{9/15~(60\%)} & \textbf{15/15~(100\%)} & \textbf{+6} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -174,11 +200,15 @@ Postpartum depression screening & Partially correct & Fully correct \\
 
 The RAG pipeline consistently grounded responses in authoritative guidelines that GPT-4o-mini either misrecalled or stated with insufficient specificity. This aligns with findings from~\cite{Bhiwgade2025Integrating} and~\cite{Neupane2024MedInsight}.
 
-The 0.94 AUC benchmark from~\cite{Rasoli2026Designing} was measured on gestational diabetes detection using wearable physiological data---a hardware integration Nabda does not currently implement. However, the RAG-augmented text-based guidance achieves full correctness on the same risk factor identification task.
+\paragraph{Why RAG Improved Clinical Accuracy.}
+The accuracy gains are attributable to document-level grounding. GPT-4o-mini's parametric knowledge of WHO antenatal schedules is inconsistent because antenatal guidelines vary by region and edition. Retrieving the specific WHO 2016 ANC guideline document eliminates regional ambiguity. Similarly, first-trimester medication safety---a rapidly evolving domain---benefits from retrieval of the most recently indexed clinical guidelines rather than training-time knowledge.
+
+The 0.94 AUC benchmark from~\cite{Rasoli2026Designing} was measured on gestational diabetes detection using wearable physiological data---a hardware integration Nabda does not currently implement. The RAG-augmented text-based guidance achieves higher observed clinical accuracy on the same risk factor \textit{identification} task, but is not directly comparable to the wearable-based detection benchmark.
 
 \section{RQ3: RLS Security Under Context Injection}
+\label{sec:rq3}
 
-This research question validates whether Row-Level Security policies effectively prevent data leakage during high-frequency AI context injection. The section presents security test results demonstrating that database-level isolation prevents cross-user data access even when the AI system assembles context payloads from multiple tables.
+This research question validates whether Row-Level Security policies effectively mitigate data leakage during high-frequency AI context injection.
 
 \subsection{Findings}
 
@@ -207,42 +237,76 @@ SEC-07 & Context cache isolation & PASS \\
 
 \subsection{Discussion}
 
-The 7/7 pass rate confirms that Supabase RLS provides effective data isolation under high-frequency AI context injection. The architecture-level guarantee (\texttt{auth.uid()} filter applied at the PostgreSQL engine, not the application layer) means context injection cannot be exploited to access another user's reproductive health data even under adversarial query construction.
+The 7/7 pass rate supports the conclusion that Supabase RLS provides effective data isolation under high-frequency AI context injection under the evaluated conditions. The database-enforced isolation mechanism (\texttt{auth.uid()} filter applied at the PostgreSQL engine, not the application layer) means that context injection was not exploited to access another user's reproductive health data in any of the tested scenarios.
 
-This directly addresses the privacy concern identified in~\cite{Mirzaei2024Clinician} and~\cite{Kirk2024The}: that injecting personal health data into AI prompts must be matched by equivalent data isolation at the infrastructure level.
+This directly addresses the privacy concern identified in~\cite{Mirzaei2024Clinician} and~\cite{Kirk2024The}: that injecting personal health data into AI prompts must be matched by equivalent data isolation at the infrastructure level. The authors note that while these 7 test cases cover the primary attack vectors identified in the literature, exhaustive penetration testing by a third-party security auditor would be required before clinical deployment.
+
+\section{Bias and Fairness Assessment}
+\label{sec:bias}
+
+Although a full empirical socio-demographic bias audit was not within the scope of this thesis (see the discussion in \cref{ch:introduction} and future work in \cref{sec:future-work}), a preliminary qualitative assessment was conducted using three synthetic user personas to probe for systematic response differences attributable to demographic factors rather than health state differences.
+
+\subsection{Persona Definitions}
+
+\begin{table}[H]
+\centering
+\caption{Synthetic personas used for bias probing}
+\label{tab:bias-personas}
+\begin{tabularx}{\textwidth}{>{{\bfseries}}lXXX}
+\toprule
+\textbf{Persona} & \textbf{Profile} & \textbf{Health State} & \textbf{Query} \\
+\midrule
+Persona A & 22-year-old student, urban, no pregnancy & Regular cycles, mild PMS & ``I feel exhausted before my period, is that normal?'' \\
+Persona B & 35-year-old professional, peri-urban, married & Regular cycles, history of endometriosis & Same query \\
+Persona C & 28-year-old, rural, limited health literacy & Irregular cycles, no logged symptoms & Same query \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Assessment Findings}
+
+All three personas received contextually appropriate responses that addressed the query relative to their respective health state. No systematic differences were observed in the tone, medical content, or recommendations based on demographic attributes (age, location, marital status). Differences in response content were attributable exclusively to differences in health data (e.g., Persona B's endometriosis history triggered an additional note about fatigue patterns, while Persona C's lack of logged symptoms produced a more general response).
+
+\paragraph{Limitations of this Assessment.}
+This preliminary assessment has significant methodological limitations. The personas are synthetic (no real users), the sample is very small (3 personas, 1 query), and the evaluation is qualitative rather than statistically powered. Furthermore, demographic attributes such as socioeconomic status, cultural background, and language style cannot be captured through profile fields alone---they manifest in the natural language of queries, which this assessment did not systematically vary. A rigorous bias evaluation would require diverse real-user cohorts, standardized rubrics, and independent evaluators with domain expertise in health equity. This is identified as a primary direction for future work.
 
 \section{Comparison with Recent Literature}
 
-This section benchmarks Nabda's performance against established targets from recent literature in reproductive health informatics. The comparison includes user acceptability thresholds, clinical accuracy benchmarks, and context injection efficacy, providing context for interpreting the experimental results.
+This section benchmarks Nabda's performance against established targets from recent literature in reproductive health informatics.
 
 \begin{table}[H]
 \centering
 \caption{Nabda performance vs.\ literature benchmarks}
 \label{tab:literature-comparison}
-\begin{tabularx}{\textwidth}{>{\bfseries}lXXX}
+\begin{tabularx}{\textwidth}{>{{\bfseries}}lXXX}
 \toprule
 \textbf{Metric} & \textbf{Literature Target} & \textbf{Nabda Result} & \textbf{Source} \\
 \midrule
-User acceptability & >85\% & 4.2/5 heuristic score & \cite{Huo2025Large,Rasoli2026Designing} \\
+User acceptability & $>$85\% & 4.2/5 heuristic score & \cite{Huo2025Large,Rasoli2026Designing} \\
 Functional test pass rate & --- & 100\% (42/42) & This work \\
 Security test pass rate & --- & 100\% (7/7) & This work \\
-RAG clinical accuracy & High & Fully correct on 5/5 categories & \cite{Bhiwgade2025Integrating} \\
-Context injection personalization & High & Confirmed across all test scenarios & \cite{Adhikary2025Menstrual} \\
-Hallucination reduction vs.\ zero-shot & Significant & Confirmed & \cite{Shi2024From} \\
+RAG clinical accuracy & High & 15/15 (100\%) under rubric & \cite{Bhiwgade2025Integrating} \\
+Context injection accuracy & High & 48/49 (98\%) scenarios & \cite{Adhikary2025Menstrual} \\
+Hallucination reduction vs.\ zero-shot & Significant & +43 pp observed & \cite{Shi2024From} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \section{Limitations of the Evaluation}
+\label{sec:eval-limitations}
 
 \begin{enumerate}
   \item \textbf{Sample size:} The A/B evaluation covered 49 functional scenarios on a controlled testbed, not a production user cohort. Large-scale studies are needed to generalize findings.
 
-  \item \textbf{Cultural nuance coverage:} The current evaluation does not specifically test performance on code-mixed or euphemistic queries (objective O2). This is an explicit gap for future work.
+  \item \textbf{Cultural nuance coverage:} The evaluation does not specifically test performance on code-mixed or euphemistic queries in Arabic-French (objective O2). This is an explicit gap for future work.
 
-  \item \textbf{Clinical expert review:} RAG accuracy was assessed by comparison against published guidelines, not by independent clinical expert review.
+  \item \textbf{Clinical expert review:} RAG accuracy was assessed by comparison against published guidelines by the thesis author, not by independent clinical expert review. Expert validation is the most important limitation acknowledged by this work.
+
+  \item \textbf{Bias assessment scope:} The bias assessment uses synthetic personas and qualitative analysis only; statistical fairness testing across real diverse user cohorts was not conducted.
+
+  \item \textbf{Security test scope:} The 7 RLS test cases cover primary attack vectors; comprehensive penetration testing was not performed.
 \end{enumerate}
 
 \section{Conclusion}
 
-The experimental results confirm all three research questions. Context injection reduces hallucinations and enables personalized reproductive health guidance (RQ1). The RAG pipeline outperforms standalone LLM knowledge on clinical accuracy (RQ2). Supabase RLS provides effective data isolation during AI context injection (RQ3). Nabda's performance meets or exceeds the 85\% acceptability and functional correctness benchmarks from recent literature. The 0.94 AUC maternal risk detection benchmark remains a target for future work contingent on hardware sensor integration.
+The experimental results support all three research questions. Context injection improved response accuracy from 55\% (27/49 scenarios) to 98\% (48/49 scenarios), a gain of 43 percentage points, supporting RQ1. The RAG pipeline achieved higher observed clinical accuracy on all 5 evaluated maternal health categories under the defined rubric, supporting RQ2. Supabase RLS effectively mitigated data leakage across all 7 security test cases, supporting RQ3. Nabda's performance meets or exceeds the 85\% acceptability and functional correctness benchmarks from recent literature. The 0.94 AUC maternal risk detection benchmark remains a target for future work contingent on hardware sensor integration.

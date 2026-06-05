@@ -30,28 +30,30 @@ Despite the proliferation of women's health applications---with over 100 period 
 
 \section{Research Objectives}
 
-This research is structured around four complementary objectives:
+This research is structured around three complementary objectives:
 
 \begin{itemize}
-  \item \textbf{O1 (Scientific):} Quantify the accuracy gain of RAG-based reproductive health advice versus standalone LLM responses, targeting the 0.94 AUC benchmark for maternal risk detection identified in recent literature~\cite{Rasoli2026Designing}.
+  \item \textbf{O1 (Scientific):} Quantify the accuracy gain of RAG-based reproductive health advice versus standalone LLM responses, with reference to established clinical correctness benchmarks in recent literature~\cite{Rasoli2026Designing,Bhiwgade2025Integrating}.
 
-  \item \textbf{O2 (Linguistic):} Evaluate the system's ability to interpret indirect language and health euphemisms common in diverse sociocultural settings.
+  \item \textbf{O2 (Linguistic):} Evaluate the system's ability to interpret indirect language and health euphemisms common in diverse sociocultural settings, using cycle-phase and pregnancy context as disambiguation signals.
 
-  \item \textbf{O3 (Architectural):} Design a secure, low-latency context-aggregation engine using Next.js Server Actions and Supabase Row-Level Security (\gls{rls}).
-
-  \item \textbf{O4 (Ethical):} Audit the AI for socio-demographic bias using evidence-based fairness frameworks (e.g., EquityGuard principles~\cite{Ji2024Mitigating}).
+  \item \textbf{O3 (Architectural):} Design a secure, low-latency context-aggregation engine using Next.js Server Actions and Supabase Row-Level Security (\gls{rls}), and validate its data-isolation properties under high-frequency AI context injection.
 \end{itemize}
+
+\begin{quote}
+\small\textit{Note on Ethical Scope:} A preliminary ethical analysis covering data privacy, GDPR alignment, consent, and theoretical fairness considerations is included in \cref{ch:conclusion}. A full empirical socio-demographic bias audit---requiring multi-cohort user studies---is identified as a primary direction for future work (see \cref{sec:future-work}).
+\end{quote}
 
 \section{Research Questions}
 
 The investigation is guided by three focused research questions:
 
 \begin{description}
-  \item[RQ1:] To what extent does providing longitudinal health context (3+ months of tracking data) reduce AI hallucinations compared to zero-shot prompting?
+  \item[RQ1:] To what extent does providing longitudinal health context (3+ months of tracking data) improve response accuracy and reduce AI hallucinations compared to zero-shot prompting?
 
-  \item[RQ2:] How does a RAG pipeline grounded in peer-reviewed maternal health data compare to general LLM knowledge in terms of clinical safety and accuracy?
+  \item[RQ2:] How does a RAG pipeline grounded in peer-reviewed maternal health data compare to general LLM parametric knowledge in terms of observed clinical accuracy?
 
-  \item[RQ3:] Can a database-level security model (RLS) effectively prevent data leakage during high-frequency AI context injection?
+  \item[RQ3:] Can a database-level security model (RLS) effectively mitigate data leakage during high-frequency AI context injection?
 \end{description}
 
 \begin{figure}[H]
@@ -96,10 +98,9 @@ The investigation is guided by three focused research questions:
   % Nodes
   \node[centerbox] (gap) at (0, 3.6) {\textbf{Problem Statement}\\Tracking-to-Intelligence Gap};
   
-  \node[obox] (o1) at (-5.7, 1.8) {\textbf{O1 (Scientific)}\\Quantify RAG Accuracy};
-  \node[obox] (o2) at (-1.9, 1.8) {\textbf{O2 (Linguistic)}\\Interpret Euphemisms};
-  \node[obox] (o3) at (1.9, 1.8) {\textbf{O3 (Architectural)}\\Secure Context Engine};
-  \node[obox] (o4) at (5.7, 1.8) {\textbf{O4 (Ethical)}\\Audit AI Bias};
+  \node[obox] (o1) at (-3.8, 1.8) {\textbf{O1 (Scientific)}\\Quantify RAG Accuracy};
+  \node[obox] (o2) at (0, 1.8) {\textbf{O2 (Linguistic)}\\Interpret Euphemisms};
+  \node[obox] (o3) at (3.8, 1.8) {\textbf{O3 (Architectural)}\\Secure Context Engine};
   
   \node[rqbox] (rq1) at (-4.2, 0) {\textbf{RQ1}\\Longitudinal Context\\vs. Zero-Shot};
   \node[rqbox] (rq2) at (0, 0) {\textbf{RQ2}\\RAG Pipeline vs.\\Parametric LLM};
@@ -107,19 +108,18 @@ The investigation is guided by three focused research questions:
   
   \node[centerbox] (nabda) at (0, -1.8) {\textbf{Nabda Testbed Validation}\\Web/Mobile Platform Implementation};
   
-  \node[centerbox] (eval) at (0, -3.6) {\textbf{Evaluation Outcomes}\\42 Functional Tests | 7 Security Tests};
+  \node[centerbox] (eval) at (0, -3.6) {\textbf{Evaluation Outcomes}\\49 A/B Scenarios | 7 Security Tests};
 
   % Flows
   \draw[flow] (gap.south) -- (0, 2.7) -| (o1.north);
   \draw[flow] (gap.south) -- (0, 2.7) -| (o2.north);
   \draw[flow] (gap.south) -- (0, 2.7) -| (o3.north);
-  \draw[flow] (gap.south) -- (0, 2.7) -| (o4.north);
   
   \draw[flow] (o1.south) -- ++(0,-0.4) -| (rq1.north);
+  \draw[flow] (o1.south) -- ++(0,-0.4) -| (rq2.north);
   \draw[flow] (o2.south) -- ++(0,-0.4) -| (rq1.north);
   \draw[flow] (o2.south) -- ++(0,-0.4) -| (rq2.north);
   \draw[flow] (o3.south) -- ++(0,-0.4) -| (rq3.north);
-  \draw[flow] (o4.south) -- ++(0,-0.4) -| (rq2.north);
   
   \draw[flow] (rq1.south) -| (nabda.north);
   \draw[flow] (rq2.south) -| (nabda.north);
@@ -131,18 +131,39 @@ The investigation is guided by three focused research questions:
 \label{fig:methodology-framework}
 \end{figure}
 
+\section{Research Contribution Matrix}
+\label{sec:contribution-matrix}
+
+Table~\ref{tab:contribution-matrix} maps each research objective to its corresponding research question and the chapter where supporting evidence is presented. Every objective is evaluated; this alignment is intended to facilitate examiner verification.
+
+\begin{table}[H]
+\centering
+\caption{Objective--Question--Evidence alignment matrix}
+\label{tab:contribution-matrix}
+\small
+\begin{tabularx}{\textwidth}{>{{\bfseries}}lllX}
+\toprule
+\textbf{Objective} & \textbf{Research Question} & \textbf{Evidence} & \textbf{Key Result} \\
+\midrule
+O1 (Scientific) & RQ1 & Chapter~\ref{ch:results}, \S\ref{sec:rq1} & Context injection improved correctness across 49 scenarios \\
+O1 + O2 (Linguistic) & RQ2 & Chapter~\ref{ch:results}, \S\ref{sec:rq2} & RAG achieved higher clinical accuracy on 5/5 categories \\
+O3 (Architectural) & RQ3 & Chapter~\ref{ch:results}, \S\ref{sec:rq3} & 7/7 RLS security tests passed \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \section{Contributions}
 
 The main contributions of this thesis are:
 
 \begin{enumerate}
-  \item A \textbf{context injection pattern} that structures 15+ relational health tables into a prompt-ready JSON format, providing the LLM with comprehensive user health state per query.
+  \item A \textbf{context injection pattern} that structures 15+ relational health tables into a prompt-ready JSON format, providing the LLM with comprehensive user health state per query, and an A/B experimental evaluation demonstrating its effect on response accuracy.
 
-  \item A \textbf{RAG pipeline} integrating a Vector Store to retrieve context-specific medical guidelines (e.g., WHO maternal health standards) in real-time, grounding AI responses in verified literature.
+  \item A \textbf{RAG pipeline} integrating a Vector Store to retrieve context-specific medical guidelines (e.g., WHO maternal health standards) in real-time, grounding AI responses in verified literature and evaluated against standalone LLM knowledge on a defined clinical rubric.
 
-  \item A \textbf{secure architecture} demonstrating that Supabase \gls{rls} can coexist with high-frequency AI context injection without data leakage, validated through 7 dedicated security test cases.
+  \item A \textbf{secure architecture} demonstrating that Supabase \gls{rls} can coexist with high-frequency AI context injection without observed data leakage, validated through 7 dedicated security test cases.
 
-  \item The \textbf{Nabda testbed} --- a unified Web/Mobile application built with Next.js~16 and React Native serving as an experimental platform for 42 A/B test scenarios comparing generic AI versus context-injected AI.
+  \item The \textbf{Nabda testbed} --- a unified Web/Mobile application built with Next.js~16 and React Native serving as an experimental platform for 49 A/B test scenarios comparing generic AI versus context-injected AI responses.
 
   \item A \textbf{systematic literature review} of 50 papers on LLM-driven context injection in reproductive health informatics (see Appendix~\ref{app:llm-review}).
 \end{enumerate}

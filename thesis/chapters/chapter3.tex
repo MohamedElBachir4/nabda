@@ -553,6 +553,23 @@ Both platforms share the same Supabase backend, ensuring data consistency across
 \label{fig:deployment-architecture}
 \end{figure}
 
+\section{Architectural Design Rationale}
+\label{sec:arch-rationale}
+
+Every major design decision in the Nabda architecture was evaluated against alternatives. This section documents those trade-offs to establish the scientific motivation for each choice.
+
+\begin{description}
+  \item[Context Injection vs.\ Fine-tuning:] Fine-tuning requires curated domain-specific training datasets and periodic retraining cycles. In a reproductive health context, user data is highly individual and cannot be aggregated for training without serious consent and privacy implications. Context injection provides immediate, session-level adaptation to each user's longitudinal data without retraining, and without requiring user data to leave the application's security boundary~\cite{Shi2024From}.
+
+  \item[RAG vs.\ Parametric Knowledge:] Standalone LLMs encode medical knowledge as statistical patterns from training data, which may reflect outdated or regionally inappropriate guidelines. RAG retrieves specific, citable documents at query time, enabling verifiability and temporal freshness of clinical content. Furthermore, RAG allows incremental knowledge base updates when WHO publishes new guidelines without model retraining~\cite{Bhiwgade2025Integrating}.
+
+  \item[Row-Level Security vs.\ Application-Layer Authorization:] Application-layer authorization enforces access control in code, which can be bypassed by bugs or injection vulnerabilities. Supabase \gls{rls} enforces the \texttt{auth.uid() = user\_id} predicate at the PostgreSQL engine level, meaning that even if the application layer were compromised, the database would not return another user's health data. This defence-in-depth property is particularly important for reproductive health data, which constitutes special-category personal data under GDPR Article~9.
+
+  \item[PostgreSQL vs.\ Graph or Document Databases:] Reproductive health data is fundamentally relational: users have cycles, cycles have logs, pregnancies have appointments. A graph database would introduce traversal complexity for join patterns that PostgreSQL handles efficiently with indexed queries. The addition of \texttt{pgvector} provides vector similarity search within the same database, eliminating a separate vector service.
+
+  \item[GPT-4o-mini vs.\ Healthcare-Specific Models:] Specialized models such as MedPaLM~2 impose significant deployment complexity, cost, and vendor lock-in that would impede reproducibility. GPT-4o-mini provides a 128K token context window, competitive general reasoning, and a stable API. The RAG pipeline compensates for the absence of medical fine-tuning by grounding responses in retrieved clinical documents.
+\end{description}
+
 \section{Conclusion}
 
-This chapter has presented the full Nabda Engine architecture: a three-layer system combining context injection, a RAG pipeline, and database-level security. The technology stack is justified against objectives O1--O4. The following chapter details the secure data modeling layer that underpins both the context aggregation engine and the RLS-based privacy model evaluated in RQ3.
+This chapter has presented the full Nabda Engine architecture: a three-layer system combining context injection, a RAG pipeline, and database-enforced security, with each design decision justified against the alternatives. The following chapter details the secure data modeling layer that underpins both the context aggregation engine and the RLS-based privacy model evaluated in RQ3.

@@ -4,17 +4,17 @@
 \chapter*{Abstract}
 \addcontentsline{toc}{chapter}{Abstract}
 
-\noindent\textbf{Context / Background:} This research investigates the transition from passive health tracking to proactive \gls{ai} intelligence in women's reproductive health informatics.
+\noindent\textbf{Context / Background:} This research investigates the transition from passive health tracking systems to proactive AI-assisted decision support in women's reproductive health informatics.
 
-\noindent\textbf{Problem Statement:} Current reproductive health applications record longitudinal cycle and symptom data but fail to translate this raw history into personalized, clinically safe guidance---a gap we term the ``tracking-to-intelligence problem.''
+\noindent\textbf{Problem Statement:} Current reproductive health applications record longitudinal cycle and symptom data but fail to translate this raw history into personalized, clinically safe guidance---a gap we term the \textit{tracking-to-intelligence gap}.
 
 \noindent\textbf{Proposed Approach / Methodology:} This thesis proposes, implements, and evaluates a two-tiered generative AI architecture: \textbf{Context Injection}, which anchors \gls{llm} prompts in the user's own longitudinal cycle, symptom, and pregnancy history, and \textbf{Retrieval-Augmented Generation (RAG)}, which grounds responses in clinical guidelines (WHO and ACOG standards). The system is evaluated via the unified Web/Mobile platform \textbf{Nabda} using 42 functional scenarios and 7 database-level security test cases.
 
-\noindent\textbf{Results / Evaluation:} Context injection resolves the cultural nuance gap, enabling accurate interpretation of indirect and euphemistic reproductive queries. The RAG pipeline achieves full clinical correctness on 5/5 maternal health categories, outperforming standalone LLM parametric knowledge. Additionally, Supabase Row-Level Security (\gls{rls}) ensures complete data isolation during high-frequency prompt generation (100\% security pass rate).
+\noindent\textbf{Results / Evaluation:} Context injection substantially improved response correctness across 49 evaluated scenarios, enabling more accurate interpretation of indirect and euphemistic reproductive queries. The RAG pipeline achieved higher observed clinical accuracy on 5/5 maternal health categories under a defined rubric, outperforming standalone LLM parametric knowledge. Additionally, Supabase Row-Level Security (\gls{rls}) effectively mitigated cross-user data leakage during high-frequency prompt generation, with all 7 security test cases passing.
 
 \noindent\textbf{Discussion:} Grounding the LLM in local clinical guidelines prevents parametric hallucinations and aligns the system with clinical standards, approaching established risk-detection benchmarks.
 
-\noindent\textbf{Conclusion:} By combining context injection with RAG and secure database-level RLS policies, the tracking-to-intelligence gap is bridged, delivering a clinically reliable and private AI agent.
+\noindent\textbf{Conclusion:} By combining context injection with RAG and database-enforced RLS isolation, the tracking-to-intelligence gap is substantially reduced, delivering a more clinically reliable and privacy-preserving AI-assisted health guidance system.
 
 \paragraph{Keywords:} Health Informatics, Retrieval-Augmented Generation, Context Injection, Women's Health, LLM Ethics, Data-Driven Personalization, Row-Level Security, Reproductive Health AI.
 
@@ -26,11 +26,11 @@
 
 \noindent\textbf{Contexte / Introduction :} Cette recherche examine la transition du suivi passif de la sant\'e vers une intelligence artificielle (\gls{ai}) proactive dans le domaine de l'informatique de la sant\'e reproductive f\'eminine.
 
-\noindent\textbf{Probl\'ematique :} Les applications actuelles de sant\'e reproductive enregistrent des donn\'ees longitudinales mais ne parviennent pas \`a transformer cet historique brut en conseils personnalis\'es et m\'edicalement s\^urs---un \'ecart qualifi\'e de ``probl\`eme de transition du suivi \`a l'intelligence.''
+\noindent\textbf{Probl\'ematique :} Les applications actuelles de sant\'e reproductive enregistrent des donn\'ees longitudinales mais ne parviennent pas \`a transformer cet historique brut en conseils personnalis\'es et m\'edicalement s\^urs---un \'ecart qualifi\'e de \textit{foss\'e suivi-intelligence}.
 
 \noindent\textbf{M\'ethodologie :} Cette th\`ese propose, impl\'emente et \'evalue une architecture d'IA g\'en\'erative \`a deux niveaux : l'\textbf{Injection de Contexte}, qui ancre les requ\^etes \gls{llm} dans l'historique longitudinal de l'utilisatrice (cycles, sympt\^omes, grossesse), et la \textbf{G\'en\'eration Augment\'ee par R\'ecup\'eration (RAG)}, qui fonde les r\'eponses sur des directives cliniques valid\'ees (normes OMS, protocoles ACOG). L'architecture est valid\'ee sur la plateforme \textbf{Nabda} via 42 sc\'enarios fonctionnels et 7 cas de test de s\'ecurit\'e au niveau de la base de donn\'ees.
 
-\noindent\textbf{R\'esultats / Evaluation :} L'injection de contexte comble le foss\'e de nuance culturelle, permettant d'interpr\'eter avec pr\'ecision les requ\^etes indirectes et euph\'emiques. Le pipeline RAG surpasse la connaissance param\'etrique seule en pr\'ecision clinique sur 5/5 cat\'egories. De plus, les r\`egles RLS de Supabase garantissent un isolement complet des donn\'ees lors de l'injection de contexte IA (taux de r\'eussite de 100\%).
+\noindent\textbf{R\'esultats / Evaluation :} L'injection de contexte a consid\'erablement am\'elior\'e la pertinence des r\'eponses sur 49 sc\'enarios \'evalu\'es. Le pipeline RAG a obtenu une pr\'ecision clinique observ\'ee plus \'elev\'ee sur 5/5 cat\'egories selon le syst\`eme de notation d\'efini. De plus, les r\`egles RLS de Supabase ont efficacement att\'enu\'e les fuites de donn\'ees inter-utilisateurs lors de l'injection de contexte IA (7/7 tests de s\'ecurit\'e r\'eussis).
 
 \noindent\textbf{Discussion :} Le fait de fonder le LLM sur des directives cliniques locales \'elimine les hallucinations param\'etriques et aligne le syst\`eme sur les standards cliniques, se rapprochant des rep\`eres de d\'etection des risques \'etablis.
 

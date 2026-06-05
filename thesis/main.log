@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.2.16)  2 JUN 2026 01:05
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.2.16)  5 JUN 2026 12:12
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1560,7 +1560,7 @@ Package biblatex Info: ... file 'main.bbl' found.
 Package biblatex Info: Reference section=0 on input line 189.
 Package biblatex Info: Reference segment=0 on input line 189.
  (./chapters/titlepage.tex
-<figures/univ-logo.png, id=517, 225.84375pt x 225.84375pt>
+<figures/univ-logo.png, id=569, 225.84375pt x 225.84375pt>
 File: figures/univ-logo.png Graphic file (type png)
 <use figures/univ-logo.png>
 Package pdftex.def Info: figures/univ-logo.png  used on input line 8.
@@ -1691,19 +1691,20 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 \tf@lot=\write11
 \openout11 = `main.lot'.
 
-
+ (./main.acr
 
 [11
 
-] (./main.lol)
-\tf@lol=\write12
-\openout12 = `main.lol'.
+]
 
- (./main.acr
 
-[12
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-]) (./chapters/chapter1.tex
+[12]) (./chapters/chapter1.tex
 
 [1
 
@@ -1758,33 +1759,53 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 
-Underfull \hbox (badness 2717) in paragraph at lines 105--105
-[]|\T1/lmr/m/n/10.95 (+20) Freemium; data
+Underfull \hbox (badness 10000) in paragraph at lines 105--105
+[]|\T1/lmr/bx/n/10.95 (+20) Cycle
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 105--105
-[]|\T1/lmr/m/n/10.95 (+20) Statistical pat-
+[]|\T1/lmr/bx/n/10.95 (+20) Long.
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 105--105
-[]|\T1/lmr/m/n/10.95 (+20) Open re-search
+[]|\T1/lmr/bx/n/10.95 (+20) Context
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 105--105
-[]|\T1/lmr/m/n/10.95 (+20) FDA-cleared;
+[]|\T1/lmr/bx/n/10.95 (+20) Clinical
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 105--105
-[]|\T1/lmr/m/n/10.95 (+20) Employer-sold
+[]|\T1/lmr/m/n/10.95 (+20) Freemium;
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 105--105
-[]|\T1/lmr/m/n/10.95 (+20) Context-injected
+[]|\T1/lmr/m/n/10.95 (+20) Open re-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 105--105
+[]|\T1/lmr/m/n/10.95 (+20) FDA-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 105--105
+[]|\T1/lmr/m/n/10.95 (+20) Employer-
+ []
+
+
+Overfull \hbox (10.31235pt too wide) in paragraph at lines 105--105
+[]|\T1/lmr/m/n/10.95 (-20) WHO/ACOG| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 105--105
+[]|\T1/lmr/m/n/10.95 (+20) RLS per
  []
 
 
@@ -1809,7 +1830,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[8]
+[8{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}]
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1818,7 +1839,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[9]) (./chapters/chapter3.tex
+[9]
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1827,11 +1848,20 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[10]
+[10]) (./chapters/chapter3.tex
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[11]
 Chapter 3.
 
 
-[11
+[12
 
 ]
 
@@ -1842,7 +1872,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[12]
+[13]
 Underfull \hbox (badness 10000) in paragraph at lines 157--157
 []|\T1/lmr/m/n/10.95 (+20) React Na-tive +
  []
@@ -1871,15 +1901,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[13]
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
 [14]
 
 
@@ -1898,7 +1919,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[16{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}]
+[16]
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1907,8 +1928,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[17{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/e
-nc/dvips/lm/lm-rm.enc}]) (./chapters/chapter4.tex
+[17{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}]
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1917,7 +1937,25 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[18]
+[18{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc}]
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[19]) (./chapters/chapter4.tex
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[20]
 Chapter 4.
 
 Underfull \hbox (badness 10000) in paragraph at lines 33--33
@@ -1943,7 +1981,7 @@ LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <8> not available
 (Font)              Font shape `T1/lmtt/b/n' tried instead on input line 63.
 
 
-[19
+[21
 
 ]
 Overfull \hbox (36.17253pt too wide) in paragraph at lines 127--128
@@ -1966,25 +2004,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[20]
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
-[21]
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
-[22]) (./chapters/chapter6.tex
+[22]
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -1994,12 +2014,15 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [23]
-Chapter 5.
 
 
-[24
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-]
+[24]) (./chapters/chapter6.tex
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2009,15 +2032,12 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [25]
+Chapter 5.
 
 
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+[26
 
-[26]
+]
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2044,7 +2064,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[29]) (./chapters/chapter_results.tex
+[29]
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2054,12 +2074,15 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [30]
-Chapter 6.
 
 
-[31
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-]
+[31]) (./chapters/chapter_results.tex
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2069,40 +2092,17 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [32]
-Underfull \hbox (badness 10000) in paragraph at lines 233--233
-[]|\T1/lmr/bx/n/12 (+20) Literature
- []
+Chapter 6.
 
-
-Underfull \hbox (badness 6741) in paragraph at lines 233--233
-[]|\T1/lmr/bx/n/12 (+20) Nabda Re-
- []
-
-
-Underfull \hbox (badness 3396) in paragraph at lines 233--233
-[]|\T1/lmr/m/n/12 (+20) Fully cor-rect
- []
-
-
-Underfull \hbox (badness 1968) in paragraph at lines 233--233
-\T1/lmr/m/n/12 (+20) on 5/5 cat-e-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 233--233
-[]|\T1/lmr/m/n/12 (+20) Confirmed
+Underfull \hbox (badness 10000) in paragraph at lines 43--43
+[]|\T1/lmr/bx/n/10.95 (+20) Zero-Shot Cor-
  []
 
 
 
+[33
 
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
-[33]) (./chapters/chapter7.tex
+]
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2112,12 +2112,20 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [34]
-Chapter 7.
+Underfull \hbox (badness 10000) in paragraph at lines 101--101
+[]|\T1/lmr/bx/n/12 (+20) LLM Only
+ []
 
 
-[35
 
-]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[35]
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2127,6 +2135,26 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [36]
+Underfull \hbox (badness 10000) in paragraph at lines 263--263
+[]|\T1/lmr/m/n/12 (+20) Irregular cy-cles, no
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 292--292
+[]|\T1/lmr/bx/n/12 (+20) Literature
+ []
+
+
+Underfull \hbox (badness 3158) in paragraph at lines 292--292
+[]|\T1/lmr/m/n/12 (+20) 4.2/5 heuris-tic
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 292--292
+[]|\T1/lmr/m/n/12 (+20) 15/15 (100%)
+ []
+
+
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2135,7 +2163,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[37])
+[37]) (./chapters/chapter7.tex
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2145,6 +2173,18 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [38]
+Chapter 7.
+
+Overfull \hbox (6.08272pt too wide) in paragraph at lines 18--19
+[]\T1/lmr/m/n/12 (-20) Supabase RLS poli-cies ef-fec-tively mit-i-gated data le
+ak-age dur-ing high-frequency
+ []
+
+
+
+[39
+
+]
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2153,15 +2193,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[39]
-Package microtype Info: Character `029' is missing
-(microtype)             in font `T1/lmr/m/sc/12'.
-(microtype)             Ignoring protrusion settings for this character.
-
-
-[40
-
-]
+[40]
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2179,13 +2211,19 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[42]
-
-[43
+[42])
 
 
-] (./chapters/appendix_llm_review.tex
-Appendix A.
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[43]
+Package microtype Info: Character `029' is missing
+(microtype)             in font `T1/lmr/m/sc/12'.
+(microtype)             Ignoring protrusion settings for this character.
 
 
 [44
@@ -2203,12 +2241,41 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[46]
+
+[47
+
+
+] (./chapters/appendix_llm_review.tex
+Appendix A.
+
+
+[48
+
+]
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[49]
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 27.11652pt, for example:
 (fancyhdr)                \setlength{\headheight}{27.11652pt}.
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-15.11652pt}.
 
-[46]
+[50]
 Underfull \hbox (badness 10000) in paragraph at lines 95--95
 []|\T1/lmr/bx/n/10.95 (+20) Evidence
  []
@@ -2254,120 +2321,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 95--95
  []
 
 
-Package tabularx Warning: X Columns too narrow (table too wide)
-(tabularx)                 on input line 120.
-
-
-Overfull \hbox (30.01447pt too wide) in paragraph at lines 120--120
-[]|\T1/lmr/bx/n/10.95 (-20) Clinical
- []
-
-
-Overfull \hbox (3.94646pt too wide) in paragraph at lines 120--120
-\T1/lmr/bx/n/10.95 (-20) Fo-
- []
-
-
-Overfull \hbox (6.25821pt too wide) in paragraph at lines 120--120
-\T1/lmr/bx/n/10.95 (-20) cus
- []
-
-
-Overfull \hbox (14.87656pt too wide) in paragraph at lines 120--120
-\T1/lmr/bx/n/10.95 (-20) Area| 
- []
-
-
-Overfull \hbox (36.53506pt too wide) in paragraph at lines 120--120
-[]|\T1/lmr/m/n/10.95 (-20) Menstrual
- []
-
-
-Overfull \hbox (20.34882pt too wide) in paragraph at lines 120--120
-\T1/lmr/m/n/10.95 (-20) Health
- []
-
-
-Overfull \hbox (4.06293pt too wide) in paragraph at lines 120--120
-\T1/lmr/m/n/10.95 (-20) Ed-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 120--120
-\T1/lmr/m/n/10.95 (+20) u-
- []
-
-
-Overfull \hbox (0.93324pt too wide) in paragraph at lines 120--120
-\T1/lmr/m/n/10.95 (-20) ca-
- []
-
-
-Overfull \hbox (7.53117pt too wide) in paragraph at lines 120--120
-\T1/lmr/m/n/10.95 (-20) tion| 
- []
-
-
-Overfull \hbox (79.43501pt too wide) in paragraph at lines 120--120
-[]|\T1/lmr/m/n/10.95 (-20) Maternal/Newborn
- []
-
-
-Overfull \hbox (14.04865pt too wide) in paragraph at lines 120--120
-\T1/lmr/m/n/10.95 (-20) Chat-
- []
-
-
-Overfull \hbox (9.08737pt too wide) in paragraph at lines 120--120
-\T1/lmr/m/n/10.95 (-20) bots| 
- []
-
-
-Overfull \hbox (14.94893pt too wide) in paragraph at lines 120--120
-[]|\T1/lmr/m/n/10.95 (-20) Code-
- []
-
-
-Overfull \hbox (81.6646pt too wide) in paragraph at lines 120--120
-\T1/lmr/m/n/10.95 (-20) Mixed/Euphemistic
- []
-
-
-Overfull \hbox (24.31355pt too wide) in paragraph at lines 120--120
-\T1/lmr/m/n/10.95 (-20) Queries| 
- []
-
-
-Overfull \hbox (32.99504pt too wide) in paragraph at lines 120--120
-[]|\T1/lmr/m/n/10.95 (-20) Retrieval-
- []
-
-
-Overfull \hbox (41.9892pt too wide) in paragraph at lines 120--120
-\T1/lmr/m/n/10.95 (-20) Augmented
- []
-
-
-Overfull \hbox (9.94995pt too wide) in paragraph at lines 120--120
-\T1/lmr/m/n/10.95 (-20) Gen-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 120--120
-\T1/lmr/m/n/10.95 (+20) a-
- []
-
-
-Overfull \hbox (7.53117pt too wide) in paragraph at lines 120--120
-\T1/lmr/m/n/10.95 (-20) tion| 
- []
-
-
-Overfull \hbox (15.46861pt too wide) in alignment at lines 120--120
-[][][][][] 
- []
-
-
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2376,7 +2329,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
-[47]
+[51]
 Underfull \hbox (badness 1215) in paragraph at lines 141--141
 []|\T1/lmr/m/n/10.95 (+20) What strate-gies best mit-i-gate bias
  []
@@ -2390,23 +2343,23 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-15.11652pt}.
 
-[48] (./main.aux)
+[52] (./main.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 716C0C304B82B9E195906486495A7BFD;22078.
+(rerunfilecheck)             Checksum: 2DEB7EE8861B41B75AFCD8BF77699215;24840.
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 49719 strings out of 473197
- 958001 string characters out of 5718605
- 1895012 words of memory out of 5000000
- 71588 multiletter control sequences out of 15000+600000
- 676201 words of font info for 257 fonts, out of 8000000 for 9000
+ 49792 strings out of 473197
+ 959116 string characters out of 5718605
+ 1896410 words of memory out of 5000000
+ 71618 multiletter control sequences out of 15000+600000
+ 681432 words of font info for 267 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,12n,87p,2361b,2382s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/ty
@@ -2422,10 +2375,10 @@ sr/share/texmf/fonts/type1/public/lm/lmtk10.pfb></usr/share/texmf/fonts/type1/p
 ublic/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt12.pfb></usr/sh
 are/texmf/fonts/type1/public/lm/lmtt8.pfb></usr/share/texlive/texmf-dist/fonts/
 type1/public/amsfonts/symbols/msam10.pfb>
-Output written on main.pdf (60 pages, 688056 bytes).
+Output written on main.pdf (64 pages, 714301 bytes).
 PDF statistics:
- 1499 PDF objects out of 1728 (max. 8388607)
- 1325 compressed objects within 14 object streams
- 330 named destinations out of 1000 (max. 500000)
- 66106 words of extra memory for PDF output out of 74296 (max. 10000000)
+ 1631 PDF objects out of 1728 (max. 8388607)
+ 1440 compressed objects within 15 object streams
+ 358 named destinations out of 1000 (max. 500000)
+ 68258 words of extra memory for PDF output out of 74296 (max. 10000000)
 

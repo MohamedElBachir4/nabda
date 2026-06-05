@@ -1,0 +1,87 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-9.0.3, pluggy-1.6.0 -- /home/dev/beat/thesis_ai/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/dev/beat/thesis_ai
+configfile: pyproject.toml
+plugins: anyio-4.13.0, langsmith-0.8.5, asyncio-1.3.0, cov-7.1.0, mock-3.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 5 items
+
+tests/unit/test_experiments.py::test_keyword_rubric_high_overlap FAILED  [ 20%]
+tests/unit/test_experiments.py::test_run_bias_assessment_structure FAILED [ 40%]
+tests/unit/test_pipeline.py::test_query_returns_context_row_count FAILED [ 60%]
+tests/unit/test_pipeline.py::test_query_returns_num_retrieved FAILED     [ 80%]
+tests/unit/test_pipeline.py::test_query_default_top_k FAILED             [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_keyword_rubric_high_overlap _______________________
+tests/unit/test_experiments.py:175: in test_keyword_rubric_high_overlap
+    assert _keyword_rubric(response, guideline) == 3
+E   AssertionError: assert 2 == 3
+E    +  where 2 = _keyword_rubric('Risk factors include obesity, diabetes, and family history of diabetes.', 'obesity BMI diabetes family history age polycystic')
+______________________ test_run_bias_assessment_structure ______________________
+tests/unit/test_experiments.py:371: in test_run_bias_assessment_structure
+    assert pr.demographic_label != ""
+           ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'BiasAssessmentResult' object has no attribute 'demographic_label'
+_____________________ test_query_returns_context_row_count _____________________
+tests/unit/test_pipeline.py:178: in test_query_returns_context_row_count
+    with patch("nabda_ai.rag.pipeline.ContextAggregator") as mock_agg_cls:
+../../.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'nabda_ai.rag.pipeline' from '/home/dev/beat/thesis_ai/src/nabda_ai/rag/pipeline.py'> does not have the attribute 'ContextAggregator'
+_______________________ test_query_returns_num_retrieved _______________________
+tests/unit/test_pipeline.py:188: in test_query_returns_num_retrieved
+    with patch("nabda_ai.rag.pipeline.ContextAggregator") as mock_agg_cls:
+../../.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'nabda_ai.rag.pipeline' from '/home/dev/beat/thesis_ai/src/nabda_ai/rag/pipeline.py'> does not have the attribute 'ContextAggregator'
+___________________________ test_query_default_top_k ___________________________
+tests/unit/test_pipeline.py:208: in test_query_default_top_k
+    with patch("nabda_ai.rag.pipeline.ContextAggregator") as mock_agg_cls:
+../../.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py:1446: in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+../../.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/unittest/mock.py:1419: in get_original
+    raise AttributeError(
+E   AttributeError: <module 'nabda_ai.rag.pipeline' from '/home/dev/beat/thesis_ai/src/nabda_ai/rag/pipeline.py'> does not have the attribute 'ContextAggregator'
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.11.15-final-0 _______________
+
+Name                                    Stmts   Miss  Cover   Missing
+---------------------------------------------------------------------
+src/nabda_ai/cli.py                        49     49     0%   10-106
+src/nabda_ai/config.py                     42      1    98%   83
+src/nabda_ai/data/context.py               53     46    13%   14, 26-107, 119-137, 141-146
+src/nabda_ai/data/pregnancy_data.py        32     32     0%   3-47
+src/nabda_ai/data/preprocessing.py         22     11    50%   19-20, 24, 28-31, 49-59
+src/nabda_ai/data/supabase.py              49     34    31%   25-32, 36-52, 56-64, 68-76, 80-88, 92-102, 106-114, 118-121, 125-127, 131-134
+src/nabda_ai/evaluation/benchmarks.py      15      6    60%   72-73, 80-118, 122, 136
+src/nabda_ai/evaluation/metrics.py         43     34    21%   28, 46-60, 78-99, 118-131
+src/nabda_ai/experiments/bias.py           51      2    96%   118, 196
+src/nabda_ai/experiments/rq1.py            79     50    37%   74-100, 117-181
+src/nabda_ai/experiments/rq2.py            69     31    55%   74-78, 96, 99, 175-231
+src/nabda_ai/experiments/rq3.py            96     73    24%   58-65, 84-95, 113-249
+src/nabda_ai/llm/models.py                 28     16    43%   30-33, 43-63, 74-77, 87-97
+src/nabda_ai/llm/prompts.py                61     53    13%   38-130, 143
+src/nabda_ai/logging.py                    12      5    58%   18-34
+src/nabda_ai/rag/embedder.py               10      4    60%   18-19, 30, 42
+src/nabda_ai/rag/pipeline.py               85     70    18%   26-29, 72-92, 107-187
+src/nabda_ai/rag/retriever.py              20     14    30%   13-15, 24-25, 43-63
+---------------------------------------------------------------------
+TOTAL                                     816    531    35%
+Coverage HTML written to dir htmlcov
+Coverage XML written to file coverage.xml
+=========================== short test summary info ============================
+FAILED tests/unit/test_experiments.py::test_keyword_rubric_high_overlap - Ass...
+FAILED tests/unit/test_experiments.py::test_run_bias_assessment_structure - A...
+FAILED tests/unit/test_pipeline.py::test_query_returns_context_row_count - At...
+FAILED tests/unit/test_pipeline.py::test_query_returns_num_retrieved - Attrib...
+FAILED tests/unit/test_pipeline.py::test_query_default_top_k - AttributeError...
+============================== 5 failed in 5.89s ===============================

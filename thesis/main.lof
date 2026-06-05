@@ -1,20 +1,20 @@
 \babel@toc {english}{}\relax 
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {1.1}{\ignorespaces Thesis Research Methodology and Conceptual Framework}}{4}{figure.caption.11}%
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Thesis Research Methodology and Conceptual Framework}}{4}{figure.caption.10}%
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {2.1}{\ignorespaces Evolution of women's health tracking applications}}{6}{figure.caption.12}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Nabda three-layer system architecture}}{15}{figure.caption.21}%
-\contentsline {figure}{\numberline {3.2}{\ignorespaces AI Context Injection flow}}{16}{figure.caption.22}%
-\contentsline {figure}{\numberline {3.3}{\ignorespaces RAG Pipeline three-stage process}}{17}{figure.caption.23}%
-\contentsline {figure}{\numberline {3.4}{\ignorespaces Deployment architecture across cloud providers}}{18}{figure.caption.25}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Nabda three-layer system architecture}}{16}{figure.caption.21}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces AI Context Injection flow}}{17}{figure.caption.22}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces RAG Pipeline three-stage process}}{18}{figure.caption.23}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Deployment architecture across cloud providers}}{19}{figure.caption.25}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Database schema overview with three logical domains}}{20}{figure.caption.27}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Context aggregation process from tables to JSON}}{22}{figure.caption.30}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces Authentication and RLS integration flow}}{23}{figure.caption.31}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Database schema overview with three logical domains}}{22}{figure.caption.27}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Context aggregation process from tables to JSON}}{24}{figure.caption.30}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Authentication and RLS integration flow}}{25}{figure.caption.31}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {5.1}{\ignorespaces Nabda Platform Evaluation Pipeline and Testing Suite}}{24}{figure.caption.33}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Nabda Platform Evaluation Pipeline and Testing Suite}}{26}{figure.caption.33}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {6.1}{\ignorespaces Clinical Accuracy Comparison Matrix: Standalone LLM vs.\ Grounded RAG Pipeline}}{32}{figure.caption.47}%
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Clinical Accuracy Comparison Matrix: Standalone LLM vs.\ Grounded RAG Pipeline}}{35}{figure.caption.47}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
