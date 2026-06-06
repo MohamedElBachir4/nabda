@@ -138,7 +138,7 @@ Ensure that the slides cover the following concepts in exhaustive detail, pullin
   - Limitations: Scale of expert clinical validators (author-evaluated), synthetic nature of the bias test personas, and lack of real-world clinical trial deployment.
   - Future Work: Physician-in-the-loop validation, native multi-dialect Arabic support, clinical pilot studies, and fine-tuned domain-specific health LLMs.
 
-### Slide 19: Conclusion & Defense FAQ Preparation
+### Slide 19: Conclusion & Defense FAQ       Preparation
 - **Focus**: Final defense summary and Q&A strategy.
 - **Concepts**: Clear, one-sentence answers to RQ1, RQ2, and RQ3. Highlight the core takeaway: Nabda demonstrates the scientific feasibility of transforming reproductive apps from tracker logs to intelligent clinical guidance systems. Include structured preparation answers for typical examiner questions on hallucination metrics, privacy, and clinical evaluation.
 
