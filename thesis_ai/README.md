@@ -1,14 +1,14 @@
 <div align="center">
 
-# Nabda AI
+# Nabda AI 
 
-**LLM-Driven Context Injection & RAG Frameworks for Personalized Reproductive Health Informatics**
+**Evaluating the Efficacy of LLM-Driven Context Injection and RAG Frameworks for Personalized Reproductive Health Informatics**
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![Pytest Coverage](https://img.shields.io/badge/coverage-95%25-success.svg)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 
 _Master's thesis research codebase — Kasdi Merbah University, Ouargla (2025–2026)_
 
@@ -16,142 +16,127 @@ _Master's thesis research codebase — Kasdi Merbah University, Ouargla (2025–
 
 ---
 
-## Overview
+## 📌 Overview
 
-Nabda AI is the research codebase accompanying the Master's thesis:
+**Nabda AI** is the core research framework accompanying the Master's thesis on personalized reproductive health informatics. It addresses the **tracking-to-intelligence gap**—the inability of current applications to translate raw longitudinal data into actionable, personalized clinical guidance. 
 
-> _Evaluating the Efficacy of LLM-Driven Context Injection and RAG Frameworks
-> for Personalized Reproductive Health Informatics_
+The framework implements an end-to-end **Retrieval-Augmented Generation (RAG)** pipeline combined with **Context Injection**. By dynamically injecting user profiles (LMP, EDD, symptom histories, period logs) directly into the LLM prompt context alongside grounded medical literature (WHO/ACOG guidelines), Nabda bridges the gap between static health tracking and proactive AI decision support.
 
-It implements an end-to-end Retrieval-Augmented Generation pipeline with dynamic context
-injection from a Supabase-backed user profile (LMP, EDD, pregnancy week, symptoms, medical
-history) and powers the AI features of the **Nabda** women's health tracking application.
+## 🚀 Key Features
 
-## Features
+- **Dynamic Context Aggregation** — Safely fuses up to 82 rows of longitudinal health data (cycles, moods, symptoms) into the prompt context via a strict hierarchical architecture.
+- **Clinical RAG Pipeline** — Enforces a `top_k=3` cosine similarity retrieval over embedded obstetrics and gynecology guidelines, grounding LLM outputs to prevent hallucinations.
+- **Ethical AI & Safety** — Implements mandatory medical disclaimers, triage heuristics, and emergency escalation instructions into the `HealthPromptTemplate`.
+- **Zero-Trust Data Layer** — Connects to a Supabase backend utilizing strict **Row-Level Security (RLS)** to guarantee cross-user data isolation at the database level.
+- **Empirical Evaluation Suite** — Contains fully mocked, reproducible unit tests and experiment runners for evaluating clinical accuracy, hallucination reduction, and algorithmic bias.
+- **Production-Grade Infrastructure** — Built on modern Python standards utilizing `uv`, `ruff`, `pytest`, `mypy`, and structured logging.
 
-- 🧠 **Pluggable LLM backends** — OpenAI and Anthropic adapters behind a single interface.
-- 🔍 **Vector retrieval** — `sentence-transformers` embeddings with FAISS / Chroma backends.
-- 🧩 **Context aggregation** — fuses user profile data with retrieved medical knowledge.
-- 🔒 **RLS-secured data layer** — Supabase Row-Level Security with isolation tests.
-- 📊 **Evaluation suite** — AUC, expert consensus, semantic relevance, security scoring.
-- ⚙️ **Production-grade tooling** — `uv`, `ruff`, `mypy`, `pytest`, pre-commit, CI.
-- 🖥️ **Rich CLI** — Typer-powered command-line interface with progress and tables.
+---
 
-## Project Layout
+## 📊 Experimental Results (Thesis Replication)
 
-```
-thesis_ai/
-├── pyproject.toml             # Project metadata + uv-managed dependencies
-├── uv.lock                    # Reproducible lockfile (committed)
-├── Makefile                   # Common development tasks
-├── mkdocs.yml                 # Documentation site config
-├── .pre-commit-config.yaml    # Pre-commit hooks (ruff, mypy)
-├── .github/workflows/ci.yml   # GitHub Actions CI pipeline
-│
-├── src/nabda_ai/              # Main package (src layout)
-│   ├── __init__.py
-│   ├── config.py              # Pydantic Settings (env + .env loading)
-│   ├── logging.py             # Loguru-based structured logging
-│   ├── cli.py                 # Typer CLI (`nabda-ai`)
-│   ├── rag/                   # Retriever, embedder, pipeline
-│   ├── llm/                   # LLM adapters and prompt templates
-│   ├── data/                  # Supabase client, context aggregator
-│   ├── evaluation/            # Metrics + benchmark suite
-│   └── experiments/           # RQ1, RQ2, RQ3 research scripts
-│
-├── tests/                     # Pytest suite (unit + integration)
-├── docs/                      # MkDocs Material documentation
-├── notebooks/                 # Jupyter analysis notebooks
-├── data/                      # raw / processed / embeddings
-├── models/                    # Saved checkpoints
-├── scripts/                   # Utility scripts
-└── config/                    # YAML config + env.example
-```
+This repository includes the exact evaluation scripts used to generate the quantitative results presented in Chapter 6 (Results and Discussion) of the thesis.
 
-## Quick Start
+| ID | Research Focus | Evaluation Protocol | Thesis Result |
+| :--- | :--- | :--- | :--- |
+| **RQ1** | Context Injection Efficacy | 49 scenarios across 4 categories (A/B testing) | **98.0% accuracy** (+43pp improvement over zero-shot) |
+| **RQ2** | RAG Clinical Accuracy | 5 WHO/ACOG categories evaluated against a 3-criterion clinical rubric | **15/15 score (100%)** (vs 9/15 for LLM-only) |
+| **RQ3** | RLS Security Validation | 7 targeted isolation test cases under high-frequency injection | **7/7 passed (0 cross-user data leakage)** |
+| **Bias** | Fairness Assessment | Qualitative assessment using 3 distinct synthetic demographic personas | Passed (responses adapted only to health data, not demographics) |
 
-### 1. Install [uv](https://docs.astral.sh/uv/)
-
-```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
-```
-
-### 2. Install dependencies
-
-```bash
-uv sync --all-extras       # all extras: dev, notebook, docs
-# or
-uv sync                    # production only
-```
-
-### 3. Configure environment
-
-```bash
-cp config/env.example .env
-# then edit .env with your API keys
-```
-
-### 4. Use the CLI
-
-```bash
-uv run nabda-ai --help
-uv run nabda-ai config
-uv run nabda-ai query "What should I expect in week 20?" --user-id test_user
-uv run nabda-ai eval --experiment rq1
-```
-
-## Development Workflow
-
-```bash
-make setup          # full dev setup (deps + pre-commit hooks)
-make check          # lint + typecheck + test
-make format         # auto-format with ruff
-make test           # pytest with coverage
-make docs-serve     # serve docs at http://localhost:8000
-```
-
-| Task           | Tool                           |
-| -------------- | ------------------------------ |
-| Package mgmt   | [`uv`](https://docs.astral.sh/uv/) |
-| Linting        | [`ruff`](https://docs.astral.sh/ruff/) |
-| Formatting     | `ruff format`                  |
-| Type checking  | [`mypy`](https://mypy.readthedocs.io/) |
-| Testing        | [`pytest`](https://docs.pytest.org/) |
-| Docs           | [`mkdocs-material`](https://squidfunk.github.io/mkdocs-material/) |
-| Git hooks      | [`pre-commit`](https://pre-commit.com/) |
-| CI             | GitHub Actions                 |
-
-## Research Questions
-
-| ID  | Question                                                            | Target Metric |
-| --- | ------------------------------------------------------------------- | ------------- |
-| RQ1 | Efficacy of context injection on LLM response quality               | Consensus ≥ 0.57 |
-| RQ2 | RAG vs zero-shot prompting in accuracy and relevance                | AUC ≥ 0.94      |
-| RQ3 | RLS-based isolation while enabling personalized context aggregation | Isolation = 1.0 |
-
-Run any experiment:
-
+Run the experimental suite directly via the CLI or standard Makefile commands:
 ```bash
 make eval-rq1
 make eval-rq2
 make eval-rq3
 ```
 
-## Citation
+---
 
-If you use this codebase in academic work, please cite the accompanying thesis:
+## 🏗️ Project Architecture
+
+```text
+thesis_ai/
+├── pyproject.toml             # Project configuration and dependencies (uv managed)
+├── Makefile                   # Common development shortcuts
+├── src/nabda_ai/              # Core python package
+│   ├── config.py              # Environment configuration & settings
+│   ├── data/                  # Supabase clients & ContextAggregator
+│   ├── rag/                   # RAG Pipeline, Embedder, and Retriever
+│   ├── llm/                   # Prompts, medical disclaimers, and LLM interfaces
+│   ├── evaluation/            # Benchmarks against recent literature targets
+│   └── experiments/           # Formal test runners for RQ1, RQ2, RQ3, and Bias
+├── tests/                     # Comprehensive pytest suite (fully mocked)
+│   ├── unit/                  # Unit tests covering architecture and evaluation logic
+│   └── integration/           # Pipeline component integration tests
+└── scripts/                   # Auxiliary utility scripts
+```
+
+---
+
+## ⚙️ Quick Start
+
+### 1. Install `uv`
+This project uses Astral's ultra-fast [uv](https://docs.astral.sh/uv/) package manager.
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+### 2. Install Dependencies
+```bash
+# Sync the virtual environment (production + dev dependencies)
+uv sync --all-extras
+```
+
+### 3. Environment Configuration
+```bash
+cp config/env.example .env
+# Edit .env with your specific API keys (e.g., OPENAI_API_KEY, SUPABASE_URL)
+```
+
+### 4. Run the Pipeline
+```bash
+# Execute standard pipeline request
+uv run nabda-ai query "I feel exhausted before my period, is that normal?" --user-id test_user
+
+# Run the complete test suite
+uv run pytest tests/unit/ -v
+```
+
+---
+
+## 🛠️ Development Workflow
+
+The project is configured with strict quality assurance tooling:
+
+| Tool | Purpose | Command Shortcut |
+| :--- | :--- | :--- |
+| **uv** | Dependency resolution | `uv sync` |
+| **ruff** | Fast linting and formatting | `make format` |
+| **mypy** | Static type checking | `make check` |
+| **pytest** | Unit and integration testing | `make test` |
+
+```bash
+# Run all formatters, linters, and tests
+make check
+make test
+```
+
+---
+
+## 🎓 Citation
+
+If you build upon this codebase or utilize the prompt injection architecture in academic work, please cite the accompanying thesis:
 
 ```bibtex
-@mastersthesis{nabda2026,
-  title  = {Evaluating the Efficacy of LLM-Driven Context Injection and RAG
-            Frameworks for Personalized Reproductive Health Informatics},
-  author = {Thesis Author},
+@mastersthesis{mehiri2026nabda,
+  title  = {Evaluating the Efficacy of LLM-Driven Context Injection and RAG Frameworks for Personalized Reproductive Health Informatics},
+  author = {Oussama Mehiri},
   school = {Kasdi Merbah University, Ouargla},
   year   = {2026},
   type   = {Master's Thesis},
 }
 ```
 
-## License
-
-MIT — see [LICENSE](LICENSE).
+## 📄 License
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
