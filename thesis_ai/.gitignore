@@ -56,8 +56,8 @@ models/*
 !models/.gitkeep
 
 # Environment
-.env
-config/.env
+# .env
+# config/.env
 
 # OS
 .DS_Store

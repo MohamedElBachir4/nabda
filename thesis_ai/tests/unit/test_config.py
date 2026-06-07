@@ -11,7 +11,7 @@ from nabda_ai.config import Settings, get_settings
 def test_settings_has_defaults() -> None:
     """Settings should load with sensible defaults."""
     settings = Settings()
-    assert settings.models.llm_provider in ("openai", "anthropic")
+    assert settings.models.llm_provider in ("gemini",)
     assert settings.rag.top_k > 0
     assert 0 < settings.rag.similarity_threshold <= 1.0
 

@@ -19,8 +19,8 @@ class ModelSettings(BaseSettings):
     embedding_dim: int = 384
     embedding_batch_size: int = 32
 
-    llm_provider: Literal["openai", "anthropic"] = "openai"
-    llm_model: str = "gpt-4o-mini"
+    llm_provider: Literal["gemini"] = "gemini"
+    llm_model: str = "gemini-2.5-flash"
     llm_temperature: float = 0.7
     llm_max_tokens: int = 1024
 
@@ -68,8 +68,7 @@ class Settings(BaseSettings):
     models_dir: Path = PROJECT_ROOT / "models"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
 
-    openai_api_key: SecretStr | None = Field(default=None, validation_alias="OPENAI_API_KEY")
-    anthropic_api_key: SecretStr | None = Field(default=None, validation_alias="ANTHROPIC_API_KEY")
+    gemini_api_key: SecretStr | None = Field(default=None, validation_alias="GEMINI_API_KEY")
 
     models: ModelSettings = Field(default_factory=ModelSettings)
     rag: RAGSettings = Field(default_factory=RAGSettings)

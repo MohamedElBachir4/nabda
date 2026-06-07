@@ -16,7 +16,7 @@ MAX_CONTEXT_ROWS: int = 82
 DEFAULT_TOP_K: int = 3
 
 from ..config import get_settings
-from ..llm.models import AnthropicModel, LLMModel, OpenAIModel
+from ..llm.models import GeminiModel, LLMModel
 from .embedder import EmbeddingGenerator
 from .retriever import DocumentRetriever
 
@@ -24,9 +24,10 @@ from .retriever import DocumentRetriever
 def _default_llm() -> LLMModel:
     """Build the default LLM based on configured provider."""
     settings = get_settings()
-    if settings.models.llm_provider == "anthropic":
-        return AnthropicModel(model=settings.models.llm_model)
-    return OpenAIModel(model=settings.models.llm_model)
+    return GeminiModel(
+        model=settings.models.llm_model,
+        api_key=settings.gemini_api_key.get_secret_value() if settings.gemini_api_key else None
+    )
 
 
 class RAGPipeline:

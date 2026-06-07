@@ -114,20 +114,23 @@ def demo_benchmarks() -> None:
     """Demo: benchmark suite comparing against literature."""
     section("3. Benchmark Suite")
     suite = BenchmarkSuite()
-    model_metrics = {"auc": 0.95, "consensus": 0.62}
-
-    df = suite.compare_with_baselines(model_metrics)
+    df = suite.summary_table()
     table = Table(title="Comparison vs. Literature Baselines")
     for col in df.columns:
-        table.add_column(col, style="cyan" if col == "system" else "yellow")
+        table.add_column(col, style="cyan" if col == "Metric" else "yellow")
     for _, row in df.iterrows():
         table.add_row(*[str(row[c]) for c in df.columns])
     console.print(table)
 
-    improvements = suite.calculate_improvement(model_metrics, baseline="literature_avg")
-    for metric, pct in improvements.items():
-        color = "green" if pct > 0 else "red"
-        console.print(f"[{color}]{metric}: {pct:+.1f}% vs literature_avg[/{color}]")
+    improvements_zero = suite.calculate_improvement_vs_zero_shot()
+    console.print("[bold]Improvement vs Zero Shot:[/bold]")
+    for metric, val in improvements_zero.items():
+        console.print(f"  {metric}: {val}")
+
+    improvements_rag = suite.calculate_rag_improvement()
+    console.print("[bold]RAG Improvement vs LLM Only:[/bold]")
+    for metric, val in improvements_rag.items():
+        console.print(f"  {metric}: {val}")
 
 
 def demo_preprocessing() -> None:
