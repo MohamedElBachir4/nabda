@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useCallback } from "react";
 import {
   View,
   Text,
@@ -9,7 +9,8 @@ import {
   Image,
   Dimensions,
 } from "react-native";
-import { ScrollWrapper } from "../../components/ScrollWrapper";
+import { useFocusEffect } from "@react-navigation/native";
+import { PageTemplate } from "../../components/PageTemplate";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -24,7 +25,7 @@ import {
 } from "../../data/medicalRecordsData";
 import { LineChart } from "react-native-chart-kit";
 
-const screenWidth = Dimensions.get("window").width;
+const screenWidth = Math.min(Dimensions.get("window").width, theme.layout.maxWidth);
 
 type MedicalRecordsScreenNavigationProp = StackNavigationProp<
   RootStackParamList,
@@ -43,8 +44,16 @@ export default function MedicalRecordsScreen({ navigation, route }: Props & { ro
     weightReadings, 
     labResults, 
     ultrasounds, 
-    loading 
+    loading,
+    refetch,
   } = useMeasurements(user);
+
+  // Reload this account's records whenever the screen is opened/returned to
+  useFocusEffect(
+    useCallback(() => {
+      refetch();
+    }, [refetch]),
+  );
 
   const getInitialTab = () => {
     const name = route?.name;
@@ -303,7 +312,7 @@ export default function MedicalRecordsScreen({ navigation, route }: Props & { ro
                 labels: labels,
                 datasets: [{ data: dataPoints }],
               }}
-              width={screenWidth - 64}
+              width={screenWidth - 80}
               height={220}
               chartConfig={chartConfig}
               bezier
@@ -441,16 +450,11 @@ export default function MedicalRecordsScreen({ navigation, route }: Props & { ro
   );
 
   return (
-    <View style={styles.container}>
-      {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
-            <View style={{flexDirection:"row-reverse",alignItems:"center",backgroundColor:"#ffffff",paddingHorizontal:16,paddingVertical:10,borderRadius:24,shadowColor:"#E8889A",shadowOffset:{width:0,height:4},shadowOpacity:0.12,shadowRadius:12,elevation:4,alignSelf:"flex-start"}}><Text style={{fontSize:18,color:"#E8889A",marginLeft:8}}>❯</Text><Text style={{fontSize:15,fontWeight:"700",color:"#4B5563"}}>رجوع</Text></View>
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>سجلك الطبي</Text>
-        <View style={{ width: 40 }} />
-      </View>
-
+    <PageTemplate
+      title="سجلك الطبي"
+      kicker="نَبضة"
+      onBack={() => navigation.goBack()}
+    >
       {/* Tabs */}
       <View style={styles.tabsMenu}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabsScroll}>
@@ -474,44 +478,25 @@ export default function MedicalRecordsScreen({ navigation, route }: Props & { ro
             <Text style={styles.loaderText}>جاري تحميل بياناتك...</Text>
         </View>
       ) : (
-        <ScrollWrapper style={styles.scroll}>
+        <View>
             {activeTab === "vitals" && renderVitalsTab()}
             {activeTab === "weight" && renderWeightTab()}
             {activeTab === "labs" && renderLabsTab()}
             {activeTab === "ultrasound" && renderUltrasoundTab()}
-            <View style={{ height: 40 }} />
-        </ScrollWrapper>
+        </View>
       )}
-    </View>
+    </PageTemplate>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: theme.colors.background,
-  },
-  header: {
-    backgroundColor: theme.colors.white,
-    paddingTop: 60,
-    paddingHorizontal: 20,
-    paddingBottom: 16,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    ...theme.shadows.sm,
-  },
-  backBtn: { padding: 4 },
-  backText: { color: theme.colors.textSecondary, fontSize: 13 },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: "bold",
-    color: theme.colors.textPrimary,
-  },
   tabsMenu: {
     backgroundColor: theme.colors.white,
-    borderBottomWidth: 1,
-    borderBottomColor: theme.colors.gray100,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: theme.colors.gray100,
+    marginBottom: 16,
+    overflow: "hidden",
   },
   tabsScroll: { paddingHorizontal: 16 },
   tabItem: {
@@ -532,10 +517,7 @@ const styles = StyleSheet.create({
     color: theme.colors.primary,
     fontWeight: "bold",
   },
-  scroll: { flex: 1 },
-  tabContent: {
-    padding: 20,
-  },
+  tabContent: {},
   vitalSection: {
     backgroundColor: theme.colors.white,
     padding: 16,
@@ -857,7 +839,7 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   ultraCard: {
-    width: (screenWidth - 56) / 2,
+    width: (screenWidth - 64) / 2,
     backgroundColor: theme.colors.white,
     borderRadius: 16,
     overflow: "hidden",
@@ -896,7 +878,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   loader: {
-    flex: 1,
+    paddingVertical: 60,
     justifyContent: "center",
     alignItems: "center",
   },

@@ -5,9 +5,8 @@ import {
   StyleSheet,
   TouchableOpacity,
   TextInput,
-  Platform,
 } from "react-native";
-import { ScrollWrapper } from "../../components/ScrollWrapper";
+import { PageTemplate } from "../../components/PageTemplate";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -69,273 +68,228 @@ export default function SymptomCheckerScreen({ navigation }: Props) {
   };
 
   return (
-    <View style={styles.container}>
-      {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity
-          onPress={() => navigation.goBack()}
-          style={styles.backButton}
-        >
-          <View style={{flexDirection:"row-reverse",alignItems:"center",backgroundColor:"#ffffff",paddingHorizontal:16,paddingVertical:10,borderRadius:24,shadowColor:"#E8889A",shadowOffset:{width:0,height:4},shadowOpacity:0.12,shadowRadius:12,elevation:4,alignSelf:"flex-start"}}><Text style={{fontSize:18,color:"#E8889A",marginLeft:8}}>❯</Text><Text style={{fontSize:15,fontWeight:"700",color:"#4B5563"}}>رجوع</Text></View>
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>فاحص الأعراض</Text>
-        <View style={styles.placeholder} />
-      </View>
+    <PageTemplate
+      title="فاحص الأعراض"
+      kicker="نَبضة"
+      onBack={() => navigation.goBack()}
+    >
+      {!analysis ? (
+        <>
+          {/* Disclaimer */}
+          <View style={styles.disclaimer}>
+            <Text style={styles.disclaimerIcon}>⚕️</Text>
+            <Text style={styles.disclaimerText}>
+              هذا الفاحص للإرشاد فقط ولا يغني عن استشارة الطبيبة. في حالة
+              الطوارئ، اتصلي بطبيبتك فورًا.
+            </Text>
+          </View>
 
-      <ScrollWrapper style={styles.content}>
-        {!analysis ? (
-          <>
-            {/* Disclaimer */}
-            <View style={styles.disclaimer}>
-              <Text style={styles.disclaimerIcon}>⚕️</Text>
-              <Text style={styles.disclaimerText}>
-                هذا الفاحص للإرشاد فقط ولا يغني عن استشارة الطبيبة. في حالة
-                الطوارئ، اتصلي بطبيبتك فورًا.
-              </Text>
-            </View>
-
-            {/* Common Symptoms */}
-            <View style={styles.section}>
-              <Text style={styles.sectionTitle}>الأعراض الشائعة</Text>
-              <View style={styles.symptomsGrid}>
-                {COMMON_SYMPTOMS.map((symptom) => (
-                  <TouchableOpacity
-                    key={symptom.name}
-                    style={[
-                      styles.symptomCard,
-                      selectedSymptom === symptom.name &&
-                        styles.symptomCardSelected,
-                    ]}
-                    onPress={() => {
-                      setSelectedSymptom(symptom.name);
-                      setSeverity(symptom.severity);
-                      setCustomSymptom("");
-                    }}
-                    activeOpacity={0.7}
-                  >
-                    <Text style={styles.symptomIcon}>{symptom.icon}</Text>
-                    <Text style={styles.symptomName}>{symptom.name}</Text>
-                  </TouchableOpacity>
-                ))}
-              </View>
-            </View>
-
-            {/* Custom Symptom */}
-            <View style={styles.section}>
-              <Text style={styles.sectionTitle}>أو اكتبي العرض</Text>
-              <TextInput
-                style={styles.input}
-                placeholder="مثال: ألم في أسفل البطن"
-                value={customSymptom}
-                onChangeText={(text) => {
-                  setCustomSymptom(text);
-                  setSelectedSymptom("");
-                }}
-                textAlign="right"
-              />
-            </View>
-
-            {/* Severity */}
-            <View style={styles.section}>
-              <Text style={styles.sectionTitle}>شدة العرض</Text>
-              <View style={styles.optionsRow}>
-                {[
-                  { value: "mild" as const, label: "خفيف", color: "#4CAF50" },
-                  {
-                    value: "moderate" as const,
-                    label: "متوسط",
-                    color: "#FF9800",
-                  },
-                  { value: "severe" as const, label: "شديد", color: "#EF5350" },
-                ].map((option) => (
-                  <TouchableOpacity
-                    key={option.value}
-                    style={[
-                      styles.optionButton,
-                      severity === option.value && {
-                        backgroundColor: option.color,
-                        borderColor: option.color,
-                      },
-                    ]}
-                    onPress={() => setSeverity(option.value)}
-                    activeOpacity={0.7}
-                  >
-                    <Text
-                      style={[
-                        styles.optionText,
-                        severity === option.value && styles.optionTextSelected,
-                      ]}
-                    >
-                      {option.label}
-                    </Text>
-                  </TouchableOpacity>
-                ))}
-              </View>
-            </View>
-
-            {/* Duration */}
-            <View style={styles.section}>
-              <Text style={styles.sectionTitle}>منذ متى</Text>
-              <View style={styles.optionsRow}>
-                {[
-                  { value: "minutes" as const, label: "دقائق" },
-                  { value: "hours" as const, label: "ساعات" },
-                  { value: "days" as const, label: "أيام" },
-                ].map((option) => (
-                  <TouchableOpacity
-                    key={option.value}
-                    style={[
-                      styles.optionButton,
-                      duration === option.value && styles.optionButtonSelected,
-                    ]}
-                    onPress={() => setDuration(option.value)}
-                    activeOpacity={0.7}
-                  >
-                    <Text
-                      style={[
-                        styles.optionText,
-                        duration === option.value && styles.optionTextSelected,
-                      ]}
-                    >
-                      {option.label}
-                    </Text>
-                  </TouchableOpacity>
-                ))}
-              </View>
-            </View>
-
-            {/* Analyze Button */}
-            <TouchableOpacity
-              style={[
-                styles.analyzeButton,
-                !selectedSymptom &&
-                  !customSymptom &&
-                  styles.analyzeButtonDisabled,
-              ]}
-              onPress={handleAnalyze}
-              disabled={!selectedSymptom && !customSymptom}
-              activeOpacity={0.7}
-            >
-              <Text style={styles.analyzeButtonText}>تحليل العرض</Text>
-            </TouchableOpacity>
-          </>
-        ) : (
-          <>
-            {/* Analysis Result */}
-            <View
-              style={[
-                styles.resultCard,
-                {
-                  borderColor:
-                    analysis.priority === "urgent"
-                      ? "#EF5350"
-                      : analysis.priority === "high"
-                        ? "#FF9800"
-                        : analysis.priority === "medium"
-                          ? "#FFC107"
-                          : "#4CAF50",
-                },
-              ]}
-            >
-              <Text style={styles.resultIcon}>{analysis.icon}</Text>
-              <Text style={styles.resultTitle}>{analysis.title}</Text>
-              <Text style={styles.resultDescription}>
-                {analysis.description}
-              </Text>
-
-              {analysis.priority === "urgent" && (
-                <View style={styles.urgentBanner}>
-                  <Text style={styles.urgentText}>
-                    ⚠️ يتطلب عناية طبية فورية
-                  </Text>
-                </View>
-              )}
-
-              {analysis.actionable && analysis.action && (
+          {/* Common Symptoms */}
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>الأعراض الشائعة</Text>
+            <View style={styles.symptomsGrid}>
+              {COMMON_SYMPTOMS.map((symptom) => (
                 <TouchableOpacity
+                  key={symptom.name}
                   style={[
-                    styles.actionButton,
-                    {
-                      backgroundColor:
-                        analysis.priority === "urgent" ||
-                        analysis.priority === "high"
-                          ? "#EF5350"
-                          : theme.colors.primary,
-                    },
+                    styles.symptomCard,
+                    selectedSymptom === symptom.name &&
+                      styles.symptomCardSelected,
                   ]}
+                  onPress={() => {
+                    setSelectedSymptom(symptom.name);
+                    setSeverity(symptom.severity);
+                    setCustomSymptom("");
+                  }}
                   activeOpacity={0.7}
                 >
-                  <Text style={styles.actionButtonText}>
-                    {analysis.action.label}
+                  <Text style={styles.symptomIcon}>{symptom.icon}</Text>
+                  <Text style={styles.symptomName}>{symptom.name}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          </View>
+
+          {/* Custom Symptom */}
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>أو اكتبي العرض</Text>
+            <TextInput
+              style={styles.input}
+              placeholder="مثال: ألم في أسفل البطن"
+              value={customSymptom}
+              onChangeText={(text) => {
+                setCustomSymptom(text);
+                setSelectedSymptom("");
+              }}
+              textAlign="right"
+            />
+          </View>
+
+          {/* Severity */}
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>شدة العرض</Text>
+            <View style={styles.optionsRow}>
+              {[
+                { value: "mild" as const, label: "خفيف", color: "#4CAF50" },
+                {
+                  value: "moderate" as const,
+                  label: "متوسط",
+                  color: "#FF9800",
+                },
+                { value: "severe" as const, label: "شديد", color: "#EF5350" },
+              ].map((option) => (
+                <TouchableOpacity
+                  key={option.value}
+                  style={[
+                    styles.optionButton,
+                    severity === option.value && {
+                      backgroundColor: option.color,
+                      borderColor: option.color,
+                    },
+                  ]}
+                  onPress={() => setSeverity(option.value)}
+                  activeOpacity={0.7}
+                >
+                  <Text
+                    style={[
+                      styles.optionText,
+                      severity === option.value && styles.optionTextSelected,
+                    ]}
+                  >
+                    {option.label}
                   </Text>
                 </TouchableOpacity>
-              )}
+              ))}
             </View>
+          </View>
 
-            {/* Additional Info */}
-            <View style={styles.infoCard}>
-              <Text style={styles.infoTitle}>نصائح عامة:</Text>
-              <Text style={styles.infoText}>
-                • احصلي على قسط كافٍ من الراحة
-              </Text>
-              <Text style={styles.infoText}>• اشربي الكثير من الماء</Text>
-              <Text style={styles.infoText}>• سجلي العرض في يومياتك</Text>
-              <Text style={styles.infoText}>
-                • إذا استمر العرض أو ازداد سوءًا، استشيري طبيبتك
-              </Text>
+          {/* Duration */}
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>منذ متى</Text>
+            <View style={styles.optionsRow}>
+              {[
+                { value: "minutes" as const, label: "دقائق" },
+                { value: "hours" as const, label: "ساعات" },
+                { value: "days" as const, label: "أيام" },
+              ].map((option) => (
+                <TouchableOpacity
+                  key={option.value}
+                  style={[
+                    styles.optionButton,
+                    duration === option.value && styles.optionButtonSelected,
+                  ]}
+                  onPress={() => setDuration(option.value)}
+                  activeOpacity={0.7}
+                >
+                  <Text
+                    style={[
+                      styles.optionText,
+                      duration === option.value && styles.optionTextSelected,
+                    ]}
+                  >
+                    {option.label}
+                  </Text>
+                </TouchableOpacity>
+              ))}
             </View>
+          </View>
 
-            {/* Check Another Symptom */}
-            <TouchableOpacity
-              style={styles.resetButton}
-              onPress={handleReset}
-              activeOpacity={0.7}
-            >
-              <Text style={styles.resetButtonText}>فحص عرض آخر</Text>
-            </TouchableOpacity>
-          </>
-        )}
-      </ScrollWrapper>
-    </View>
+          {/* Analyze Button */}
+          <TouchableOpacity
+            style={[
+              styles.analyzeButton,
+              !selectedSymptom &&
+                !customSymptom &&
+                styles.analyzeButtonDisabled,
+            ]}
+            onPress={handleAnalyze}
+            disabled={!selectedSymptom && !customSymptom}
+            activeOpacity={0.7}
+          >
+            <Text style={styles.analyzeButtonText}>تحليل العرض</Text>
+          </TouchableOpacity>
+        </>
+      ) : (
+        <>
+          {/* Analysis Result */}
+          <View
+            style={[
+              styles.resultCard,
+              {
+                borderColor:
+                  analysis.priority === "urgent"
+                    ? "#EF5350"
+                    : analysis.priority === "high"
+                      ? "#FF9800"
+                      : analysis.priority === "medium"
+                        ? "#FFC107"
+                        : "#4CAF50",
+              },
+            ]}
+          >
+            <Text style={styles.resultIcon}>{analysis.icon}</Text>
+            <Text style={styles.resultTitle}>{analysis.title}</Text>
+            <Text style={styles.resultDescription}>
+              {analysis.description}
+            </Text>
+
+            {analysis.priority === "urgent" && (
+              <View style={styles.urgentBanner}>
+                <Text style={styles.urgentText}>
+                  ⚠️ يتطلب عناية طبية فورية
+                </Text>
+              </View>
+            )}
+
+            {analysis.actionable && analysis.action && (
+              <TouchableOpacity
+                style={[
+                  styles.actionButton,
+                  {
+                    backgroundColor:
+                      analysis.priority === "urgent" ||
+                      analysis.priority === "high"
+                        ? "#EF5350"
+                        : theme.colors.primary,
+                  },
+                ]}
+                activeOpacity={0.7}
+              >
+                <Text style={styles.actionButtonText}>
+                  {analysis.action.label}
+                </Text>
+              </TouchableOpacity>
+            )}
+          </View>
+
+          {/* Additional Info */}
+          <View style={styles.infoCard}>
+            <Text style={styles.infoTitle}>نصائح عامة:</Text>
+            <Text style={styles.infoText}>
+              • احصلي على قسط كافٍ من الراحة
+            </Text>
+            <Text style={styles.infoText}>• اشربي الكثير من الماء</Text>
+            <Text style={styles.infoText}>• سجلي العرض في يومياتك</Text>
+            <Text style={styles.infoText}>
+              • إذا استمر العرض أو ازداد سوءًا، استشيري طبيبتك
+            </Text>
+          </View>
+
+          {/* Check Another Symptom */}
+          <TouchableOpacity
+            style={styles.resetButton}
+            onPress={handleReset}
+            activeOpacity={0.7}
+          >
+            <Text style={styles.resetButtonText}>فحص عرض آخر</Text>
+          </TouchableOpacity>
+        </>
+      )}
+    </PageTemplate>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: theme.colors.background,
-    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
-  },
-  header: {
-    backgroundColor: theme.colors.white,
-    paddingTop: theme.spacing["3xl"],
-    paddingHorizontal: theme.spacing.xl,
-    paddingBottom: theme.spacing.md,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    ...theme.shadows.sm,
-  },
-  backButton: {
-    padding: theme.spacing.xs,
-  },
-  backIcon: {
-    fontSize: 24,
-    color: theme.colors.textPrimary,
-  },
-  headerTitle: {
-    fontSize: theme.fontSize.xl,
-    fontWeight: theme.fontWeight.bold,
-    color: theme.colors.textPrimary,
-  },
-  placeholder: {
-    width: 40,
-  },
-  content: {
-    flex: 1,
-    padding: theme.spacing.xl,
-    ...(Platform.OS === "web" ? { maxWidth: 600, alignSelf: "center", width: "100%" as any } : {}),
-  },
   disclaimer: {
     backgroundColor: "#FFF3E0",
     padding: theme.spacing.md,

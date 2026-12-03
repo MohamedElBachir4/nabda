@@ -12,6 +12,7 @@ export default function PostpartumCareScreen({ navigation }: Props) {
   return (
     <GridScreen
       title="رعاية ما بعد الولادة 🌿"
+      kicker="نَبضة"
       onBack={() => navigation.goBack()}
       buttons={[
         {

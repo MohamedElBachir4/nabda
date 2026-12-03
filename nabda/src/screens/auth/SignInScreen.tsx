@@ -1,187 +1,174 @@
 import React, { useState } from "react";
-import {
-  View,
-  Text,
-  StyleSheet,
-  TextInput,
-  TouchableOpacity,
-  KeyboardAvoidingView,
-  Platform,
-  Alert,
-  ActivityIndicator,
-  ScrollView,
-} from "react-native";
+import { View, Text, StyleSheet, Platform } from "react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
 import { useAuth } from "../../hooks/useAuth";
 import { ScrollWrapper } from "../../components/ScrollWrapper";
+import { Screen } from "../../components/Screen";
+import { Button, Input, Card, notify } from "../../ui";
 
 type Props = { navigation: StackNavigationProp<RootStackParamList, "SignIn"> };
 
 export default function SignInScreen({ navigation }: Props) {
-  const { signInWithGoogle } = useAuth();
+  const { signIn } = useAuth();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleGoogleSignIn = async () => {
+  const handleSignIn = async () => {
+    setError(null);
+    if (!email.trim() || !password) {
+      setError("يرجى إدخال البريد وكلمة المرور.");
+      return;
+    }
     setLoading(true);
     try {
-      await signInWithGoogle();
-      // On web, this redirects. On mobile, it opens a browser/in-app-browser.
+      await signIn(email.trim(), password);
     } catch (err: any) {
-      Alert.alert("فشل تسجيل الدخول", err.message || "حدث خطأ أثناء الاتصال بجوجل.");
+      const msg = err.message || "تعذر تسجيل الدخول.";
+      setError(msg);
+      notify("فشل تسجيل الدخول", msg);
+    } finally {
       setLoading(false);
     }
   };
 
   return (
-    <View style={styles.container}>
+    <Screen variant="auth">
       <ScrollWrapper contentContainerStyle={styles.content}>
-        {/* Logo / Hero */}
         <View style={styles.hero}>
-          <Text style={styles.logo}>🤰</Text>
-          <Text style={styles.appName}>نَبضة</Text>
-          <Text style={styles.tagline}>رفيقتك في رحلة الأمومة</Text>
-        </View>
-
-        {/* Card */}
-        <View style={styles.card}>
-          <Text style={styles.title}>تسجيل الدخول</Text>
-          
-          <Text style={styles.description}>
-            سجلي الدخول باستخدام حساب جوجل للمتابعة والحفاظ على بياناتك آمنة.
-          </Text>
-
-          <TouchableOpacity
-            style={[styles.googleBtn, loading && styles.btnDisabled]}
-            onPress={handleGoogleSignIn}
-            disabled={loading}
-            activeOpacity={0.82}
-          >
-            {loading ? (
-              <ActivityIndicator color={theme.colors.primary} />
-            ) : (
-              <>
-                <Text style={styles.googleBtnIcon}>🌐</Text>
-                <Text style={styles.googleBtnText}>المتابعة باستخدام جوجل</Text>
-              </>
-            )}
-          </TouchableOpacity>
-
-          <View style={styles.footerNote}>
-            <Text style={styles.footerNoteText}>
-              من خلال المتابعة، فإنك توافقين على{" "}
-              <Text 
-                style={styles.link} 
-                onPress={() => navigation.navigate("Terms" as any)}
-              >
-                شروط الاستخدام
-              </Text>{" "}
-              و
-              <Text 
-                style={styles.link} 
-                onPress={() => navigation.navigate("Privacy" as any)}
-              >
-                سياسة الخصوصية
-              </Text>
-              .
-            </Text>
+          <View style={styles.logoMark}>
+            <Text style={styles.logoLetter}>ن</Text>
           </View>
+          <Text style={styles.brand}>نَبضة</Text>
+          <Text style={styles.tagline}>متابعة حمل أوضح، وأكثر هدوءًا وذكاءً</Text>
         </View>
+
+        <Card style={styles.panel}>
+          <Text style={styles.title}>مرحبًا بعودتكِ</Text>
+          <Text style={styles.desc}>سجّلي دخولكِ للمتابعة من حيث توقفتِ.</Text>
+
+          {error ? <Text style={styles.banner}>{error}</Text> : null}
+
+          <Input
+            label="البريد الإلكتروني"
+            placeholder="name@example.com"
+            autoCapitalize="none"
+            keyboardType="email-address"
+            value={email}
+            onChangeText={(v) => {
+              setError(null);
+              setEmail(v);
+            }}
+          />
+          <Input
+            label="كلمة المرور"
+            placeholder="••••••••"
+            secureTextEntry
+            value={password}
+            onChangeText={(v) => {
+              setError(null);
+              setPassword(v);
+            }}
+          />
+
+          <Button title="تسجيل الدخول" onPress={handleSignIn} loading={loading} />
+
+          <Button
+            title="إنشاء حساب جديد"
+            variant="ghost"
+            onPress={() => navigation.navigate("SignUp")}
+            style={{ marginTop: 8 }}
+          />
+
+          <Text style={styles.legal}>
+            بالمتابعة توافقين على{" "}
+            <Text style={styles.link} onPress={() => navigation.navigate("Terms" as any)}>
+              الشروط
+            </Text>{" "}
+            و
+            <Text style={styles.link} onPress={() => navigation.navigate("Privacy" as any)}>
+              الخصوصية
+            </Text>
+          </Text>
+        </Card>
       </ScrollWrapper>
-    </View>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { 
-    flex: 1, 
-    backgroundColor: theme.colors.background,
-    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
-  },
   content: {
-    flex: 1,
+    flexGrow: 1,
     justifyContent: "center",
-    padding: theme.spacing.xl,
-    ...(Platform.OS === "web" ? { maxWidth: 600, alignSelf: "center", width: "100%" as any } : {}),
+    padding: theme.layout.pagePadding,
+    ...(Platform.OS === "web"
+      ? { maxWidth: theme.layout.authMaxWidth, alignSelf: "center", width: "100%" as any }
+      : {}),
   },
-  hero: { alignItems: "center", marginBottom: theme.spacing["2xl"] },
-  logo: { fontSize: 72, marginBottom: theme.spacing.sm },
-  appName: {
-    fontSize: 40,
+  hero: { alignItems: "center", marginBottom: theme.spacing.xl },
+  logoMark: {
+    width: 72,
+    height: 72,
+    borderRadius: 22,
+    backgroundColor: theme.colors.white,
+    borderWidth: 1,
+    borderColor: theme.colors.hairline,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 14,
+    ...theme.shadows.md,
+  },
+  logoLetter: {
+    fontSize: 34,
     fontWeight: theme.fontWeight.bold,
     color: theme.colors.primary,
-    letterSpacing: 2,
+  },
+  brand: {
+    fontSize: 42,
+    fontWeight: "800",
+    color: theme.colors.textPrimary,
   },
   tagline: {
-    fontSize: theme.fontSize.base,
+    marginTop: 8,
+    fontSize: theme.fontSize.sm,
     color: theme.colors.textSecondary,
-    marginTop: 6,
+    textAlign: "center",
+    lineHeight: 22,
+    maxWidth: 280,
   },
-  card: {
-    backgroundColor: theme.colors.white,
-    borderRadius: 24,
-    borderWidth: 0.5,
-    borderColor: theme.colors.cardBorder,
-    padding: theme.spacing.xl,
-    shadowColor: "#E8889A",
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.12,
-    shadowRadius: 24,
-    elevation: 6,
-    alignItems: "center",
-  },
+  panel: { ...theme.shadows.md },
   title: {
-    fontSize: theme.fontSize["2xl"],
+    fontSize: theme.fontSize.xl,
     fontWeight: theme.fontWeight.bold,
     color: theme.colors.textPrimary,
     textAlign: "center",
-    marginBottom: theme.spacing.md,
+    marginBottom: 6,
   },
-  description: {
-    fontSize: theme.fontSize.base,
+  desc: {
+    fontSize: theme.fontSize.sm,
     color: theme.colors.textSecondary,
     textAlign: "center",
-    marginBottom: theme.spacing.xl,
-    lineHeight: 24,
+    marginBottom: theme.spacing.lg,
+    lineHeight: 22,
   },
-  googleBtn: {
-    flexDirection: "row",
-    backgroundColor: theme.colors.white,
-    borderRadius: 16,
-    paddingVertical: 16,
-    paddingHorizontal: 24,
-    alignItems: "center",
-    justifyContent: "center",
-    borderWidth: 1.5,
-    borderColor: theme.colors.primary,
-    width: "100%",
-    shadowColor: theme.colors.rose,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 2,
+  banner: {
+    backgroundColor: "#FEF2F2",
+    color: theme.colors.danger,
+    borderRadius: theme.borderRadius.md,
+    padding: 12,
+    marginBottom: 12,
+    textAlign: "center",
+    fontSize: theme.fontSize.sm,
   },
-  btnDisabled: { opacity: 0.6 },
-  googleBtnIcon: { fontSize: 20, marginRight: 12 },
-  googleBtnText: {
-    color: theme.colors.primary,
-    fontSize: theme.fontSize.base,
-    fontWeight: theme.fontWeight.bold,
-  },
-  footerNote: {
-    marginTop: theme.spacing.xl,
-    paddingHorizontal: theme.spacing.md,
-  },
-  footerNoteText: {
-    fontSize: theme.fontSize.xs - 1,
+  legal: {
+    marginTop: theme.spacing.md,
+    fontSize: 11,
     color: theme.colors.textLight,
     textAlign: "center",
     lineHeight: 18,
   },
-  link: {
-    color: theme.colors.primary,
-    fontWeight: "bold",
-    textDecorationLine: "underline",
-  },
+  link: { color: theme.colors.primaryDark, fontWeight: theme.fontWeight.semiBold },
 });

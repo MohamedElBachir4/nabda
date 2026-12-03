@@ -1,124 +1,93 @@
 import React from "react";
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-  Platform,
-} from "react-native";
+import { View, StyleSheet, Image, ImageSourcePropType, Text } from "react-native";
 import { theme } from "../constants/theme";
 import { ButtonCard, ButtonCardProps } from "./ButtonCard";
-import { ScrollWrapper } from "./ScrollWrapper";
+import { PageTemplate } from "./PageTemplate";
+import { useLayout } from "../hooks/useLayout";
 
 interface GridScreenProps {
   title: string;
+  subtitle?: string;
+  kicker?: string;
   onBack?: () => void;
   heroCard?: React.ReactNode;
+  heroImage?: ImageSourcePropType;
+  heroCaption?: string;
   buttons: ButtonCardProps[];
   footer?: React.ReactNode;
 }
 
 export function GridScreen({
   title,
+  subtitle,
+  kicker,
   onBack,
   heroCard,
+  heroImage,
+  heroCaption,
   buttons,
   footer,
 }: GridScreenProps) {
+  const { contentWidth } = useLayout();
+  const cols = contentWidth >= 760 ? 3 : 2;
+
   const rows: ButtonCardProps[][] = [];
-  for (let i = 0; i < buttons.length; i += 2) {
-    rows.push(buttons.slice(i, i + 2));
+  for (let i = 0; i < buttons.length; i += cols) {
+    rows.push(buttons.slice(i, i + cols));
   }
 
-  const inner = (
-    <>
-      <Text style={styles.title}>{title}</Text>
-      {heroCard && <View style={styles.heroSlot}>{heroCard}</View>}
+  const hero =
+    heroCard ||
+    (heroImage ? (
+      <View style={styles.heroImageCard}>
+        <Image source={heroImage} style={styles.heroImage} resizeMode="cover" />
+        {heroCaption ? <Text style={styles.heroCaption}>{heroCaption}</Text> : null}
+      </View>
+    ) : null);
+
+  return (
+    <PageTemplate title={title} subtitle={subtitle} kicker={kicker} onBack={onBack} hero={hero} footer={footer}>
       <View style={styles.grid}>
         {rows.map((row, rowI) => (
           <View key={rowI} style={styles.row}>
             {row.map((btn, colI) => (
-              <ButtonCard key={colI} {...btn} />
+              <ButtonCard key={`${rowI}-${colI}`} {...btn} />
             ))}
-            {row.length === 1 && <View style={styles.emptyCell} />}
+            {row.length < cols
+              ? Array.from({ length: cols - row.length }).map((_, i) => (
+                  <View key={`empty-${i}`} style={styles.empty} />
+                ))
+              : null}
           </View>
         ))}
       </View>
-      {footer && <View style={styles.footer}>{footer}</View>}
-      <View style={{ height: 40 }} />
-    </>
-  );
-
-  return (
-    <View style={styles.container}>
-      {onBack && (
-        <TouchableOpacity
-          onPress={onBack}
-          style={styles.backButton}
-          hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
-        >
-          <View style={{flexDirection:"row-reverse",alignItems:"center",backgroundColor:"#ffffff",paddingHorizontal:16,paddingVertical:10,borderRadius:24,shadowColor:"#E8889A",shadowOffset:{width:0,height:4},shadowOpacity:0.12,shadowRadius:12,elevation:4,alignSelf:"flex-start"}}><Text style={{fontSize:18,color:"#E8889A",marginLeft:8}}>❯</Text><Text style={{fontSize:15,fontWeight:"700",color:"#4B5563"}}>رجوع</Text></View>
-        </TouchableOpacity>
-      )}
-
-      <ScrollWrapper
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
-      >
-        {inner}
-      </ScrollWrapper>
-    </View>
+    </PageTemplate>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    minHeight: 0,
-    backgroundColor: theme.colors.background,
-    paddingTop: theme.spacing["3xl"],
-    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
+  grid: { gap: theme.spacing.md },
+  row: { flexDirection: "row", gap: theme.spacing.md },
+  empty: { flex: 1 },
+  heroImageCard: {
+    backgroundColor: theme.colors.surface,
+    borderRadius: theme.borderRadius["2xl"],
+    borderWidth: 1,
+    borderColor: theme.colors.hairline,
+    overflow: "hidden",
+    ...theme.shadows.md,
   },
-  backButton: {
-    marginHorizontal: theme.spacing.xl,
-    marginBottom: theme.spacing.sm,
-    alignSelf: "flex-start",
+  heroImage: {
+    width: "100%",
+    height: 160,
   },
-  backText: {
-    fontSize: 13,
-    color: theme.colors.textSecondary,
-    fontWeight: theme.fontWeight.medium,
-  },
-  scroll: {
-    flex: 1,
-  },
-  scrollContent: {
-    paddingHorizontal: theme.spacing.xl,
-    paddingBottom: theme.spacing.xl,
-    ...(Platform.OS === "web" ? { maxWidth: 640, alignSelf: "center", width: "100%" as any } : {}),
-  },
-  title: {
-    fontSize: theme.fontSize["2xl"],
-    fontWeight: theme.fontWeight.bold,
-    color: theme.colors.textPrimary,
+  heroCaption: {
+    paddingHorizontal: 16,
+    paddingVertical: 12,
     textAlign: "right",
-    marginBottom: theme.spacing.lg,
-  },
-  heroSlot: {
-    marginBottom: theme.spacing.lg,
-  },
-  grid: {
-    gap: theme.spacing.md,
-  },
-  row: {
-    flexDirection: "row",
-    gap: theme.spacing.md,
-  },
-  emptyCell: {
-    flex: 1,
-  },
-  footer: {
-    marginTop: theme.spacing.lg,
+    color: theme.colors.textSecondary,
+    fontSize: 13,
+    lineHeight: 20,
+    fontWeight: "600",
   },
 });

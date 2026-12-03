@@ -10,46 +10,56 @@ interface Props { navigation: WellnessNavigationProp; }
 export default function WellnessScreen({ navigation }: Props) {
   return (
     <GridScreen
-      title="الرفاهية 🌸"
+      title="الرفاهية"
+      subtitle="مساحة هادئة للعناية بنفسكِ وبروحيّتكِ"
+      kicker="نَبضة"
+      heroImage={require("../../../assets/sections/wellness.jpg")}
+      heroCaption="لحظات راحة صغيرة تُحدث فرقًا كبيرًا في يومكِ"
       onBack={() => navigation.goBack()}
       buttons={[
         {
-          icon: "👶",
+          icon: "baby",
+          image: require("../../../assets/sections/postpartum.jpg"),
           label: "أسماء المولود",
           subtitle: "معاني وأصول الأسماء",
           color: theme.colors.rose,
           onPress: () => navigation.navigate("BabyNames"),
         },
         {
-          icon: "📖",
+          icon: "book",
+          image: require("../../../assets/sections/library.jpg"),
           label: "قصص الأمهات",
           subtitle: "تجارب حقيقية ملهمة",
           color: theme.colors.lavender,
           onPress: () => navigation.navigate("Stories"),
         },
         {
-          icon: "🎮",
+          icon: "smile",
+          image: require("../../../assets/sections/wellness.jpg"),
           label: "ألعاب الاسترخاء",
           subtitle: "لحظات هادئة لك",
           color: theme.colors.mint,
           onPress: () => navigation.navigate("Games"),
         },
         {
-          icon: "🛏️",
+          icon: "box",
+          image: require("../../../assets/sections/birthprep.jpg"),
           label: "إلهام غرفة الطفل",
           subtitle: "أفكار ديكور جميلة",
           color: theme.colors.secondary,
           onPress: () => navigation.navigate("Nursery"),
         },
         {
-          icon: "💄",
+          icon: "heart",
+          image: require("../../../assets/sections/wellness.jpg"),
           label: "الجمال والعناية",
           subtitle: "روتين آمن أثناء الحمل",
           color: theme.colors.peach,
           onPress: () => navigation.navigate("BeautyCare"),
         },
         {
-          icon: "💑",
+          icon: "users",
+          image: require("../../../assets/sections/journal.jpg"),
           label: "نصائح العلاقة",
           subtitle: "للزوج والعائلة",
           color: theme.colors.skyBlue,

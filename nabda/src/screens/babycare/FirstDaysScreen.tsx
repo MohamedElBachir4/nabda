@@ -11,6 +11,7 @@ export default function FirstDaysScreen({ navigation }: Props) {
   return (
     <GridScreen
       title="الأيام الأولى مع الطفل 🐣"
+      kicker="نَبضة"
       onBack={() => navigation.goBack()}
       buttons={[
         { icon: "🩹", label: "العناية بالسرة", subtitle: "خطوات يومية آمنة", color: theme.colors.peach, onPress: () => navigation.navigate("Article", { articleId: "cord-care", title: "العناية بالحبل السري" }) },

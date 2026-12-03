@@ -5,7 +5,7 @@ import {
   StyleSheet,
   TouchableOpacity,
 } from "react-native";
-import { ScrollWrapper } from "../../components/ScrollWrapper";
+import { PageTemplate } from "../../components/PageTemplate";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -39,127 +39,105 @@ export default function VisitScheduleScreen({ navigation }: Props) {
   ];
 
   return (
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <View style={{flexDirection:"row-reverse",alignItems:"center",backgroundColor:"#ffffff",paddingHorizontal:16,paddingVertical:10,borderRadius:24,shadowColor:"#E8889A",shadowOffset:{width:0,height:4},shadowOpacity:0.12,shadowRadius:12,elevation:4,alignSelf:"flex-start"}}><Text style={{fontSize:18,color:"#E8889A",marginLeft:8}}>❯</Text><Text style={{fontSize:15,fontWeight:"700",color:"#4B5563"}}>رجوع</Text></View>
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>جدول الزيارات الطبية 📅</Text>
-        <Text style={styles.headerSubtitle}>لا تفوّتي أي موعد — صحتك وصحة طفلك أولًا</Text>
-        <View style={styles.tabRow}>
-          {tabs.map((tab) => (
-            <TouchableOpacity
-              key={tab.key}
-              style={[styles.tab, activeTab === tab.key && styles.tabActive]}
-              onPress={() => setActiveTab(tab.key)}
-            >
-              <Text style={[styles.tabText, activeTab === tab.key && styles.tabTextActive]}>
-                {tab.label}
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </View>
+    <PageTemplate
+      title="جدول الزيارات الطبية"
+      subtitle="لا تفوّتي أي موعد — صحتك وصحة طفلك أولًا"
+      kicker="نَبضة"
+      onBack={() => navigation.goBack()}
+    >
+      <View style={styles.tabRow}>
+        {tabs.map((tab) => (
+          <TouchableOpacity
+            key={tab.key}
+            style={[styles.tab, activeTab === tab.key && styles.tabActive]}
+            onPress={() => setActiveTab(tab.key)}
+          >
+            <Text style={[styles.tabText, activeTab === tab.key && styles.tabTextActive]}>
+              {tab.label}
+            </Text>
+          </TouchableOpacity>
+        ))}
       </View>
 
-      <ScrollWrapper style={styles.content} showsVerticalScrollIndicator={false}>
-        {activeTab === "mother" && (
-          <>
-            <View style={styles.infoCard}>
-              <Text style={styles.infoText}>
-                🌸 صحتك تأتي أولًا — لا تؤجلي زياراتك بسبب انشغالك بالطفل
-              </Text>
-            </View>
-            {motherVisits.map((visit, i) => (
-              <View key={i} style={styles.visitCard}>
-                <View style={styles.visitLeft}>
-                  <Text style={styles.visitEmoji}>{visit.emoji}</Text>
-                </View>
-                <View style={styles.visitRight}>
-                  <Text style={styles.visitTiming}>{visit.timing}</Text>
-                  <Text style={styles.visitDesc}>{visit.desc}</Text>
-                </View>
+      {activeTab === "mother" && (
+        <>
+          <View style={styles.infoCard}>
+            <Text style={styles.infoText}>
+              🌸 صحتك تأتي أولًا — لا تؤجلي زياراتك بسبب انشغالك بالطفل
+            </Text>
+          </View>
+          {motherVisits.map((visit, i) => (
+            <View key={i} style={styles.visitCard}>
+              <View style={styles.visitLeft}>
+                <Text style={styles.visitEmoji}>{visit.emoji}</Text>
               </View>
-            ))}
-          </>
-        )}
-
-        {activeTab === "baby" && (
-          <>
-            <View style={styles.infoCard}>
-              <Text style={styles.infoText}>
-                👶 المتابعة المنتظمة تُطمئنك وتضمن نمو طفلك الصحي
-              </Text>
-            </View>
-            {babyVisits.map((visit, i) => (
-              <View key={i} style={styles.visitCard}>
-                <View style={styles.visitLeft}>
-                  <Text style={styles.visitEmoji}>{visit.emoji}</Text>
-                </View>
-                <View style={styles.visitRight}>
-                  <Text style={styles.visitTiming}>{visit.timing}</Text>
-                  <Text style={styles.visitDesc}>{visit.desc}</Text>
-                </View>
+              <View style={styles.visitRight}>
+                <Text style={styles.visitTiming}>{visit.timing}</Text>
+                <Text style={styles.visitDesc}>{visit.desc}</Text>
               </View>
-            ))}
-          </>
-        )}
-
-        {activeTab === "vaccines" && (
-          <>
-            <View style={styles.infoCard}>
-              <Text style={styles.infoText}>
-                💉 اللقاحات تحمي طفلك من أمراض خطيرة — لا تؤخّريها
-              </Text>
             </View>
-            {vaccinationSchedule.map((vaccine) => (
-              <View key={vaccine.id} style={styles.vaccineCard}>
-                <View style={styles.vaccineAge}>
-                  <Text style={styles.vaccineAgeText}>
-                    {vaccine.ageMonths === 0 ? "عند الولادة" : `${vaccine.ageMonths} أشهر`}
-                  </Text>
-                </View>
-                <View style={styles.vaccineInfo}>
-                  <Text style={styles.vaccineName}>{vaccine.name}</Text>
-                  <Text style={styles.vaccineDesc}>{vaccine.description}</Text>
-                </View>
+          ))}
+        </>
+      )}
+
+      {activeTab === "baby" && (
+        <>
+          <View style={styles.infoCard}>
+            <Text style={styles.infoText}>
+              👶 المتابعة المنتظمة تُطمئنك وتضمن نمو طفلك الصحي
+            </Text>
+          </View>
+          {babyVisits.map((visit, i) => (
+            <View key={i} style={styles.visitCard}>
+              <View style={styles.visitLeft}>
+                <Text style={styles.visitEmoji}>{visit.emoji}</Text>
               </View>
-            ))}
-            <View style={styles.noteCard}>
-              <Text style={styles.noteText}>
-                📋 يختلف برنامج اللقاحات قليلًا من دولة لأخرى. تأكدي من الجدول الوطني لبلدك.
-              </Text>
+              <View style={styles.visitRight}>
+                <Text style={styles.visitTiming}>{visit.timing}</Text>
+                <Text style={styles.visitDesc}>{visit.desc}</Text>
+              </View>
             </View>
-          </>
-        )}
+          ))}
+        </>
+      )}
 
-        <View style={{ height: 40 }} />
-      </ScrollWrapper>
-    </View>
+      {activeTab === "vaccines" && (
+        <>
+          <View style={styles.infoCard}>
+            <Text style={styles.infoText}>
+              💉 اللقاحات تحمي طفلك من أمراض خطيرة — لا تؤخّريها
+            </Text>
+          </View>
+          {vaccinationSchedule.map((vaccine) => (
+            <View key={vaccine.id} style={styles.vaccineCard}>
+              <View style={styles.vaccineAge}>
+                <Text style={styles.vaccineAgeText}>
+                  {vaccine.ageMonths === 0 ? "عند الولادة" : `${vaccine.ageMonths} أشهر`}
+                </Text>
+              </View>
+              <View style={styles.vaccineInfo}>
+                <Text style={styles.vaccineName}>{vaccine.name}</Text>
+                <Text style={styles.vaccineDesc}>{vaccine.description}</Text>
+              </View>
+            </View>
+          ))}
+          <View style={styles.noteCard}>
+            <Text style={styles.noteText}>
+              📋 يختلف برنامج اللقاحات قليلًا من دولة لأخرى. تأكدي من الجدول الوطني لبلدك.
+            </Text>
+          </View>
+        </>
+      )}
+    </PageTemplate>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background },
-  header: {
-    backgroundColor: theme.colors.white,
-    paddingTop: theme.spacing["3xl"],
-    paddingHorizontal: theme.spacing.xl,
-    paddingBottom: 0,
-    borderBottomLeftRadius: theme.borderRadius["2xl"],
-    borderBottomRightRadius: theme.borderRadius["2xl"],
-    ...theme.shadows.md,
-    alignItems: "center",
-  },
-  backButton: { alignSelf: "flex-start", paddingBottom: theme.spacing.sm },
-  backText: { color: theme.colors.textSecondary, fontSize: theme.fontSize.base },
-  headerTitle: { fontSize: theme.fontSize["2xl"], fontWeight: theme.fontWeight.bold, color: theme.colors.textPrimary, marginBottom: theme.spacing.xs },
-  headerSubtitle: { fontSize: theme.fontSize.sm, color: theme.colors.textSecondary, textAlign: "center", marginBottom: theme.spacing.md },
-  tabRow: { flexDirection: "row", gap: 2, width: "100%" },
+  tabRow: { flexDirection: "row", gap: 2, width: "100%", marginBottom: theme.spacing.md },
   tab: { flex: 1, paddingVertical: theme.spacing.sm, alignItems: "center", borderBottomWidth: 3, borderBottomColor: "transparent" },
   tabActive: { borderBottomColor: theme.colors.primary },
   tabText: { fontSize: theme.fontSize.sm, color: theme.colors.textSecondary, fontWeight: theme.fontWeight.medium },
   tabTextActive: { color: theme.colors.primary, fontWeight: theme.fontWeight.bold },
-  content: { flex: 1, padding: theme.spacing.xl },
   infoCard: {
     backgroundColor: theme.colors.primaryLight,
     borderRadius: theme.borderRadius.xl,

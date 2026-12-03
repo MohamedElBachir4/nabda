@@ -122,6 +122,24 @@ Get ready for delivery:
 - **State:** Redux Toolkit
 - **Navigation:** React Navigation
 - **Storage:** AsyncStorage
+- **Backend:** Express + Prisma + Neon (`../api`)
+- **Auth:** Email / password (JWT)
+
+### Local API
+
+```bash
+cd ../api
+cp .env.example .env   # add Neon DATABASE_URL
+npm install
+npx prisma db push
+npm run dev            # http://localhost:3001
+```
+
+Set in `nabda/.env`:
+
+```
+EXPO_PUBLIC_API_URL=http://localhost:3001
+```
 
 ## 📁 **Project Structure**
 

@@ -7,6 +7,7 @@ import {
   Animated,
   Easing 
 } from "react-native";
+import { PageTemplate } from "../../components/PageTemplate";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -58,15 +59,11 @@ export default function LuckyBoxScreen({ navigation }: P) {
   });
 
   return (
-    <View style={s.container}>
-      <View style={s.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
-          <View style={{flexDirection:"row-reverse",alignItems:"center",backgroundColor:"#ffffff",paddingHorizontal:16,paddingVertical:10,borderRadius:24,shadowColor:"#E8889A",shadowOffset:{width:0,height:4},shadowOpacity:0.12,shadowRadius:12,elevation:4,alignSelf:"flex-start"}}><Text style={{fontSize:18,color:"#E8889A",marginLeft:8}}>❯</Text><Text style={{fontSize:15,fontWeight:"700",color:"#4B5563"}}>رجوع</Text></View>
-        </TouchableOpacity>
-        <Text style={s.title}>صندوق الحظ 🎁</Text>
-        <View style={{ width: 40 }} />
-      </View>
-
+    <PageTemplate
+      title="صندوق الحظ"
+      kicker="نَبضة"
+      onBack={() => navigation.goBack()}
+    >
       <View style={s.content}>
         {!opened ? (
           <TouchableOpacity activeOpacity={0.8} onPress={openBox}>
@@ -87,16 +84,12 @@ export default function LuckyBoxScreen({ navigation }: P) {
           </Animated.View>
         )}
       </View>
-    </View>
+    </PageTemplate>
   );
 }
 
 const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background, paddingTop: 64 },
-  header: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingHorizontal: 24, marginBottom: 16 },
-  backTxt: { color: theme.colors.textSecondary, fontSize: 13 },
-  title: { fontSize: 22, fontWeight: "bold", color: theme.colors.textPrimary },
-  content: { flex: 1, justifyContent: "center", alignItems: "center", padding: 32 },
+  content: { alignItems: "center", paddingVertical: 32 },
   boxContainer: { alignItems: "center" },
   boxEmoji: { fontSize: 120, marginBottom: 24 },
   tapHint: { fontSize: 16, color: theme.colors.textSecondary, fontWeight: "600", textAlign: "center" },

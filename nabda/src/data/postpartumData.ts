@@ -37,7 +37,7 @@ export const postpartumSections: PostpartumSection[] = [
   { id: "breastfeeding", title: "الرضاعة الطبيعية", icon: "🤱", color: "#F06292", description: "وضعيات، مشاكل، وسجل الرضاعة", screen: "Breastfeeding" },
   { id: "baby", title: "بوابة العناية بالرضيع", icon: "👶", color: "#FFB74D", description: "سجل الرضاعة والتطعيمات والنمو", screen: "BabyCare" },
   { id: "nutrition", title: "تغذية ما بعد الولادة", icon: "🥗", color: "#64B5F6", description: "أطعمة تدعم الشفاء وتزيد الحليب", screen: "PostpartumNutrition" },
-  { id: "visits", title: "جدول الزيارات الطبية", icon: "📅", color: "#E8889A", description: "مواعيد الأم والمولود واللقاحات", screen: "VisitSchedule" },
+  { id: "visits", title: "جدول الزيارات الطبية", icon: "📅", color: "#E11D48", description: "مواعيد الأم والمولود واللقاحات", screen: "VisitSchedule" },
 ];
 
 export const physicalRecoveryCards: RecoveryCard[] = [

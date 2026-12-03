@@ -1,0 +1,208 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  profile           UserProfile?
+  journalEntries    JournalEntry[]
+  babyLetters       BabyLetter[]
+  appointments      Appointment[]
+  bloodPressure     BloodPressure[]
+  bloodSugar        BloodSugar[]
+  weightReadings    WeightReading[]
+  labResults        LabResult[]
+  ultrasoundImages  UltrasoundImage[]
+  nursingSessions   NursingSession[]
+  wellnessFavorites WellnessFavorite[]
+  babyCareLogs      BabyCareLog[]
+
+  @@map("users")
+}
+
+model UserProfile {
+  id                   String   @id @map("id")
+  name                 String?
+  lmpDate              DateTime @default(now()) @map("lmp_date") @db.Date
+  edd                  DateTime @default(now()) @map("edd") @db.Date
+  currentWeek          Int      @default(1) @map("current_week")
+  isFirstPregnancy     Boolean  @default(true) @map("is_first_pregnancy")
+  previousPregnancies  Int      @default(0) @map("previous_pregnancies")
+  weight               Decimal? @db.Decimal(10, 2)
+  height               Decimal? @db.Decimal(10, 2)
+  medicalConditions    String[] @default([]) @map("medical_conditions")
+  onboardingCompleted  Boolean  @default(false) @map("onboarding_completed")
+  createdAt            DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [id], references: [id], onDelete: Cascade)
+
+  @@map("user_profiles")
+}
+
+model JournalEntry {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  date      DateTime @default(now())
+  week      Int
+  text      String
+  mood      String?
+  imageUrl  String?  @map("image_url")
+  voiceUrl  String?  @map("voice_url")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("journal_entries")
+}
+
+model BabyLetter {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  date      DateTime @default(now())
+  week      Int
+  message   String
+  imageUrl  String?  @map("image_url")
+  voiceUrl  String?  @map("voice_url")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("baby_letters")
+}
+
+model Appointment {
+  id          String   @id @default(uuid())
+  userId      String   @map("user_id")
+  title       String
+  type        String
+  date        DateTime
+  description String?
+  completed   Boolean  @default(false)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("appointments")
+}
+
+model BloodPressure {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  date      DateTime @default(now())
+  systolic  Int
+  diastolic Int
+  heartRate Int?     @map("heart_rate")
+  notes     String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("blood_pressure")
+}
+
+model BloodSugar {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  date      DateTime @default(now())
+  value     Float
+  type      String
+  notes     String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("blood_sugar")
+}
+
+model WeightReading {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  date      DateTime @default(now())
+  weight    Float
+  week      Int?
+  notes     String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("weight_readings")
+}
+
+model LabResult {
+  id          String   @id @default(uuid())
+  userId      String   @map("user_id")
+  date        DateTime @default(now())
+  testName    String   @map("test_name")
+  category    String?
+  results     Json?
+  doctorNotes String?  @map("doctor_notes")
+  fileUri     String?  @map("file_uri")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("lab_results")
+}
+
+model UltrasoundImage {
+  id           String   @id @default(uuid())
+  userId       String   @map("user_id")
+  date         DateTime @default(now())
+  week         Int?
+  imageUri     String?  @map("image_uri")
+  notes        String?
+  measurements Json?
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("ultrasound_images")
+}
+
+model NursingSession {
+  id              String   @id @default(uuid())
+  userId          String   @map("user_id")
+  startedAt       DateTime @map("started_at")
+  durationMinutes Int      @map("duration_minutes")
+  side            String
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("nursing_sessions")
+}
+
+model WellnessFavorite {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  itemId    String   @map("item_id")
+  itemType  String   @map("item_type")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, itemId, itemType])
+  @@map("wellness_favorites")
+}
+
+model BabyCareLog {
+  id         String   @id @default(uuid())
+  userId     String   @map("user_id")
+  type       String
+  note       String?
+  occurredAt DateTime @default(now()) @map("occurred_at")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("baby_care_logs")
+}

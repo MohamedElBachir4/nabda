@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
-import { supabase } from "../lib/supabase";
-import type { User } from "@supabase/supabase-js";
+import { api } from "../lib/api";
+import type { AuthUser } from "../types/auth";
 
 export interface Profile {
   id: string;
@@ -16,65 +16,64 @@ export interface Profile {
   onboarding_completed: boolean;
 }
 
-export function useProfile(user: User | null) {
-  const [profile, setProfile] = useState<Profile | null>(null);
+// Shared across hook instances so a save in one screen updates the shell/dashboard instantly.
+const profileListeners = new Set<(p: Profile | null) => void>();
+let sharedProfile: Profile | null = null;
+let sharedProfileUserId: string | null = null;
+
+function publishProfile(p: Profile | null) {
+  sharedProfile = p;
+  profileListeners.forEach((l) => l(p));
+}
+
+export function useProfile(user: AuthUser | null) {
+  const initial =
+    user && sharedProfile && sharedProfileUserId === user.id ? sharedProfile : null;
+  const [profile, setProfile] = useState<Profile | null>(initial);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const listener = (p: Profile | null) => setProfile(p);
+    profileListeners.add(listener);
+    return () => {
+      profileListeners.delete(listener);
+    };
+  }, []);
 
   const fetchProfile = useCallback(async () => {
     if (!user) {
-      setProfile(null);
+      sharedProfileUserId = null;
+      publishProfile(null);
       return;
     }
     setLoading(true);
-    const { data, error } = await supabase
-      .from("user_profiles")
-      .select("id, name, onboarding_completed, lmp_date, edd, current_week, is_first_pregnancy, previous_pregnancies, weight, height, medical_conditions")
-      .eq("id", user.id)
-      .single();
-    if (error) {
-      // PGRST116 means no row found — this is expected for new users!
-      if (error.code !== "PGRST116") {
+    try {
+      const data = await api<Profile>("/profile");
+      sharedProfileUserId = user.id;
+      publishProfile(data);
+    } catch (error: any) {
+      if (error?.status !== 404) {
         console.error("Profile Fetch Error:", error);
       }
-    } else if (data) {
-      setProfile(data as Profile);
+      sharedProfileUserId = user.id;
+      publishProfile(null);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   }, [user]);
 
   useEffect(() => {
     fetchProfile();
-
-    // Subscribe to profile changes
-    if (user?.id) {
-      const channel = supabase
-        .channel(`profile:${user.id}`)
-        .on(
-          "postgres_changes",
-          {
-            event: "*",
-            schema: "public",
-            table: "user_profiles",
-            filter: `id=eq.${user.id}`,
-          },
-          (payload) => setProfile(payload.new as Profile),
-        )
-        .subscribe();
-
-      return () => {
-        supabase.removeChannel(channel);
-      };
-    }
-  }, [fetchProfile, user?.id]);
+  }, [fetchProfile]);
 
   const updateProfile = async (fields: Partial<Omit<Profile, "id">>) => {
     if (!user) return;
-    const { data, error } = await supabase
-      .from("user_profiles")
-      .upsert({ id: user.id, ...fields })
-      .select()
-      .single();
-    if (!error && data) setProfile(data as Profile);
+    const data = await api<Profile>("/profile", {
+      method: "PUT",
+      body: JSON.stringify(fields),
+    });
+    sharedProfileUserId = user.id;
+    publishProfile(data);
   };
 
   return { profile, loading, updateProfile, refetch: fetchProfile };

@@ -9,13 +9,14 @@ import {
   Linking,
 } from "react-native";
 import { ScrollWrapper } from "../../components/ScrollWrapper";
+import { PageTemplate } from "../../components/PageTemplate";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
 import { useAuth } from "../../hooks/useAuth";
 import { useProfile } from "../../hooks/useProfile";
 import { getWeeklyData, getWeek3DImage, DANGER_SIGNS } from "../../data/pregnancyData";
-import { ActivityIndicator, Image, Modal, TouchableWithoutFeedback } from "react-native";
+import { ActivityIndicator, Image, Modal } from "react-native";
 
 type TrackingNavigationProp = StackNavigationProp<RootStackParamList, "Tracking">;
 interface Props { navigation: TrackingNavigationProp; }
@@ -41,11 +42,7 @@ export default function TrackingScreen({ navigation }: Props) {
   const data = getWeeklyData(selectedWeek);
 
   if (loading) {
-    return (
-      <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color={theme.colors.primary} />
-      </View>
-    );
+    return <PageTemplate title="متابعة الحمل" loading loadingMessage="نحضر متابعة الحمل..." />;
   }
 
   const renderWeekSlider = () => (
@@ -241,23 +238,26 @@ export default function TrackingScreen({ navigation }: Props) {
   );
 
   return (
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
-          <View style={{flexDirection:"row-reverse",alignItems:"center",backgroundColor:"#ffffff",paddingHorizontal:16,paddingVertical:10,borderRadius:24,shadowColor:"#E8889A",shadowOffset:{width:0,height:4},shadowOpacity:0.12,shadowRadius:12,elevation:4,alignSelf:"flex-start"}}><Text style={{fontSize:18,color:"#E8889A",marginLeft:8}}>❯</Text><Text style={{fontSize:15,fontWeight:"700",color:"#4B5563"}}>رجوع</Text></View>
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>متابعة الحمل</Text>
-      </View>
+    <>
+      <PageTemplate
+        title="متابعة الحمل"
+        subtitle="تطور أسبوعي للجنين وللأم"
+        kicker="نَبضة"
+        onBack={() => navigation.goBack()}
+        scroll={false}
+        bottomInset={0}
+        contentStyle={{ paddingBottom: 0 }}
+      >
+        {renderWeekSlider()}
+        {renderTabs()}
 
-      {renderWeekSlider()}
-      {renderTabs()}
-
-      <View style={styles.main}>
-        {activeTab === "development" && renderDevelopment()}
-        {activeTab === "mother" && renderMom()}
-        {activeTab === "tips" && renderTips()}
-        {activeTab === "danger" && renderDanger()}
-      </View>
+        <View style={styles.main}>
+          {activeTab === "development" && renderDevelopment()}
+          {activeTab === "mother" && renderMom()}
+          {activeTab === "tips" && renderTips()}
+          {activeTab === "danger" && renderDanger()}
+        </View>
+      </PageTemplate>
 
       <Modal
         visible={isImageExpanded}
@@ -266,47 +266,32 @@ export default function TrackingScreen({ navigation }: Props) {
         onRequestClose={() => setIsImageExpanded(false)}
       >
         <View style={styles.modalOverlay}>
-          <TouchableOpacity 
-            style={styles.modalCloseArea} 
-            activeOpacity={1} 
-            onPress={() => setIsImageExpanded(false)} 
+          <TouchableOpacity
+            style={styles.modalCloseArea}
+            activeOpacity={1}
+            onPress={() => setIsImageExpanded(false)}
           />
           <View style={styles.modalContent}>
-            <TouchableOpacity 
-              style={styles.closeButton} 
+            <TouchableOpacity
+              style={styles.closeButton}
               onPress={() => setIsImageExpanded(false)}
             >
               <Text style={styles.closeButtonText}>✕</Text>
             </TouchableOpacity>
-            <Image 
-              source={getWeek3DImage(selectedWeek)} 
-              style={styles.fullscreenImage} 
+            <Image
+              source={getWeek3DImage(selectedWeek)}
+              style={styles.fullscreenImage}
               resizeMode="contain"
             />
             <Text style={styles.modalTitle}>تطور الجنين - الأسبوع {selectedWeek}</Text>
           </View>
         </View>
       </Modal>
-    </View>
+    </>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background },
-  loadingContainer: { flex: 1, justifyContent: "center", alignItems: "center" },
-  header: {
-    paddingTop: 60,
-    paddingHorizontal: 20,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    backgroundColor: theme.colors.white,
-    paddingBottom: 16,
-  },
-  backBtn: { padding: 8 },
-  backTxt: { fontSize: 13, color: theme.colors.textSecondary },
-  headerTitle: { fontSize: 18, fontWeight: "bold", color: theme.colors.textPrimary },
-  
   sliderWrapper: {
     backgroundColor: theme.colors.white,
     borderBottomWidth: 1,

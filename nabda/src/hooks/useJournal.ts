@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
-import { supabase } from "../lib/supabase";
-import type { User } from "@supabase/supabase-js";
+import { api } from "../lib/api";
+import type { AuthUser } from "../types/auth";
 
 export interface SupabaseJournalEntry {
   id: string;
@@ -18,102 +18,107 @@ export interface SupabaseBabyLetter {
   week: number;
   message: string;
   voice_url?: string | null;
+  image_url?: string | null;
 }
 
-export function useJournal(user: User | null) {
+async function uriToDataUrl(uri: string): Promise<string> {
+  if (!uri) return uri;
+  if (uri.startsWith("data:")) return uri;
+  // Already a remote URL
+  if (/^https?:\/\//i.test(uri)) return uri;
+
+  const res = await fetch(uri);
+  const blob = await res.blob();
+  return await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => resolve(String(reader.result || ""));
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+}
+
+export function useJournal(user: AuthUser | null) {
   const [entries, setEntries] = useState<SupabaseJournalEntry[]>([]);
   const [letters, setLetters] = useState<SupabaseBabyLetter[]>([]);
   const [loading, setLoading] = useState(false);
 
   const fetchAll = useCallback(async () => {
-    if (!user) return;
+    if (!user) {
+      setEntries([]);
+      setLetters([]);
+      return;
+    }
     setLoading(true);
     try {
-      const [{ data: e }, { data: l }] = await Promise.all([
-        supabase
-          .from("journal_entries")
-          .select("*")
-          .eq("user_id", user.id)
-          .order("date", { ascending: false }),
-        supabase
-          .from("baby_letters")
-          .select("*")
-          .eq("user_id", user.id)
-          .order("date", { ascending: false }),
+      const [e, l] = await Promise.all([
+        api<SupabaseJournalEntry[]>("/journal/entries"),
+        api<SupabaseBabyLetter[]>("/journal/letters"),
       ]);
-      if (e) setEntries(e as SupabaseJournalEntry[]);
-      if (l) setLetters(l as SupabaseBabyLetter[]);
+      setEntries(Array.isArray(e) ? e : []);
+      setLetters(Array.isArray(l) ? l : []);
     } catch (error) {
       console.error("Error fetching journal data:", error);
+      throw error;
     } finally {
       setLoading(false);
     }
   }, [user]);
 
-  useEffect(() => { fetchAll(); }, [fetchAll]);
+  useEffect(() => {
+    fetchAll().catch(() => undefined);
+  }, [fetchAll]);
 
-  const uploadFile = async (bucket: string, uri: string, fileName: string) => {
-    if (!user) return null;
+  /** Persist local/blob media as data URL so it survives in Neon. */
+  const uploadFile = async (_bucket: string, uri: string, _fileName: string) => {
     try {
-      const formData = new FormData();
-      const fileData = {
-        uri,
-        name: fileName,
-        type: uri.endsWith(".jpg") || uri.endsWith(".jpeg") ? "image/jpeg" : uri.endsWith(".png") ? "image/png" : "audio/m4a",
-      };
-      formData.append("file", fileData as any);
-
-      // Note: In a real environment with direct supabase-js, we use supabase.storage.from().upload()
-      // But react-native often requires blob or base64. 
-      // For this implementation, we'll assume a standard upload flow.
-      const fileExt = fileName.split(".").pop();
-      const path = `${user.id}/${Date.now()}.${fileExt}`;
-
-      const { data, error } = await supabase.storage.from(bucket).upload(path, (fileData as any), {
-        cacheControl: "3600",
-        upsert: false
-      });
-
-      if (error) throw error;
-      const { data: { publicUrl } } = supabase.storage.from(bucket).getPublicUrl(path);
-      return publicUrl;
+      return await uriToDataUrl(uri);
     } catch (e) {
-      console.error("Upload error:", e);
+      console.warn("Media encode failed, saving without media:", e);
       return null;
     }
   };
 
   const addEntry = async (entry: Omit<SupabaseJournalEntry, "id">) => {
-    if (!user) return;
-    const { data, error } = await supabase
-      .from("journal_entries")
-      .insert({ ...entry, user_id: user.id })
-      .select()
-      .single();
-    if (!error && data) setEntries((prev) => [data as SupabaseJournalEntry, ...prev]);
-    return { data, error };
+    if (!user) throw new Error("يجب تسجيل الدخول أولًا");
+    const data = await api<SupabaseJournalEntry>("/journal/entries", {
+      method: "POST",
+      body: JSON.stringify(entry),
+    });
+    setEntries((prev) => [data, ...prev]);
+    return data;
   };
 
   const deleteEntry = async (id: string) => {
-    const { error } = await supabase.from("journal_entries").delete().eq("id", id);
-    if (!error) setEntries((prev) => prev.filter((e) => e.id !== id));
+    if (!user) throw new Error("يجب تسجيل الدخول أولًا");
+    await api(`/journal/entries/${id}`, { method: "DELETE" });
+    setEntries((prev) => prev.filter((e) => e.id !== id));
   };
 
   const addLetter = async (letter: Omit<SupabaseBabyLetter, "id">) => {
-    if (!user) return;
-    const { data, error } = await supabase
-      .from("baby_letters")
-      .insert({ ...letter, user_id: user.id })
-      .select()
-      .single();
-    if (!error && data) setLetters((prev) => [data as SupabaseBabyLetter, ...prev]);
-    return { data, error };
+    if (!user) throw new Error("يجب تسجيل الدخول أولًا");
+    const data = await api<SupabaseBabyLetter>("/journal/letters", {
+      method: "POST",
+      body: JSON.stringify(letter),
+    });
+    setLetters((prev) => [data, ...prev]);
+    return data;
   };
 
   const deleteLetter = async (id: string) => {
-    const { error } = await supabase.from("baby_letters").delete().eq("id", id);
-    if (!error) setLetters((prev) => prev.filter((l) => l.id !== id));
+    if (!user) throw new Error("يجب تسجيل الدخول أولًا");
+    await api(`/journal/letters/${id}`, { method: "DELETE" });
+    setLetters((prev) => prev.filter((l) => l.id !== id));
   };
 
-  return { entries, letters, loading, addEntry, deleteEntry, addLetter, deleteLetter, uploadFile, refetch: fetchAll };
+  return {
+    entries,
+    letters,
+    loading,
+    addEntry,
+    deleteEntry,
+    addLetter,
+    deleteLetter,
+    uploadFile,
+    refetch: fetchAll,
+  };
 }

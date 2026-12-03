@@ -1,28 +1,24 @@
 import { useState, useEffect } from "react";
-import { supabase } from "../lib/supabase";
-import { User } from "@supabase/supabase-js";
+import { api } from "../lib/api";
+import type { AuthUser } from "../types/auth";
 
-export function useWellness(user: User | null) {
+export function useWellness(user: AuthUser | null) {
   const [favoriteNames, setFavoriteNames] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (user) {
-      fetchFavorites();
+    if (user) fetchFavorites();
+    else {
+      setFavoriteNames([]);
+      setLoading(false);
     }
   }, [user]);
 
   async function fetchFavorites() {
     try {
       setLoading(true);
-      const { data, error } = await supabase
-        .from("wellness_favorites")
-        .select("item_id")
-        .eq("user_id", user?.id)
-        .eq("item_type", "name");
-
-      if (error) throw error;
-      setFavoriteNames((data || []).map((item: any) => item.item_id));
+      const data = await api<{ item_id: string }[]>("/wellness/favorites?item_type=name");
+      setFavoriteNames((data || []).map((item) => item.item_id));
     } catch (e) {
       console.error("Error fetching favorite names:", e);
     } finally {
@@ -35,19 +31,15 @@ export function useWellness(user: User | null) {
     const isFav = favoriteNames.includes(nameId);
     try {
       if (isFav) {
-        const { error } = await supabase
-          .from("wellness_favorites")
-          .delete()
-          .eq("user_id", user.id)
-          .eq("item_id", nameId)
-          .eq("item_type", "name");
-        if (error) throw error;
+        await api(`/wellness/favorites?item_id=${encodeURIComponent(nameId)}&item_type=name`, {
+          method: "DELETE",
+        });
         setFavoriteNames((prev) => prev.filter((id) => id !== nameId));
       } else {
-        const { error } = await supabase
-          .from("wellness_favorites")
-          .insert({ user_id: user.id, item_id: nameId, item_type: "name" });
-        if (error) throw error;
+        await api("/wellness/favorites", {
+          method: "POST",
+          body: JSON.stringify({ item_id: nameId, item_type: "name" }),
+        });
         setFavoriteNames((prev) => [...prev, nameId]);
       }
     } catch (e) {

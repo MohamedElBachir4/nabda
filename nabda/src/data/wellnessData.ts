@@ -249,7 +249,7 @@ export const motherStories: Story[] = [
 export const nurseryThemes: NurseryTheme[] = [
   { id: "nt1", title: "طبيعة هادئة", emoji: "🌿", colors: ["#A8C5A0", "#E8F5E9", "#81C784"], description: "ألوان خضراء مريحة مستوحاة من الطبيعة" },
   { id: "nt2", title: "سحر النجوم", emoji: "⭐", colors: ["#C9B8E8", "#EDE7F6", "#9575CD"], description: "ألوان لافندر حالمة مع نجوم مضيئة" },
-  { id: "nt3", title: "وردي ناعم", emoji: "🌸", colors: ["#F7C5C5", "#FCE4EC", "#E8889A"], description: "درجات وردية ناعمة تملأ القلب دفئًا" },
+  { id: "nt3", title: "وردي ناعم", emoji: "🌸", colors: ["#F7C5C5", "#FCE4EC", "#E11D48"], description: "درجات وردية ناعمة تملأ القلب دفئًا" },
   { id: "nt4", title: "سماء الربيع", emoji: "☁️", colors: ["#B3E5FC", "#E1F5FE", "#64B5F6"], description: "أزرق سماوي صافٍ مع غيوم بيضاء" },
   { id: "nt5", title: "ألوان الدفء", emoji: "🍂", colors: ["#F5C9A0", "#FFF8E1", "#FFB74D"], description: "دفء خشبي ومريح بলোন خوخي وذهبي" },
   { id: "nt6", title: "مغامرة صغيرة", emoji: "🦁", colors: ["#A5D6A7", "#FFFDE7", "#FF8F00"], description: "رسومات حيوانات مرحة وملونة" },

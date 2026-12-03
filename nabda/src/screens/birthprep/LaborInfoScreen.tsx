@@ -11,6 +11,7 @@ export default function LaborInfoScreen({ navigation }: Props) {
   return (
     <GridScreen
       title="فهم الولادة 📖"
+      kicker="نَبضة"
       onBack={() => navigation.goBack()}
       buttons={[
         { icon: "🕐", label: "مراحل الولادة", subtitle: "المرحلة الأولى، الثانية، الثالثة", color: theme.colors.lavender, onPress: () => navigation.navigate("Article", { articleId: "labor-stages", title: "مراحل الولادة" }) },

@@ -11,6 +11,7 @@ export default function BirthPreparationScreen({ navigation }: Props) {
   return (
     <GridScreen
       title="التحضير الجسدي والنفسي 🧘‍♀️"
+      kicker="نَبضة"
       onBack={() => navigation.goBack()}
       buttons={[
         { icon: "💨", label: "تقنيات التنفس", subtitle: "فيديو + شرح", color: theme.colors.mint, onPress: () => navigation.navigate("Article", { articleId: "breathing", title: "تقنيات التنفس" }) },

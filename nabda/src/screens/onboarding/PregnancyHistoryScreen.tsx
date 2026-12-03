@@ -136,7 +136,7 @@ export default function PregnancyHistoryScreen({ navigation }: Props) {
           onPress={() => navigation.goBack()}
           activeOpacity={0.6}
         >
-          <View style={{flexDirection:"row-reverse",alignItems:"center",backgroundColor:"#ffffff",paddingHorizontal:16,paddingVertical:10,borderRadius:24,shadowColor:"#E8889A",shadowOffset:{width:0,height:4},shadowOpacity:0.12,shadowRadius:12,elevation:4,alignSelf:"flex-start"}}><Text style={{fontSize:18,color:"#E8889A",marginLeft:8}}>❯</Text><Text style={{fontSize:15,fontWeight:"700",color:"#4B5563"}}>رجوع</Text></View>
+          <View style={{flexDirection:"row-reverse",alignItems:"center",backgroundColor:"#FFFFFF",paddingHorizontal:14,paddingVertical:9,borderRadius:12,borderWidth:1,borderColor:"#E2E8F0",alignSelf:"flex-start"}}><Text style={{fontSize:15,color:"#E11D48",marginLeft:8}}>❯</Text><Text style={{fontSize:14,fontWeight:"600",color:"#475569"}}>رجوع</Text></View>
         </TouchableOpacity>
       </View>
     </ScrollWrapper>

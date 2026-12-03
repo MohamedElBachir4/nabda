@@ -21,6 +21,14 @@ export function ScrollWrapper({
 }: ScrollWrapperProps) {
   if (Platform.OS === "web") {
     const flatStyle = StyleSheet.flatten(contentContainerStyle) || {};
+    const num = (v: any) => (typeof v === "number" ? v : 0);
+    const base = num(flatStyle.padding);
+    const pad = {
+      top: num(flatStyle.paddingTop) || num(flatStyle.paddingVertical) || base,
+      bottom: num(flatStyle.paddingBottom) || num(flatStyle.paddingVertical) || base,
+      left: num(flatStyle.paddingLeft) || num(flatStyle.paddingHorizontal) || base,
+      right: num(flatStyle.paddingRight) || num(flatStyle.paddingHorizontal) || base,
+    };
     return (
       <View style={[styles.baseContainer, style, containerStyle, { position: "relative" as any }]}>
         <div
@@ -34,13 +42,11 @@ export function ScrollWrapper({
             flexDirection: "column",
             overflowY: "auto",
             overflowX: "hidden",
-            padding: (flatStyle.padding as any) || 0,
-            paddingHorizontal: (flatStyle.paddingHorizontal as any) || 0,
-            paddingVertical: (flatStyle.paddingVertical as any) || 0,
-            paddingTop: (flatStyle.paddingTop as any) || 0,
-            paddingBottom: (flatStyle.paddingBottom as any) || 0,
-            paddingLeft: (flatStyle.paddingLeft as any) || 0,
-            paddingRight: (flatStyle.paddingRight as any) || 0,
+            boxSizing: "border-box",
+            paddingTop: pad.top,
+            paddingBottom: pad.bottom,
+            paddingLeft: pad.left,
+            paddingRight: pad.right,
           } as React.CSSProperties}
         >
           <View style={{

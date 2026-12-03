@@ -1,9 +1,19 @@
 import React from "react";
-import { TouchableOpacity, View, Text, StyleSheet } from "react-native";
+import {
+  TouchableOpacity,
+  View,
+  Text,
+  Image,
+  StyleSheet,
+  Platform,
+  ImageSourcePropType,
+} from "react-native";
 import { theme } from "../constants/theme";
+import { Icon, hasIcon } from "../ui/Icon";
 
 export interface ButtonCardProps {
   icon: string;
+  image?: ImageSourcePropType;
   label: string;
   subtitle?: string;
   color: string;
@@ -13,6 +23,7 @@ export interface ButtonCardProps {
 
 export function ButtonCard({
   icon,
+  image,
   label,
   subtitle,
   color,
@@ -21,22 +32,37 @@ export function ButtonCard({
 }: ButtonCardProps) {
   return (
     <TouchableOpacity
-      style={[styles.card, disabled && styles.cardDisabled]}
+      style={[styles.card, disabled && styles.disabled]}
       onPress={onPress}
-      activeOpacity={0.78}
+      activeOpacity={0.86}
       disabled={disabled}
     >
-      <View style={[styles.iconBox, { backgroundColor: color + "30" }]}>
-        <Text style={styles.icon}>{icon}</Text>
-      </View>
-      <Text style={styles.label} numberOfLines={2}>
-        {label}
-      </Text>
-      {subtitle ? (
-        <Text style={styles.subtitle} numberOfLines={1}>
-          {subtitle}
+      {image ? (
+        <View style={[styles.imageWrap, { backgroundColor: color + "14" }]}>
+          <Image source={image} style={styles.image} resizeMode="cover" />
+        </View>
+      ) : (
+        <View style={[styles.iconBox, { backgroundColor: color + "1A" }]}>
+          {hasIcon(icon) ? (
+            <Icon name={icon} size={22} color={color} />
+          ) : (
+            <Text style={[styles.iconText, { color }]}>{icon}</Text>
+          )}
+        </View>
+      )}
+      <View style={styles.copy}>
+        <Text style={styles.label} numberOfLines={2}>
+          {label}
         </Text>
-      ) : null}
+        {subtitle ? (
+          <Text style={styles.subtitle} numberOfLines={2}>
+            {subtitle}
+          </Text>
+        ) : null}
+      </View>
+      <View style={styles.arrow}>
+        <Icon name="chevronLeft" size={14} color={theme.colors.gray400} strokeWidth={2.4} />
+      </View>
     </TouchableOpacity>
   );
 }
@@ -44,44 +70,58 @@ export function ButtonCard({
 const styles = StyleSheet.create({
   card: {
     flex: 1,
-    backgroundColor: theme.colors.white,
-    borderRadius: 20,
-    borderWidth: 0.5,
-    borderColor: theme.colors.cardBorder,
-    padding: theme.spacing.md,
+    minHeight: 168,
+    backgroundColor: theme.colors.surface,
+    borderRadius: theme.borderRadius.xl,
+    borderWidth: 1,
+    borderColor: theme.colors.hairline,
+    padding: 12,
     alignItems: "flex-end",
-    shadowColor: "#E8889A",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.08,
-    shadowRadius: 12,
-    elevation: 3,
-    minHeight: 100,
+    justifyContent: "space-between",
+    ...theme.shadows.sm,
+    ...(Platform.OS === "web"
+      ? ({ cursor: "pointer", transition: "transform 160ms ease, box-shadow 160ms ease" } as any)
+      : {}),
   },
-  cardDisabled: {
-    opacity: 0.45,
+  disabled: { opacity: 0.45 },
+  imageWrap: {
+    width: "100%",
+    height: 88,
+    borderRadius: 16,
+    overflow: "hidden",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  image: {
+    width: "100%",
+    height: "100%",
   },
   iconBox: {
-    width: 44,
-    height: 44,
-    borderRadius: 12,
-    justifyContent: "center",
+    width: 46,
+    height: 46,
+    borderRadius: 14,
     alignItems: "center",
-    marginBottom: theme.spacing.sm,
+    justifyContent: "center",
   },
-  icon: {
-    fontSize: 22,
-  },
+  iconText: { fontSize: 20, fontWeight: theme.fontWeight.bold },
+  copy: { alignSelf: "stretch", marginTop: 10, paddingHorizontal: 2 },
   label: {
-    fontSize: theme.fontSize.sm,
-    fontWeight: theme.fontWeight.semiBold,
-    color: theme.colors.textPrimary,
+    fontSize: 15,
+    fontWeight: "700",
+    color: theme.colors.ink,
     textAlign: "right",
-    lineHeight: 20,
+    lineHeight: 22,
   },
   subtitle: {
-    fontSize: 11,
+    marginTop: 2,
+    fontSize: 12,
     color: theme.colors.textSecondary,
     textAlign: "right",
-    marginTop: 3,
+    lineHeight: 18,
+  },
+  arrow: {
+    position: "absolute",
+    left: 12,
+    bottom: 12,
   },
 });

@@ -1,12 +1,18 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator } from "react-native";
-import { NavigationContainer } from "@react-navigation/native";
+import { NavigationContainer, createNavigationContainerRef } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
 import { useAuth } from "../hooks/useAuth";
 import { useProfile } from "../hooks/useProfile";
+import { AppShell, NavKey } from "../components/AppShell";
+import { ReminderBootstrap } from "../components/ReminderBootstrap";
+import { PageTemplate } from "../components/PageTemplate";
+
+const navigationRef = createNavigationContainerRef<any>();
 
 // ── Auth ──────────────────────────────────────────────────────────────────
 import SignInScreen from "../screens/auth/SignInScreen";
+import SignUpScreen from "../screens/auth/SignUpScreen";
 
 // ── Onboarding ──────────────────────────────────────────────────────────────
 import WelcomeScreen from "../screens/onboarding/WelcomeScreen";
@@ -17,7 +23,6 @@ import PregnancyHistoryScreen from "../screens/onboarding/PregnancyHistoryScreen
 import HealthInfoScreen from "../screens/onboarding/HealthInfoScreen";
 import PrivacyPolicyScreen from "../screens/legal/PrivacyPolicyScreen";
 import TermsOfServiceScreen from "../screens/legal/TermsOfServiceScreen";
-import { runDiagnostics } from "../diagnostics";
 
 // ── Core / Dashboard ────────────────────────────────────────────────────────
 import DashboardScreen from "../screens/dashboard/DashboardScreen";
@@ -55,7 +60,6 @@ import AddUltrasoundScreen from "../screens/medical/AddUltrasoundScreen";
 import WellnessScreen from "../screens/wellness/WellnessScreen";
 import BabyNamesScreen from "../screens/wellness/BabyNamesScreen";
 import StoriesScreen from "../screens/wellness/StoriesScreen";
-import { ScrollWrapper } from "../components/ScrollWrapper";
 import GamesScreen from "../screens/wellness/GamesScreen";
 import PuzzleGameScreen from "../screens/wellness/PuzzleGameScreen";
 import LuckyBoxScreen from "../screens/wellness/LuckyBoxScreen";
@@ -91,6 +95,7 @@ import VisitScheduleScreen from "../screens/postpartum/VisitScheduleScreen";
 export type RootStackParamList = {
   // Auth
   SignIn: undefined;
+  SignUp: undefined;
   // Onboarding (kept for legacy)
   Welcome: undefined;
   Onboarding: undefined;
@@ -186,7 +191,7 @@ function MeasurementsScreen(props: any) {
 function NutritionScreen(p: any) {
   return <GridHubProxy {...p} title="التغذية 🥗" items={[
     { icon: "🥗", label: "دليل المسموح والممنوع", color: "#A8C5A0", id: "nut-1" },
-    { icon: "🧠", label: "أطعمة ذكاء الجنين", color: "#E8889A", id: "nut-4" },
+    { icon: "🧠", label: "أطعمة ذكاء الجنين", color: "#E11D48", id: "nut-4" },
     { icon: "🤢", label: "نصائح الغثيان", color: "#F5C9A0", id: "nut-2" },
     { icon: "💧", label: "دليل شرب الماء", color: "#90CAF9", id: "nut-5" },
     { icon: "🥩", label: "وجبات غنية بالحديد", color: "#CE93D8", id: "nut-3" },
@@ -208,7 +213,7 @@ function CommonIssuesScreen(p: any) {
     { icon: "🥱", label: "التعب والإرهاق", color: "#A8C5A0", id: "common-1" },
     { icon: "🔙", label: "آلام الظهر", color: "#C9B8E8", id: "common-2" },
     { icon: "🔥", label: "حرقة المعدة", color: "#F5C9A0", id: "common-3" },
-    { icon: "🦶", label: "تورم القدمين", color: "#E8889A", id: "common-4" },
+    { icon: "🦶", label: "تورم القدمين", color: "#E11D48", id: "common-4" },
     { icon: "🦷", label: "نزيف اللثة", color: "#90CAF9", id: "common-5" },
     { icon: "⚡", label: "تشنجات الساق", color: "#80CBC4", id: "common-6" },
   ]} />;
@@ -218,7 +223,7 @@ function FamilySupportScreen(p: any) {
     { icon: "👨", label: "دور الزوج", color: "#90CAF9", id: "fam-1" },
     { icon: "👧", label: "تحضير الأشقاء", color: "#CE93D8", id: "fam-2" },
     { icon: "📝", label: "اختيار الاسم", color: "#A8C5A0", id: "fam-3" },
-    { icon: "👵", label: "دعم الجدات", color: "#E8889A", id: "fam-4" },
+    { icon: "👵", label: "دعم الجدات", color: "#E11D48", id: "fam-4" },
   ]} />;
 }
 function ReligiousScreen(p: any) {
@@ -235,23 +240,32 @@ function RelationshipScreen(p: any) {
     { icon: "🏥", label: "المشاركة في المواعيد", color: "#CE93D8", id: "rel-tip-2" },
     { icon: "🙏", label: "التعبير عن الامتنان", color: "#A8C5A0", id: "rel-tip-3" },
     { icon: "💆‍♀️", label: "التدليك المتبادل", color: "#F5C9A0", id: "rel-tip-4" },
-    { icon: "🏠", label: "التخطيط معاً", id: "rel-tip-5", color: "#E8889A" },
+    { icon: "🏠", label: "التخطيط معاً", id: "rel-tip-5", color: "#E11D48" },
   ]} />;
 }
 
 
 export default function RootNavigator() {
-  const { session, user, loading } = useAuth();
+  const { user, loading, signOut } = useAuth();
   const { profile, loading: profileLoading } = useProfile(user ?? null);
+  const [currentRoute, setCurrentRoute] = React.useState<string | undefined>();
 
-  useEffect(() => {
-    runDiagnostics();
+  const syncRoute = React.useCallback(() => {
+    if (navigationRef.isReady()) {
+      setCurrentRoute(navigationRef.getCurrentRoute()?.name);
+    }
   }, []);
 
-  if (loading || profileLoading) {
+  const goTo = React.useCallback((key: NavKey) => {
+    if (!navigationRef.isReady()) return;
+    // Top-level destinations behave like tabs: reset the stack to that screen.
+    navigationRef.reset({ index: 0, routes: [{ name: key }] });
+  }, []);
+
+  if (loading || (profileLoading && !profile)) {
     return (
-      <View style={{ flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: "#FDF6EC" }}>
-        <ActivityIndicator size="large" color="#E8889A" />
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: "#F3F5FA" }}>
+        <ActivityIndicator size="large" color="#E11D48" />
       </View>
     );
   }
@@ -260,12 +274,24 @@ export default function RootNavigator() {
   const isOnboarded = profile?.onboarding_completed;
 
   return (
+    <AppShell
+      enabled={isLoggedIn && !!isOnboarded}
+      currentRoute={currentRoute}
+      userName={profile?.name}
+      onNavigate={goTo}
+      onSignOut={signOut}
+    >
     <View style={{ flex: 1, minHeight: 0 }}>
-      <NavigationContainer>
+      {isLoggedIn && isOnboarded ? <ReminderBootstrap /> : null}
+      <NavigationContainer
+        ref={navigationRef}
+        onReady={syncRoute}
+        onStateChange={syncRoute}
+      >
       <Stack.Navigator
         screenOptions={{
           headerShown: false,
-          cardStyle: { backgroundColor: "#FDF6EC" },
+          cardStyle: { backgroundColor: theme.colors.background },
           cardOverlayEnabled: false,
           cardShadowEnabled: false,
         }}
@@ -273,6 +299,7 @@ export default function RootNavigator() {
         {!isLoggedIn ? (
           <>
             <Stack.Screen name="SignIn" component={SignInScreen} />
+            <Stack.Screen name="SignUp" component={SignUpScreen} />
             <Stack.Screen name="Welcome" component={WelcomeScreen} />
             <Stack.Screen name="Onboarding" component={OnboardingScreen} />
             <Stack.Screen name="Privacy" component={PrivacyPolicyScreen} />
@@ -370,13 +397,14 @@ export default function RootNavigator() {
       </Stack.Navigator>
       </NavigationContainer>
     </View>
+    </AppShell>
   );
 }
 
 // ── Inline helper screens ────────────────────────────────────────────────────
 
 import { GridScreen } from "../components/GridScreen";
-import { colors } from "../constants/theme";
+import { colors, theme } from "../constants/theme";
 
 function GridHubProxy({
   navigation,
@@ -419,53 +447,36 @@ function MythsScreen({ navigation }: { navigation: any }) {
   const [flipped, setFlipped] = React.useState<Record<number, boolean>>({});
   const toggle = (i: number) => setFlipped((prev) => ({ ...prev, [i]: !prev[i] }));
 
-  const mythsInner = (
-    <>
-      <Text style={ms.title}>خرافة أم حقيقة؟ 🃏</Text>
-      <Text style={ms.sub}>اضغطي على البطاقة لكشف الحقيقة</Text>
+  return (
+    <PageTemplate
+      title="خرافة أم حقيقة؟"
+      subtitle="اضغطي على البطاقة لكشف الحقيقة"
+      kicker="نَبضة"
+      onBack={() => navigation.goBack()}
+    >
       {MYTHS.map((item, i) => (
         <TouchableOpacity key={i} style={[ms.card, flipped[i] && ms.cardFlipped]} onPress={() => toggle(i)} activeOpacity={0.82}>
           {!flipped[i] ? (
             <>
-              <Text style={ms.mythLabel}>🤔 خرافة</Text>
+              <Text style={ms.mythLabel}>خرافة</Text>
               <Text style={ms.mythText}>{item.myth}</Text>
               <Text style={ms.tapHint}>اضغطي لكشف الحقيقة</Text>
             </>
           ) : (
             <>
-              <Text style={ms.truthLabel}>✅ الحقيقة</Text>
+              <Text style={ms.truthLabel}>الحقيقة</Text>
               <Text style={ms.truthText}>{item.truth}</Text>
               <Text style={ms.sourceLabel}>المصدر: WHO</Text>
             </>
           )}
         </TouchableOpacity>
       ))}
-      <View style={{ height: 40 }} />
-    </>
-  );
-
-  return (
-    <View style={ms.container}>
-      <TouchableOpacity onPress={() => navigation.goBack()} style={ms.back}>
-        <View style={{flexDirection:"row-reverse",alignItems:"center",backgroundColor:"#ffffff",paddingHorizontal:16,paddingVertical:10,borderRadius:24,shadowColor:"#E8889A",shadowOffset:{width:0,height:4},shadowOpacity:0.12,shadowRadius:12,elevation:4,alignSelf:"flex-start"}}><Text style={{fontSize:18,color:"#E8889A",marginLeft:8}}>❯</Text><Text style={{fontSize:15,fontWeight:"700",color:"#4B5563"}}>رجوع</Text></View>
-      </TouchableOpacity>
-      <ScrollWrapper contentContainerStyle={ms.content} showsVerticalScrollIndicator={false}>
-        {mythsInner}
-      </ScrollWrapper>
-    </View>
+    </PageTemplate>
   );
 }
 
 const ms = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.background, paddingTop: 64,
-    ...(require("react-native").Platform.OS === "web" ? { height: "100%" as any } : {}),
-  },
-  back: { paddingHorizontal: 32, marginBottom: 8 },
-  backTxt: { fontSize: 13, color: colors.textSecondary },
-  content: { padding: 32 },
-  title: { fontSize: 24, fontWeight: "700", color: colors.textPrimary, textAlign: "right", marginBottom: 4 },
-  sub: { fontSize: 14, color: colors.textSecondary, textAlign: "right", marginBottom: 24 },
-  card: { backgroundColor: colors.white, borderRadius: 20, borderWidth: 0.5, borderColor: colors.cardBorder, padding: 24, marginBottom: 16, minHeight: 120, justifyContent: "center", shadowColor: "#E8889A", shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.08, shadowRadius: 12, elevation: 3 },
+  card: { backgroundColor: colors.white, borderRadius: 20, borderWidth: 0.5, borderColor: colors.cardBorder, padding: 24, marginBottom: 16, minHeight: 120, justifyContent: "center", shadowColor: "#E11D48", shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.08, shadowRadius: 12, elevation: 3 },
   cardFlipped: { backgroundColor: "#E8F5E9", borderColor: colors.success },
   mythLabel: { fontSize: 12, color: "#F0A860", fontWeight: "600", textAlign: "right", marginBottom: 8 },
   mythText: { fontSize: 16, color: colors.textPrimary, textAlign: "right", lineHeight: 26 },

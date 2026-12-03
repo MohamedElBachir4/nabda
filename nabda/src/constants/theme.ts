@@ -1,57 +1,67 @@
-// Color palette for نَبضة app — Soft Warm Feminine
+/**
+ * Nabda Design System — "Lumen"
+ * Cool canvas + modern rose + soft teal. Arabic-first typography (Cairo).
+ */
+
 export const colors = {
-  // Primary
-  primary: "#E8889A",      // Blush rose — CTAs, active
-  primaryLight: "#FCDDE3", // Light blush
-  primaryDark: "#C45D70",  // Dark rose
+  primary: "#E11D48",
+  primaryLight: "#FFE4E6",
+  primaryDark: "#BE123C",
+  primaryMuted: "#FB7185",
 
-  // Secondary
-  secondary: "#A8C5A0",    // Sage green
-  secondaryLight: "#D6EAD3",
-  secondaryDark: "#6A9B64",
+  secondary: "#0F766E",
+  secondaryLight: "#CCFBF1",
+  secondaryDark: "#115E59",
 
-  // Background
-  background: "#FDF6EC",   // Warm cream/ivory
+  background: "#F3F5FA",
+  backgroundAlt: "#E9EDF5",
+  ink: "#0B1220",
+  heroFrom: "#F43F5E",
+  heroTo: "#9F1239",
+  tealSoft: "#E6F7F4",
+  roseSoft: "#FFF1F3",
   cardBackground: "#FFFFFF",
+  surface: "#FFFFFF",
+  surfaceMuted: "#F8FAFC",
+  overlay: "rgba(15, 23, 42, 0.45)",
 
-  // Text
-  textPrimary: "#3D2C2C",
-  textSecondary: "#7A6060",
-  textLight: "#B0A0A0",
-  textMuted: "#B0A0A0",
+  textPrimary: "#0F172A",
+  textSecondary: "#475569",
+  textLight: "#94A3B8",
+  textMuted: "#94A3B8",
+  textOnPrimary: "#FFFFFF",
 
-  // Status
-  success: "#6BBF8E",
-  warning: "#F0A860",
-  danger: "#E05C5C",
+  success: "#059669",
+  warning: "#D97706",
+  danger: "#DC2626",
+  info: "#0284C7",
 
-  // Section accent colors
-  lavender: "#C9B8E8",
-  peach: "#F5C9A0",
-  skyBlue: "#90CAF9",
-  lilac: "#CE93D8",
-  mint: "#80CBC4",
-  creamGold: "#F0D080",
-  sage: "#A8C5A0",
-  rose: "#E8889A",
+  // Module accents
+  lavender: "#7C6FAF",
+  peach: "#EA8C55",
+  skyBlue: "#0284C7",
+  lilac: "#A8559A",
+  mint: "#0D9488",
+  creamGold: "#CA8A04",
+  sage: "#4D7C6F",
+  rose: "#E11D48",
 
-  // Card border
-  cardBorder: "#E8D5D5",
+  cardBorder: "#E2E8F0",
+  hairline: "#E2E8F0",
+  focus: "#E11D48",
 
-  // Neutrals
   white: "#FFFFFF",
-  gray100: "#FAF5F0",
-  gray200: "#F0E8E0",
-  gray300: "#DDD0C8",
-  gray400: "#BBA8A8",
-  gray500: "#9E8E8E",
-  gray600: "#7A6060",
-  gray700: "#5C4040",
-  gray800: "#3D2C2C",
-  gray900: "#2A1A1A",
+  gray100: "#F8FAFC",
+  gray200: "#E2E8F0",
+  gray300: "#CBD5E1",
+  gray400: "#94A3B8",
+  gray500: "#64748B",
+  gray600: "#475569",
+  gray700: "#334155",
+  gray800: "#1E293B",
+  gray900: "#0F172A",
   black: "#000000",
 };
-
 
 export const spacing = {
   xs: 4,
@@ -64,11 +74,11 @@ export const spacing = {
 };
 
 export const borderRadius = {
-  sm: 4,
-  md: 8,
-  lg: 12,
-  xl: 16,
-  "2xl": 24,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 22,
+  "2xl": 30,
   full: 9999,
 };
 
@@ -78,10 +88,10 @@ export const fontSize = {
   base: 16,
   lg: 18,
   xl: 20,
-  "2xl": 24,
-  "3xl": 30,
-  "4xl": 36,
-  "5xl": 48,
+  "2xl": 28,
+  "3xl": 36,
+  "4xl": 44,
+  "5xl": 56,
 };
 
 export const fontWeight = {
@@ -91,29 +101,60 @@ export const fontWeight = {
   bold: "700" as const,
 };
 
+export const fonts = {
+  brand: "Cairo, 'Segoe UI', Tahoma, sans-serif",
+  body: "Cairo, 'Segoe UI', Tahoma, sans-serif",
+  display: "Cairo, 'Segoe UI', Tahoma, sans-serif",
+};
+
 export const shadows = {
   sm: {
-    shadowColor: "#000",
+    shadowColor: "#0F172A",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 2,
+    shadowRadius: 4,
+    elevation: 1,
   },
   md: {
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 4,
+    shadowColor: "#0F172A",
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.07,
+    shadowRadius: 24,
+    elevation: 3,
   },
   lg: {
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 8,
+    shadowColor: "#0F172A",
+    shadowOffset: { width: 0, height: 18 },
+    shadowOpacity: 0.12,
+    shadowRadius: 36,
+    elevation: 6,
+  },
+  xl: {
+    shadowColor: "#0F172A",
+    shadowOffset: { width: 0, height: 24 },
+    shadowOpacity: 0.14,
+    shadowRadius: 48,
     elevation: 8,
   },
 };
+
+export const layout = {
+  maxWidth: 960,
+  authMaxWidth: 440,
+  pagePadding: 24,
+  sidebarWidth: 280,
+  tabBarHeight: 68,
+  desktopBreakpoint: 1024,
+};
+
+/** Web-only CSS gradient helper; falls back to a solid color on native. */
+export function gradient(from: string, to: string, angle = 135): any {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const isWeb = require("react-native").Platform.OS === "web";
+  return isWeb
+    ? { backgroundImage: `linear-gradient(${angle}deg, ${from}, ${to})`, backgroundColor: from }
+    : { backgroundColor: from };
+}
 
 export const theme = {
   colors,
@@ -121,7 +162,9 @@ export const theme = {
   borderRadius,
   fontSize,
   fontWeight,
+  fonts,
   shadows,
+  layout,
 };
 
 export type Theme = typeof theme;

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
-import { ScrollWrapper } from "../../components/ScrollWrapper";
+import { PageTemplate } from "../../components/PageTemplate";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -49,99 +49,90 @@ export default function HospitalBagScreen({ navigation }: P) {
   const packed = (list: ChecklistItem[]) => list.filter((i) => i.checked).length;
 
   return (
-    <View style={s.container}>
-      <TouchableOpacity onPress={() => navigation.goBack()} style={s.back}>
-        <View style={{flexDirection:"row-reverse",alignItems:"center",backgroundColor:"#ffffff",paddingHorizontal:16,paddingVertical:10,borderRadius:24,shadowColor:"#E8889A",shadowOffset:{width:0,height:4},shadowOpacity:0.12,shadowRadius:12,elevation:4,alignSelf:"flex-start"}}><Text style={{fontSize:18,color:"#E8889A",marginLeft:8}}>❯</Text><Text style={{fontSize:15,fontWeight:"700",color:"#4B5563"}}>رجوع</Text></View>
-      </TouchableOpacity>
-      <ScrollWrapper contentContainerStyle={s.content}>
-        <Text style={s.title}>حقيبة الولادة 🧳</Text>
-
-        {/* Mom's bag */}
-        <View style={s.section}>
-          <View style={s.sectionHeader}>
-            <Text style={s.progress}>
-              {packed(momItems)}/{momItems.length} مجهّز
-            </Text>
-            <Text style={s.sectionTitle}>👩 حقيبة الأم</Text>
-          </View>
-          {momItems.map((item, i) => (
-            <TouchableOpacity
-              key={i}
-              style={s.row}
-              onPress={() => toggle(momItems, setMomItems, i)}
-              activeOpacity={0.75}
-            >
-              <View style={[s.checkbox, item.checked && s.checkboxDone]}>
-                {item.checked && <Text style={s.checkmark}>✓</Text>}
-              </View>
-              <Text style={[s.rowLabel, item.checked && s.rowLabelDone]}>
-                {item.label}
-              </Text>
-            </TouchableOpacity>
-          ))}
+    <PageTemplate
+      title="حقيبة الولادة"
+      kicker="نَبضة"
+      onBack={() => navigation.goBack()}
+    >
+      {/* Mom's bag */}
+      <View style={s.section}>
+        <View style={s.sectionHeader}>
+          <Text style={s.progress}>
+            {packed(momItems)}/{momItems.length} مجهّز
+          </Text>
+          <Text style={s.sectionTitle}>👩 حقيبة الأم</Text>
         </View>
-
-        {/* Baby's bag */}
-        <View style={s.section}>
-          <View style={s.sectionHeader}>
-            <Text style={s.progress}>
-              {packed(babyItems)}/{babyItems.length} مجهّز
+        {momItems.map((item, i) => (
+          <TouchableOpacity
+            key={i}
+            style={s.row}
+            onPress={() => toggle(momItems, setMomItems, i)}
+            activeOpacity={0.75}
+          >
+            <View style={[s.checkbox, item.checked && s.checkboxDone]}>
+              {item.checked && <Text style={s.checkmark}>✓</Text>}
+            </View>
+            <Text style={[s.rowLabel, item.checked && s.rowLabelDone]}>
+              {item.label}
             </Text>
-            <Text style={s.sectionTitle}>👶 حقيبة الطفل</Text>
-          </View>
-          {babyItems.map((item, i) => (
-            <TouchableOpacity
-              key={i}
-              style={s.row}
-              onPress={() => toggle(babyItems, setBabyItems, i)}
-              activeOpacity={0.75}
-            >
-              <View style={[s.checkbox, item.checked && s.checkboxDone]}>
-                {item.checked && <Text style={s.checkmark}>✓</Text>}
-              </View>
-              <Text style={[s.rowLabel, item.checked && s.rowLabelDone]}>
-                {item.label}
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </View>
+          </TouchableOpacity>
+        ))}
+      </View>
 
-        {/* Baby Clothes Tips */}
-        <View style={s.tipsSection}>
-          <Text style={s.tipsTitle}>💡 نصائح لملابس البيبي:</Text>
-          <Text style={s.tipText}>• اختاري ملابس قطنية، مريحة وخالية من العقاش لراحة طفلك.</Text>
-          <Text style={s.tipText}>• إذا احترتِ كم قطعة تلبسين الطفل، أضيفي قطعة واحدة على ما ترتدينه.</Text>
-          <Text style={s.tipText}>• القبعة (le bonnet) ضرورية في كل الجو لأن حرارة الطفل تنخفض بعد الولادة وتبدأ من الرأس.</Text>
-          <Text style={s.tipText}>• القفازات (les mouffles) والجوارب (les sokettes) إذا كانت البدلة بدون قدمين، ضروريان لأن أطراف الطفل تبرد بسرعة.</Text>
+      {/* Baby's bag */}
+      <View style={s.section}>
+        <View style={s.sectionHeader}>
+          <Text style={s.progress}>
+            {packed(babyItems)}/{babyItems.length} مجهّز
+          </Text>
+          <Text style={s.sectionTitle}>👶 حقيبة الطفل</Text>
+        </View>
+        {babyItems.map((item, i) => (
+          <TouchableOpacity
+            key={i}
+            style={s.row}
+            onPress={() => toggle(babyItems, setBabyItems, i)}
+            activeOpacity={0.75}
+          >
+            <View style={[s.checkbox, item.checked && s.checkboxDone]}>
+              {item.checked && <Text style={s.checkmark}>✓</Text>}
+            </View>
+            <Text style={[s.rowLabel, item.checked && s.rowLabelDone]}>
+              {item.label}
+            </Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+
+      {/* Baby Clothes Tips */}
+      <View style={s.tipsSection}>
+        <Text style={s.tipsTitle}>💡 نصائح لملابس البيبي:</Text>
+        <Text style={s.tipText}>• اختاري ملابس قطنية، مريحة وخالية من العقاش لراحة طفلك.</Text>
+        <Text style={s.tipText}>• إذا احترتِ كم قطعة تلبسين الطفل، أضيفي قطعة واحدة على ما ترتدينه.</Text>
+        <Text style={s.tipText}>• القبعة (le bonnet) ضرورية في كل الجو لأن حرارة الطفل تنخفض بعد الولادة وتبدأ من الرأس.</Text>
+        <Text style={s.tipText}>• القفازات (les mouffles) والجوارب (les sokettes) إذا كانت البدلة بدون قدمين، ضروريان لأن أطراف الطفل تبرد بسرعة.</Text>
           
-          <Text style={s.seasonTitle}>❄️ في الشتاء:</Text>
-          <Text style={s.tipText}>- بدلة كاملة (Grenouillère)</Text>
-          <Text style={s.tipText}>- قميص داخلي بأكمام طويلة (tricot de peau manches longues)</Text>
-          <Text style={s.tipText}>- قميص داخلي يغطي الجزء السفلي (Body culotte avec manches longues)</Text>
-          <Text style={s.tipText}>- سروال داخلي</Text>
+        <Text style={s.seasonTitle}>❄️ في الشتاء:</Text>
+        <Text style={s.tipText}>- بدلة كاملة (Grenouillère)</Text>
+        <Text style={s.tipText}>- قميص داخلي بأكمام طويلة (tricot de peau manches longues)</Text>
+        <Text style={s.tipText}>- قميص داخلي يغطي الجزء السفلي (Body culotte avec manches longues)</Text>
+        <Text style={s.tipText}>- سروال داخلي</Text>
 
-          <Text style={s.seasonTitle}>☀️ في الصيف:</Text>
-          <Text style={s.tipText}>- بدلة كاملة (Grenouillère)</Text>
-          <Text style={s.tipText}>- قميص داخلي بدون أكمام (tricot de peau)</Text>
+        <Text style={s.seasonTitle}>☀️ في الصيف:</Text>
+        <Text style={s.tipText}>- بدلة كاملة (Grenouillère)</Text>
+        <Text style={s.tipText}>- قميص داخلي بدون أكمام (tricot de peau)</Text>
 
-          <Text style={s.seasonTitle}>🌸 في الربيع والخريف:</Text>
-          <Text style={s.tipText}>- بدلة كاملة (Grenouillère)</Text>
-          <Text style={s.tipText}>- قميص داخلي بدون أكمام (tricot de peau)</Text>
-          <Text style={s.tipText}>- قميص داخلي بأكمام طويلة يغطي الجزء السفلي (Body culotte avec manches longues)</Text>
-        </View>
-        <View style={{ height: 40 }} />
-      </ScrollWrapper>
-    </View>
+        <Text style={s.seasonTitle}>🌸 في الربيع والخريف:</Text>
+        <Text style={s.tipText}>- بدلة كاملة (Grenouillère)</Text>
+        <Text style={s.tipText}>- قميص داخلي بدون أكمام (tricot de peau)</Text>
+        <Text style={s.tipText}>- قميص داخلي بأكمام طويلة يغطي الجزء السفلي (Body culotte avec manches longues)</Text>
+      </View>
+    </PageTemplate>
   );
 }
 
 const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background, paddingTop: 64 },
-  back: { paddingHorizontal: 32, marginBottom: 8 },
-  backTxt: { fontSize: 13, color: theme.colors.textSecondary },
-  content: { padding: 32 },
-  title: { fontSize: 22, fontWeight: "700", color: theme.colors.textPrimary, textAlign: "right", marginBottom: 24 },
-  section: { backgroundColor: theme.colors.white, borderRadius: 20, borderWidth: 0.5, borderColor: theme.colors.cardBorder, padding: 20, marginBottom: 20, shadowColor: "#E8889A", shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.07, shadowRadius: 12, elevation: 2 },
+  section: { backgroundColor: theme.colors.white, borderRadius: 20, borderWidth: 0.5, borderColor: theme.colors.cardBorder, padding: 20, marginBottom: 20, shadowColor: "#E11D48", shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.07, shadowRadius: 12, elevation: 2 },
   sectionHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 16 },
   sectionTitle: { fontSize: 17, fontWeight: "700", color: theme.colors.textPrimary },
   progress: { fontSize: 13, color: theme.colors.primary, fontWeight: "600" },

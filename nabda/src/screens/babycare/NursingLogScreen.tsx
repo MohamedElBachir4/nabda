@@ -4,9 +4,8 @@ import {
   Text,
   StyleSheet,
   TouchableOpacity,
-  Platform,
 } from "react-native";
-import { ScrollWrapper } from "../../components/ScrollWrapper";
+import { PageTemplate } from "../../components/PageTemplate";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -51,94 +50,77 @@ export default function NursingLogScreen({ navigation }: Props) {
   });
 
   return (
-    <View style={styles.container}>
-      <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-        <View style={{flexDirection:"row-reverse",alignItems:"center",backgroundColor:"#ffffff",paddingHorizontal:16,paddingVertical:10,borderRadius:24,shadowColor:"#E8889A",shadowOffset:{width:0,height:4},shadowOpacity:0.12,shadowRadius:12,elevation:4,alignSelf:"flex-start"}}><Text style={{fontSize:18,color:"#E8889A",marginLeft:8}}>❯</Text><Text style={{fontSize:15,fontWeight:"700",color:"#4B5563"}}>رجوع</Text></View>
+    <PageTemplate
+      title="سجل الرضاعة"
+      kicker="نَبضة"
+      onBack={() => navigation.goBack()}
+    >
+      {/* Side Selector */}
+      <View style={styles.sideSelector}>
+        {(["left", "right", "both"] as const).map((side) => (
+          <TouchableOpacity
+            key={side}
+            style={[
+              styles.sideButton,
+              selectedSide === side && styles.sideButtonActive,
+            ]}
+            onPress={() => setSelectedSide(side)}
+          >
+            <Text style={[
+              styles.sideButtonText,
+              selectedSide === side && styles.sideButtonTextActive
+            ]}>
+              {side === "left" ? "يسار" : side === "right" ? "يمين" : "كلاهما"}
+            </Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+
+      {/* Big log button */}
+      <TouchableOpacity style={[styles.logButton, isActive && styles.logButtonActive]} onPress={handleLog} activeOpacity={0.82}>
+        <Text style={styles.logIcon}>{isActive ? "⏹️" : "🍼"}</Text>
+        <Text style={styles.logButtonText}>
+          {isActive ? "انتهت الرضعة — اضغطي للحفظ" : "سجّلي رضعة الآن"}
+        </Text>
+        {isActive && <Text style={styles.logTimerText}>يُحسب الوقت...</Text>}
       </TouchableOpacity>
 
-      <ScrollWrapper style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <Text style={styles.title}>سجل الرضاعة 🍼</Text>
+      {/* Today count */}
+      <View style={styles.countCard}>
+        <Text style={styles.countNumber}>{todayLogs.length}</Text>
+        <Text style={styles.countLabel}>رضعات اليوم</Text>
+      </View>
 
-        {/* Side Selector */}
-        <View style={styles.sideSelector}>
-          {(["left", "right", "both"] as const).map((side) => (
-            <TouchableOpacity
-              key={side}
-              style={[
-                styles.sideButton,
-                selectedSide === side && styles.sideButtonActive,
-              ]}
-              onPress={() => setSelectedSide(side)}
-            >
-              <Text style={[
-                styles.sideButtonText,
-                selectedSide === side && styles.sideButtonTextActive
-              ]}>
-                {side === "left" ? "يسار" : side === "right" ? "يمين" : "كلاهما"}
-              </Text>
+      {/* Sessions list */}
+      {loading ? (
+        <Text style={styles.loadingText}>جاري التحميل...</Text>
+      ) : logs.length === 0 ? (
+        <View style={styles.emptyState}>
+          <Text style={styles.emptyEmoji}>🤱</Text>
+          <Text style={styles.emptyText}>لا توجد جلسات مسجلة بعد</Text>
+        </View>
+      ) : (
+        logs.map((s) => (
+          <View key={s.id} style={styles.sessionRow}>
+            <TouchableOpacity onPress={() => deleteLog(s.id)}>
+              <Text style={{ color: theme.colors.rose, fontSize: 12 }}>حذف</Text>
             </TouchableOpacity>
-          ))}
-        </View>
-
-        {/* Big log button */}
-        <TouchableOpacity style={[styles.logButton, isActive && styles.logButtonActive]} onPress={handleLog} activeOpacity={0.82}>
-          <Text style={styles.logIcon}>{isActive ? "⏹️" : "🍼"}</Text>
-          <Text style={styles.logButtonText}>
-            {isActive ? "انتهت الرضعة — اضغطي للحفظ" : "سجّلي رضعة الآن"}
-          </Text>
-          {isActive && <Text style={styles.logTimerText}>يُحسب الوقت...</Text>}
-        </TouchableOpacity>
-
-        {/* Today count */}
-        <View style={styles.countCard}>
-          <Text style={styles.countNumber}>{todayLogs.length}</Text>
-          <Text style={styles.countLabel}>رضعات اليوم</Text>
-        </View>
-
-        {/* Sessions list */}
-        {loading ? (
-          <Text style={styles.loadingText}>جاري التحميل...</Text>
-        ) : logs.length === 0 ? (
-          <View style={styles.emptyState}>
-            <Text style={styles.emptyEmoji}>🤱</Text>
-            <Text style={styles.emptyText}>لا توجد جلسات مسجلة بعد</Text>
-          </View>
-        ) : (
-          logs.map((s) => (
-            <View key={s.id} style={styles.sessionRow}>
-              <TouchableOpacity onPress={() => deleteLog(s.id)}>
-                <Text style={{ color: theme.colors.rose, fontSize: 12 }}>حذف</Text>
-              </TouchableOpacity>
-              <View style={{ alignItems: "flex-end" }}>
-                <Text style={styles.sessionDur}>{s.duration_minutes} دقيقة ({s.side === "left" ? "يسار" : s.side === "right" ? "يمين" : "كلاهما"})</Text>
-                <Text style={styles.sessionTime}>{formatTime(s.started_at)}</Text>
-              </View>
+            <View style={{ alignItems: "flex-end" }}>
+              <Text style={styles.sessionDur}>{s.duration_minutes} دقيقة ({s.side === "left" ? "يسار" : s.side === "right" ? "يمين" : "كلاهما"})</Text>
+              <Text style={styles.sessionTime}>{formatTime(s.started_at)}</Text>
             </View>
-          ))
-        )}
+          </View>
+        ))
+      )}
 
-        <View style={styles.reminderRow}>
-          <Text style={styles.reminderText}>💡 خبيرات الرضاعة يوصين بـ 8-12 رضعة يوميًا للمولود الجديد</Text>
-        </View>
-
-        <View style={{ height: 40 }} />
-      </ScrollWrapper>
-    </View>
+      <View style={styles.reminderRow}>
+        <Text style={styles.reminderText}>💡 خبيرات الرضاعة يوصين بـ 8-12 رضعة يوميًا للمولود الجديد</Text>
+      </View>
+    </PageTemplate>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { 
-    flex: 1, 
-    backgroundColor: theme.colors.background, 
-    paddingTop: theme.spacing["3xl"],
-    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
-  },
-  backButton: { paddingHorizontal: theme.spacing.xl, marginBottom: theme.spacing.sm },
-  backText: { fontSize: 13, color: theme.colors.textSecondary, fontWeight: theme.fontWeight.medium },
-  scroll: { flex: 1 },
-  content: { padding: theme.spacing.xl },
-  title: { fontSize: theme.fontSize["2xl"], fontWeight: theme.fontWeight.bold, color: theme.colors.textPrimary, textAlign: "right", marginBottom: theme.spacing.xl },
   logButton: {
     backgroundColor: theme.colors.rose,
     borderRadius: 20,

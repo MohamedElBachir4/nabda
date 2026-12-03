@@ -11,6 +11,7 @@ export default function BabyCareScreen({ navigation }: Props) {
   return (
     <GridScreen
       title="بوابة العناية بالرضيع 👶"
+      kicker="نَبضة"
       onBack={() => navigation.goBack()}
       buttons={[
         {

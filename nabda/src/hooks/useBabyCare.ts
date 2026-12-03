@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { supabase } from "../lib/supabase";
+import { api } from "../lib/api";
 import { useAuth } from "./useAuth";
 
 export interface BabyCareLog {
@@ -12,21 +12,15 @@ export interface BabyCareLog {
 }
 
 export function useBabyCare() {
-  const { session } = useAuth();
+  const { user } = useAuth();
   const [logs, setLogs] = useState<BabyCareLog[]>([]);
   const [loading, setLoading] = useState(true);
 
   const fetchLogs = async () => {
-    if (!session?.user.id) return;
+    if (!user?.id) return;
     try {
       setLoading(true);
-      const { data, error } = await supabase
-        .from("baby_care_logs")
-        .select("*")
-        .eq("user_id", session.user.id)
-        .order("occurred_at", { ascending: false });
-
-      if (error) throw error;
+      const data = await api<BabyCareLog[]>("/baby-care");
       setLogs(data || []);
     } catch (error) {
       console.error("Error fetching baby care logs:", error);
@@ -37,43 +31,29 @@ export function useBabyCare() {
 
   useEffect(() => {
     fetchLogs();
-  }, [session?.user.id]);
+  }, [user?.id]);
 
-  const addLog = async (type: "diaper" | "bath" | "sleep" | "other", note: string = "", occurred_at: Date = new Date()) => {
-    if (!session?.user.id) return;
-    try {
-      const { data, error } = await supabase
-        .from("baby_care_logs")
-        .insert([
-          {
-            user_id: session.user.id,
-            type,
-            note,
-            occurred_at: occurred_at.toISOString(),
-          },
-        ])
-        .select();
-
-      if (error) throw error;
-      if (data) {
-        setLogs((prev) => [data[0], ...prev]);
-      }
-      return data[0];
-    } catch (error) {
-      console.error("Error adding baby care log:", error);
-      throw error;
-    }
+  const addLog = async (
+    type: "diaper" | "bath" | "sleep" | "other",
+    note: string = "",
+    occurred_at: Date = new Date(),
+  ) => {
+    if (!user?.id) return;
+    const data = await api<BabyCareLog>("/baby-care", {
+      method: "POST",
+      body: JSON.stringify({
+        type,
+        note,
+        occurred_at: occurred_at.toISOString(),
+      }),
+    });
+    setLogs((prev) => [data, ...prev]);
+    return data;
   };
 
   const deleteLog = async (id: string) => {
-    try {
-      const { error } = await supabase.from("baby_care_logs").delete().eq("id", id);
-      if (error) throw error;
-      setLogs((prev) => prev.filter((log) => log.id !== id));
-    } catch (error) {
-      console.error("Error deleting baby care log:", error);
-      throw error;
-    }
+    await api(`/baby-care/${id}`, { method: "DELETE" });
+    setLogs((prev) => prev.filter((log) => log.id !== id));
   };
 
   return {

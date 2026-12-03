@@ -1,136 +1,87 @@
 import React from "react";
-import {
-  View,
-  Text,
-  StyleSheet,
-  TouchableOpacity,
-  Image,
-  I18nManager,
-  Platform,
-} from "react-native";
+import { View, Text, StyleSheet, Platform, I18nManager } from "react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
+import { Screen } from "../../components/Screen";
+import { Button } from "../../ui";
 
-// Force RTL for Arabic
 I18nManager.forceRTL(true);
 I18nManager.allowRTL(true);
 
-type WelcomeScreenNavigationProp = StackNavigationProp<
-  RootStackParamList,
-  "Welcome"
->;
-
-interface Props {
-  navigation: WelcomeScreenNavigationProp;
-}
+type Props = {
+  navigation: StackNavigationProp<RootStackParamList, "Welcome">;
+};
 
 export default function WelcomeScreen({ navigation }: Props) {
   return (
-    <View style={styles.container}>
+    <Screen variant="auth">
       <View style={styles.content}>
-        {/* Logo placeholder - will add actual logo later */}
-        <View style={styles.logoContainer}>
-          <View style={styles.logoPlaceholder}>
-            <Text style={styles.logoText}>نَبضة</Text>
-          </View>
+        <View style={styles.logo}>
+          <Text style={styles.logoLetter}>ن</Text>
         </View>
-
-        <Text style={styles.title}>نَبضة</Text>
-        <Text style={styles.tagline}>تسعة أشهر بأمان</Text>
-
-        <Text style={styles.description}>
-          رفيقتك في رحلة الحمل{"\n"}
-          معلومات موثوقة، متابعة دقيقة، وأمان تام
+        <Text style={styles.brand}>نَبضة</Text>
+        <Text style={styles.tagline}>تسعة أشهر… بوضوح وهدوء</Text>
+        <Text style={styles.desc}>
+          رفيقة حمل حديثة تجمع المتابعة الطبية، المواعيد، والمساعدة الذكية في تجربة واحدة بسيطة.
         </Text>
       </View>
-
       <View style={styles.footer}>
-        <TouchableOpacity
-          style={styles.button}
-          onPress={() => navigation.navigate("SignIn")}
-          activeOpacity={0.8}
-        >
-          <Text style={styles.buttonText}>ابدئي رحلتك ✨</Text>
-        </TouchableOpacity>
-
-        <Text style={styles.footerText}>
-          بالمتابعة، أنتِ توافقين على شروط الاستخدام وسياسة الخصوصية
-        </Text>
+        <Button title="ابدئي الآن" onPress={() => navigation.navigate("SignIn")} />
+        <Text style={styles.legal}>بالمتابعة توافقين على الشروط وسياسة الخصوصية</Text>
       </View>
-    </View>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: theme.colors.background,
-    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
-  },
   content: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
     paddingHorizontal: theme.spacing.xl,
+    ...(Platform.OS === "web"
+      ? { maxWidth: 480, alignSelf: "center", width: "100%" as any }
+      : {}),
   },
-  logoContainer: {
-    marginBottom: theme.spacing["2xl"],
-  },
-  logoPlaceholder: {
-    width: 120,
-    height: 120,
-    borderRadius: 60,
+  logo: {
+    width: 88,
+    height: 88,
+    borderRadius: 28,
     backgroundColor: theme.colors.white,
-    justifyContent: "center",
+    borderWidth: 1,
+    borderColor: theme.colors.hairline,
     alignItems: "center",
-    ...theme.shadows.lg,
+    justifyContent: "center",
+    marginBottom: 18,
+    ...theme.shadows.md,
   },
-  logoText: {
-    fontSize: theme.fontSize["3xl"],
-    fontWeight: theme.fontWeight.bold,
-    color: theme.colors.primary,
-  },
-  title: {
-    fontSize: theme.fontSize["4xl"],
-    fontWeight: theme.fontWeight.bold,
-    color: theme.colors.textPrimary,
-    marginBottom: theme.spacing.sm,
-    textAlign: "center",
-  },
+  logoLetter: { fontSize: 40, fontWeight: "800", color: theme.colors.primary },
+  brand: { fontSize: 48, fontWeight: "800", color: theme.colors.textPrimary },
   tagline: {
+    marginTop: 8,
     fontSize: theme.fontSize.lg,
-    color: theme.colors.textSecondary,
-    marginBottom: theme.spacing["2xl"],
-    textAlign: "center",
+    color: theme.colors.primaryDark,
+    fontWeight: theme.fontWeight.semiBold,
   },
-  description: {
-    fontSize: theme.fontSize.base,
-    color: theme.colors.textSecondary,
+  desc: {
+    marginTop: 16,
     textAlign: "center",
-    lineHeight: 24,
+    color: theme.colors.textSecondary,
+    lineHeight: 26,
+    fontSize: theme.fontSize.base,
   },
   footer: {
     padding: theme.spacing.xl,
+    ...(Platform.OS === "web"
+      ? { maxWidth: 480, alignSelf: "center", width: "100%" as any }
+      : {}),
   },
-  button: {
-    backgroundColor: theme.colors.primary,
-    paddingVertical: theme.spacing.md,
-    paddingHorizontal: theme.spacing.xl,
-    borderRadius: theme.borderRadius.xl,
-    alignItems: "center",
-    marginBottom: theme.spacing.md,
-    ...theme.shadows.md,
-  },
-  buttonText: {
-    color: theme.colors.white,
-    fontSize: theme.fontSize.lg,
-    fontWeight: theme.fontWeight.semiBold,
-  },
-  footerText: {
-    fontSize: theme.fontSize.xs,
-    color: theme.colors.textLight,
+  legal: {
+    marginTop: 14,
     textAlign: "center",
+    color: theme.colors.textLight,
+    fontSize: 11,
     lineHeight: 18,
   },
 });

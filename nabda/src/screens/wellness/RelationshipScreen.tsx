@@ -5,7 +5,7 @@ import {
   StyleSheet,
   TouchableOpacity,
 } from "react-native";
-import { ScrollWrapper } from "../../components/ScrollWrapper";
+import { PageTemplate } from "../../components/PageTemplate";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -34,7 +34,7 @@ const partnerTips = [
   {
     trimester: "الثلث الثاني (14–27)",
     emoji: "🌸",
-    color: "#E8889A",
+    color: "#E11D48",
     tips: [
       "ضع يدك على بطنها لتشعر بحركة الطفل معها",
       "شاركها في اختيار أثاث غرفة الطفل",
@@ -65,89 +65,55 @@ const bondingTips = [
 
 export default function RelationshipScreen({ navigation }: Props) {
   return (
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <View style={{flexDirection:"row-reverse",alignItems:"center",backgroundColor:"#ffffff",paddingHorizontal:16,paddingVertical:10,borderRadius:24,shadowColor:"#E8889A",shadowOffset:{width:0,height:4},shadowOpacity:0.12,shadowRadius:12,elevation:4,alignSelf:"flex-start"}}><Text style={{fontSize:18,color:"#E8889A",marginLeft:8}}>❯</Text><Text style={{fontSize:15,fontWeight:"700",color:"#4B5563"}}>رجوع</Text></View>
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>علاقة الشريك 💑</Text>
-        <Text style={styles.headerSubtitle}>
-          الحمل رحلة مشتركة — كيف تجعلانها أجمل
-        </Text>
-      </View>
-
-      <ScrollWrapper style={styles.content} showsVerticalScrollIndicator={false}>
-        {/* Partner tips by trimester */}
-        <Text style={styles.sectionTitle}>نصائح للزوج حسب كل ثلثي</Text>
-        {partnerTips.map((section) => (
-          <View
-            key={section.trimester}
-            style={[styles.trimesterCard, { borderRightColor: section.color }]}
-          >
-            <View style={styles.trimesterHeader}>
-              <Text style={styles.trimesterEmoji}>{section.emoji}</Text>
-              <Text style={styles.trimesterTitle}>{section.trimester}</Text>
-            </View>
-            {section.tips.map((tip, i) => (
-              <View key={i} style={styles.tipRow}>
-                <Text style={styles.tipBullet}>•</Text>
-                <Text style={styles.tipText}>{tip}</Text>
-              </View>
-            ))}
+    <PageTemplate
+      title="علاقة الشريك"
+      subtitle="الحمل رحلة مشتركة — كيف تجعلانها أجمل"
+      kicker="نَبضة"
+      onBack={() => navigation.goBack()}
+    >
+      {/* Partner tips by trimester */}
+      <Text style={styles.sectionTitle}>نصائح للزوج حسب كل ثلثي</Text>
+      {partnerTips.map((section) => (
+        <View
+          key={section.trimester}
+          style={[styles.trimesterCard, { borderRightColor: section.color }]}
+        >
+          <View style={styles.trimesterHeader}>
+            <Text style={styles.trimesterEmoji}>{section.emoji}</Text>
+            <Text style={styles.trimesterTitle}>{section.trimester}</Text>
           </View>
-        ))}
-
-        {/* Bond with baby */}
-        <Text style={styles.sectionTitle}>أبنِ علاقتك مع جنينك</Text>
-        <View style={styles.bondCard}>
-          {bondingTips.map((item, i) => (
-            <View key={i} style={styles.bondRow}>
-              <Text style={styles.bondEmoji}>{item.emoji}</Text>
-              <Text style={styles.bondText}>{item.tip}</Text>
+          {section.tips.map((tip, i) => (
+            <View key={i} style={styles.tipRow}>
+              <Text style={styles.tipBullet}>•</Text>
+              <Text style={styles.tipText}>{tip}</Text>
             </View>
           ))}
         </View>
+      ))}
 
-        {/* Family message */}
-        <View style={styles.familyCard}>
-          <Text style={styles.familyTitle}>💌 رسالة للعائلة</Text>
-          <Text style={styles.familyText}>
-            أفضل هدية للأم الحامل ليست هدية مادية. إنها الحضور، الاستماع، الخدمة دون انتظار طلب. سؤال "كيف تشعرين اليوم؟" قد يغير يومها كله.
-          </Text>
-        </View>
+      {/* Bond with baby */}
+      <Text style={styles.sectionTitle}>أبنِ علاقتك مع جنينك</Text>
+      <View style={styles.bondCard}>
+        {bondingTips.map((item, i) => (
+          <View key={i} style={styles.bondRow}>
+            <Text style={styles.bondEmoji}>{item.emoji}</Text>
+            <Text style={styles.bondText}>{item.tip}</Text>
+          </View>
+        ))}
+      </View>
 
-        <View style={{ height: 40 }} />
-      </ScrollWrapper>
-    </View>
+      {/* Family message */}
+      <View style={styles.familyCard}>
+        <Text style={styles.familyTitle}>💌 رسالة للعائلة</Text>
+        <Text style={styles.familyText}>
+          أفضل هدية للأم الحامل ليست هدية مادية. إنها الحضور، الاستماع، الخدمة دون انتظار طلب. سؤال "كيف تشعرين اليوم؟" قد يغير يومها كله.
+        </Text>
+      </View>
+    </PageTemplate>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: theme.colors.background },
-  header: {
-    backgroundColor: theme.colors.white,
-    paddingTop: theme.spacing["3xl"],
-    paddingHorizontal: theme.spacing.xl,
-    paddingBottom: theme.spacing.lg,
-    borderBottomLeftRadius: theme.borderRadius["2xl"],
-    borderBottomRightRadius: theme.borderRadius["2xl"],
-    ...theme.shadows.md,
-    alignItems: "center",
-  },
-  backButton: { alignSelf: "flex-start", paddingBottom: theme.spacing.sm },
-  backText: { color: theme.colors.textSecondary, fontSize: theme.fontSize.base },
-  headerTitle: {
-    fontSize: theme.fontSize["2xl"],
-    fontWeight: theme.fontWeight.bold,
-    color: theme.colors.textPrimary,
-    marginBottom: theme.spacing.xs,
-  },
-  headerSubtitle: {
-    fontSize: theme.fontSize.sm,
-    color: theme.colors.textSecondary,
-    textAlign: "center",
-  },
-  content: { flex: 1, padding: theme.spacing.xl },
   sectionTitle: {
     fontSize: theme.fontSize.xl,
     fontWeight: theme.fontWeight.bold,

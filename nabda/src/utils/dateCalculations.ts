@@ -1,13 +1,31 @@
+/** Parse YYYY-MM-DD as a local calendar date (avoids UTC day-shift). */
+export function parseLocalDate(ymd: string): Date {
+  const [y, m, d] = ymd.split("-").map(Number);
+  if (!y || !m || !d) return new Date();
+  return new Date(y, m - 1, d);
+}
+
+/** Format a Date as YYYY-MM-DD in local time. */
+export function formatLocalDate(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
 /**
  * Calculate pregnancy week from Last Menstrual Period (LMP) date
  */
 export function calculatePregnancyWeek(lmpDate: Date): number {
   const today = new Date();
-  const diffTime = today.getTime() - lmpDate.getTime();
+  today.setHours(0, 0, 0, 0);
+  const start = new Date(lmpDate);
+  start.setHours(0, 0, 0, 0);
+  const diffTime = today.getTime() - start.getTime();
   const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-  
+
   if (diffDays < 0) return 1;
-  
+
   // Return current week (e.g., day 0-6 is week 1)
   return Math.floor(diffDays / 7) + 1;
 }

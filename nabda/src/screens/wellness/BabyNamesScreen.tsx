@@ -7,8 +7,8 @@ import {
   TouchableOpacity,
   TextInput,
   ActivityIndicator,
-  Platform,
 } from "react-native";
+import { PageTemplate } from "../../components/PageTemplate";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
@@ -99,20 +99,13 @@ export default function BabyNamesScreen({ navigation }: Props) {
   };
 
   return (
-    <View style={styles.container}>
-      {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity
-          onPress={() => navigation.goBack()}
-          style={styles.backButton}
-        >
-          <View style={{flexDirection:"row-reverse",alignItems:"center",backgroundColor:"#ffffff",paddingHorizontal:16,paddingVertical:10,borderRadius:24,shadowColor:"#E8889A",shadowOffset:{width:0,height:4},shadowOpacity:0.12,shadowRadius:12,elevation:4,alignSelf:"flex-start"}}><Text style={{fontSize:18,color:"#E8889A",marginLeft:8}}>❯</Text><Text style={{fontSize:15,fontWeight:"700",color:"#4B5563"}}>رجوع</Text></View>
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>أسماء المولود 👶</Text>
-        <View style={{ width: 40 }} />
-      </View>
-
-      {/* Search */}
+    <PageTemplate
+      title="أسماء المولود"
+      kicker="نَبضة"
+      onBack={() => navigation.goBack()}
+      scroll={false}
+      bottomInset={0}
+    >      {/* Search */}
       <View style={styles.searchRow}>
         <View style={styles.searchContainer}>
           <TextInput
@@ -156,6 +149,8 @@ export default function BabyNamesScreen({ navigation }: Props) {
           data={filteredNames}
           renderItem={renderItem}
           keyExtractor={(item) => item.id}
+          style={styles.flex}
+          showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.list}
           ListEmptyComponent={
             <View style={styles.emptyState}>
@@ -171,36 +166,12 @@ export default function BabyNamesScreen({ navigation }: Props) {
           }
         />
       )}
-    </View>
+    </PageTemplate>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: theme.colors.background,
-    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
-  },
-  header: {
-    backgroundColor: theme.colors.white,
-    paddingTop: theme.spacing["3xl"],
-    paddingHorizontal: theme.spacing.xl,
-    paddingBottom: theme.spacing.md,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    ...theme.shadows.sm,
-  },
-  backButton: { padding: 4 },
-  backText: { color: theme.colors.textSecondary, fontSize: 13 },
-  headerTitle: {
-    fontSize: theme.fontSize.xl,
-    fontWeight: theme.fontWeight.bold,
-    color: theme.colors.textPrimary,
-  },
   searchRow: {
-    backgroundColor: theme.colors.white,
-    paddingHorizontal: theme.spacing.xl,
     paddingBottom: theme.spacing.md,
   },
   searchContainer: {
@@ -221,8 +192,11 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     backgroundColor: theme.colors.white,
     paddingHorizontal: theme.spacing.md,
-    borderBottomWidth: 1,
-    borderBottomColor: theme.colors.cardBorder,
+    borderRadius: theme.borderRadius.lg,
+    marginBottom: theme.spacing.md,
+    overflow: "hidden",
+    borderWidth: 1,
+    borderColor: theme.colors.cardBorder,
   },
   tabItem: {
     flex: 1,
@@ -243,7 +217,8 @@ const styles = StyleSheet.create({
     color: theme.colors.primary,
     fontWeight: "bold",
   },
-  list: { padding: theme.spacing.xl, paddingBottom: 60 },
+  flex: { flex: 1 },
+  list: { paddingBottom: 40 },
   nameCard: {
     backgroundColor: theme.colors.white,
     borderRadius: theme.borderRadius.xl,

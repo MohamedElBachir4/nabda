@@ -17,8 +17,19 @@ import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
 import { useAuth } from "../../hooks/useAuth";
-import { calculatePregnancyWeek, calculateEDD } from "../../utils/dateCalculations";
+import { useProfile } from "../../hooks/useProfile";
+import {
+  calculatePregnancyWeek,
+  calculateEDD,
+  formatLocalDate,
+} from "../../utils/dateCalculations";
 import { ScrollWrapper } from "../../components/ScrollWrapper";
+import { Screen } from "../../components/Screen";
+import { Button, notify } from "../../ui";
+
+function showAlert(title: string, message: string) {
+  notify(title, message);
+}
 
 let DateTimePicker: any = null;
 if (Platform.OS !== "web") {
@@ -39,7 +50,8 @@ const STEPS = [
 ];
 
 export default function OnboardingScreen({ navigation }: Props) {
-  const { user, updateProfile } = useAuth();
+  const { user } = useAuth();
+  const { updateProfile } = useProfile(user);
   const [currentStep, setCurrentStep] = useState(0);
   const [loading, setLoading] = useState(false);
 
@@ -75,6 +87,11 @@ export default function OnboardingScreen({ navigation }: Props) {
   };
 
   const handleFinish = async () => {
+    if (!user) {
+      showAlert("خطأ", "يجب تسجيل الدخول أولًا.");
+      return;
+    }
+
     setLoading(true);
     try {
       const edd = calculateEDD(lmpDate);
@@ -82,9 +99,11 @@ export default function OnboardingScreen({ navigation }: Props) {
 
       // Validate that pregnancy week is within normal range (1-40 weeks)
       if (currentWeek > 40) {
-        Alert.alert(
+        showAlert(
           "تاريخ غير صالح",
-          "تاريخ آخر دورة شهرية المدخل يفيد بأنكِ في الأسبوع " + currentWeek + " من الحمل، وهو يتجاوز المدة الطبيعية (40 أسبوع). الرجاء اختيار تاريخ صحيح."
+          "تاريخ آخر دورة شهرية المدخل يفيد بأنكِ في الأسبوع " +
+            currentWeek +
+            " من الحمل، وهو يتجاوز المدة الطبيعية (40 أسبوع). الرجاء اختيار تاريخ صحيح.",
         );
         setLoading(false);
         return;
@@ -92,8 +111,8 @@ export default function OnboardingScreen({ navigation }: Props) {
 
       await updateProfile({
         name: name.trim() || undefined,
-        lmp_date: lmpDate.toISOString().split("T")[0],
-        edd: edd.toISOString().split("T")[0],
+        lmp_date: formatLocalDate(lmpDate),
+        edd: formatLocalDate(edd),
         current_week: currentWeek,
         is_first_pregnancy: isFirstPregnancy,
         previous_pregnancies: parseInt(previousBirths) || 0,
@@ -102,13 +121,12 @@ export default function OnboardingScreen({ navigation }: Props) {
         medical_conditions: conditions,
         onboarding_completed: true,
       });
-
-      // navigation.navigate("Dashboard"); // NOT NEEDED: RootNavigator re-renders automatically
+      // RootNavigator watches profile.onboarding_completed and switches to Dashboard
     } catch (err: any) {
       console.error("Onboarding Error:", err);
-      Alert.alert(
+      showAlert(
         "خطأ في الحفظ",
-        `حدثت مشكلة أثناء حفظ بياناتك: ${err.message || "تأكدي من تحديث قاعدة البيانات."}`
+        `حدثت مشكلة أثناء حفظ بياناتك: ${err.message || "تأكدي من تحديث قاعدة البيانات."}`,
       );
     } finally {
       setLoading(false);
@@ -287,49 +305,36 @@ export default function OnboardingScreen({ navigation }: Props) {
   );
 
   return (
-    <View style={styles.container}>
-      {/* ProgressBar */}
+    <Screen>
       <View style={styles.progressContainer}>
         <View style={[styles.progressBar, { width: `${progress}%` }]} />
       </View>
 
       <View style={styles.topActions}>
-        {STEPS[currentStep].optional && (
+        {STEPS[currentStep].optional ? (
           <TouchableOpacity onPress={handleSkip} style={styles.skipBtn}>
             <Text style={styles.skipText}>تخطّي</Text>
           </TouchableOpacity>
-        )}
+        ) : null}
       </View>
 
       <ScrollWrapper contentContainerStyle={styles.scrollContent}>
         {onboardingInner}
       </ScrollWrapper>
 
-      {/* Footer Navigation */}
       <View style={styles.footerOuter}>
         <View style={styles.footer}>
-          <TouchableOpacity
-            style={[styles.nextButton, loading && styles.disabledButton]}
+          <Button
+            title={currentStep === STEPS.length - 1 ? "ابدئي الآن" : "التالي"}
             onPress={handleNext}
-            disabled={loading}
-          >
-            {loading ? (
-              <ActivityIndicator color="white" />
-            ) : (
-              <Text style={styles.nextButtonText}>
-                {currentStep === STEPS.length - 1 ? "ابدئي الآن" : "التالي"}
-              </Text>
-            )}
-          </TouchableOpacity>
-
-          {currentStep > 0 && (
-            <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-              <Text style={styles.backButtonText}>رجوع</Text>
-            </TouchableOpacity>
-          )}
+            loading={loading}
+          />
+          {currentStep > 0 ? (
+            <Button title="رجوع" variant="ghost" onPress={handleBack} />
+          ) : null}
         </View>
       </View>
-    </View>
+    </Screen>
   );
 }
 
@@ -337,14 +342,14 @@ const styles = StyleSheet.create({
   container: { 
     flex: 1, 
     backgroundColor: theme.colors.background,
-    ...(Platform.OS === "web" ? { height: "calc(100vh - 0px)" as any, overflow: "hidden" as any } : {}),
+    ...(Platform.OS === "web" ? { height: "100%" as any, overflow: "hidden" as any } : {}),
   },
   progressContainer: {
-    height: 6,
+    height: 4,
     backgroundColor: theme.colors.gray200,
     width: "100%",
     marginTop: Platform.OS === "ios" ? 60 : 30,
-    ...(Platform.OS === "web" ? { maxWidth: 600, alignSelf: "center" as any } : {}),
+    ...(Platform.OS === "web" ? { maxWidth: 560, alignSelf: "center" as any } : {}),
   },
   progressBar: {
     height: "100%",
@@ -380,23 +385,23 @@ const styles = StyleSheet.create({
   },
   stepContent: { flex: 1, gap: theme.spacing.md },
   input: {
-    backgroundColor: theme.colors.white,
-    borderRadius: 16,
+    backgroundColor: theme.colors.surface,
+    borderRadius: theme.borderRadius.lg,
     padding: 16,
     fontSize: theme.fontSize.base,
     color: theme.colors.textPrimary,
     borderWidth: 1,
-    borderColor: theme.colors.cardBorder,
+    borderColor: theme.colors.hairline,
   },
   optionCard: {
     flexDirection: "row-reverse",
     alignItems: "center",
     justifyContent: "space-between",
-    backgroundColor: theme.colors.white,
-    borderRadius: 18,
+    backgroundColor: theme.colors.surface,
+    borderRadius: theme.borderRadius.xl,
     padding: 16,
-    borderWidth: 1.5,
-    borderColor: theme.colors.cardBorder,
+    borderWidth: 1,
+    borderColor: theme.colors.hairline,
   },
   optionCardActive: {
     borderColor: theme.colors.primary,
@@ -427,15 +432,15 @@ const styles = StyleSheet.create({
   tagsContainer: { flexDirection: "row", flexWrap: "wrap", gap: 10, justifyContent: "flex-end" },
   tag: {
     paddingVertical: 8,
-    paddingHorizontal: 16,
-    borderRadius: 20,
-    backgroundColor: theme.colors.white,
+    paddingHorizontal: 14,
+    borderRadius: theme.borderRadius.md,
+    backgroundColor: theme.colors.surface,
     borderWidth: 1,
-    borderColor: theme.colors.cardBorder,
+    borderColor: theme.colors.hairline,
   },
   tagActive: { backgroundColor: theme.colors.primary, borderColor: theme.colors.primary },
   tagText: { color: theme.colors.textPrimary, fontSize: theme.fontSize.sm },
-  tagTextActive: { color: "white", fontWeight: "bold" },
+  tagTextActive: { color: theme.colors.white, fontWeight: "bold" },
   footerOuter: {
     width: "100%",
     backgroundColor: theme.colors.background,
@@ -448,13 +453,12 @@ const styles = StyleSheet.create({
   },
   nextButton: {
     backgroundColor: theme.colors.primary,
-    borderRadius: 16,
+    borderRadius: theme.borderRadius.lg,
     paddingVertical: 16,
     alignItems: "center",
-    ...theme.shadows.md,
   },
   nextButtonText: {
-    color: "white",
+    color: theme.colors.white,
     fontSize: theme.fontSize.lg,
     fontWeight: theme.fontWeight.bold,
   },

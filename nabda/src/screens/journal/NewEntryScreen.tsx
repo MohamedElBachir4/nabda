@@ -7,10 +7,8 @@ import {
   TextInput,
   Image,
   ActivityIndicator,
-  Alert,
-  Platform,
 } from "react-native";
-import { ScrollWrapper } from "../../components/ScrollWrapper";
+import { PageTemplate } from "../../components/PageTemplate";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RouteProp } from "@react-navigation/native";
 import { RootStackParamList } from "../../navigation/RootNavigator";
@@ -19,6 +17,7 @@ import { useAuth } from "../../hooks/useAuth";
 import { useProfile } from "../../hooks/useProfile";
 import { useJournal } from "../../hooks/useJournal";
 import { moods, reflectionPrompts, MoodType } from "../../data/journalData";
+import { notify } from "../../ui";
 import * as ImagePicker from "expo-image-picker";
 import { Audio } from "expo-av";
 
@@ -34,12 +33,12 @@ interface Props {
 }
 
 export default function NewEntryScreen({ navigation, route }: Props) {
-  const { isLetter = false } = route.params ?? {};
+  const { isLetter = false, promptText } = route.params ?? {};
   const { user } = useAuth();
   const { profile } = useProfile(user);
   const { addEntry, addLetter, uploadFile } = useJournal(user);
   
-  const [text, setText] = useState("");
+  const [text, setText] = useState(promptText ?? "");
   const [selectedMood, setSelectedMood] = useState<MoodType | null>(null);
   const [showPrompts, setShowPrompts] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -93,13 +92,17 @@ export default function NewEntryScreen({ navigation, route }: Props) {
   }
 
   const handleSave = async () => {
-    if (!canSave || !user) return;
+    if (!canSave) return;
+    if (!user) {
+      notify("تنبيه", "يجب تسجيل الدخول أولًا");
+      return;
+    }
     setSaving(true);
     const week = profile?.current_week ?? 1;
 
     try {
-      let finalImageUrl = null;
-      let finalVoiceUrl = null;
+      let finalImageUrl: string | null = null;
+      let finalVoiceUrl: string | null = null;
 
       if (imageUri) {
         finalImageUrl = await uploadFile("journal_media", imageUri, `photo_${Date.now()}.jpg`);
@@ -112,22 +115,24 @@ export default function NewEntryScreen({ navigation, route }: Props) {
         await addLetter({
           date: new Date().toISOString(),
           week,
-          message: text.trim(),
+          message: text.trim() || "رسالة مع وسائط",
           voice_url: finalVoiceUrl,
+          image_url: finalImageUrl,
         });
       } else {
         await addEntry({
           date: new Date().toISOString(),
           week,
-          text: text.trim(),
-          mood: selectedMood ?? "happy",
+          text: text.trim() || "",
+          mood: selectedMood,
           image_url: finalImageUrl,
           voice_url: finalVoiceUrl,
         });
       }
+      notify("تم الحفظ", isLetter ? "حُفظت الرسالة في حسابكِ" : "حُفظت اليومية في حسابكِ");
       navigation.goBack();
     } catch (err: any) {
-      Alert.alert("خطأ في الحفظ", "لم نتمكن من حفظ مشاركتك. يرجى المحاولة لاحقًا.");
+      notify("خطأ في الحفظ", err?.message || "لم نتمكن من حفظ مشاركتك. يرجى المحاولة لاحقًا.");
       setSaving(false);
     }
   };
@@ -138,15 +143,11 @@ export default function NewEntryScreen({ navigation, route }: Props) {
   };
 
   return (
-    <View style={styles.container}>
-      {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.cancelButton}>
-          <Text style={styles.cancelText}>إلغاء</Text>
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>
-          {isLetter ? "💌 رسالة لطفلي" : "📝 يومية جديدة"}
-        </Text>
+    <PageTemplate
+      title={isLetter ? "رسالة لطفلي" : "يومية جديدة"}
+      kicker="نَبضة"
+      onBack={() => navigation.goBack()}
+      right={
         <TouchableOpacity
           style={[styles.saveButton, !canSave && styles.saveButtonDisabled]}
           onPress={handleSave}
@@ -154,153 +155,126 @@ export default function NewEntryScreen({ navigation, route }: Props) {
         >
           {saving ? <ActivityIndicator size="small" color="white" /> : <Text style={styles.saveText}>حفظ</Text>}
         </TouchableOpacity>
-      </View>
-
-      <ScrollWrapper style={styles.content} showsVerticalScrollIndicator={false}>
-        {/* Week badge */}
-        {profile?.current_week && (
-          <View style={styles.weekBadge}>
-            <Text style={styles.weekBadgeText}>
-              الأسبوع {profile.current_week} من الحمل
-            </Text>
-          </View>
-        )}
-
-        {/* Mood selector (only for regular entries) */}
-        {!isLetter && (
-          <View style={styles.moodSection}>
-            <Text style={styles.sectionLabel}>كيف تشعرين؟</Text>
-            <View style={styles.moodRow}>
-              {moods.map((mood) => (
-                <TouchableOpacity
-                  key={mood.type}
-                  style={[
-                    styles.moodOption,
-                    selectedMood === mood.type && [
-                      styles.moodOptionActive,
-                      { borderColor: mood.color },
-                    ],
-                  ]}
-                  onPress={() => setSelectedMood(mood.type)}
-                  activeOpacity={0.7}
-                >
-                  <Text style={styles.moodOptionEmoji}>{mood.emoji}</Text>
-                  <Text style={styles.moodOptionLabel}>{mood.label}</Text>
-                </TouchableOpacity>
-              ))}
-            </View>
-          </View>
-        )}
-
-        {/* Media Buttons */}
-        <View style={styles.mediaButtons}>
-          <TouchableOpacity style={styles.mediaBtn} onPress={pickImage}>
-            <Text style={styles.mediaBtnIcon}>🖼️</Text>
-            <Text style={styles.mediaBtnText}>صورة</Text>
-          </TouchableOpacity>
-          <TouchableOpacity 
-            style={[styles.mediaBtn, isRecording && styles.mediaBtnActive]} 
-            onPress={isRecording ? stopRecording : startRecording}
-          >
-            <Text style={styles.mediaBtnIcon}>{isRecording ? "⏹️" : "🎙️"}</Text>
-            <Text style={styles.mediaBtnText}>{isRecording ? "توقف" : "صوت"}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.mediaBtn}
-            onPress={() => setShowPrompts(!showPrompts)}
-          >
-            <Text style={styles.mediaBtnIcon}>💡</Text>
-            <Text style={styles.mediaBtnText}>إلهام</Text>
-          </TouchableOpacity>
+      }
+    >      {/* Week badge */}
+      {profile?.current_week && (
+        <View style={styles.weekBadge}>
+          <Text style={styles.weekBadgeText}>
+            الأسبوع {profile.current_week} من الحمل
+          </Text>
         </View>
+      )}
 
-        {/* Media Previews */}
-        {(imageUri || recordingUri) && (
-          <View style={styles.previews}>
-            {imageUri && (
-              <View style={styles.imagePreviewContainer}>
-                <Image source={{ uri: imageUri }} style={styles.imagePreview} />
-                <TouchableOpacity style={styles.removeMedia} onPress={() => setImageUri(null)}>
-                  <Text style={styles.removeMediaText}>✕</Text>
-                </TouchableOpacity>
-              </View>
-            )}
-            {recordingUri && (
-              <View style={styles.audioPreview}>
-                <Text style={styles.audioPreviewText}>🎙️ ملاحظة صوتية جاهزة</Text>
-                <TouchableOpacity onPress={() => setRecordingUri(null)}>
-                  <Text style={styles.removeMediaText}>✕</Text>
-                </TouchableOpacity>
-              </View>
-            )}
-          </View>
-        )}
-
-        {showPrompts && (
-          <View style={styles.promptsList}>
-            {reflectionPrompts.map((prompt, i) => (
+      {/* Mood selector (only for regular entries) */}
+      {!isLetter && (
+        <View style={styles.moodSection}>
+          <Text style={styles.sectionLabel}>كيف تشعرين؟</Text>
+          <View style={styles.moodRow}>
+            {moods.map((mood) => (
               <TouchableOpacity
-                key={i}
-                style={styles.promptItem}
-                onPress={() => usePrompt(prompt)}
+                key={mood.type}
+                style={[
+                  styles.moodOption,
+                  selectedMood === mood.type && [
+                    styles.moodOptionActive,
+                    { borderColor: mood.color },
+                  ],
+                ]}
+                onPress={() => setSelectedMood(mood.type)}
                 activeOpacity={0.7}
               >
-                <Text style={styles.promptItemText}>{prompt}</Text>
+                <Text style={styles.moodOptionEmoji}>{mood.emoji}</Text>
+                <Text style={styles.moodOptionLabel}>{mood.label}</Text>
               </TouchableOpacity>
             ))}
           </View>
-        )}
-
-        {/* Text editor */}
-        <View style={styles.textEditorContainer}>
-          {isLetter && (
-            <Text style={styles.letterIntro}>طفلي الحبيب،</Text>
-          )}
-          <TextInput
-            style={styles.textEditor}
-            multiline
-            placeholder={
-              isLetter
-                ? "اكتبي ما يعتمل في قلبك لطفلك الصغير..."
-                : "سجّلي أفكارك، مشاعرك، ذكرياتك..."
-            }
-            placeholderTextColor={theme.colors.textLight}
-            value={text}
-            onChangeText={setText}
-            textAlign="right"
-            textAlignVertical="top"
-          />
         </View>
+      )}
 
-        <View style={{ height: 60 }} />
-      </ScrollWrapper>
-    </View>
+      {/* Media Buttons */}
+      <View style={styles.mediaButtons}>
+        <TouchableOpacity style={styles.mediaBtn} onPress={pickImage}>
+          <Text style={styles.mediaBtnIcon}>🖼️</Text>
+          <Text style={styles.mediaBtnText}>صورة</Text>
+        </TouchableOpacity>
+        <TouchableOpacity 
+          style={[styles.mediaBtn, isRecording && styles.mediaBtnActive]} 
+          onPress={isRecording ? stopRecording : startRecording}
+        >
+          <Text style={styles.mediaBtnIcon}>{isRecording ? "⏹️" : "🎙️"}</Text>
+          <Text style={styles.mediaBtnText}>{isRecording ? "توقف" : "صوت"}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.mediaBtn}
+          onPress={() => setShowPrompts(!showPrompts)}
+        >
+          <Text style={styles.mediaBtnIcon}>💡</Text>
+          <Text style={styles.mediaBtnText}>إلهام</Text>
+        </TouchableOpacity>
+      </View>
+
+      {/* Media Previews */}
+      {(imageUri || recordingUri) && (
+        <View style={styles.previews}>
+          {imageUri && (
+            <View style={styles.imagePreviewContainer}>
+              <Image source={{ uri: imageUri }} style={styles.imagePreview} />
+              <TouchableOpacity style={styles.removeMedia} onPress={() => setImageUri(null)}>
+                <Text style={styles.removeMediaText}>✕</Text>
+              </TouchableOpacity>
+            </View>
+          )}
+          {recordingUri && (
+            <View style={styles.audioPreview}>
+              <Text style={styles.audioPreviewText}>🎙️ ملاحظة صوتية جاهزة</Text>
+              <TouchableOpacity onPress={() => setRecordingUri(null)}>
+                <Text style={styles.removeMediaText}>✕</Text>
+              </TouchableOpacity>
+            </View>
+          )}
+        </View>
+      )}
+
+      {showPrompts && (
+        <View style={styles.promptsList}>
+          {reflectionPrompts.map((prompt, i) => (
+            <TouchableOpacity
+              key={i}
+              style={styles.promptItem}
+              onPress={() => usePrompt(prompt)}
+              activeOpacity={0.7}
+            >
+              <Text style={styles.promptItemText}>{prompt}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+      )}
+
+      {/* Text editor */}
+      <View style={styles.textEditorContainer}>
+        {isLetter && (
+          <Text style={styles.letterIntro}>طفلي الحبيب،</Text>
+        )}
+        <TextInput
+          style={styles.textEditor}
+          multiline
+          placeholder={
+            isLetter
+              ? "اكتبي ما يعتمل في قلبك لطفلك الصغير..."
+              : "سجّلي أفكارك، مشاعرك، ذكرياتك..."
+          }
+          placeholderTextColor={theme.colors.textLight}
+          value={text}
+          onChangeText={setText}
+          textAlign="right"
+          textAlignVertical="top"
+        />
+      </View>
+    </PageTemplate>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { 
-    flex: 1, 
-    backgroundColor: theme.colors.background,
-    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
-  },
-  header: {
-    backgroundColor: theme.colors.white,
-    paddingTop: 60,
-    paddingHorizontal: 20,
-    paddingBottom: 16,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    ...theme.shadows.sm,
-  },
-  cancelButton: { padding: 4 },
-  cancelText: { color: theme.colors.textSecondary, fontSize: 16 },
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: "bold",
-    color: theme.colors.textPrimary,
-  },
   saveButton: {
     backgroundColor: theme.colors.primary,
     paddingVertical: 8,
@@ -311,7 +285,6 @@ const styles = StyleSheet.create({
   },
   saveButtonDisabled: { backgroundColor: theme.colors.gray300 },
   saveText: { color: "white", fontWeight: "600", fontSize: 14 },
-  content: { flex: 1, padding: 20 },
   weekBadge: {
     backgroundColor: theme.colors.primaryLight,
     alignSelf: "flex-end",

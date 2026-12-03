@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import {
   View,
   Text,
@@ -6,18 +6,17 @@ import {
   TouchableOpacity,
   Share,
   Image,
-  Alert,
   ActivityIndicator,
-  Platform,
 } from "react-native";
-import { ScrollWrapper } from "../../components/ScrollWrapper";
+import { PageTemplate } from "../../components/PageTemplate";
 import { StackNavigationProp } from "@react-navigation/stack";
-import { RouteProp } from "@react-navigation/native";
+import { RouteProp, useFocusEffect } from "@react-navigation/native";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
 import { useAuth } from "../../hooks/useAuth";
 import { useJournal } from "../../hooks/useJournal";
 import { getMoodByType } from "../../data/journalData";
+import { notify, confirmAction } from "../../ui";
 import { format } from "date-fns";
 import { ar } from "date-fns/locale";
 import { Audio } from "expo-av";
@@ -36,9 +35,15 @@ interface Props {
 export default function EntryDetailScreen({ navigation, route }: Props) {
   const { entryId, isLetter = false } = route.params;
   const { user } = useAuth();
-  const { entries, letters, deleteEntry, deleteLetter } = useJournal(user);
+  const { entries, letters, deleteEntry, deleteLetter, loading, refetch } = useJournal(user);
   const [sound, setSound] = useState<Audio.Sound | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+
+  useFocusEffect(
+    useCallback(() => {
+      refetch().catch(() => undefined);
+    }, [refetch]),
+  );
 
   const found = isLetter
     ? letters.find((m) => m.id === entryId)
@@ -103,139 +108,113 @@ export default function EntryDetailScreen({ navigation, route }: Props) {
   };
 
   const handleDelete = () => {
-    Alert.alert(
-      "حذف",
-      isLetter ? "حذف هذه الرسالة؟" : "حذف هذه اليومية؟",
-      [
-        { text: "إلغاء", style: "cancel" },
-        {
-          text: "حذف",
-          style: "destructive",
-          onPress: async () => {
-            if (isLetter) {
-              await deleteLetter(entryId);
-            } else {
-              await deleteEntry(entryId);
-            }
-            navigation.goBack();
-          },
-        },
-      ]
-    );
+    confirmAction("حذف", isLetter ? "حذف هذه الرسالة؟" : "حذف هذه اليومية؟", async () => {
+      try {
+        if (isLetter) {
+          await deleteLetter(entryId);
+        } else {
+          await deleteEntry(entryId);
+        }
+        navigation.goBack();
+      } catch (e: any) {
+        notify("خطأ", e?.message || "تعذر الحذف");
+      }
+    });
   };
 
   if (!found) {
     return (
-      <View style={styles.container}>
-        <View style={styles.header}>
-          <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-            <View style={{flexDirection:"row-reverse",alignItems:"center",backgroundColor:"#ffffff",paddingHorizontal:16,paddingVertical:10,borderRadius:24,shadowColor:"#E8889A",shadowOffset:{width:0,height:4},shadowOpacity:0.12,shadowRadius:12,elevation:4,alignSelf:"flex-start"}}><Text style={{fontSize:18,color:"#E8889A",marginLeft:8}}>❯</Text><Text style={{fontSize:15,fontWeight:"700",color:"#4B5563"}}>رجوع</Text></View>
-          </TouchableOpacity>
-        </View>
+      <PageTemplate
+        title={isLetter ? "رسالة لطفلي" : "يوميتي"}
+        kicker="نَبضة"
+        onBack={() => navigation.goBack()}
+      >
         <View style={styles.notFoundContainer}>
-          <ActivityIndicator size="large" color={theme.colors.primary} />
-          <Text style={styles.notFoundText}>جاري البحث عن المذكرة...</Text>
+          {loading ? (
+            <>
+              <ActivityIndicator size="large" color={theme.colors.primary} />
+              <Text style={styles.notFoundText}>جاري البحث عن المذكرة...</Text>
+            </>
+          ) : (
+            <Text style={styles.notFoundText}>لم يتم العثور على هذه المذكرة</Text>
+          )}
         </View>
-      </View>
+      </PageTemplate>
     );
   }
-
   const mood = (!isLetter && "mood" in found && found.mood) ? getMoodByType(found.mood as any) : null;
   const image_url = "image_url" in found ? (found as any).image_url : null;
   const voice_url = found.voice_url;
 
   return (
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <View style={{flexDirection:"row-reverse",alignItems:"center",backgroundColor:"#ffffff",paddingHorizontal:16,paddingVertical:10,borderRadius:24,shadowColor:"#E8889A",shadowOffset:{width:0,height:4},shadowOpacity:0.12,shadowRadius:12,elevation:4,alignSelf:"flex-start"}}><Text style={{fontSize:18,color:"#E8889A",marginLeft:8}}>❯</Text><Text style={{fontSize:15,fontWeight:"700",color:"#4B5563"}}>رجوع</Text></View>
-        </TouchableOpacity>
+    <PageTemplate
+      title={isLetter ? "رسالة لطفلي" : "يوميتي"}
+      kicker="نَبضة"
+      onBack={() => navigation.goBack()}
+      right={
         <TouchableOpacity onPress={handleShare} style={styles.shareButton}>
           <Text style={styles.shareText}>مشاركة ↗</Text>
         </TouchableOpacity>
+      }
+    >      {/* Date & week */}
+      <View style={styles.metaRow}>
+        {isLetter && <Text style={styles.letterBadge}>💌 رسالة لطفلي</Text>}
+        <Text style={styles.dateText}>
+          {formatDate(found.date)}
+        </Text>
+        {found.week > 0 && (
+          <Text style={styles.weekText}>
+            الأسبوع {found.week}
+          </Text>
+        )}
       </View>
 
-      <ScrollWrapper style={styles.content} showsVerticalScrollIndicator={false}>
-        {/* Date & week */}
-        <View style={styles.metaRow}>
-          {isLetter && <Text style={styles.letterBadge}>💌 رسالة لطفلي</Text>}
-          <Text style={styles.dateText}>
-            {formatDate(found.date)}
-          </Text>
-          {found.week > 0 && (
-            <Text style={styles.weekText}>
-              الأسبوع {found.week}
-            </Text>
-          )}
+      {/* Mood */}
+      {mood && (
+        <View style={styles.moodDisplay}>
+          <Text style={styles.moodDisplayEmoji}>{mood.emoji}</Text>
+          <Text style={styles.moodDisplayLabel}>{mood.label}</Text>
         </View>
+      )}
 
-        {/* Mood */}
-        {mood && (
-          <View style={styles.moodDisplay}>
-            <Text style={styles.moodDisplayEmoji}>{mood.emoji}</Text>
-            <Text style={styles.moodDisplayLabel}>{mood.label}</Text>
-          </View>
-        )}
+      {/* Media */}
+      {image_url && (
+        <Image source={{ uri: image_url }} style={styles.mainImage} />
+      )}
 
-        {/* Media */}
-        {image_url && (
-          <Image source={{ uri: image_url }} style={styles.mainImage} />
-        )}
-
-        {voice_url && (
-          <TouchableOpacity 
-            style={styles.voicePlayer} 
-            onPress={() => playVoice(voice_url)}
-          >
-            <Text style={styles.voiceIcon}>{isPlaying ? "⏸️" : "▶️"}</Text>
-            <Text style={styles.voiceText}>
-              {isPlaying ? "جاري التشغيل..." : "تشغيل الملاحظة الصوتية"}
-            </Text>
-          </TouchableOpacity>
-        )}
-
-        {/* Letter salutation */}
-        {isLetter && (
-          <Text style={styles.letterSalutation}>طفلي الحبيب،</Text>
-        )}
-
-        {/* Main text */}
-        <Text style={styles.entryText}>
-          {isLetter ? (found as any).message : (found as any).text}
-        </Text>
-
-        {/* Delete button */}
-        <TouchableOpacity style={styles.deleteButton} onPress={handleDelete} activeOpacity={0.8}>
-          <Text style={styles.deleteButtonText}>🗑️ حذف</Text>
+      {voice_url && (
+        <TouchableOpacity 
+          style={styles.voicePlayer} 
+          onPress={() => playVoice(voice_url)}
+        >
+          <Text style={styles.voiceIcon}>{isPlaying ? "⏸️" : "▶️"}</Text>
+          <Text style={styles.voiceText}>
+            {isPlaying ? "جاري التشغيل..." : "تشغيل الملاحظة الصوتية"}
+          </Text>
         </TouchableOpacity>
+      )}
 
-        <View style={{ height: 60 }} />
-      </ScrollWrapper>
-    </View>
+      {/* Letter salutation */}
+      {isLetter && (
+        <Text style={styles.letterSalutation}>طفلي الحبيب،</Text>
+      )}
+
+      {/* Main text */}
+      <Text style={styles.entryText}>
+        {isLetter ? (found as any).message : (found as any).text}
+      </Text>
+
+      {/* Delete button */}
+      <TouchableOpacity style={styles.deleteButton} onPress={handleDelete} activeOpacity={0.8}>
+        <Text style={styles.deleteButtonText}>🗑️ حذف</Text>
+      </TouchableOpacity>
+    </PageTemplate>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { 
-    flex: 1, 
-    backgroundColor: theme.colors.background,
-    ...(Platform.OS === "web" ? { height: "100%" as any } : {}),
-  },
-  header: {
-    backgroundColor: theme.colors.white,
-    paddingTop: theme.spacing["3xl"],
-    paddingHorizontal: theme.spacing.xl,
-    paddingBottom: theme.spacing.md,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    ...theme.shadows.sm,
-  },
-  backButton: {},
-  backText: { color: theme.colors.textSecondary, fontSize: theme.fontSize.base },
   shareButton: {},
   shareText: { color: theme.colors.primary, fontSize: theme.fontSize.base, fontWeight: theme.fontWeight.semiBold },
-  content: { flex: 1, padding: theme.spacing.xl },
   metaRow: { marginBottom: theme.spacing.md, alignItems: "flex-end" },
   letterBadge: {
     fontSize: theme.fontSize.sm,
@@ -314,7 +293,7 @@ const styles = StyleSheet.create({
     fontSize: theme.fontSize.sm,
     fontWeight: theme.fontWeight.medium,
   },
-  notFoundContainer: { flex: 1, justifyContent: "center", alignItems: "center", padding: 40 },
+  notFoundContainer: { alignItems: "center", paddingVertical: 40 },
   notFoundText: {
     textAlign: "center",
     marginTop: 20,
