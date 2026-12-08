@@ -1,0 +1,10 @@
+{
+  "name": "nabda-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build:netlify": "npm --prefix api ci && npm --prefix api run prisma:generate && npm --prefix api run build && npm --prefix nabda ci && npm --prefix nabda run build:web",
+    "dev:api": "npm --prefix api run dev",
+    "dev:web": "npm --prefix nabda run web"
+  }
+}

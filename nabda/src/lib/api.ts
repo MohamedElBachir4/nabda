@@ -1,6 +1,25 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const API_URL = (process.env.EXPO_PUBLIC_API_URL || "http://localhost:3001").replace(/\/$/, "");
+/**
+ * Local: http://localhost:3001 (Express `npm run dev`)
+ * Netlify production: same-origin `/api` → Netlify Function
+ * Override anytime with EXPO_PUBLIC_API_URL
+ */
+function resolveApiUrl(): string {
+  const fromEnv = (process.env.EXPO_PUBLIC_API_URL || "").trim();
+  if (fromEnv) return fromEnv.replace(/\/$/, "");
+
+  if (typeof window !== "undefined" && window.location?.hostname) {
+    const host = window.location.hostname;
+    if (host !== "localhost" && host !== "127.0.0.1") {
+      return "/api";
+    }
+  }
+
+  return "http://localhost:3001";
+}
+
+const API_URL = resolveApiUrl();
 const TOKEN_KEY = "nabda_auth_token";
 
 export async function getToken(): Promise<string | null> {

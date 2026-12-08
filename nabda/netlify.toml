@@ -1,11 +1,2 @@
-[build]
-  command = "npm run build:web"
-  publish = "dist"
-
-[build.environment]
-  NODE_VERSION = "20"
-
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# Netlify is configured at the repository root (../netlify.toml).
+# Set Base directory to empty / repo root in the Netlify UI — not "nabda".
