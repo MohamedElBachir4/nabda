@@ -5,10 +5,12 @@
 - الـ API: Express عبر `serverless-http` → `netlify/functions/api`
 - قاعدة البيانات: Neon PostgreSQL الحالية (بدون reset / بدون جداول جديدة)
 
-## إعداد Netlify UI
+## إعداد Netlify UI (مهم جدًا)
 
-1. Site settings → Build & deploy
-   - **Base directory:** فارغ (جذر المستودع) — ليس `nabda`
+إذا بقي **Base directory = `nabda`** فسيُبنى الموقع بدون API Function، وستظهر أخطاء 500 على `/api/auth/login`.
+
+1. Site settings → Build & deploy → Continuous deployment → **Edit settings**
+   - **Base directory:** فارغ تمامًا (جذر المستودع) — ليس `nabda`
    - **Build command:** `npm run build:netlify`
    - **Publish directory:** `nabda/dist`
    - **Functions directory:** `netlify/functions`
@@ -19,7 +21,10 @@
    - `EXPO_PUBLIC_GEMINI_API_KEY` = اختياري
    - **لا تضعي** `EXPO_PUBLIC_API_URL` على Netlify (التطبيق يستخدم `/api` تلقائيًا)
 
-3. Trigger deploy بعد الدفع إلى GitHub.
+3. Trigger **Clear cache and deploy site** بعد حفظ الإعدادات.
+
+4. اختبرِ مباشرة: `https://YOUR_SITE.netlify.app/api/health`  
+   يجب أن ترى `"ok": true` و `"hasDatabaseUrl": true` و `"hasJwtSecret": true`.
 
 ## تطوير محلي
 

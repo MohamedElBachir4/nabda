@@ -1,4 +1,5 @@
 [build]
+  # IMPORTANT: In Netlify UI, Base directory must be EMPTY (repo root), not "nabda"
   command = "npm run build:netlify"
   publish = "nabda/dist"
   functions = "netlify/functions"
@@ -9,9 +10,8 @@
 [functions]
   node_bundler = "nft"
   included_files = [
-    "api/node_modules/.prisma/client/**",
-    "api/node_modules/@prisma/client/**",
-    "api/dist/**"
+    "netlify/functions/node_modules/@prisma/**",
+    "netlify/functions/node_modules/.prisma/**"
   ]
 
 # API → Netlify Function (must be before the SPA fallback)

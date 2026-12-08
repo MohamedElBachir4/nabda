@@ -1,2 +1,8 @@
-# Netlify is configured at the repository root (../netlify.toml).
-# Set Base directory to empty / repo root in the Netlify UI — not "nabda".
+# Do NOT use this file as the primary Netlify config.
+# In Netlify UI set:
+#   Base directory = (empty / repository root)
+#   Build command  = npm run build:netlify
+#   Publish dir    = nabda/dist
+#   Functions dir  = netlify/functions
+#
+# The real config lives at: ../netlify.toml

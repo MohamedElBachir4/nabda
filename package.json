@@ -3,7 +3,8 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "build:netlify": "npm --prefix api ci && npm --prefix api run prisma:generate && npm --prefix api run build && npm --prefix nabda ci && npm --prefix nabda run build:web",
+    "build:netlify": "npm --prefix api ci && npm --prefix api run prisma:generate && npm --prefix api run build && node scripts/bundle-netlify-api.js && npm --prefix nabda ci && npm --prefix nabda run build:web",
+    "bundle:api": "node scripts/bundle-netlify-api.js",
     "dev:api": "npm --prefix api run dev",
     "dev:web": "npm --prefix nabda run web"
   }

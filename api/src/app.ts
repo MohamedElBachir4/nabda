@@ -35,7 +35,12 @@ export function createApp() {
   app.use(express.json({ limit: "6mb" }));
 
   app.get("/health", (_req, res) => {
-    res.json({ ok: true, service: "nabda-api" });
+    res.json({
+      ok: true,
+      service: "nabda-api",
+      hasDatabaseUrl: Boolean(process.env.DATABASE_URL),
+      hasJwtSecret: Boolean(process.env.JWT_SECRET),
+    });
   });
 
   app.use("/auth", authRoutes);

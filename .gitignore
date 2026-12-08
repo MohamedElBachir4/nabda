@@ -52,3 +52,7 @@ next-env.d.ts
 api/dist/
 nabda/dist/
 nabda/web-build/
+
+# Generated Netlify function bundle + vendored Prisma (created during build)
+netlify/functions/api.js
+netlify/functions/node_modules/
