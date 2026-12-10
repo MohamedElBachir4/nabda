@@ -200,12 +200,12 @@ function NutritionScreen(p: any) {
 }
 function HealthMindScreen(p: any) {
   return <GridHubProxy {...p} title="الصحة والنفس 🧠" items={[
-    { icon: "🧘‍♀️", label: "تخفيف القلق والتوتر", color: "#CE93D8", id: "health-1" },
-    { icon: "🌬️", label: "تمارين التنفس", color: "#80CBC4", id: "health-2" },
-    { icon: "🏃‍♀️", label: "رياضة الثلث الثالث", color: "#A8C5A0", id: "health-6" },
-    { icon: "😴", label: "وضعيات النوم", color: "#C9B8E8", id: "health-3" },
-    { icon: "✨", label: "تمارين الكيجل", color: "#F0D080", id: "health-4" },
-    { icon: "💖", label: "الثقة بالنفس", color: "#90CAF9", id: "health-5" },
+    { icon: "🧘‍♀️", label: "تخفيف القلق والتوتر", color: "#CE93D8", id: "health-1", image: require("../../assets/sections/health-anxiety.jpg") },
+    { icon: "🌬️", label: "تمارين التنفس", color: "#80CBC4", id: "health-2", image: require("../../assets/sections/health-breathing.jpg") },
+    { icon: "🏃‍♀️", label: "رياضة الثلث الثالث", color: "#A8C5A0", id: "health-6", image: require("../../assets/sections/health-exercise.jpg") },
+    { icon: "😴", label: "وضعيات النوم", color: "#C9B8E8", id: "health-3", image: require("../../assets/sections/health-sleep.jpg") },
+    { icon: "✨", label: "تمارين الكيجل", color: "#F0D080", id: "health-4", image: require("../../assets/sections/health-kegel.jpg") },
+    { icon: "💖", label: "الثقة بالنفس", color: "#90CAF9", id: "health-5", image: require("../../assets/sections/health-confidence.jpg") },
   ]} />;
 }
 function CommonIssuesScreen(p: any) {
@@ -413,7 +413,7 @@ function GridHubProxy({
 }: {
   navigation: any;
   title: string;
-  items: { icon: string; label: string; color: string; id: string }[];
+  items: { icon: string; label: string; color: string; id: string; image?: any }[];
 }) {
   return (
     <GridScreen
@@ -421,6 +421,7 @@ function GridHubProxy({
       onBack={() => navigation.goBack()}
       buttons={items.map((item) => ({
         icon: item.icon,
+        image: item.image,
         label: item.label,
         color: item.color,
         onPress: () =>
