@@ -19,7 +19,7 @@ export default function WellnessScreen({ navigation }: Props) {
       buttons={[
         {
           icon: "baby",
-          image: require("../../../assets/sections/postpartum.jpg"),
+          image: require("../../../assets/sections/wellness-names.jpg"),
           label: "أسماء المولود",
           subtitle: "معاني وأصول الأسماء",
           color: theme.colors.rose,
@@ -27,7 +27,7 @@ export default function WellnessScreen({ navigation }: Props) {
         },
         {
           icon: "book",
-          image: require("../../../assets/sections/library.jpg"),
+          image: require("../../../assets/sections/wellness-stories.jpg"),
           label: "قصص الأمهات",
           subtitle: "تجارب حقيقية ملهمة",
           color: theme.colors.lavender,
@@ -35,7 +35,7 @@ export default function WellnessScreen({ navigation }: Props) {
         },
         {
           icon: "smile",
-          image: require("../../../assets/sections/wellness.jpg"),
+          image: require("../../../assets/sections/wellness-games.jpg"),
           label: "ألعاب الاسترخاء",
           subtitle: "لحظات هادئة لك",
           color: theme.colors.mint,
@@ -43,7 +43,7 @@ export default function WellnessScreen({ navigation }: Props) {
         },
         {
           icon: "box",
-          image: require("../../../assets/sections/birthprep.jpg"),
+          image: require("../../../assets/sections/wellness-nursery.jpg"),
           label: "إلهام غرفة الطفل",
           subtitle: "أفكار ديكور جميلة",
           color: theme.colors.secondary,
@@ -51,7 +51,7 @@ export default function WellnessScreen({ navigation }: Props) {
         },
         {
           icon: "heart",
-          image: require("../../../assets/sections/wellness.jpg"),
+          image: require("../../../assets/sections/wellness-beauty.jpg"),
           label: "الجمال والعناية",
           subtitle: "روتين آمن أثناء الحمل",
           color: theme.colors.peach,
@@ -59,7 +59,7 @@ export default function WellnessScreen({ navigation }: Props) {
         },
         {
           icon: "users",
-          image: require("../../../assets/sections/journal.jpg"),
+          image: require("../../../assets/sections/wellness-relationship.jpg"),
           label: "نصائح العلاقة",
           subtitle: "للزوج والعائلة",
           color: theme.colors.skyBlue,
