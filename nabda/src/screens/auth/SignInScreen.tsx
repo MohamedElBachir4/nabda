@@ -8,6 +8,7 @@ import { useAuth } from "../../hooks/useAuth";
 import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { Screen } from "../../components/Screen";
 import { Button, Input, Card, notify } from "../../ui";
+import { saveData, STORAGE_KEYS } from "../../utils/storage";
 
 type Props = { navigation: StackNavigationProp<RootStackParamList, "SignIn"> };
 
@@ -27,6 +28,7 @@ export default function SignInScreen({ navigation }: Props) {
     setLoading(true);
     try {
       await signIn(email.trim(), password);
+      await saveData(STORAGE_KEYS.FIRST_VISIT_DONE, true);
     } catch (err: any) {
       const msg = err.message || "تعذر تسجيل الدخول.";
       setError(msg);

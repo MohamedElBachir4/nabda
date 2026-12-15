@@ -16,6 +16,7 @@ import SignUpScreen from "../screens/auth/SignUpScreen";
 
 // ── Onboarding ──────────────────────────────────────────────────────────────
 import WelcomeScreen from "../screens/onboarding/WelcomeScreen";
+import FirstVisitScreen from "../screens/onboarding/FirstVisitScreen";
 import OnboardingScreen from "../screens/onboarding/OnboardingScreen";
 import NameScreen from "../screens/onboarding/NameScreen";
 import LMPDateScreen from "../screens/onboarding/LMPDateScreen";
@@ -96,6 +97,7 @@ export type RootStackParamList = {
   // Auth
   SignIn: undefined;
   SignUp: undefined;
+  FirstVisit: undefined;
   // Onboarding (kept for legacy)
   Welcome: undefined;
   Onboarding: undefined;
@@ -249,6 +251,23 @@ export default function RootNavigator() {
   const { user, loading, signOut } = useAuth();
   const { profile, loading: profileLoading } = useProfile(user ?? null);
   const [currentRoute, setCurrentRoute] = React.useState<string | undefined>();
+  const [firstVisitDone, setFirstVisitDone] = React.useState<boolean | null>(null);
+
+  React.useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        const { loadData, STORAGE_KEYS } = await import("../utils/storage");
+        const done = await loadData<boolean>(STORAGE_KEYS.FIRST_VISIT_DONE);
+        if (alive) setFirstVisitDone(Boolean(done));
+      } catch {
+        if (alive) setFirstVisitDone(false);
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   const syncRoute = React.useCallback(() => {
     if (navigationRef.isReady()) {
@@ -262,10 +281,10 @@ export default function RootNavigator() {
     navigationRef.reset({ index: 0, routes: [{ name: key }] });
   }, []);
 
-  if (loading || (profileLoading && !profile)) {
+  if (loading || firstVisitDone === null || (profileLoading && !!user && !profile)) {
     return (
-      <View style={{ flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: "#F3F5FA" }}>
-        <ActivityIndicator size="large" color="#E11D48" />
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: theme.colors.background }}>
+        <ActivityIndicator size="large" color={theme.colors.primary} />
       </View>
     );
   }
@@ -298,6 +317,9 @@ export default function RootNavigator() {
       >
         {!isLoggedIn ? (
           <>
+            {!firstVisitDone ? (
+              <Stack.Screen name="FirstVisit" component={FirstVisitScreen} />
+            ) : null}
             <Stack.Screen name="SignIn" component={SignInScreen} />
             <Stack.Screen name="SignUp" component={SignUpScreen} />
             <Stack.Screen name="Welcome" component={WelcomeScreen} />

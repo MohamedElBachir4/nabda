@@ -9,6 +9,7 @@ import { ApiError } from "../../lib/api";
 import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { Screen } from "../../components/Screen";
 import { Button, Input, Card, notify } from "../../ui";
+import { saveData, STORAGE_KEYS } from "../../utils/storage";
 
 type Props = { navigation: StackNavigationProp<RootStackParamList, "SignUp"> };
 
@@ -23,12 +24,16 @@ export default function SignUpScreen({ navigation }: Props) {
 
   const handleSignUp = async () => {
     setError(null);
+    if (!name.trim()) {
+      setError("يرجى إدخال اسم المستخدم.");
+      return;
+    }
     if (!email.trim() || !password) {
       setError("يرجى إدخال البريد وكلمة المرور.");
       return;
     }
     if (password.length < 6) {
-      setError("كلمة المرور يجب أن تكون 6 أحرف على الأقل.");
+      setError("الرقم السري يجب أن يكون 6 أحرف على الأقل.");
       return;
     }
     if (password !== confirm) {
@@ -38,7 +43,9 @@ export default function SignUpScreen({ navigation }: Props) {
 
     setLoading(true);
     try {
-      await signUp(email.trim(), password, name.trim() || undefined);
+      await signUp(email.trim(), password, name.trim());
+      // بعد التسجيل لا تظهر شاشات أول زيارة مجددًا على هذا الجهاز
+      await saveData(STORAGE_KEYS.FIRST_VISIT_DONE, true);
     } catch (err: any) {
       if (err instanceof ApiError && err.status === 409) {
         setError("هذا البريد مسجّل مسبقًا. انتقلي لتسجيل الدخول.");
@@ -65,7 +72,15 @@ export default function SignUpScreen({ navigation }: Props) {
         <Card style={styles.panel}>
           {error ? <Text style={styles.banner}>{error}</Text> : null}
 
-          <Input label="الاسم" placeholder="اختياري" value={name} onChangeText={setName} />
+          <Input
+            label="اسم المستخدم"
+            placeholder="اسمكِ"
+            value={name}
+            onChangeText={(v) => {
+              setError(null);
+              setName(v);
+            }}
+          />
           <Input
             label="البريد الإلكتروني"
             placeholder="name@example.com"
@@ -78,7 +93,7 @@ export default function SignUpScreen({ navigation }: Props) {
             }}
           />
           <Input
-            label="كلمة المرور"
+            label="الرقم السري"
             placeholder="6 أحرف على الأقل"
             secureTextEntry
             value={password}
@@ -88,8 +103,8 @@ export default function SignUpScreen({ navigation }: Props) {
             }}
           />
           <Input
-            label="تأكيد كلمة المرور"
-            placeholder="أعيدي كلمة المرور"
+            label="تأكيد الرقم السري"
+            placeholder="أعيدي الرقم السري"
             secureTextEntry
             value={confirm}
             onChangeText={(v) => {

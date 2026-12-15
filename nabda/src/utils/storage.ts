@@ -11,6 +11,7 @@ const STORAGE_KEYS = {
   SETTINGS: "@nabda_settings",
   ONBOARDING_COMPLETED: "@nabda_onboarding_completed",
   HOSPITAL_BAG: "@nabda_hospital_bag",
+  FIRST_VISIT_DONE: "@nabda_first_visit_done",
 };
 
 /**
