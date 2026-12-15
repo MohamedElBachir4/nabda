@@ -48,7 +48,6 @@ export default function BirthPrepScreen({ navigation }: Props) {
     <GridScreen
       title="استعدي للولادة"
       subtitle="تحضير هادئ وواضح ليوم اللقاء"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
       heroCard={heroCard}
       buttons={[

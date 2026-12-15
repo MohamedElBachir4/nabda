@@ -126,7 +126,6 @@ export default function EntryDetailScreen({ navigation, route }: Props) {
     return (
       <PageTemplate
         title={isLetter ? "رسالة لطفلي" : "يوميتي"}
-        kicker="نَبضة"
         onBack={() => navigation.goBack()}
       >
         <View style={styles.notFoundContainer}>
@@ -149,7 +148,6 @@ export default function EntryDetailScreen({ navigation, route }: Props) {
   return (
     <PageTemplate
       title={isLetter ? "رسالة لطفلي" : "يوميتي"}
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
       right={
         <TouchableOpacity onPress={handleShare} style={styles.shareButton}>

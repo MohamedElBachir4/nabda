@@ -82,7 +82,6 @@ export default function PuzzleGameScreen({ navigation }: P) {
   return (
     <PageTemplate
       title="أحجية الاسترخاء"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       <View style={s.scoreRow}>

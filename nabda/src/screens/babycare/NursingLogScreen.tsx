@@ -52,7 +52,6 @@ export default function NursingLogScreen({ navigation }: Props) {
   return (
     <PageTemplate
       title="سجل الرضاعة"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       {/* Side Selector */}

@@ -12,7 +12,6 @@ export default function AppointmentsScreen({ navigation }: Props) {
     <GridScreen
       title="المواعيد الطبية"
       subtitle="نظّمي زياراتكِ وتحاليلكِ واستلمي تذكيرات في وقتها"
-      kicker="نَبضة"
       heroImage={require("../../../assets/sections/appointments.jpg")}
       heroCaption="كل مواعيدكِ وتذكيراتكِ في مكان واحد واضح وهادئ"
       onBack={() => navigation.goBack()}

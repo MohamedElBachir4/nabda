@@ -11,7 +11,6 @@ export default function BreastfeedingScreen({ navigation }: Props) {
   return (
     <GridScreen
       title="الرضاعة الطبيعية 🤱"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
       buttons={[
         {

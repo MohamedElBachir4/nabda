@@ -52,7 +52,6 @@ export default function JournalScreen({ navigation }: Props) {
     <PageTemplate
       title="يومياتك"
       subtitle="كل ما تكتبينه يُحفظ في حسابكِ ويمكنكِ الرجوع إليه"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       <View style={s.actions}>

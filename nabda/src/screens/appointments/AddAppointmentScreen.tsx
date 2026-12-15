@@ -117,7 +117,6 @@ export default function AddAppointmentScreen({ navigation }: P) {
   return (
     <PageTemplate
       title="إضافة موعد جديد"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       <Text style={s.label}>عنوان الموعد</Text>

@@ -11,7 +11,6 @@ export default function PostBirthScreen({ navigation }: Props) {
   return (
     <GridScreen
       title="ما بعد الولادة فوراً ❤️"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
       buttons={[
         { 

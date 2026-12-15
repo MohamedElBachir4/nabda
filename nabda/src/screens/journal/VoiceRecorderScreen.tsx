@@ -22,7 +22,6 @@ export default function VoiceRecorderScreen({ navigation }: Props) {
   return (
     <PageTemplate
       title="ملاحظات صوتية"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       <View style={styles.center}>

@@ -42,7 +42,6 @@ export default function VisitScheduleScreen({ navigation }: Props) {
     <PageTemplate
       title="جدول الزيارات الطبية"
       subtitle="لا تفوّتي أي موعد — صحتك وصحة طفلك أولًا"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       <View style={styles.tabRow}>

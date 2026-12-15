@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, Platform } from "react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
+import { brand } from "../../constants/brand";
 import { useAuth } from "../../hooks/useAuth";
 import { ApiError } from "../../lib/api";
 import { ScrollWrapper } from "../../components/ScrollWrapper";
@@ -57,7 +58,7 @@ export default function SignUpScreen({ navigation }: Props) {
     <Screen variant="auth">
       <ScrollWrapper contentContainerStyle={styles.content}>
         <View style={styles.hero}>
-          <Text style={styles.brand}>ابدئي مع نَبضة</Text>
+          <Text style={styles.brand}>ابدئي مع {brand.name}</Text>
           <Text style={styles.tagline}>حساب واحد يحفظ متابعتكِ ومواعيدكِ ونصائحكِ</Text>
         </View>
 

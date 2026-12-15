@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "nabda",
+    "name": "تسعة أشهر بأمان",
     "slug": "nabda",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -10,7 +10,7 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#F7E8E2"
     },
     "ios": {
       "supportsTablet": true
@@ -35,7 +35,7 @@
       [
         "expo-notifications",
         {
-          "color": "#E11D48"
+          "color": "#D48A92"
         }
       ]
     ]

@@ -110,7 +110,6 @@ export default function HospitalBagScreen({ navigation }: P) {
     <PageTemplate
       title="حقيبة الولادة"
       subtitle="تحديداتكِ تُحفظ تلقائيًا على هذا الجهاز"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       {loading ? (

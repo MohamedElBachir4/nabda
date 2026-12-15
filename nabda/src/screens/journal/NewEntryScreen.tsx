@@ -145,7 +145,6 @@ export default function NewEntryScreen({ navigation, route }: Props) {
   return (
     <PageTemplate
       title={isLetter ? "رسالة لطفلي" : "يومية جديدة"}
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
       right={
         <TouchableOpacity

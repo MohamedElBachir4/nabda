@@ -452,7 +452,6 @@ function MythsScreen({ navigation }: { navigation: any }) {
     <PageTemplate
       title="خرافة أم حقيقة؟"
       subtitle="اضغطي على البطاقة لكشف الحقيقة"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       {MYTHS.map((item, i) => (

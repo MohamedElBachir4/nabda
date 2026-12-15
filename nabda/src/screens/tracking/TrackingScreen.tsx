@@ -242,7 +242,6 @@ export default function TrackingScreen({ navigation }: Props) {
       <PageTemplate
         title="متابعة الحمل"
         subtitle="تطور أسبوعي للجنين وللأم"
-        kicker="نَبضة"
         onBack={() => navigation.goBack()}
         scroll={false}
         bottomInset={0}

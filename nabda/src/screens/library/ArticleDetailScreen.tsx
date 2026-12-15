@@ -20,7 +20,7 @@ export default function ArticleDetailScreen({ navigation, route }: Prop) {
   const onShare = async () => {
     try {
       await Share.share({
-        message: `${article.title}\n\n${article.content}\n\nتمت المشاركة من تطبيق نَبضة 🌸`,
+        message: `${article.title}\n\n${article.content}\n\nتمت المشاركة من تطبيق تسعة أشهر بأمان`,
       });
     } catch (error) {
       console.log(error);
@@ -67,7 +67,7 @@ export default function ArticleDetailScreen({ navigation, route }: Prop) {
       </View>
       <View style={s.footer}>
         <Text style={s.source}>📋 المصدر: إرشادات OMS الدولية</Text>
-        <Text style={s.appNote}>نَبضة: مرافقتكِ الموثوقة طوال 9 أشهر</Text>
+        <Text style={s.appNote}>تسعة أشهر بأمان: مرافقتكِ الموثوقة طوال رحلة الحمل</Text>
       </View>
     </PageTemplate>
   );

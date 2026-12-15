@@ -12,7 +12,6 @@ export default function LibraryScreen({ navigation }: Props) {
     <GridScreen
       title="المكتبة"
       subtitle="معرفة موثوقة بأسلوب بسيط وواضح"
-      kicker="نَبضة"
       heroImage={require("../../../assets/sections/library.jpg")}
       heroCaption="دليلكِ الشامل للتغذية والصحة والنفس والدعم الأسري"
       onBack={() => navigation.goBack()}

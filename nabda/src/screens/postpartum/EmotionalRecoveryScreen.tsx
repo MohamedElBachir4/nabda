@@ -29,7 +29,6 @@ export default function EmotionalRecoveryScreen({ navigation }: Props) {
     <PageTemplate
       title="التعافي النفسي"
       subtitle="مشاعرك مهمة مثل صحتك الجسدية تمامًا"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       {/* Daily encouragement */}

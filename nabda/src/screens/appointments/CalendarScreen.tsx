@@ -117,7 +117,6 @@ export default function CalendarScreen({ navigation }: P) {
     <PageTemplate
       title="تقويم المواعيد"
       subtitle="تابعي مواعيدكِ يومًا بيوم"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
       scroll={false}
       bottomInset={0}

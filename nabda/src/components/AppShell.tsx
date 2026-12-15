@@ -1,6 +1,7 @@
 import React from "react";
-import { View, Text, StyleSheet, ScrollView, Pressable, Platform } from "react-native";
+import { View, Text, StyleSheet, ScrollView, Pressable, Platform, Image } from "react-native";
 import { theme, gradient } from "../constants/theme";
+import { brand } from "../constants/brand";
 import { Icon } from "../ui/Icon";
 import { useLayout } from "../hooks/useLayout";
 
@@ -173,12 +174,10 @@ function Sidebar({
     <View style={styles.sidebar}>
       <View style={styles.brandRow}>
         <View style={styles.brandText}>
-          <Text style={styles.brandName}>نَبضة</Text>
-          <Text style={styles.brandTag}>رفيقتكِ في رحلة الحمل</Text>
+          <Text style={styles.brandName}>{brand.name}</Text>
+          <Text style={styles.brandTag}>{brand.tagline}</Text>
         </View>
-        <View style={[styles.brandMark, gradient(theme.colors.heroFrom, theme.colors.heroTo)]}>
-          <Text style={styles.brandMarkTxt}>ن</Text>
-        </View>
+        <Image source={brand.logo} style={styles.brandLogo} resizeMode="cover" />
       </View>
 
       <ScrollView style={styles.navScroll} showsVerticalScrollIndicator={false}>
@@ -213,12 +212,12 @@ function Sidebar({
 
       <Pressable
         onPress={() => onNavigate("AIChat")}
-        style={[styles.aiCard, gradient(theme.colors.secondary, "#0B4F4A")]}
+        style={[styles.aiCard, gradient(theme.colors.secondary, theme.colors.secondaryDark)]}
       >
         <View style={styles.aiIcon}>
           <Icon name="sparkles" size={18} color="#fff" />
         </View>
-        <Text style={styles.aiTitle}>اسألي نَبضة الذكية</Text>
+        <Text style={styles.aiTitle}>اسألي {brand.assistantName}</Text>
         <Text style={styles.aiSub}>إجابات فورية عن حملكِ وأعراضكِ</Text>
       </Pressable>
 
@@ -304,18 +303,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
     marginBottom: 22,
   },
-  brandMark: {
-    width: 46,
-    height: 46,
-    borderRadius: 15,
-    alignItems: "center",
-    justifyContent: "center",
-    ...theme.shadows.md,
+  brandLogo: {
+    width: 52,
+    height: 52,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: theme.colors.hairline,
+    backgroundColor: theme.colors.roseSoft,
   },
-  brandMarkTxt: { color: "#fff", fontSize: 24, fontWeight: "800" },
   brandText: { flex: 1, alignItems: "flex-end" },
   brandName: {
-    fontSize: 22,
+    fontSize: 16,
     fontWeight: "800",
     color: theme.colors.ink,
     ...(Platform.OS === "web" ? ({ fontFamily: theme.fonts.brand } as any) : {}),

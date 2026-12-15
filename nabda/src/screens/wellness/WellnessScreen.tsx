@@ -12,7 +12,6 @@ export default function WellnessScreen({ navigation }: Props) {
     <GridScreen
       title="الرفاهية"
       subtitle="مساحة هادئة للعناية بنفسكِ وبروحيّتكِ"
-      kicker="نَبضة"
       heroImage={require("../../../assets/sections/wellness.jpg")}
       heroCaption="لحظات راحة صغيرة تُحدث فرقًا كبيرًا في يومكِ"
       onBack={() => navigation.goBack()}

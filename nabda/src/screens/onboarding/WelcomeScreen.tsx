@@ -1,8 +1,9 @@
 import React from "react";
-import { View, Text, StyleSheet, Platform, I18nManager } from "react-native";
+import { View, Text, StyleSheet, Platform, I18nManager, Image } from "react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
+import { brand } from "../../constants/brand";
 import { Screen } from "../../components/Screen";
 import { Button } from "../../ui";
 
@@ -17,11 +18,9 @@ export default function WelcomeScreen({ navigation }: Props) {
   return (
     <Screen variant="auth">
       <View style={styles.content}>
-        <View style={styles.logo}>
-          <Text style={styles.logoLetter}>ن</Text>
-        </View>
-        <Text style={styles.brand}>نَبضة</Text>
-        <Text style={styles.tagline}>تسعة أشهر… بوضوح وهدوء</Text>
+        <Image source={brand.logo} style={styles.logo} resizeMode="cover" />
+        <Text style={styles.brand}>{brand.name}</Text>
+        <Text style={styles.tagline}>{brand.tagline}</Text>
         <Text style={styles.desc}>
           رفيقة حمل حديثة تجمع المتابعة الطبية، المواعيد، والمساعدة الذكية في تجربة واحدة بسيطة.
         </Text>
@@ -45,19 +44,21 @@ const styles = StyleSheet.create({
       : {}),
   },
   logo: {
-    width: 88,
-    height: 88,
-    borderRadius: 28,
+    width: 128,
+    height: 128,
+    borderRadius: 32,
     backgroundColor: theme.colors.white,
     borderWidth: 1,
     borderColor: theme.colors.hairline,
-    alignItems: "center",
-    justifyContent: "center",
     marginBottom: 18,
     ...theme.shadows.md,
   },
-  logoLetter: { fontSize: 40, fontWeight: "800", color: theme.colors.primary },
-  brand: { fontSize: 48, fontWeight: "800", color: theme.colors.textPrimary },
+  brand: {
+    fontSize: 30,
+    fontWeight: "800",
+    color: theme.colors.textPrimary,
+    textAlign: "center",
+  },
   tagline: {
     marginTop: 8,
     fontSize: theme.fontSize.lg,

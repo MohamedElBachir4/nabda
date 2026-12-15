@@ -78,7 +78,6 @@ export default function BabyLettersScreen({ navigation }: Props) {
     <PageTemplate
       title="رسائل لطفلي"
       subtitle="هذه الرسائل محفوظة كخط زمني في حسابكِ"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       <View style={styles.infoCard}>

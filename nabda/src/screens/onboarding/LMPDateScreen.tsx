@@ -117,7 +117,6 @@ export default function LMPDateScreen({ navigation }: Props) {
     <PageTemplate
       title="تعديل تاريخ آخر دورة شهرية"
       subtitle="حدّثي التاريخ ليعاد حساب أسبوع الحمل وموعد الولادة"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       <View style={styles.iconContainer}>

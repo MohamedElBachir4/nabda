@@ -89,7 +89,6 @@ export default function AddUltrasoundScreen({ navigation }: P) {
   return (
     <PageTemplate
       title="إضافة صورة إيكو"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       <Text style={s.label}>التاريخ</Text>

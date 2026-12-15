@@ -51,7 +51,6 @@ export default function BabyCareLogsScreen({ navigation }: Props) {
   return (
     <PageTemplate
       title="سجل العناية بالطفل"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       {/* Entry Form */}

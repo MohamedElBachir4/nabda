@@ -86,7 +86,6 @@ export default function AddLabResultScreen({ navigation }: P) {
   return (
     <PageTemplate
       title="إضافة نتائج تحاليل"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       <Text style={s.label}>التاريخ</Text>

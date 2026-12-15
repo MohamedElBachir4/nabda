@@ -452,7 +452,6 @@ export default function MedicalRecordsScreen({ navigation, route }: Props & { ro
   return (
     <PageTemplate
       title="سجلك الطبي"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       {/* Tabs */}

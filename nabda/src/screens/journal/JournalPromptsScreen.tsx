@@ -25,7 +25,6 @@ export default function JournalPromptsScreen({ navigation }: Props) {
     <PageTemplate
       title="أسئلة للتأمل"
       subtitle="اختاري سؤالًا يلهمك للكتابة اليوم"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       {PROMPTS.map((prompt, i) => (

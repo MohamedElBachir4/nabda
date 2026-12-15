@@ -70,7 +70,6 @@ export default function SymptomCheckerScreen({ navigation }: Props) {
   return (
     <PageTemplate
       title="فاحص الأعراض"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       {!analysis ? (

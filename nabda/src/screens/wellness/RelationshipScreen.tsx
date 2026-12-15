@@ -68,7 +68,6 @@ export default function RelationshipScreen({ navigation }: Props) {
     <PageTemplate
       title="علاقة الشريك"
       subtitle="الحمل رحلة مشتركة — كيف تجعلانها أجمل"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       {/* Partner tips by trimester */}

@@ -12,7 +12,6 @@ export default function MedicalRecordScreen({ navigation }: Props) {
     <GridScreen
       title="السجل الطبي"
       subtitle="قياساتكِ وتحاليلكِ وصور الإيكو محفوظة في حسابكِ"
-      kicker="نَبضة"
       heroImage={require("../../../assets/sections/medical.jpg")}
       heroCaption="حقيبة طبية رقمية لمتابعة وزنكِ وضغطكِ وسكركِ بسهولة"
       onBack={() => navigation.goBack()}

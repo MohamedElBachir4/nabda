@@ -61,7 +61,6 @@ export default function LuckyBoxScreen({ navigation }: P) {
   return (
     <PageTemplate
       title="صندوق الحظ"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       <View style={s.content}>

@@ -83,7 +83,6 @@ export default function BabyFirstDaysScreen({ navigation }: Props) {
     <PageTemplate
       title="رعاية المولود الأولى"
       subtitle="دليل خطوة بخطوة لأيامك الأولى"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       <View style={styles.encourageCard}>

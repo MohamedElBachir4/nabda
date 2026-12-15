@@ -51,7 +51,7 @@ export const DAILY_REMINDER_JOBS: {
 }[] = [
   {
     key: "water",
-    title: "تذكير الماء — نَبضة",
+    title: "تذكير الماء — تسعة أشهر بأمان",
     body: "حان وقت شرب كوب ماء",
     hour: 10,
     minute: 0,
@@ -59,7 +59,7 @@ export const DAILY_REMINDER_JOBS: {
   },
   {
     key: "vitamin",
-    title: "تذكير الفيتامين — نَبضة",
+    title: "تذكير الفيتامين — تسعة أشهر بأمان",
     body: "لا تنسي فيتامينك اليومي",
     hour: 8,
     minute: 0,
@@ -67,7 +67,7 @@ export const DAILY_REMINDER_JOBS: {
   },
   {
     key: "bp",
-    title: "تذكير قياس الضغط — نَبضة",
+    title: "تذكير قياس الضغط — تسعة أشهر بأمان",
     body: "وقتكِ لقياس الضغط",
     hour: 9,
     minute: 0,
@@ -75,7 +75,7 @@ export const DAILY_REMINDER_JOBS: {
   },
   {
     key: "glucose",
-    title: "تذكير قياس السكر — نَبضة",
+    title: "تذكير قياس السكر — تسعة أشهر بأمان",
     body: "حان وقت قياس السكر",
     hour: 7,
     minute: 0,
@@ -324,7 +324,7 @@ export async function scheduleAppointmentReminders(appt: {
   // Replace any previous schedule for this appointment
   await cancelAppointmentReminders(appt.id);
 
-  const title = "تذكير موعد — نَبضة";
+  const title = "تذكير موعد — تسعة أشهر بأمان";
   const slots = [
     {
       id: `appt-day-${appt.id}`,
@@ -486,7 +486,7 @@ export async function listScheduledReminders(): Promise<ScheduledReminderInfo[]>
       out.push({
         id,
         kind: id.startsWith("daily-") ? "daily" : "appointment",
-        title: content.title || "تذكير — نَبضة",
+        title: content.title || "تذكير — تسعة أشهر بأمان",
         body: content.body || "",
         at,
         label: content.body || content.title || id,

@@ -37,7 +37,6 @@ export default function PostpartumNutritionScreen({ navigation }: Props) {
     <PageTemplate
       title="تغذية ما بعد الولادة"
       subtitle="أطعمة تشفي جسمك وتدعم حليبك"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       {/* Water reminder */}

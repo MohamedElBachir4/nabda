@@ -1,8 +1,9 @@
 import React, { useState } from "react";
-import { View, Text, StyleSheet, Platform } from "react-native";
+import { View, Text, StyleSheet, Platform, Image } from "react-native";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { RootStackParamList } from "../../navigation/RootNavigator";
 import { theme } from "../../constants/theme";
+import { brand } from "../../constants/brand";
 import { useAuth } from "../../hooks/useAuth";
 import { ScrollWrapper } from "../../components/ScrollWrapper";
 import { Screen } from "../../components/Screen";
@@ -39,11 +40,9 @@ export default function SignInScreen({ navigation }: Props) {
     <Screen variant="auth">
       <ScrollWrapper contentContainerStyle={styles.content}>
         <View style={styles.hero}>
-          <View style={styles.logoMark}>
-            <Text style={styles.logoLetter}>ن</Text>
-          </View>
-          <Text style={styles.brand}>نَبضة</Text>
-          <Text style={styles.tagline}>متابعة حمل أوضح، وأكثر هدوءًا وذكاءً</Text>
+          <Image source={brand.logo} style={styles.logoMark} resizeMode="cover" />
+          <Text style={styles.brand}>{brand.name}</Text>
+          <Text style={styles.tagline}>{brand.tagline}</Text>
         </View>
 
         <Card style={styles.panel}>
@@ -80,19 +79,7 @@ export default function SignInScreen({ navigation }: Props) {
             title="إنشاء حساب جديد"
             variant="ghost"
             onPress={() => navigation.navigate("SignUp")}
-            style={{ marginTop: 8 }}
           />
-
-          <Text style={styles.legal}>
-            بالمتابعة توافقين على{" "}
-            <Text style={styles.link} onPress={() => navigation.navigate("Terms" as any)}>
-              الشروط
-            </Text>{" "}
-            و
-            <Text style={styles.link} onPress={() => navigation.navigate("Privacy" as any)}>
-              الخصوصية
-            </Text>
-          </Text>
         </Card>
       </ScrollWrapper>
     </Screen>
@@ -103,72 +90,54 @@ const styles = StyleSheet.create({
   content: {
     flexGrow: 1,
     justifyContent: "center",
-    padding: theme.layout.pagePadding,
+    padding: theme.spacing.xl,
     ...(Platform.OS === "web"
       ? { maxWidth: theme.layout.authMaxWidth, alignSelf: "center", width: "100%" as any }
       : {}),
   },
   hero: { alignItems: "center", marginBottom: theme.spacing.xl },
   logoMark: {
-    width: 72,
-    height: 72,
-    borderRadius: 22,
-    backgroundColor: theme.colors.white,
+    width: 112,
+    height: 112,
+    borderRadius: 28,
+    marginBottom: 14,
     borderWidth: 1,
     borderColor: theme.colors.hairline,
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: 14,
     ...theme.shadows.md,
   },
-  logoLetter: {
-    fontSize: 34,
-    fontWeight: theme.fontWeight.bold,
-    color: theme.colors.primary,
-  },
   brand: {
-    fontSize: 42,
+    fontSize: 28,
     fontWeight: "800",
-    color: theme.colors.textPrimary,
+    color: theme.colors.ink,
+    textAlign: "center",
   },
   tagline: {
-    marginTop: 8,
+    marginTop: 6,
     fontSize: theme.fontSize.sm,
     color: theme.colors.textSecondary,
     textAlign: "center",
-    lineHeight: 22,
-    maxWidth: 280,
   },
-  panel: { ...theme.shadows.md },
+  panel: { gap: 4 },
   title: {
     fontSize: theme.fontSize.xl,
-    fontWeight: theme.fontWeight.bold,
-    color: theme.colors.textPrimary,
-    textAlign: "center",
-    marginBottom: 6,
+    fontWeight: "800",
+    color: theme.colors.ink,
+    textAlign: "right",
+    marginBottom: 4,
   },
   desc: {
-    fontSize: theme.fontSize.sm,
     color: theme.colors.textSecondary,
-    textAlign: "center",
-    marginBottom: theme.spacing.lg,
+    textAlign: "right",
+    marginBottom: theme.spacing.md,
     lineHeight: 22,
   },
   banner: {
-    backgroundColor: "#FEF2F2",
-    color: theme.colors.danger,
-    borderRadius: theme.borderRadius.md,
-    padding: 12,
-    marginBottom: 12,
-    textAlign: "center",
-    fontSize: theme.fontSize.sm,
+    backgroundColor: theme.colors.primaryLight,
+    color: theme.colors.primaryDark,
+    padding: 10,
+    borderRadius: 12,
+    textAlign: "right",
+    marginBottom: 8,
+    overflow: "hidden",
   },
-  legal: {
-    marginTop: theme.spacing.md,
-    fontSize: 11,
-    color: theme.colors.textLight,
-    textAlign: "center",
-    lineHeight: 18,
-  },
-  link: { color: theme.colors.primaryDark, fontWeight: theme.fontWeight.semiBold },
 });

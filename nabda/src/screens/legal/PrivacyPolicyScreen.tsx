@@ -5,7 +5,7 @@ import { theme } from "../../constants/theme";
 
 export default function PrivacyPolicyScreen({ navigation }: any) {
   return (
-    <PageTemplate title="سياسة الخصوصية" kicker="نَبضة" onBack={() => navigation.goBack()}>
+    <PageTemplate title="سياسة الخصوصية" onBack={() => navigation.goBack()}>
         <Text style={styles.sectionTitle}>1. جمع المعلومات</Text>
         <Text style={styles.text}>
           نحن نجمع المعلومات التي تقدمينها مباشرة إلينا، مثل اسمك، وتفاصيل حملك (تاريخ بداية الحمل)، وبياناتك الصحية (الوزن، الضغط، السكر) لتوفير تجربة مخصصة ومتابعة دقيقة.

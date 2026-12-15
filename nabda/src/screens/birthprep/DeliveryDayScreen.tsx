@@ -11,7 +11,6 @@ export default function DeliveryDayScreen({ navigation }: Props) {
   return (
     <GridScreen
       title="يوم الولادة 🏥"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
       buttons={[
         { icon: "🚪", label: "الوصول للمستشفى", subtitle: "الخطوات الأولى", color: theme.colors.skyBlue, onPress: () => navigation.navigate("Article", { articleId: "arriving-hospital", title: "الوصول للمستشفى" }) },

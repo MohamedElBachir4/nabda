@@ -160,7 +160,6 @@ export default function RemindersScreen({ navigation }: P) {
           ? "التنبيهات مجدولة حسب مواعيدكِ وإعداداتكِ"
           : "فعّلي الإشعارات لتصلكِ التنبيهات في وقتها الحقيقي"
       }
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       {!permissionReady ? (

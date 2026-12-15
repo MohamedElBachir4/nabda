@@ -5,10 +5,10 @@ import { theme } from "../../constants/theme";
 
 export default function TermsOfServiceScreen({ navigation }: any) {
   return (
-    <PageTemplate title="شروط الاستخدام" kicker="نَبضة" onBack={() => navigation.goBack()}>
+    <PageTemplate title="شروط الاستخدام" onBack={() => navigation.goBack()}>
         <Text style={styles.sectionTitle}>1. قبول الشروط</Text>
         <Text style={styles.text}>
-          باستخدامك لتطبيق "نَبضة"، فإنك توافقين على الالتزام بهذه الشروط. هذا التطبيق مخصص لأغراض تعليمية وتثقيفية فقط.
+          باستخدامك لتطبيق "تسعة أشهر بأمان"، فإنك توافقين على الالتزام بهذه الشروط. هذا التطبيق مخصص لأغراض تعليمية وتثقيفية فقط.
         </Text>
 
         <Text style={styles.sectionTitle}>2. إخلاء مسؤولية طبية</Text>

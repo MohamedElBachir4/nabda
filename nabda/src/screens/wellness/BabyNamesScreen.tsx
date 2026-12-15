@@ -101,7 +101,6 @@ export default function BabyNamesScreen({ navigation }: Props) {
   return (
     <PageTemplate
       title="أسماء المولود"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
       scroll={false}
       bottomInset={0}

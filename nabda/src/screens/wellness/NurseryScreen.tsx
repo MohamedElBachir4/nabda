@@ -34,7 +34,6 @@ export default function NurseryScreen({ navigation }: Props) {
     <PageTemplate
       title="إلهام غرفة الطفل"
       subtitle="أفكار لخلق عشّ دافئ لمولودك"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       {/* Themes */}

@@ -41,7 +41,6 @@ export default function StoriesScreen({ navigation }: Props) {
     <PageTemplate
       title="قصص الأمهات"
       subtitle="تجارب حقيقية تشعرك بأنك لست وحدك"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >      <View style={styles.introCard}>
         <Text style={styles.introText}>

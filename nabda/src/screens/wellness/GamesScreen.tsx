@@ -11,7 +11,6 @@ export default function GamesScreen({ navigation }: Props) {
   return (
     <GridScreen
       title="ألعاب الاسترخاء 🎮"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
       buttons={[
         {

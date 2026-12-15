@@ -38,7 +38,6 @@ export default function SmartSearchScreen({ navigation }: Props) {
   return (
     <PageTemplate
       title="بحث ذكي"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       <View style={styles.searchBar}>

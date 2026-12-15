@@ -1,6 +1,7 @@
 import React from "react";
 import { View, StyleSheet, Platform, ViewStyle, StyleProp } from "react-native";
 import { theme } from "../constants/theme";
+import { brand } from "../constants/brand";
 import { Screen } from "./Screen";
 import { ScrollWrapper } from "./ScrollWrapper";
 import { PageHeader } from "../ui/PageHeader";
@@ -52,7 +53,7 @@ export function PageTemplate({
       <PageHeader
         title={title}
         subtitle={subtitle}
-        kicker={kicker}
+        kicker={kicker ?? brand.kicker}
         onBack={onBack}
         right={right}
       />

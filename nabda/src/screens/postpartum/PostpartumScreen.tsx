@@ -33,7 +33,6 @@ export default function PostpartumScreen({ navigation }: Props) {
     <GridScreen
       title="رعاية ما بعد الولادة"
       subtitle="دليلك الشامل لأسابيعك الأولى بعد الولادة"
-      kicker="نَبضة"
       heroImage={require("../../../assets/sections/postpartum.jpg")}
       heroCaption="مبروك لكِ! كل أم تتعلم تدريجيًا — لا أحد يُولد خبيرة من اليوم الأول"
       onBack={() => navigation.goBack()}

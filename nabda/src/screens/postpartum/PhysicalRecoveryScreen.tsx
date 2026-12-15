@@ -26,7 +26,6 @@ export default function PhysicalRecoveryScreen({ navigation }: Props) {
     <PageTemplate
       title="التعافي الجسدي"
       subtitle="جسمك يتعافى بطريقة رائعة — دعيه يأخذ وقته"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       {/* Status legend */}

@@ -28,7 +28,6 @@ export default function BeautyCareScreen({ navigation }: Props) {
     <PageTemplate
       title="الجمال والعناية"
       subtitle="ابقي جميلة بأمان طوال رحلة حملك"
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       <View style={styles.infoCard}>

@@ -190,7 +190,6 @@ export default function AddReadingScreen({ navigation, route }: P) {
   return (
     <PageTemplate
       title={getTitle()}
-      kicker="نَبضة"
       onBack={() => navigation.goBack()}
     >
       <Text style={s.label}>التاريخ والوقت</Text>

@@ -215,7 +215,7 @@ export default function DashboardScreen({ navigation }: Props) {
     {
       icon: "zap",
       image: require("../../../assets/sections/ai.jpg"),
-      label: "نَبضة الذكية",
+      label: "المساعد الذكي",
       subtitle: "مساعدة مخصصة",
       color: theme.colors.primary,
       onPress: () => navigation.navigate("AIChat" as any),
@@ -385,7 +385,7 @@ export default function DashboardScreen({ navigation }: Props) {
           <QuickAction
             icon="zap"
             image={require("../../../assets/sections/quick-ai.jpg")}
-            label="اسألي نَبضة"
+            label="اسألي المساعد"
             color={theme.colors.primary}
             onPress={() => navigation.navigate("AIChat" as any)}
           />

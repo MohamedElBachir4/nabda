@@ -68,8 +68,7 @@ export default function AIChatScreen({ navigation }: Props) {
 
   return (
     <PageTemplate
-      title="نَبضة الذكية"
-      kicker="نَبضة"
+      title="المساعد الذكي"
       onBack={() => navigation.goBack()}
       right={
         <View style={styles.onlineBadge}>
@@ -101,7 +100,7 @@ export default function AIChatScreen({ navigation }: Props) {
           {isTyping && (
             <View style={styles.typingIndicator}>
               <ActivityIndicator size="small" color={theme.colors.primary} />
-              <Text style={styles.typingText}>نبضة تكتب...</Text>
+              <Text style={styles.typingText}>المساعد يكتب...</Text>
             </View>
           )}
         </ScrollWrapper>
