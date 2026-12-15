@@ -24,7 +24,7 @@ import { useAppointments } from "../../hooks/useAppointments";
 import { useLayout } from "../../hooks/useLayout";
 import { getWeeklyData } from "../../data/pregnancyData";
 import { calculatePregnancyWeek, parseLocalDate } from "../../utils/dateCalculations";
-import { LoadingState, Card, Icon } from "../../ui";
+import { LoadingState, Card, Icon, confirmAction } from "../../ui";
 
 type DashboardNavigationProp = StackNavigationProp<RootStackParamList, "Dashboard">;
 interface Props {
@@ -100,7 +100,7 @@ function QuickAction({
 }
 
 export default function DashboardScreen({ navigation }: Props) {
-  const { user } = useAuth();
+  const { user, signOut } = useAuth();
   const { profile, loading: profileLoading, refetch } = useProfile(user);
   const { appointments } = useAppointments(user);
   const { isWide, contentWidth } = useLayout();
@@ -329,6 +329,23 @@ export default function DashboardScreen({ navigation }: Props) {
         <View style={styles.topBar}>
           <View style={styles.topActions}>
             <TouchableOpacity
+              style={styles.logoutBtn}
+              onPress={() =>
+                confirmAction(
+                  "تسجيل الخروج",
+                  "هل تريدين تسجيل الخروج من حسابكِ؟",
+                  () => {
+                    signOut().catch(() => undefined);
+                  },
+                  "تسجيل الخروج",
+                )
+              }
+              activeOpacity={0.8}
+            >
+              <Icon name="logout" size={16} color={theme.colors.primaryDark} />
+              <Text style={styles.logoutTxt}>تسجيل الخروج</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
               style={styles.iconBtn}
               onPress={() => navigation.navigate("Reminders")}
               activeOpacity={0.8}
@@ -480,7 +497,24 @@ const styles = StyleSheet.create({
     textAlign: "right",
     ...(Platform.OS === "web" ? ({ fontFamily: theme.fonts.brand } as any) : {}),
   },
-  topActions: { flexDirection: "row", gap: 8 },
+  topActions: { flexDirection: "row", gap: 8, alignItems: "center" },
+  logoutBtn: {
+    flexDirection: "row-reverse",
+    alignItems: "center",
+    gap: 6,
+    paddingHorizontal: 12,
+    height: 44,
+    borderRadius: 14,
+    backgroundColor: theme.colors.primaryLight,
+    borderWidth: 1,
+    borderColor: theme.colors.hairline,
+    ...theme.shadows.sm,
+  },
+  logoutTxt: {
+    fontSize: 12,
+    fontWeight: "800",
+    color: theme.colors.primaryDark,
+  },
   iconBtn: {
     width: 44,
     height: 44,

@@ -224,7 +224,7 @@ function Sidebar({
       <View style={styles.userRow}>
         <Pressable onPress={onSignOut} style={styles.signOut} hitSlop={8}>
           <Icon name="logout" size={16} color={theme.colors.gray500} />
-          <Text style={styles.signOutTxt}>خروج</Text>
+          <Text style={styles.signOutTxt}>تسجيل الخروج</Text>
         </Pressable>
         <View style={styles.userInfo}>
           <Text style={styles.userName} numberOfLines={1}>
