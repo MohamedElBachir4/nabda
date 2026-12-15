@@ -36,11 +36,9 @@ const SIDEBAR_ITEMS: NavItem[] = [
 ];
 
 const TAB_ITEMS: NavItem[] = [
-  { key: "Dashboard", label: "الرئيسية", icon: "home" },
-  { key: "Tracking", label: "المتابعة", icon: "activity" },
-  { key: "Appointments", label: "المواعيد", icon: "calendar" },
-  { key: "Library", label: "المكتبة", icon: "book" },
-  { key: "AIChat", label: "المساعد", icon: "chat" },
+  { key: "Dashboard", label: "الصفحة الرئيسية", icon: "home" },
+  { key: "AIChat", label: "المساعد الذكي", icon: "chat" },
+  { key: "MedicalRecord", label: "السجل الطبي", icon: "file" },
 ];
 
 const GROUPS: Record<NavKey, string[]> = {
@@ -106,19 +104,8 @@ const GROUPS: Record<NavKey, string[]> = {
   AIChat: ["AIChat", "SymptomChecker"],
 };
 
-/** Routes on which the mobile bottom bar is visible (top-level destinations only). */
-const ROOT_ROUTES = new Set<string>([
-  "Dashboard",
-  "Tracking",
-  "Appointments",
-  "Library",
-  "AIChat",
-  "MedicalRecord",
-  "BirthPrep",
-  "Postpartum",
-  "Wellness",
-  "Journal",
-]);
+/** Routes on which the mobile bottom bar is visible (the three primary tabs only). */
+const ROOT_ROUTES = new Set<string>(["Dashboard", "AIChat", "MedicalRecord"]);
 
 export function groupForRoute(route?: string): NavKey | null {
   if (!route) return null;
