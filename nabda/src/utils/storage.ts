@@ -10,6 +10,7 @@ const STORAGE_KEYS = {
   POSTPARTUM: "@nabda_postpartum",
   SETTINGS: "@nabda_settings",
   ONBOARDING_COMPLETED: "@nabda_onboarding_completed",
+  HOSPITAL_BAG: "@nabda_hospital_bag",
 };
 
 /**
