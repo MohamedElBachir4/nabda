@@ -15,7 +15,8 @@ export type NavKey =
   | "Library"
   | "Wellness"
   | "Journal"
-  | "AIChat";
+  | "AIChat"
+  | "Account";
 
 interface NavItem {
   key: NavKey;
@@ -39,7 +40,7 @@ const SIDEBAR_ITEMS: NavItem[] = [
 const TAB_ITEMS: NavItem[] = [
   { key: "Dashboard", label: "الصفحة الرئيسية", icon: "home" },
   { key: "AIChat", label: "المساعد الذكي", icon: "chat" },
-  { key: "MedicalRecord", label: "السجل الطبي", icon: "file" },
+  { key: "Account", label: "الحساب", icon: "user" },
 ];
 
 const GROUPS: Record<NavKey, string[]> = {
@@ -103,10 +104,11 @@ const GROUPS: Record<NavKey, string[]> = {
   ],
   Journal: ["Journal", "NewEntry", "EntryDetail", "JournalPrompts", "BabyLetters", "VoiceRecorder"],
   AIChat: ["AIChat", "SymptomChecker"],
+  Account: ["Account"],
 };
 
 /** Routes on which the mobile bottom bar is visible (the three primary tabs only). */
-const ROOT_ROUTES = new Set<string>(["Dashboard", "AIChat", "MedicalRecord"]);
+const ROOT_ROUTES = new Set<string>(["Dashboard", "AIChat", "Account"]);
 
 export function groupForRoute(route?: string): NavKey | null {
   if (!route) return null;

@@ -27,6 +27,7 @@ import TermsOfServiceScreen from "../screens/legal/TermsOfServiceScreen";
 
 // ── Core / Dashboard ────────────────────────────────────────────────────────
 import DashboardScreen from "../screens/dashboard/DashboardScreen";
+import AccountScreen from "../screens/account/AccountScreen";
 
 // ── Tracking ────────────────────────────────────────────────────────────────
 import TrackingScreen from "../screens/tracking/TrackingScreen";
@@ -107,6 +108,7 @@ export type RootStackParamList = {
   HealthInfo: undefined;
   // Dashboard
   Dashboard: undefined;
+  Account: undefined;
   // Tracking
   Tracking: undefined;
   // Library
@@ -332,6 +334,7 @@ export default function RootNavigator() {
         ) : (
           <>
             <Stack.Screen name="Dashboard" component={DashboardScreen} />
+            <Stack.Screen name="Account" component={AccountScreen} />
 
             {/* Onboarding screens for editing LMP */}
             <Stack.Screen name="LMPDate" component={LMPDateScreen} />
